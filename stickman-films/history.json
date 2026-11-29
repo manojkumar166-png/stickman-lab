@@ -12,7 +12,8 @@
     "One Second of Time Stop",
     "The Lost Glove",
     "The Clock That Runs Backwards at Night",
-    "The Plant That Listens"
+    "The Plant That Listens",
+    "The Empty Seat"
   ],
   "used_premises": [
     "A door shows him one moment from tomorrow",
@@ -27,7 +28,8 @@
     "He can freeze time for one second each day and uses it to catch a falling cup for a stranger.",
     "He finds the same glove on a bench every winter and finally waits to return it.",
     "At 3 a.m. his clock runs backwards and reveals a moment he missed.",
-    "His plant leans toward his voice, so he starts telling it the truth."
+    "His plant leans toward his voice, so he starts telling it the truth.",
+    "He saves a seat at dinner for someone he misses, until a child asks him about it."
   ],
   "films": [
     {
@@ -81,6 +83,10 @@
     {
       "date": "2026-11-28",
       "title": "The Plant That Listens"
+    },
+    {
+      "date": "2026-11-29",
+      "title": "The Empty Seat"
     }
   ]
 }
