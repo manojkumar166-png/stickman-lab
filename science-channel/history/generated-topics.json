@@ -56,7 +56,8 @@
     "How do fiber optic cables bend light around corners?",
     "Why do gas giant planets have stripes?",
     "Why do we feel phantom vibrations in our phones?",
-    "How do noise-canceling headphones silence sound?"
+    "How do noise-canceling headphones silence sound?",
+    "How do compasses find true north?"
   ],
   "topic_details": [
     {
@@ -327,6 +328,11 @@
     {
       "title": "How do noise-canceling headphones silence sound?",
       "angle": "An explanation of how destructive interference uses sound waves to actively erase unwanted ambient noise in real time.",
+      "pillar": "Technology and engineering"
+    },
+    {
+      "title": "How do compasses find true north?",
+      "angle": "Explore how compass needles interact with Earth's shifting magnetic field and how navigation systems account for magnetic declination.",
       "pillar": "Technology and engineering"
     }
   ]
