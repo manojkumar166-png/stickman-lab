@@ -57,7 +57,8 @@
     "Why do gas giant planets have stripes?",
     "Why do we feel phantom vibrations in our phones?",
     "How do noise-canceling headphones silence sound?",
-    "How do compasses find true north?"
+    "How do compasses find true north?",
+    "Why do geysers erupt?"
   ],
   "topic_details": [
     {
@@ -334,6 +335,11 @@
       "title": "How do compasses find true north?",
       "angle": "Explore how compass needles interact with Earth's shifting magnetic field and how navigation systems account for magnetic declination.",
       "pillar": "Technology and engineering"
+    },
+    {
+      "title": "Why do geysers erupt?",
+      "angle": "Explore the plumbing system deep underground where superheated water and extreme pressure combine to drive periodic natural fountains.",
+      "pillar": "Earth's geology and natural processes"
     }
   ]
 }
