@@ -13,7 +13,8 @@
     "The Lost Glove",
     "The Clock That Runs Backwards at Night",
     "The Plant That Listens",
-    "The Empty Seat"
+    "The Empty Seat",
+    "The Stranger's Smile"
   ],
   "used_premises": [
     "A door shows him one moment from tomorrow",
@@ -29,7 +30,8 @@
     "He finds the same glove on a bench every winter and finally waits to return it.",
     "At 3 a.m. his clock runs backwards and reveals a moment he missed.",
     "His plant leans toward his voice, so he starts telling it the truth.",
-    "He saves a seat at dinner for someone he misses, until a child asks him about it."
+    "He saves a seat at dinner for someone he misses, until a child asks him about it.",
+    "A stranger smiles at him on a train, and he spends the day passing that kindness on."
   ],
   "films": [
     {
@@ -87,6 +89,10 @@
     {
       "date": "2026-11-29",
       "title": "The Empty Seat"
+    },
+    {
+      "date": "2026-11-30",
+      "title": "The Stranger's Smile"
     }
   ]
 }
