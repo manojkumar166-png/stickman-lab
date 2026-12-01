@@ -87,27 +87,49 @@ def main():
             if score >= 0.88:
                 errors.append(f"Scene descriptions {i + 1} and {j + 1} are near-duplicates ({score:.2f}).")
 
-    # Compare complete scripts against recent prior story checkpoints, not only titles.
+    # Compare full narration against a committed history, not merely topic titles.
+    history_path = ROOT / "script_history.json"
+    try:
+        history = load_json(history_path) if history_path.exists() else []
+        if not isinstance(history, list):
+            raise ValueError("script_history.json must contain a JSON list.")
+    except ValueError as exc:
+        errors.append(str(exc))
+        history = []
     prior = []
+    for item in history[-20:]:
+        if isinstance(item, dict) and isinstance(item.get("script"), str):
+            prior.append((str(item.get("run_key") or item.get("topic") or "script_history"), item["script"]))
+    # Also compare older local checkpoints available during a resumed run.
     for path in sorted((ROOT / "output").glob("story-*.json"), key=lambda p: p.stat().st_mtime, reverse=True):
         if path == story_path:
             continue
         try:
-            old = load_json(path)
-            old_scenes = old.get("scenes", [])
-            old_script = "\n".join(str(s.get("narration", "")) for s in old_scenes if isinstance(s, dict))
-            if old.get("completed") is True and len(old_script.split()) >= 100:
+            old_story = load_json(path)
+            old_scenes = old_story.get("scenes", [])
+            old_script = "\\n".join(str(scene.get("narration", "")) for scene in old_scenes if isinstance(scene, dict))
+            if old_story.get("completed") is True and len(old_script.split()) >= 100:
                 prior.append((path.name, old_script))
         except Exception:
             continue
-        if len(prior) >= 20:
-            break
+    prior = prior[-20:]
     for filename, old_script in prior:
         score = similarity(script, old_script)
         if score >= 0.82:
             errors.append(f"Script is too similar to {filename} ({score:.2f}); rewrite with materially different explanations and examples.")
         elif score >= 0.68:
             warnings.append(f"Script has notable overlap with {filename} ({score:.2f}); verify substantive originality.")
+
+    # Persist passing scripts so future scheduled runs can compare substance across runs.
+    if not errors and len(script.split()) >= 100:
+        history.append({
+            "run_key": args.run_key,
+            "topic": topic,
+            "script": script,
+            "created_at_utc": datetime.now(timezone.utc).isoformat()
+        })
+        history = history[-20:]
+        history_path.write_text(json.dumps(history, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
 
     # Claim evidence is recorded when present in the story schema; absence is surfaced, not silently certified.
     claims = []
