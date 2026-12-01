@@ -200,6 +200,36 @@ jobs:
           touch "output/subtitles-$RUN_KEY.done"
           echo "Karaoke subtitles saved as $SUBTITLED; original render checkpoint preserved."
 
+      - name: Run monetisation-risk preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          RUN_KEY="$(python - <<'PY'
+          import glob
+          from pathlib import Path
+          files = [Path(p) for p in glob.glob("output/story-*.json") if Path(p).is_file()]
+          if not files:
+              raise SystemExit("No story checkpoint available for preflight.")
+          print(max(files, key=lambda p: p.stat().st_mtime_ns).stem.removeprefix("story-"))
+          PY
+          )"
+          VIDEO="$(python - "$RUN_KEY" <<'PY'
+          import sys
+          from pathlib import Path
+          run_key = sys.argv[1]
+          subtitled = Path("output") / f"subtitled-{run_key}.mp4"
+          candidates = [p for p in Path("output").glob(f"*-{run_key}.mp4") if p.is_file() and not p.name.startswith("telegram-")]
+          if subtitled.is_file() and subtitled.stat().st_size > 100000:
+              print(subtitled.name)
+          elif candidates:
+              print(max(candidates, key=lambda p: p.stat().st_mtime_ns).name)
+          else:
+              raise SystemExit(f"No rendered MP4 found for {run_key}.")
+          PY
+          )"
+          python scripts/monetization_preflight.py --run-key "$RUN_KEY" --video "$VIDEO"
+          echo "Preflight report and rights manifest created for $RUN_KEY."
+
       - name: Record topic after successful video generation
         shell: bash
         run: |
@@ -317,10 +347,13 @@ jobs:
       - name: Upload AI Video
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: ai-topic-video
-          path: output/${{ steps.get_topic.outputs.filename }}
+          name: ai-topic-video-and-preflight
+          path: |
+            output/${{ steps.get_topic.outputs.filename }}
+            output/monetization-preflight-${{ steps.get_topic.outputs.run_key }}.json
+            output/rights-manifest-${{ steps.get_topic.outputs.run_key }}.json
           if-no-files-found: error
-          retention-days: 2
+          retention-days: 7
       - name: Commit topic history safely to main
         shell: bash
         run: |
@@ -328,6 +361,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add topic_history.json
+          if [[ -f script_history.json ]]; then git add script_history.json; fi
           if git diff --cached --quiet; then
             echo "No topic history changes to commit."
             exit 0

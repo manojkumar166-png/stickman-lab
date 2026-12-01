@@ -425,7 +425,7 @@ Description: {story.get("description", "")}
 The story currently has {len(scenes)} complete scenes and needs exactly {missing} additional scenes in this batch.
 The final existing scenes are:
 {json.dumps(scenes[-5:], ensure_ascii=False)}
-Return ONLY valid JSON in this shape: {{"scenes":[{{"title":"short heading","narration":"23-27 spoken words","visual":"drawable cartoon scene without text","background":"sky, lab, space, ocean, forest, city, home, cave, desert, or mountain","action":"explain, walk, point, run, think, surprised, celebrate, observe"}}]}}
+Return ONLY valid JSON in this shape: {{"scenes":[{{"title":"short heading","narration":"23-27 spoken words","visual":"drawable cartoon scene without text","background":"sky, lab, space, ocean, forest, city, home, cave, desert, or mountain","action":"explain, walk, point, run, think, surprised, celebrate, observe","factual_claims":[{"claim":"specific checkable factual statement","sources":["https://reliable-source.example/page"]}]}}]}}
 Return exactly {missing} new scenes. Do not repeat earlier explanations. Keep the narration factually careful and make the final scene of the whole story a memorable conclusion.
 """
         batch_added = False
@@ -587,7 +587,10 @@ Return ONLY valid JSON with this schema:
     "narration": "natural voiceover, about 23-27 words",
     "visual": "a concrete, drawable scene description, no written text in image",
     "background": "one of: sky, lab, space, ocean, forest, city, home, cave, desert, mountain",
-    "action": "one of: explain, walk, point, run, think, surprised, celebrate, observe"
+    "action": "one of: explain, walk, point, run, think, surprised, celebrate, observe",
+    "factual_claims": [
+      {"claim": "one specific checkable factual statement used in this scene", "sources": ["URL of a credible primary or authoritative source"]}
+    ]
    }}
  ]
 }}
