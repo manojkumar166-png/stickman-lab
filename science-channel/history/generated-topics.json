@@ -58,7 +58,8 @@
     "Why do we feel phantom vibrations in our phones?",
     "How do noise-canceling headphones silence sound?",
     "How do compasses find true north?",
-    "Why do geysers erupt?"
+    "Why do geysers erupt?",
+    "Why do gas giant planets have strong magnetic fields?"
   ],
   "topic_details": [
     {
@@ -340,6 +341,11 @@
       "title": "Why do geysers erupt?",
       "angle": "Explore the plumbing system deep underground where superheated water and extreme pressure combine to drive periodic natural fountains.",
       "pillar": "Earth's geology and natural processes"
+    },
+    {
+      "title": "Why do gas giant planets have strong magnetic fields?",
+      "angle": "Explore how swirling liquid metal deep inside planets like Jupiter and Saturn acts as a planetary dynamo to generate invisible magnetic shields far stronger than Earth's.",
+      "pillar": "Moon, planets and the solar system"
     }
   ]
 }
