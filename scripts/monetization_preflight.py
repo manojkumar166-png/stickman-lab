@@ -57,10 +57,13 @@ def main():
     scenes = story.get("scenes")
     if not topic:
         errors.append("Story topic is empty.")
+    for field in ("unique_angle", "learning_objective", "audience_takeaway"):
+        if len(str(story.get(field, "")).strip()) < 20:
+            errors.append(f"Story is missing a meaningful {field}; require an episode-specific educational purpose.")
     if not isinstance(scenes, list) or len(scenes) < 8:
         errors.append("Story must contain at least 8 scene objects.")
         scenes = []
-    narrations, visuals = [], []
+    narrations, visuals, methods, examples = [], [], [], []
     for index, scene in enumerate(scenes, 1):
         if not isinstance(scene, dict):
             errors.append(f"Scene {index} is not an object.")
@@ -73,6 +76,21 @@ def main():
             errors.append(f"Scene {index} visual description is missing or too short.")
         narrations.append(narration)
         visuals.append(visual)
+        method = str(scene.get("teaching_method", "")).strip().lower()
+        example = str(scene.get("example_or_demonstration", "")).strip()
+        if not method:
+            errors.append(f"Scene {index} is missing a teaching_method.")
+        else:
+            methods.append(method)
+        if len(example.split()) < 5:
+            errors.append(f"Scene {index} is missing a concrete example_or_demonstration.")
+        else:
+            examples.append(example)
+
+    if scenes and len(set(methods)) < min(4, max(1, len(scenes) // 8)):
+        warnings.append("Teaching methods have low variety; add distinct demonstrations, comparisons, analogies, and worked examples.")
+    if scenes and len(set(norm(item) for item in examples)) < max(3, len(scenes) // 5):
+        warnings.append("Examples/demonstrations repeat heavily; check that scenes teach distinct ideas.")
 
     script = "\n".join(narrations)
     if len(script.split()) < 250:
@@ -195,7 +213,8 @@ def main():
         "rights_manifest": str(rights_path.relative_to(ROOT)),
         "limitations": [
             "This deterministic check cannot determine YouTube monetisation eligibility.",
-            "It does not watch/listen to the final video, verify every scientific claim, establish copyright ownership, or replace channel-level review."
+            "It does not watch/listen to the final video, verify every scientific claim or source URL, establish copyright ownership, review title/thumbnail/description, or replace channel-level review.",
+            "Originality heuristics and required creative fields cannot prove that a video is sufficiently transformative or valuable for YPP."
         ]
     }
     report_path = ROOT / "output" / f"monetization-preflight-{args.run_key}.json"
