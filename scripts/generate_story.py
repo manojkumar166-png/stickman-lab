@@ -425,7 +425,7 @@ Description: {story.get("description", "")}
 The story currently has {len(scenes)} complete scenes and needs exactly {missing} additional scenes in this batch.
 The final existing scenes are:
 {json.dumps(scenes[-5:], ensure_ascii=False)}
-Return ONLY valid JSON in this shape: {{"scenes":[{{"title":"short heading","narration":"23-27 spoken words","visual":"drawable cartoon scene without text","background":"sky, lab, space, ocean, forest, city, home, cave, desert, or mountain","action":"explain, walk, point, run, think, surprised, celebrate, observe","factual_claims":[{"claim":"specific checkable factual statement","sources":["https://reliable-source.example/page"]}]}}]}}
+Return ONLY valid JSON in this shape: {{"scenes":[{{"title":"short heading","narration":"23-27 spoken words","visual":"drawable cartoon scene without text","teaching_method":"analogy, experiment, worked example, comparison, demonstration, misconception correction, or visual proof","example_or_demonstration":"specific example that advances the explanation","background":"sky, lab, space, ocean, forest, city, home, cave, desert, or mountain","action":"explain, walk, point, run, think, surprised, celebrate, observe","factual_claims":[{"claim":"specific checkable factual statement","sources":["https://reliable-source.example/page"]}]}}]}}
 Return exactly {missing} new scenes. Do not repeat earlier explanations. Keep the narration factually careful and make the final scene of the whole story a memorable conclusion.
 """
         batch_added = False
