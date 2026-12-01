@@ -425,7 +425,7 @@ Description: {story.get("description", "")}
 The story currently has {len(scenes)} complete scenes and needs exactly {missing} additional scenes in this batch.
 The final existing scenes are:
 {json.dumps(scenes[-5:], ensure_ascii=False)}
-Return ONLY valid JSON in this shape: {{"scenes":[{{"title":"short heading","narration":"23-27 spoken words","visual":"drawable cartoon scene without text","background":"sky, lab, space, ocean, forest, city, home, cave, desert, or mountain","action":"explain, walk, point, run, think, surprised, celebrate, observe","factual_claims":[{"claim":"specific checkable factual statement","sources":["https://reliable-source.example/page"]}]}}]}}
+Return ONLY valid JSON in this shape: {{"scenes":[{{"title":"short heading","narration":"23-27 spoken words","visual":"drawable cartoon scene without text","teaching_method":"analogy, experiment, worked example, comparison, demonstration, misconception correction, or visual proof","example_or_demonstration":"specific example that advances the explanation","background":"sky, lab, space, ocean, forest, city, home, cave, desert, or mountain","action":"explain, walk, point, run, think, surprised, celebrate, observe","factual_claims":[{"claim":"specific checkable factual statement","sources":["https://reliable-source.example/page"]}]}}]}}
 Return exactly {missing} new scenes. Do not repeat earlier explanations. Keep the narration factually careful and make the final scene of the whole story a memorable conclusion.
 """
         batch_added = False
@@ -561,7 +561,7 @@ def generate_story(root: Path, config: dict) -> dict:
             "Generate a different subject/question each time, drawing from the selected niche."
         )
         prompt = f"""
-Create an original, factually careful educational {niche} explainer for a colorful animated-character video.
+Create an original, factually careful educational {niche} explainer for a colorful animated-character video. Design this episode around a distinctive teaching angle, not a reusable fill-in-the-blank template.
 
 TOPIC STYLE REFERENCE — read these examples from the repository's topics.txt:
 {examples}
@@ -581,11 +581,16 @@ Return ONLY valid JSON with this schema:
 {{
  "topic": "a concise title",
  "description": "one sentence",
+ "unique_angle": "the distinctive explanation or perspective that makes this episode different",
+ "learning_objective": "what viewers should understand or be able to explain afterward",
+ "audience_takeaway": "one practical, memorable takeaway",
  "scenes": [
    {{
     "title": "short scene heading",
     "narration": "natural voiceover, about 23-27 words",
     "visual": "a concrete, drawable scene description, no written text in image",
+    "teaching_method": "analogy, experiment, worked example, comparison, demonstration, misconception correction, or visual proof",
+    "example_or_demonstration": "a specific example or demonstration that advances this scene's explanation",
     "background": "one of: sky, lab, space, ocean, forest, city, home, cave, desert, mountain",
     "action": "one of: explain, walk, point, run, think, surprised, celebrate, observe",
     "factual_claims": [
@@ -594,7 +599,7 @@ Return ONLY valid JSON with this schema:
    }}
  ]
 }}
-CRITICAL SCENE COUNT: Output exactly {desired_scene_count} scene objects in the scenes array — not {desired_scene_count - 1}, not {desired_scene_count + 1}. Count the objects before returning JSON. The final array must contain {desired_scene_count} complete objects. Do not stop early to save tokens; keep each narration within the requested 23-27 words. Create exactly {desired_scene_count} scenes. The total narration should match approximately {target_minutes} minutes at 140-160 words per minute. Begin with a surprising hook, build curiosity, explain the subject accurately in plain language, and end with a memorable takeaway. Avoid fabricated statistics, unsupported claims, medical advice, and repetitive filler. Use age-friendly language. Each narration must be a complete spoken paragraph of 23-27 words. Make visual descriptions easy to illustrate with simple cartoon shapes. Do not put text or labels inside scene images. JSON only, no Markdown fences.
+CRITICAL SCENE COUNT: Output exactly {desired_scene_count} scene objects in the scenes array — not {desired_scene_count - 1}, not {desired_scene_count + 1}. Count the objects before returning JSON. The final array must contain {desired_scene_count} complete objects. Do not stop early to save tokens; keep each narration within the requested 23-27 words. Create exactly {desired_scene_count} scenes. The total narration should match approximately {target_minutes} minutes at 140-160 words per minute. Begin with a surprising hook, build curiosity, explain the subject accurately in plain language, and end with a memorable takeaway. Make this episode substantively distinct: use a fresh explanatory structure, concrete examples or demonstrations, varied teaching methods, and a clear learning objective. Do not pad the runtime, restate the same fact, or reuse generic scene beats. Every scene must advance the explanation in a different way. Supply unique_angle, learning_objective, audience_takeaway, teaching_method, and example_or_demonstration fields. Avoid fabricated statistics, unsupported claims, medical advice, and repetitive filler. Use age-friendly language. Each narration must be a complete spoken paragraph of 23-27 words. Make visual descriptions easy to illustrate with simple cartoon shapes. Do not put text or labels inside scene images. JSON only, no Markdown fences.
 """
 
         data = None
