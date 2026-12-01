@@ -107,7 +107,7 @@ def main():
         try:
             old_story = load_json(path)
             old_scenes = old_story.get("scenes", [])
-            old_script = "\\n".join(str(scene.get("narration", "")) for scene in old_scenes if isinstance(scene, dict))
+            old_script = "\n".join(str(scene.get("narration", "")) for scene in old_scenes if isinstance(scene, dict))
             if old_story.get("completed") is True and len(old_script.split()) >= 100:
                 prior.append((path.name, old_script))
         except Exception:
@@ -129,7 +129,7 @@ def main():
             "created_at_utc": datetime.now(timezone.utc).isoformat()
         })
         history = history[-20:]
-        history_path.write_text(json.dumps(history, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+        history_path.write_text(json.dumps(history, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     # Claim evidence is recorded when present in the story schema; absence is surfaced, not silently certified.
     claims = []
