@@ -166,7 +166,6 @@ jobs:
           print(f"- **Language:** {d.get('language','English')}")
           print(f"- **Narration words:** {d.get('actual_narration_word_count','not recorded')}")
           print(f"- **Scenes / sources / claims:** {d.get('scene_count','?')} / {d.get('source_count','?')} / {d.get('claim_count','?')}")
-          review=json.load(open(sys.argv[1].replace("episode.json","quality-review.json"),encoding="utf-8")) if False else {}
           print(f"- **Human approval:** pending; AI review is advisory only")
           print("- **Review file:** quality-review.md")
           PY
