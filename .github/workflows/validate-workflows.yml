@@ -59,5 +59,9 @@ jobs:
             stickman-films \
             main_ai.py \
             free_science_video.py
+      - name: Test Science Original Script Studio quality gates
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s science-channel/scripts -p 'test_original_script_studio.py' -v
       - name: Check Cloudflare Worker JavaScript syntax
         run: node --check cloudflare-worker.js
