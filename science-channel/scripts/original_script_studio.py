@@ -64,15 +64,18 @@ def gemini(prompt,search=False,temp=0.2):
             r=HTTP.post(API,headers={"x-goog-api-key":KEY},json=body,timeout=(10,180))
             if r.status_code in (429,500,502,503,504):
                 # Retry transient throttling/server errors only. Honor Retry-After
-                # when supplied; otherwise use capped exponential backoff + jitter.
+                # when supplied; otherwise use capped exponential backoff.
                 retry_after=r.headers.get("Retry-After")
-                if r.status_code==429 and not retry_after:
+                if r.status_code==429:
                     try:
                         error_payload=r.json()
                         details=json.dumps(error_payload,ensure_ascii=False).lower()
                     except ValueError:
                         details=r.text.lower()
-                    if any(term in details for term in ("quota exceeded","limit: 0","billing","requests_per_day")):
+                    if any(term in details for term in (
+                        "quota exceeded","exceeded your current quota","limit: 0",
+                        "billing","requests_per_day","free_tier"
+                    )):
                         raise RuntimeError(
                             "Gemini quota appears exhausted (HTTP 429). Check the API key's "
                             "Google AI Studio project, model quota, billing and usage limits. "
