@@ -197,8 +197,8 @@ The generated human-review.md intentionally remains **PENDING**. An AI quality r
 - Confirm the run used main, the topic is not blank and the Gemini secret is configured.
 - Check whether the package was committed to main. The artifact is an additional copy, not the only output.
 
-**The selected language is not used**
-- This is a known implementation limitation. The current Python prompt is English-only even though the workflow exposes a language input. Update the prompt and pass/use SCRIPT_LANGUAGE before relying on non-English generation.
+**The selected language sounds unnatural**
+- SCRIPT_LANGUAGE is passed to the Gemini generation prompt and saved in episode.json. Language quality varies by model; have a fluent human review idiom, technical terms and pronunciation before recording.
 
 ## Responsible-use note
 
