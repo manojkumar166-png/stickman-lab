@@ -19,10 +19,20 @@ on:
           - 8–12 minutes
           - 12–18 minutes
       language:
-        description: "Script language"
+        description: "Language for the narration and review prompts"
         required: true
         default: "English"
         type: string
+      dry_run:
+        description: "Only discover and rank topic candidates; do not research or write a script"
+        required: true
+        default: false
+        type: boolean
+      artifact_retention_days:
+        description: "Artifact retention in days (1-90)"
+        required: true
+        default: 14
+        type: number
 
 permissions:
   contents: write
@@ -52,8 +62,11 @@ jobs:
           set -euo pipefail
           python -m pip install --retries 5 --timeout 60 requests
 
-      - name: Validate script studio syntax
-        run: python -m py_compile science-channel/scripts/original_script_studio.py
+      - name: Validate script studio syntax and tests
+        run: |
+          set -euo pipefail
+          python -m py_compile science-channel/scripts/original_script_studio.py
+          python -m unittest discover -s science-channel/scripts -p 'test_original_script_studio.py' -v
 
       - name: Mark generation start
         run: touch /tmp/script-studio-start
@@ -65,6 +78,8 @@ jobs:
           SCRIPT_TOPIC: ${{ inputs.topic }}
           TARGET_DURATION: ${{ inputs.target_duration }}
           SCRIPT_LANGUAGE: ${{ inputs.language }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
         run: python -u science-channel/scripts/original_script_studio.py
 
       - name: Identify generated package
@@ -72,17 +87,23 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mapfile -t FILES < <(find science-channel/original-scripts -type f -name episode.json -newer /tmp/script-studio-start | sort)
+          mapfile -t FILES < <(find science-channel/original-scripts -type f \\( -name episode.json -o -name topic-candidates.md \\) -newer /tmp/script-studio-start | sort)
           if [ "${#FILES[@]}" -ne 1 ]; then
-            echo "Expected exactly one new episode.json; found ${#FILES[@]}."
+            echo "Expected exactly one new episode or topic-candidates file; found ${#FILES[@]}."
             printf '%s\n' "${FILES[@]}"
             exit 1
           fi
           EPISODE_DIR="$(dirname "${FILES[0]}")"
           echo "path=$EPISODE_DIR" >> "$GITHUB_OUTPUT"
+          if [[ "${FILES[0]}" == *"/topic-candidates.md" ]]; then
+            echo "dry_run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "dry_run=false" >> "$GITHUB_OUTPUT"
+          fi
           echo "Generated package: $EPISODE_DIR"
 
       - name: Commit package to main with safe retry
+        if: inputs.dry_run != true
         env:
           PACKAGE_PATH: ${{ steps.package.outputs.path }}
         shell: bash
@@ -91,7 +112,10 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add "$PACKAGE_PATH"
-          git commit -m "Add researched original science script"
+          if [[ -f science-channel/original-scripts/topics-used.json ]]; then
+            git add science-channel/original-scripts/topics-used.json
+          fi
+          git commit -m "Add researched original science script [skip ci]"
           for attempt in 1 2 3; do
             git fetch origin main
             if ! git rebase origin/main; then
@@ -108,6 +132,40 @@ jobs:
           echo "Could not publish the package after 3 attempts."
           exit 1
 
+      - name: Write GitHub Actions run summary
+        if: always()
+        shell: bash
+        env:
+          PACKAGE_PATH: ${{ steps.package.outputs.path }}
+        run: |
+          set -euo pipefail
+          echo "## Science — Original Script Studio" >> "$GITHUB_STEP_SUMMARY"
+          if [[ -n "${PACKAGE_PATH:-}" && -f "$PACKAGE_PATH/episode.json" ]]; then
+            python - "$PACKAGE_PATH/episode.json" <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json,sys
+          d=json.load(open(sys.argv[1],encoding="utf-8"))
+          print(f"- **Title:** {d.get('title','(missing)')}")
+          print(f"- **Topic:** {d.get('topic','(missing)')}")
+          print(f"- **Language:** {d.get('language','English')}")
+          print(f"- **Narration words:** {d.get('actual_narration_word_count','not recorded')}")
+          print(f"- **Scenes / sources / claims:** {d.get('scene_count','?')} / {d.get('source_count','?')} / {d.get('claim_count','?')}")
+          print(f"- **AI review:** see quality-review.md; human approval remains pending")
+          PY
+          elif [[ -n "${PACKAGE_PATH:-}" && -f "$PACKAGE_PATH/topic-candidates.md" ]]; then
+            echo "Topic-discovery dry run completed. See topic-candidates.md in the artifact." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No complete package was produced. Inspect the failed step and failure report." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload failure status report
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: original-science-script-failure-${{ github.run_number }}
+          path: science-channel/original-scripts/_failures/${{ github.run_id }}.json
+          if-no-files-found: ignore
+          retention-days: ${{ inputs.artifact_retention_days }}
+
       - name: Upload script package artifact
         if: always() && steps.package.outputs.path != ''
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -115,4 +173,4 @@ jobs:
           name: original-science-script-${{ github.run_number }}
           path: ${{ steps.package.outputs.path }}/
           if-no-files-found: warn
-          retention-days: 14
+          retention-days: ${{ inputs.artifact_retention_days }}
