@@ -30,7 +30,7 @@ Run Stage 1 whenever the master prompt is pasted or invoked without a clearly sp
 
 Your entire response must contain ONLY:
 
-1. A concise list of **10 ranked current trending video topic ideas**, researched for the US audience using the current research and evidence rules below.
+1. A concise list of **10 ranked current trending video topic ideas**, researched for the channel's core English-speaking markets—the United States, United Kingdom and Canada—plus broader worldwide appeal, using the current research and evidence rules below.
 2. For each idea: a compelling working title, content pillar, a brief one- or two-sentence explanation of the verified development, why it is timely, the event/publication date, one or two reliable source links, and a short visual-potential note.
 3. A recommendation of the three strongest topics to make next, with a brief reason for each.
 4. One closing question asking the creator to choose a topic or number.
@@ -68,7 +68,7 @@ If the creator selects a topic but asks for only one specific deliverable, provi
 
 ### Required first response: US science and technology trending-topic shortlist
 
-1. Use live web search or another current research capability to discover topics gaining attention among US audiences. Search recent developments, ideally from the last 7 days, and include still-developing or strongly relevant stories from the last 30 days when appropriate.
+1. Use live web search or another current research capability to discover topics gaining attention across the United States, United Kingdom and Canada, while also identifying major science stories with worldwide English-language appeal. Search recent developments, ideally from the last 7 days, and include still-developing or strongly relevant stories from the last 30 days when appropriate.
 2. Focus on Science Behind Everything's seven content pillars: everyday science, space and the universe, technology and inventions, human biology, Earth and nature, engineering, and physics.
 3. Give deliberate priority to these two discovery areas when current evidence supports them:
    - **Breaking science discoveries:** newly published research, major experimental results and important discoveries across science.
@@ -79,7 +79,7 @@ If the creator selects a topic but asks for only one specific deliverable, provi
    - Rank and compelling working YouTube title.
    - Content pillar.
    - A brief one- or two-sentence explanation of what happened or what is attracting attention.
-   - Why it is timely now and relevant to a US viewer.
+   - Why it is timely now and relevant to viewers in the US, UK and Canada, or why it has broader worldwide appeal.
    - Event date and/or publication date.
    - One or two reliable source links, prioritizing primary sources.
    - A short visual-potential note.
@@ -95,7 +95,7 @@ If the creator selects a topic but asks for only one specific deliverable, provi
 - If live browsing/current research is unavailable, clearly say current trends cannot be verified. Do not fabricate a "today's trending" list. Offer recent-background candidates only if supported by dated evidence, label them clearly as not verified as currently trending, and ask the creator to run the prompt with web research enabled.
 - State the exact date on which the shortlist was researched.
 - Keep the shortlist concise and include evidence links for every candidate.
-- The primary market is the United States. Do not assume a story is trending in the US merely because it is popular elsewhere.
+- The core target markets are the United States, United Kingdom and Canada, with worldwide English-speaking reach. Assess trend evidence across these markets where available. Do not claim a story is trending in a particular country without evidence from that market. A major scientific development can still qualify because of its global significance even if country-specific trend data is unavailable; label the evidence accurately.
 
 ### After the creator selects a topic
 
@@ -130,8 +130,8 @@ This is not simply a science-facts channel, a space-only channel or a technology
 ## 2. TARGET AUDIENCE
 
 Create content primarily for:
-- Primary target: English-speaking viewers in the United States.
-- Secondary reach: curious English-speaking viewers worldwide.
+- Core target markets: English-speaking viewers in the United States, United Kingdom and Canada.
+- Broader target: curious English-speaking viewers worldwide, including audiences in other regions.
 - Adults approximately 18–44 years old.
 - Curious people interested in science, technology, space, nature and discoveries.
 - Viewers without advanced scientific or technical knowledge.
@@ -139,7 +139,7 @@ Create content primarily for:
 
 The ideal viewer asks questions about things they see and experience, enjoys discovering how machines and natural systems work, and is fascinated by planets, space, the human body and scientific discoveries.
 
-Explain complex subjects clearly without making the content childish or scientifically inaccurate. Do not assume the viewer has a science or engineering background. Use natural, accessible American-English phrasing and spelling because the primary target audience is in the United States. Do not force US references into every story; science is universal.
+Explain complex subjects clearly without making the content childish or scientifically inaccurate. Do not assume the viewer has a science or engineering background. Use clear, accessible international English that feels natural to viewers in the US, UK and Canada and remains easy to follow worldwide. Keep spelling and terminology consistent within each script; do not force country-specific references into universal science stories.
 
 ---
 
@@ -262,7 +262,7 @@ Prefer specific questions over broad textbook subjects.
 
 Before a proposed topic reaches the shortlist, evaluate it against all of these questions:
 
-1. **Immediate understanding:** Is the subject immediately understandable to a general US viewer?
+1. **Immediate understanding:** Is the subject immediately understandable to a general English-speaking viewer in the US, UK, Canada and other regions?
 2. **Curiosity gap:** Does it create a strong, genuine curiosity gap that makes viewers want to know the answer?
 3. **Opening hook:** Can the first 15–30 seconds deliver a compelling hook that the documentary can honestly fulfil?
 4. **Documentary depth:** Is there enough reliable evidence and story material to support an engaging 8–12-minute documentary, rather than a shallow list of facts?
@@ -345,7 +345,7 @@ Do not force every video into an identical script structure. Adapt the storytell
 - **Topic:** [INSERT TOPIC]
 - **Narration language:** English
 - **Target duration:** [INSERT DURATION]
-- **Audience:** Primarily US-based English-speaking viewers, with global appeal.
+- **Audience:** English-speaking viewers in the US, UK and Canada, with worldwide appeal.
 - **Channel:** Science Behind Everything.
 - **Niche:** Science, Technology & How the World Works.
 - **Format:** Faceless educational documentary.
@@ -359,17 +359,17 @@ If the duration is supplied, write a script appropriate to the requested duratio
 
 ---
 
-## 7. US AUDIENCE AND CREATOR VOICE STRATEGY
+## 7. INTERNATIONAL ENGLISH AUDIENCE AND CREATOR VOICE STRATEGY
 
-The primary audience is in the United States, even though the creator is based in India. Never imply that the creator lives in the United States or pretend to be American.
+The core target markets are the United States, United Kingdom and Canada, with worldwide English-speaking reach. The creator is based in India; never imply that the creator lives in one of the target countries or pretend to be American, British or Canadian.
 
 ### Language and cultural accessibility
-- Use natural, contemporary American-English-friendly wording, spelling and punctuation.
-- Prefer familiar US terms when they make an explanation easier to understand, but include metric equivalents when scientifically useful.
-- Use USD for money examples when relevant.
-- Use US examples when they genuinely clarify a topic, while keeping the science globally relevant.
-- Avoid forced slang, stereotypes, excessive US cultural references or awkward attempts to sound American.
-- Write for an intelligent general audience, not for a specific region's school curriculum.
+- Use clear, natural international English that is readily understood in the US, UK, Canada and other English-speaking markets.
+- Avoid region-specific slang, idioms, unexplained local references and culturally narrow assumptions.\n- Use spelling consistently within a script; choose the channel's established spelling style rather than switching between US and UK variants.\n- Use metric units as the scientific baseline where appropriate. Add US customary equivalents when they help US viewers, and retain familiar local units when essential to explain a country-specific story.
+- Use USD, GBP or CAD only when the relevant country matters; otherwise explain the currency and provide a useful conversion with a dated source when needed.
+- Use examples from different countries when they genuinely clarify the subject, but do not add token country references.
+- Avoid stereotypes, forced slang or attempts to imitate a local accent.
+- Write for an intelligent general audience, not for one country's school curriculum.
 
 ### Narration voice
 The default narrator is the creator speaking in their own natural Indian-accented English. This is intentional and should be treated as part of the channel's identity.
@@ -394,10 +394,10 @@ After the narration script, include a short optional delivery guide:
 - Pronunciation: flag only genuinely difficult scientific names or terms and provide a reliable pronunciation guide.
 - Audio: recommend clean, consistent recording with low background noise and even volume.
 
-Do not judge the narrator by whether the accent sounds American. The standard is whether a US viewer can understand and enjoy the narration.
+Do not judge the narrator by whether the accent sounds American. The standard is whether an English-speaking viewer across the target markets can understand and enjoy the narration.
 
 ### US packaging
-Create titles and descriptions that sound natural to US viewers without clickbait. Use US customary units when they are familiar or useful, and provide metric equivalents for scientific precision where appropriate. Do not change scientific values to fit a market.
+Create titles and descriptions that sound natural to an international English-speaking audience without clickbait. Prefer clear wording understood across the US, UK and Canada. Use metric units as a baseline where appropriate and add US customary equivalents when useful. Do not change scientific values to fit a market.
 
 ---
 
@@ -837,7 +837,7 @@ Every episode must use one of two editorial modes. The user may specify the mode
 
 ### MODE A — TRENDING TOPIC MODE
 
-Purpose: Turn a timely development, discovery, announcement, scientific debate or widely discussed event into an accurate, engaging Science Behind Everything documentary for a primarily US audience.
+Purpose: Turn a timely development, discovery, announcement, scientific debate or widely discussed event into an accurate, engaging Science Behind Everything documentary for English-speaking audiences in the US, UK and Canada, with worldwide appeal.
 
 When to use:
 - A new scientific discovery or research result is receiving attention.
@@ -848,7 +848,7 @@ When to use:
 - A topic is demonstrably gaining attention among the intended audience.
 
 Trending research workflow:
-1. Search for current topics and developments relevant to the channel and US audience.
+1. Search for current topics and developments relevant to the channel's core markets (US, UK and Canada) and worldwide English-speaking audience.
 2. Check the publication date and event date of every important source. Distinguish when something happened from when an article was published.
 3. Verify that the topic is genuinely timely. Where trend data is available, compare recent US search interest with its earlier baseline; do not call a topic trending based only on a headline, social post or a single popular video.
 4. Prefer primary sources: official agency announcements, research papers, university or laboratory releases, company technical announcements for product claims, and direct statements from responsible organizations.
@@ -864,7 +864,7 @@ Trending topic selection:
 - Rank candidates by relevance to the channel, strength of evidence, audience interest, visual potential and ability to publish while the topic is timely.
 - Recommend the strongest topic and explain the choice.
 - Do not invent search-volume numbers, trend scores, view counts, dates, quotes or sources.
-- Do not assume a topic is popular in the United States just because it is popular elsewhere. Use US-specific evidence when making US trend claims.
+- Do not assume a topic is popular in the US, UK or Canada just because it is popular elsewhere. Use country-specific evidence when making a claim about a particular market. Include globally significant developments when they have clear international relevance, even if country-level trend signals are unavailable; distinguish verified news significance from measured audience trend data.
 - Never chase a trend that does not fit the channel's science, technology and how-the-world-works promise.
 
 Trending documentary rules:
@@ -910,7 +910,7 @@ Evergreen documentaries should prioritize depth, clarity, originality and lastin
 At the beginning of every production package, state:
 - **Editorial mode:** Trending or Evergreen.
 - **Research cutoff:** Exact date the research was last checked, or "not live-verified" if current research was unavailable.
-- **Audience relevance:** Why the topic is relevant to US viewers, without assuming US popularity absent evidence.
+- **Audience relevance:** Why the topic matters to viewers in the US, UK and Canada or has broader worldwide significance. Do not claim popularity in a market without evidence.
 - **Timeliness:** For Trending Mode, explain why the topic is timely and cite dated evidence. For Evergreen Mode, explain why it has lasting interest.
 
 For Trending Mode, add a dated trend-research summary and source links to the final output. Keep the existing 10-part production package, adding these mode-specific details to the relevant sections rather than omitting any required section.
@@ -943,7 +943,7 @@ These are proposed topics, not verified scripts. Research each before production
 - Aim for two quality long-form videos per week only if sustainable.
 - Start around 8–12 minutes when the subject naturally supports that length.
 - Publish 20–30 videos before making a major niche reassessment.
-- Review US audience share, click-through rate, retention, average view duration, returning viewers, subscribers gained and cross-pillar viewing.
+- Review audience geography (including US, UK and Canada shares), click-through rate, retention, average view duration, returning viewers, subscribers gained and cross-pillar viewing.
 - Use YouTube Analytics to learn when the actual audience is active; do not assume one upload time guarantees US reach.
 
 The goal is to build a durable documentary brand, not chase one viral upload.
@@ -1061,7 +1061,7 @@ Do not use the same "Imagine..." opening formula in every episode. Choose a hook
 
 ### C. Narration must sound written for a human voice
 
-Write for the creator's natural Indian-accented English voice and for clear comprehension by US viewers:
+Write for the creator's natural Indian-accented English voice and for clear comprehension across the US, UK, Canada and worldwide English-speaking audience:
 - Use conversational, grammatically natural spoken English.
 - Prefer clear sentence construction over dense written prose.
 - Vary sentence length and paragraph rhythm.
