@@ -48,8 +48,9 @@ def parse(raw):
 def gemini(prompt,search=False,temp=0.2):
     if not KEY: raise RuntimeError("GEMINI_API_KEY is required")
     body={"contents":[{"parts":[{"text":prompt}]}],
-          "generationConfig":{"responseMimeType":"application/json","temperature":temp,"maxOutputTokens":14000}}
+          "generationConfig":{"temperature":temp,"maxOutputTokens":14000}}
     if search: body["tools"]=[{"google_search":{}}]
+    else: body["generationConfig"]["responseMimeType"]="application/json"
     last=None
     for attempt in range(3):
         try:
