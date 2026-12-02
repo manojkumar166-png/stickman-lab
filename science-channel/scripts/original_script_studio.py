@@ -11,6 +11,11 @@ KEY=os.getenv("GEMINI_API_KEY","").strip()
 MODEL=os.getenv("GEMINI_MODEL","gemini-3.5-flash-lite").strip()
 TOPIC=os.getenv("SCRIPT_TOPIC","").strip()
 DURATION=os.getenv("TARGET_DURATION","Topic-dependent").strip()
+LANGUAGE=os.getenv("SCRIPT_LANGUAGE","English").strip() or "English"
+DRY_RUN=os.getenv("DRY_RUN","false").lower()=="true"
+RUN_ID=os.getenv("GITHUB_RUN_ID",dt.datetime.now().strftime("%Y%m%d%H%M%S"))
+TOPIC_HISTORY=OUT/"topics-used.json"
+CURRENT_STAGE="startup"
 API=f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent"
 HTTP=requests.Session()
 HTTP.headers["User-Agent"]="ScienceScriptStudio/1.0 (educational research)"
@@ -54,7 +59,7 @@ def gemini(prompt,search=False,temp=0.2):
     last=None
     for attempt in range(3):
         try:
-            r=HTTP.post(API,params={"key":KEY},json=body,timeout=(10,180)); r.raise_for_status()
+            r=HTTP.post(API,headers={"x-goog-api-key":KEY},json=body,timeout=(10,180)); r.raise_for_status()
             c=(r.json().get("candidates") or [])[0]
             raw="".join(p.get("text","") for p in c.get("content",{}).get("parts",[]) if isinstance(p,dict))
             if not raw: raise RuntimeError("No model text returned")
@@ -64,21 +69,60 @@ def gemini(prompt,search=False,temp=0.2):
             if attempt<2: time.sleep(2**(attempt+1))
     raise RuntimeError(f"Gemini failed: {last}")
 
+def read_topic_history():
+    try:
+        value=json.loads(TOPIC_HISTORY.read_text(encoding="utf-8"))
+        return value if isinstance(value,list) else []
+    except (OSError,ValueError):
+        return []
+
+def discover_topics():
+    recent=[str(x.get("topic","")).strip() for x in read_topic_history()[-30:] if isinstance(x,dict)]
+    discovery,_=gemini("""Use Google Search grounding to propose FIVE distinct timely documentary topics for “Science, Technology & How the World Works”. Cover science, space, engineering, energy, computing/AI, Earth systems and everyday infrastructure. Prefer a durable evergreen explanatory angle and credible independent sources. Avoid celebrity gossip, politics, generic AI hype, unsupported viral claims, topics relying mainly on copyrighted entertainment footage, or exploitative graphic treatment. Do not exclude legitimate sensitive topics if factual and non-graphic.
+Avoid recent topics and close semantic duplicates: """+json.dumps(recent,ensure_ascii=False)+"""
+Return JSON only: {"candidates":[{"topic":"specific premise","why_now":"grounded signals and dates","trend_signals":["..."],"evergreen_angle":"...","novelty_score":1,"visual_potential_score":1,"source_availability_score":1,"evergreen_score":1,"sensitivity_note":"...","copyright_footage_risk":"low|medium|high","rationale":"..."}]}. Return up to five candidates; scores are reasoned 1-5 ratings, not traffic analytics. Never invent trend volume or source URLs.""",True,temp=0.35)
+    rows=discovery.get("candidates",[])
+    used={" ".join(x.casefold().split()) for x in recent}
+    valid=[]
+    for item in rows if isinstance(rows,list) else []:
+        if not isinstance(item,dict): continue
+        name=str(item.get("topic","")).strip()
+        if not name or len(name)>180 or " ".join(name.casefold().split()) in used: continue
+        if str(item.get("copyright_footage_risk","low")).lower()=="high": continue
+        scores=[max(1,min(5,int(item.get(k,3)))) for k in ("novelty_score","visual_potential_score","source_availability_score","evergreen_score")]
+        item["total_score"]=sum(scores); valid.append(item)
+    valid.sort(key=lambda x:x["total_score"],reverse=True)
+    if not valid: raise RuntimeError("No valid, non-repeated topic candidates were returned.")
+    return valid[:5]
+
 def main():
+    global CURRENT_STAGE
     topic=TOPIC
     topic_selection={"mode":"manual","topic":topic,"reason":"User supplied a manual topic."}
+    topic_candidates=[]
     if not topic:
-        discovery,_=gemini("""Find ONE strong current/trending documentary topic for a faceless YouTube channel in the niche “Science, Technology & How the World Works”.
-Use Google Search grounding to assess what is attracting credible attention RIGHT NOW: recent scientific discoveries, technology developments, space missions, engineering breakthroughs, energy, computing/AI, Earth systems, and surprising explanations of everyday infrastructure. Prefer topics with multiple recent independent, reputable sources and a clear evergreen explanatory angle.
-Do not choose celebrity gossip, politics, generic AI hype, unverified viral claims, or speculation presented as fact. Do not claim popularity without evidence. Choose a compelling topic that can be accurately explained to a general audience and has enough credible source material for a 6–18 minute documentary.
-Return JSON only: {"topic":"A specific compelling video topic phrased as a question or clear premise","why_now":"Why it appears timely, with dates where available","trend_signals":["specific grounded signal"],"evergreen_angle":"The lasting science/technology question beyond the news spike","search_queries":["..."]}. Never invent search trends, traffic numbers, dates or source URLs. If trend evidence is weak, say so clearly.""",True,temp=0.35)
-        topic=str(discovery.get("topic","")).strip()
-        if not topic or len(topic)>180:
-            raise RuntimeError("Gemini did not return a valid automatically selected topic (max 180 characters).")
-        topic_selection={"mode":"automatic_trending","topic":topic,"why_now":discovery.get("why_now",""),
-            "trend_signals":discovery.get("trend_signals",[]),"evergreen_angle":discovery.get("evergreen_angle","")}
-        print(f"Gemini selected current niche topic: {topic}",flush=True)
+        CURRENT_STAGE="topic_discovery"
+        topic_candidates=discover_topics()
+        winner=topic_candidates[0]
+        topic=str(winner["topic"]).strip()
+        topic_selection={"mode":"automatic_trending","topic":topic,"why_now":winner.get("why_now",""),
+            "trend_signals":winner.get("trend_signals",[]),"evergreen_angle":winner.get("evergreen_angle",""),
+            "selection_rationale":winner.get("rationale",""),"score":winner.get("total_score")}
+        print(f"Gemini selected top-ranked niche topic: {topic}",flush=True)
+        if DRY_RUN:
+            folder=OUT/"_topic-discovery"/f"{dt.date.today().isoformat()}-{RUN_ID}"
+            folder.mkdir(parents=True,exist_ok=True)
+            lines=["# Topic discovery candidates","","Dry run only — no research or script generation was performed.",""]
+            for i,item in enumerate(topic_candidates,1):
+                lines += [f"## {i}. {item['topic']}","",f"- Score: {item['total_score']}/20",f"- Why now: {item.get('why_now','')}",
+                    f"- Evergreen angle: {item.get('evergreen_angle','')}",f"- Sensitivity note: {item.get('sensitivity_note','')}",
+                    f"- Rationale: {item.get('rationale','')}",""]
+            (folder/"topic-candidates.md").write_text("\n".join(lines),encoding="utf-8")
+            print(f"Dry run complete: {folder.relative_to(ROOT)}",flush=True)
+            return
+    if not topic: raise RuntimeError("No topic was selected.")
     if len(topic)>180: raise ValueError("Topic must be at most 180 characters")
+    CURRENT_STAGE="research_sources"
     research,meta=gemini(f"""Research this topic for the documentary channel niche Science, Technology & How the World Works: {topic}.
 Use Google Search grounding to discover 8-12 credible sources. Prioritise peer-reviewed original research, scientific reviews, NASA/ISRO/NOAA/USGS/NIST, universities and research institutes. Avoid Wikipedia, forums, social posts, SEO farms and unsourced blogs. Seek independent sources, not copies of one press release.
 Return JSON only: {{"research_question":"...","scope":"...","search_queries":["..."]}}. Do not invent source URLs; source URLs must come from grounding metadata.""",True)
@@ -104,6 +148,7 @@ Return JSON only: {{"research_question":"...","scope":"...","search_queries":[".
     evidence,_=gemini(f"""Use ONLY the retrieved source text below; do not use outside knowledge. Build a claim-by-claim ledger with 12-25 factual claims. Every claim must cite one or more supplied source IDs and an evidence summary that accurately reflects the text. Important claims should use two independent sources where possible; otherwise mark single_source_human_check. Mark uncertainty and disagreement. Never invent details, quotes, statistics, URLs or page numbers.
 Return JSON: {{"research_summary":"...","claims":[{{"claim_id":"CLM-001","claim":"...","evidence_summary":"...","source_ids":["SRC-01"],"importance":"high|medium|low","confidence":"high|medium|low","review_status":"supported|single_source_human_check|uncertain|unsupported","caveat":"..."}}],"open_questions":["..."],"story_outline":["..."]}}
 Topic: {topic}. Corpus: {json.dumps(corpus,ensure_ascii=False)}""",temp=0.1)
+    CURRENT_STAGE="evidence_ledger"
     claims=evidence.get("claims",[])
     if len(claims)<5: raise RuntimeError("Too few evidence-backed claims")
     claim_ids=set()
@@ -115,7 +160,8 @@ Topic: {topic}. Corpus: {json.dumps(corpus,ensure_ascii=False)}""",temp=0.1)
             c["review_status"]="single_source_human_check"
             c["caveat"]=(c.get("caveat","")+" High-importance claim has fewer than two independent sources; human check required.").strip()
     length="Choose duration based on topic complexity; do not pad." if DURATION.lower()=="topic-dependent" else f"Target duration {DURATION}; do not pad."
-    episode,_=gemini(f"""Write an original, human-quality documentary narration in English for Science, Technology & How the World Works. Topic: {topic}. Style: documentary storytelling with investigative curiosity and clear conversational explanations. {length}
+    CURRENT_STAGE="script_generation"
+    episode,_=gemini(f"""Write an original, human-quality documentary narration in {LANGUAGE} for Science, Technology & How the World Works. Topic: {topic}. Style: documentary storytelling with investigative curiosity and clear conversational explanations. {length}
 Use ONLY the supplied evidence ledger and source text for factual claims. Never invent facts, numbers, dates, studies, quotes, scientists, experiments or causal mechanisms. Every factual scene must cite claim IDs. Preserve uncertainty; do not present hypotheses as settled facts. If evidence is insufficient, narrow the story or state the gap. No filler, repetitive restatement, clickbait or generic AI intro. Explain how we know, what evidence shows and what remains unknown. Paraphrase source material.
 
 YOUTUBE POLICY-AWARE EDITORIAL STANDARD (apply to meaning, not keyword tricks):
@@ -134,17 +180,22 @@ HUMAN-LIKE NARRATION STANDARD:
 - Create a distinct original voice. Do not imitate a named creator, channel, living person or copyrighted script. Never sacrifice accuracy for personality.
 Determine the number of scenes from topic complexity and natural visual changes. NO fixed scene count; never force 48. Use only as many scenes as the story needs (6-60). Do not pad.
 For each scene choose visual strategy stock_video, stock_image, archival_or_scientific_source, ai_image, ai_video, custom_animation, chart_or_diagram or mixed. Give stock search phrases, AI prompts where useful, and equations/units/assumptions/animation steps for calculations. Stock phrases are not proof assets exist. AI visuals are illustrative, not evidence.
-Return JSON: {{"title":"...","description":"...","target_minutes":"...","estimated_word_count":0,"story_angle":"...","scenes":[{{"scene_number":1,"section_title":"...","narration":"...","visual_beat":"...","claim_ids":["CLM-001"],"visual_strategy":"...","stock_video_search":["..."],"stock_image_search":["..."],"ai_image_prompt":"...","ai_video_prompt":"...","animation_notes":"...","on_screen_citation_ids":["SRC-01"]}}]}}
+Return JSON: {{"title":"...","alternative_titles":["...","..."],"alternative_hooks":["...","...","..."],"description":"...","target_minutes":"...","estimated_word_count":0,"story_angle":"...","visual_style_prefix":"consistent style for all visuals","pronunciation_guide":[{{"term":"...","pronunciation":"...","note":"..."}}],"scenes":[{{"scene_number":1,"section_title":"...","narration":"...","duration_seconds":30,"visual_beat":"...","claim_ids":["CLM-001"],"visual_strategy":"...","stock_video_search":["..."],"stock_image_search":["..."],"ai_image_prompt":"...","ai_video_prompt":"...","animation_notes":"...","on_screen_citation_ids":["SRC-01"]}}]}}
 Only use supplied IDs. Ledger: {json.dumps(evidence,ensure_ascii=False)}. Retrieved sources: {json.dumps(corpus,ensure_ascii=False)}""",temp=0.5)
+    CURRENT_STAGE="scene_validation"
     scenes=episode.get("scenes",[])
     if not 6<=len(scenes)<=60: raise ValueError("Variable scene count must be 6-60; no fixed 48-scene requirement")
     for i,sc in enumerate(scenes,1):
-        if sc.get("scene_number")!=i or not str(sc.get("narration","")).strip(): raise ValueError(f"Invalid scene {i}")
-        if any(x not in claim_ids for x in sc.get("claim_ids",[])): raise ValueError(f"Unknown claim ID in scene {i}")
+        if sc.get("scene_number")!=i or not str(sc.get("narration","")).strip(): raise ValueError(f"Invalid scene {i}: missing ordered number or narration")
+        if not str(sc.get("visual_beat","")).strip() or not str(sc.get("visual_strategy","")).strip(): raise ValueError(f"Invalid scene {i}: visual fields are required")
+        if not isinstance(sc.get("duration_seconds"),(int,float)) or sc["duration_seconds"]<=0: raise ValueError(f"Invalid scene {i}: duration_seconds must be positive")
+        if not sc.get("claim_ids") or any(x not in claim_ids for x in sc.get("claim_ids",[])): raise ValueError(f"Scene {i} must cite valid claim IDs")
         if any(x not in source_ids for x in sc.get("on_screen_citation_ids",[])): raise ValueError(f"Unknown source ID in scene {i}")
+    CURRENT_STAGE="quality_review"
     review,_=gemini(f"""Adversarially check this script against ONLY its evidence ledger and retrieved text. Flag unsupported/overstated claims, missing citations, wrong numbers or units, hypotheses presented as facts, misleading analogies and missing qualifications. Also audit for YouTube policy/advertiser-suitability risks and natural human delivery: gratuitously graphic or sensational wording, profanity, slurs, sexual detail, dangerous actionable instructions, hateful framing, misleading hooks, AI clichés and repetitive phrasing. Suggest neutral alternatives only when they preserve facts. Never recommend keyword substitutions to evade moderation. If sensitive wording is necessary for accuracy, explain why human contextual review is needed. Do not approve it or invent sources.
 Return JSON: {{"overall_assessment":"...","issues":[{{"severity":"critical|high|medium|low","scene_number":1,"problem":"...","suggested_fix":"...","category":"factual|youtube_safety|advertiser_suitability|human_narration"}}],"missing_evidence":["..."],"human_checks":["..."],"sensitive_content_flags":[{{"scene_number":1,"phrase_or_topic":"...","reason":"...","neutral_alternative":"..."}}],"human_narration_notes":["..."]}}
 Script: {json.dumps(episode,ensure_ascii=False)} Ledger: {json.dumps(evidence,ensure_ascii=False)} Sources: {json.dumps(corpus,ensure_ascii=False)}""",temp=0.1)
+    CURRENT_STAGE="package_write"
     day=dt.date.today().isoformat(); slug=re.sub(r"[^a-z0-9]+","-",episode.get("title",topic).casefold()).strip("-")[:70] or "science-topic"
     base=OUT/day/slug; folder=base; n=2
     while folder.exists(): folder=base.with_name(base.name+f"-{n:02d}"); n+=1
@@ -152,9 +203,9 @@ Script: {json.dumps(episode,ensure_ascii=False)} Ledger: {json.dumps(evidence,en
     pub=[{k:x[k] for k in ("source_id","title","url","domain","retrieved_utc","http_status")} for x in sources]
     (folder/"sources.json").write_text(json.dumps(pub,indent=2,ensure_ascii=False)+"\n")
     (folder/"episode.json").write_text(json.dumps({"title":episode.get("title",topic),"topic":topic,"topic_selection":topic_selection,
-        "niche":"Science, Technology & How the World Works","date":day,"target_minutes":episode.get("target_minutes",DURATION),
+        "niche":"Science, Technology & How the World Works","date":day,"language":LANGUAGE,"target_minutes":episode.get("target_minutes",DURATION),
         "scene_count":len(scenes),"source_count":len(sources),"claim_count":len(claims),
-        "status":"awaiting_human_fact_check","human_verified":False,"generated_by":MODEL},indent=2,ensure_ascii=False)+"\n")
+        "status":"awaiting_human_fact_check","human_verified":False,"generated_by":MODEL,"topic_candidates":[{"topic":x.get("topic"),"score":x.get("total_score")} for x in topic_candidates]},indent=2,ensure_ascii=False)+"\n")
     (folder/"research-notes.md").write_text("# Research notes\n\n"+evidence.get("research_summary","")+
         "\n\n## Open questions\n"+"\n".join("- "+x for x in evidence.get("open_questions",[]))+
         "\n\n## Story outline\n"+"\n".join(f"{i}. {x}" for i,x in enumerate(evidence.get("story_outline",[]),1))+"\n")
@@ -173,6 +224,8 @@ Script: {json.dumps(episode,ensure_ascii=False)} Ledger: {json.dumps(evidence,en
         "Evidence claims: "+(", ".join(sc.get("claim_ids",[])) or "No claim IDs; review narration."),""]
     (folder/"script.md").write_text("\n".join(script))
     (folder/"scenes.json").write_text(json.dumps(scenes,indent=2,ensure_ascii=False)+"\n")
+    render_scenes=[{"title":sc.get("section_title",""),"narration":sc["narration"],"background":"laboratory","action":"explain","visual":sc.get("visual_beat",""),"duration_seconds":sc["duration_seconds"],"source_claim_ids":sc.get("claim_ids",[])} for sc in scenes]
+    (folder/"render-ready-scenes.json").write_text(json.dumps(render_scenes,indent=2,ensure_ascii=False)+"\n")
     visual=["# Visual production plan",f"Scene count: {len(scenes)} (topic-dependent)",""]
     stock=["# Stock search prompts",""]; ai=["# AI visual prompts",""]; anim=["# Calculations and animations",""]
     for sc in scenes:
@@ -188,6 +241,7 @@ Script: {json.dumps(episode,ensure_ascii=False)} Ledger: {json.dumps(evidence,en
         if sc.get("animation_notes"): anim += [f"## Scene {sc['scene_number']:02d}","",sc["animation_notes"],""]
     for name,lines in [("visual-production-plan.md",visual),("stock-search-prompts.md",stock),("ai-visual-prompts.md",ai),("calculation-animations.md",anim)]:
         (folder/name).write_text("\n".join(lines))
+    CURRENT_STAGE="review_output"
     issues=review.get("issues",[])
     (folder/"quality-review.md").write_text("# Automated quality review\n\n"+review.get("overall_assessment","No assessment returned")+
         "\n\nAI review only; not proof of accuracy or human fact-checking.\n\n## Issues\n"+
@@ -202,6 +256,31 @@ Script: {json.dumps(episode,ensure_ascii=False)} Ledger: {json.dumps(evidence,en
         "- [ ] Verify quotations and historical details.\n- [ ] Check asset licences and attribution.\n"
         "- [ ] Edit narration for originality, clarity and natural delivery.\n- [ ] Approve for recording.\n\nReviewer: \nReview date: \nDecision: PENDING\n")
     (folder/"README.md").write_text(f"# {episode.get('title',TOPIC)}\n\nNiche: Science, Technology & How the World Works\n\nScenes: {len(scenes)} (variable) | Sources: {len(sources)} | Claims: {len(claims)}\n\nStatus: awaiting human fact-check. Review script.md, claim-evidence-ledger.md, sources-and-references.md, scenes.json, visual-production-plan.md, stock-search-prompts.md, ai-visual-prompts.md, calculation-animations.md, quality-review.md and human-review.md.\n")
+    (folder/"pronunciation-guide.json").write_text(json.dumps(episode.get("pronunciation_guide",[]),indent=2,ensure_ascii=False)+"\n")
+    (folder/"editorial-alternatives.md").write_text("# Alternative titles and hooks\n\n## Titles\n"+"\n".join("- "+x for x in episode.get("alternative_titles",[]))+"\n\n## Hooks\n"+"\n".join("- "+x for x in episode.get("alternative_hooks",[]))+"\n")
+    style=str(episode.get("visual_style_prefix","")).strip()
+    if style:
+        for sc in scenes:
+            for key in ("ai_image_prompt","ai_video_prompt"):
+                if sc.get(key) and style.casefold() not in sc[key].casefold(): sc[key]=style+", "+sc[key]
+        (folder/"scenes.json").write_text(json.dumps(scenes,indent=2,ensure_ascii=False)+"\n")
+    if not TOPIC:
+        history=read_topic_history()
+        history.append({"topic":topic,"title":episode.get("title",topic),"date":day})
+        TOPIC_HISTORY.write_text(json.dumps(history[-30:],indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     print(f"Created {folder.relative_to(ROOT)}: {len(scenes)} scenes, {len(sources)} retrieved sources, {len(claims)} claims. Human approval pending.",flush=True)
 
-if __name__=="__main__": main()
+def write_failure(exc):
+    try:
+        folder=OUT/"_failures"; folder.mkdir(parents=True,exist_ok=True)
+        data={"run_id":RUN_ID,"timestamp_utc":dt.datetime.now(dt.timezone.utc).isoformat(),"stage":CURRENT_STAGE,
+              "error_type":type(exc).__name__,"error":str(exc)[:1500],"status":"failed"}
+        (folder/f"{RUN_ID}.json").write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+    except Exception as log_error:
+        print(f"Could not write failure status: {type(log_error).__name__}",flush=True)
+
+if __name__=="__main__":
+    try: main()
+    except Exception as exc:
+        write_failure(exc)
+        raise
