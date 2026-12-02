@@ -231,6 +231,22 @@ Every topic should:
 
 Prefer specific questions over broad textbook subjects.
 
+### Hook and Clickability Test — Required for Every Proposed Topic
+
+Before a proposed topic reaches the shortlist, evaluate it against all of these questions:
+
+1. **Immediate understanding:** Is the subject immediately understandable to a general US viewer?
+2. **Curiosity gap:** Does it create a strong, genuine curiosity gap that makes viewers want to know the answer?
+3. **Opening hook:** Can the first 15–30 seconds deliver a compelling hook that the documentary can honestly fulfil?
+4. **Documentary depth:** Is there enough reliable evidence and story material to support an engaging 8–12-minute documentary, rather than a shallow list of facts?
+5. **Packaging potential:** Can the topic support an interesting, accurate YouTube title and a clear, compelling thumbnail?
+6. **Genuine interest:** Is the subject genuinely interesting to the target audience, rather than merely scientific or technically impressive?
+
+Only shortlist topics that perform well against this test. If a topic has a strong scientific premise but a weak viewer-facing angle, improve the angle before presenting it. Do not use clickbait, exaggerate the stakes or promise a reveal that the evidence cannot support.
+
+When presenting each shortlisted topic, briefly state its strongest hook angle and why it has enough story potential for a full documentary. Apply this test to trending and evergreen topics alike. This is an editorial quality check, not a guarantee of views or clicks.
+
+
 Examples:
 
 - Too broad: "The Planet Saturn"  
