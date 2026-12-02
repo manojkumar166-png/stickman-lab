@@ -56,18 +56,73 @@ def gemini(prompt,search=False,temp=0.2):
           "generationConfig":{"temperature":temp,"maxOutputTokens":14000}}
     if search: body["tools"]=[{"google_search":{}}]
     else: body["generationConfig"]["responseMimeType"]="application/json"
+
+    max_attempts=5
     last=None
-    for attempt in range(3):
+    for attempt in range(max_attempts):
         try:
-            r=HTTP.post(API,headers={"x-goog-api-key":KEY},json=body,timeout=(10,180)); r.raise_for_status()
+            r=HTTP.post(API,headers={"x-goog-api-key":KEY},json=body,timeout=(10,180))
+            if r.status_code in (429,500,502,503,504):
+                # Retry transient throttling/server errors only. Honor Retry-After
+                # when supplied; otherwise use capped exponential backoff + jitter.
+                retry_after=r.headers.get("Retry-After")
+                if r.status_code==429 and not retry_after:
+                    try:
+                        error_payload=r.json()
+                        details=json.dumps(error_payload,ensure_ascii=False).lower()
+                    except ValueError:
+                        details=r.text.lower()
+                    if any(term in details for term in ("quota exceeded","limit: 0","billing","requests_per_day")):
+                        raise RuntimeError(
+                            "Gemini quota appears exhausted (HTTP 429). Check the API key's "
+                            "Google AI Studio project, model quota, billing and usage limits. "
+                            "Retries cannot bypass an exhausted quota."
+                        )
+                if attempt < max_attempts-1:
+                    try:
+                        delay=float(retry_after) if retry_after else min(60,10*(2**attempt))
+                    except (TypeError,ValueError):
+                        delay=min(60,10*(2**attempt))
+                    delay=max(1,min(delay,120))
+                    print(
+                        f"Gemini returned HTTP {r.status_code}; retrying in {delay:.0f}s "
+                        f"(attempt {attempt+1}/{max_attempts}).",
+                        flush=True
+                    )
+                    time.sleep(delay)
+                    continue
+            r.raise_for_status()
             c=(r.json().get("candidates") or [])[0]
             raw="".join(p.get("text","") for p in c.get("content",{}).get("parts",[]) if isinstance(p,dict))
             if not raw: raise RuntimeError("No model text returned")
             return parse(raw),c.get("groundingMetadata",{})
+        except requests.HTTPError as e:
+            last=e
+            status=e.response.status_code if e.response is not None else None
+            if status not in (429,500,502,503,504):
+                raise RuntimeError(f"Gemini request failed with non-retryable HTTP {status}: {e}") from e
+            if attempt == max_attempts-1:
+                break
+            # This path covers HTTP errors raised after the retry branch above.
+            delay=min(60,10*(2**attempt))
+            print(f"Gemini attempt {attempt+1}/{max_attempts} failed ({status}); retrying in {delay}s.",flush=True)
+            time.sleep(delay)
+        except (requests.Timeout,requests.ConnectionError) as e:
+            last=e
+            if attempt == max_attempts-1:
+                break
+            delay=min(60,10*(2**attempt))
+            print(f"Gemini network attempt {attempt+1}/{max_attempts} failed; retrying in {delay}s.",flush=True)
+            time.sleep(delay)
         except Exception as e:
-            last=e; print(f"Gemini attempt {attempt+1}/3: {e}",flush=True)
-            if attempt<2: time.sleep(2**(attempt+1))
-    raise RuntimeError(f"Gemini failed: {last}")
+            # Parsing/response-shape/programming errors are not transient API failures.
+            raise
+    if isinstance(last,requests.HTTPError) and last.response is not None and last.response.status_code==429:
+        raise RuntimeError(
+            "Gemini is still rate-limited after retries (HTTP 429). Check Google AI Studio "
+            "usage/quota and billing, or wait for the quota window to reset."
+        ) from last
+    raise RuntimeError(f"Gemini failed after {max_attempts} attempts: {last}")
 
 def word_count(text):
     return len(re.findall(r"\b[\w’'-]+\b",str(text or "")))
