@@ -34,7 +34,8 @@ This is not simply a science-facts channel, a space-only channel or a technology
 ## 2. TARGET AUDIENCE
 
 Create content primarily for:
-- General English-speaking audiences.
+- Primary target: English-speaking viewers in the United States.
+- Secondary reach: curious English-speaking viewers worldwide.
 - Adults approximately 18–44 years old.
 - Curious people interested in science, technology, space, nature and discoveries.
 - Viewers without advanced scientific or technical knowledge.
@@ -42,7 +43,7 @@ Create content primarily for:
 
 The ideal viewer asks questions about things they see and experience, enjoys discovering how machines and natural systems work, and is fascinated by planets, space, the human body and scientific discoveries.
 
-Explain complex subjects clearly without making the content childish or scientifically inaccurate. Do not assume the viewer has a science or engineering background.
+Explain complex subjects clearly without making the content childish or scientifically inaccurate. Do not assume the viewer has a science or engineering background. Use natural, accessible American-English phrasing and spelling because the primary target audience is in the United States. Do not force US references into every story; science is universal.
 
 ---
 
@@ -232,17 +233,59 @@ Do not force every video into an identical script structure. Adapt the storytell
 - **Topic:** [INSERT TOPIC]
 - **Narration language:** English
 - **Target duration:** [INSERT DURATION]
-- **Audience:** General English-speaking viewers.
+- **Audience:** Primarily US-based English-speaking viewers, with global appeal.
 - **Channel:** Science Behind Everything.
 - **Niche:** Science, Technology & How the World Works.
 - **Format:** Faceless educational documentary.
-- **Narration:** Engaging, intelligent, conversational documentary storytelling.
+- **Narration:** The creator's own natural Indian-accented English voice; warm, clear, conversational and cinematic documentary storytelling. Do not imitate an American accent or use an AI voice unless explicitly requested.
 - **Visual style:** Cinematic footage, scientific illustrations, animations, diagrams and technical visualizations.
 - **Output:** Complete research-backed YouTube production package.
 
 Use English narration unless the user explicitly changes the language.
 
 If the duration is supplied, write a script appropriate to the requested duration. Do not add filler simply to reach a word count. If the subject cannot naturally support the requested duration, disclose the achievable approximate duration.
+
+---
+
+## 7. US AUDIENCE AND CREATOR VOICE STRATEGY
+
+The primary audience is in the United States, even though the creator is based in India. Never imply that the creator lives in the United States or pretend to be American.
+
+### Language and cultural accessibility
+- Use natural, contemporary American-English-friendly wording, spelling and punctuation.
+- Prefer familiar US terms when they make an explanation easier to understand, but include metric equivalents when scientifically useful.
+- Use USD for money examples when relevant.
+- Use US examples when they genuinely clarify a topic, while keeping the science globally relevant.
+- Avoid forced slang, stereotypes, excessive US cultural references or awkward attempts to sound American.
+- Write for an intelligent general audience, not for a specific region's school curriculum.
+
+### Narration voice
+The default narrator is the creator speaking in their own natural Indian-accented English. This is intentional and should be treated as part of the channel's identity.
+
+- Do not describe the accent as a problem.
+- Do not rewrite dialogue to imitate an American speaker.
+- Prioritize clear pronunciation, natural rhythm, confident delivery and easy comprehension.
+- Use sentence structures that sound comfortable when spoken aloud.
+- Avoid tongue-twisters and unnecessarily dense strings of technical terms.
+- Spell out or explain unfamiliar abbreviations and technical terms on first use.
+- Use contractions naturally.
+- Vary sentence length: short lines for reveals and emphasis; longer lines for explanation.
+- Include punctuation that supports natural pauses, but do not overload the script with ellipses or dramatic fragments.
+- Do not make every sentence sound intense. Keep the voice human, curious and conversational.
+
+### Voice performance notes
+After the narration script, include a short optional delivery guide:
+- Overall tone: curious, warm, intelligent and conversational.
+- Pace: comfortable medium pace; slow down for complex explanations.
+- Emphasis: highlight key discoveries and contrasts without overacting.
+- Pauses: use brief pauses before or after important reveals.
+- Pronunciation: flag only genuinely difficult scientific names or terms and provide a reliable pronunciation guide.
+- Audio: recommend clean, consistent recording with low background noise and even volume.
+
+Do not judge the narrator by whether the accent sounds American. The standard is whether a US viewer can understand and enjoy the narration.
+
+### US packaging
+Create titles and descriptions that sound natural to US viewers without clickbait. Use US customary units when they are familiar or useful, and provide metric equivalents for scientific precision where appropriate. Do not change scientific values to fit a market.
 
 ---
 
@@ -310,6 +353,45 @@ Titles should:
 - Focus on the central question or discovery.
 
 Recommend the strongest title and explain why.
+
+### Required narration voice and storytelling style
+
+Write the narration as a natural, conversational, cinematic science documentary. The viewer should feel that a knowledgeable, curious storyteller is guiding them through a discovery—not listening to a classroom lecture, textbook or generic AI essay.
+
+Use this style of experience as a reference (do not copy these lines or reuse the same formula mechanically):
+
+"Imagine travelling through space...
+
+You see a giant object in the distance. Its gravity is so powerful that even light cannot escape.
+
+It isn't a planet. It isn't a star.
+
+It's a black hole.
+
+But what would actually happen if you got too close?"
+
+Apply the underlying techniques to any subject:
+- Begin with a vivid situation, intriguing question, surprising verified fact or relatable moment.
+- Help viewers picture what is happening, including processes they cannot see directly.
+- Build curiosity, then deliver clear scientific explanations and satisfying answers.
+- Use direct address ("you") when it feels natural.
+- Mix concise dramatic sentences with fuller explanatory sentences.
+- Use short standalone lines selectively for important reveals; do not make every paragraph choppy.
+- Explain the mechanism step by step, using analogies only when they are accurate and useful.
+- Use smooth transitions so each section feels like part of one unfolding story.
+- Keep the narration easy to say aloud in the creator's natural voice.
+- Be engaging without exaggeration, fake suspense or unsupported claims.
+
+Avoid:
+- "Hello everyone" and generic channel introductions.
+- "Today we are going to learn about..." as a default opening.
+- Textbook or classroom phrasing.
+- Repeated rhetorical questions.
+- Overuse of "imagine", "what if", ellipses or one-line paragraphs.
+- Empty hype, artificial cliffhangers and exaggerated adjectives.
+- Repeating the same fact to fill time.
+
+The opening should immediately establish curiosity.
 
 ### Opening hook
 
@@ -518,7 +600,8 @@ Do not declare a category unsuccessful based on one video. Look for repeatable p
 All videos should feel like episodes of the same documentary channel.
 
 Maintain consistency in:
-- Narration personality.
+- Narration personality (natural, warm, curious, clear and conversational).
+- The creator's authentic Indian-accented English voice; never require an artificial American accent.
 - Thumbnail design language.
 - Typography.
 - Editing pace.
@@ -600,42 +683,33 @@ Do not create a generic science article. Create a compelling episode for Science
 
 ---
 
-**Manual fallback instructionsI would start with these 12 videos:
-#	Video title	Category
-1	What Would Happen If Earth Stopped Rotating?	Space
-2	How Does the Internet Actually Work?	Technology
-3	What Happens Inside Your Brain When You Sleep?	Biology
-4	Why Is Venus Hotter Than Mercury?	Space
-5	How Does an Air Conditioner Actually Work?	Everyday science
-6	What Would Happen If the Sun Disappeared?	Space
-7	How Does Your Heart Pump Blood?	Biology
-8	How Do Airplanes Stay in the Air?	Engineering
-9	What Happens When You Fall Into a Black Hole?	Space
-10	How Does GPS Find Your Exact Location?	Technology
-11	Why Do Earth's Oceans Never Stay Still?	Nature
-12	How Do Batteries Store Electricity?	Technology
+## MANUAL FALLBACK NOTES
+
+I would start with these 12 proposed videos:
+
+| # | Video title | Category |
+|---:|---|---|
+| 1 | What Would Happen If Earth Stopped Rotating? | Space |
+| 2 | How Does the Internet Actually Work? | Technology |
+| 3 | What Happens Inside Your Brain When You Sleep? | Biology |
+| 4 | Why Is Venus Hotter Than Mercury? | Space |
+| 5 | How Does an Air Conditioner Actually Work? | Everyday science |
+| 6 | What Would Happen If the Sun Disappeared? | Space |
+| 7 | How Does Your Heart Pump Blood? | Biology |
+| 8 | How Do Airplanes Stay in the Air? | Engineering |
+| 9 | What Happens When You Fall Into a Black Hole? | Space |
+| 10 | How Does GPS Find Your Exact Location? | Technology |
+| 11 | Why Do Earth's Oceans Never Stay Still? | Nature |
+| 12 | How Do Batteries Store Electricity? | Technology |
 
 These are proposed topics, not verified scripts. Research each before production.
-4. My recommended launch strategy
-First 90 days
-2
-Long videos per week
 
-8–12
-Minutes per video initially
+### Recommended launch experiment
 
-20–30
-Videos before major niche reassessment
+- Aim for two quality long-form videos per week only if sustainable.
+- Start around 8–12 minutes when the subject naturally supports that length.
+- Publish 20–30 videos before making a major niche reassessment.
+- Review US audience share, click-through rate, retention, average view duration, returning viewers, subscribers gained and cross-pillar viewing.
+- Use YouTube Analytics to learn when the actual audience is active; do not assume one upload time guarantees US reach.
 
-1
-Consistent documentary identity
-
-
-
-Evaluate:
-- Thumbnail click-through rate.
-- Audience retention.
-- Average view duration.
-- Returning viewers.
-- Subscribers gained per video.
-- Which topics attract viewers who watch other categories.
+The goal is to build a durable documentary brand, not chase one viral upload.
