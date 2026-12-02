@@ -9,7 +9,7 @@ import original_script_studio as studio
 class ScriptStudioTests(unittest.TestCase):
     def test_parse_json_and_fenced_json(self):
         self.assertEqual(studio.parse('{"ok": true}'), {"ok": True})
-        self.assertEqual(studio.parse('\\n```json\\n{"ok": true}\\n```'), {"ok": True})
+        self.assertEqual(studio.parse('```json\n{"ok": true}\n```'), {"ok": True})
 
     def test_manual_topic_is_preserved(self):
         topic, selection = studio.choose_topic("A topic I chose", [{"topic": "Different"}])
