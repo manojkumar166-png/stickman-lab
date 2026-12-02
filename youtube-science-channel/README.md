@@ -77,3 +77,8 @@ The generator prepares a research and script package. It does not itself create 
 All documentation, prompts, templates, schemas, generator copy, and generated episode files for this project belong under `youtube-science-channel/`. The GitHub Actions YAML must live under `.github/workflows/`. The older `science-channel/` project is separate and must remain untouched.
 
 The ChatGPT fallback, Claude fallback and Meta AI fallback/limitations guides are intentionally excluded.
+
+
+## Full project folder structure
+
+The workspace now also includes the familiar production folders for character references, Colab tools, date-organized daily episodes, topic history, reviewed original scripts and optional Telegram uploads. See [STRUCTURE_GUIDE.md](STRUCTURE_GUIDE.md) for the complete folder map and what belongs in each location. These are clean folders for this project; old episode content and settings were not copied.
