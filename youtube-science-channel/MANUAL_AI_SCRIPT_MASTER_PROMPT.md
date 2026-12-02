@@ -1130,6 +1130,20 @@ For every shot:
 - If no suitable asset can be found after a reasonable search, state exactly what is missing and then provide an AI fallback prompt.
 - If an asset's licensing or authenticity is unclear, flag it for verification rather than treating it as cleared.
 
+### B1. Separate, actionable stock VIDEO and stock IMAGE searches — mandatory
+
+A generic visual direction or a single broad search phrase is not a sufficient stock plan. The creator needs copy-ready searches that can be pasted directly into stock libraries. For every scene, separate the searches into these categories and include only the categories that genuinely fit the shot:
+
+- **Stock video search:** Provide 2–4 specific, ready-to-copy search queries for moving footage. Build each query from the subject + action + setting + shot type or camera movement. Include useful alternate wording/synonyms when stock libraries may index the subject differently. Prefer searches that describe the exact shot needed, not broad terms such as "space" or "science".
+- **Stock image search:** Provide 1–3 ready-to-copy queries for still photographs or images when a still can serve as an establishing image, close-up, background, cutaway or editorial visual. Do not force image searches when the scene clearly needs motion.
+- **Official / scientific media search:** For real named missions, discoveries, spacecraft, companies, instruments or events, provide a separate search phrase for the relevant official media library (for example, ESA Multimedia, NASA Image and Video Library, a mission media gallery or the research institution's press materials). Do not treat generic stock footage as evidence of the actual named event or object.
+- **Platform targeting:** State where to run each search, such as Pexels, Pixabay, Mixkit, Storyblocks, Artgrid, Shutterstock, Adobe Stock, ESA Multimedia or NASA Image and Video Library. Use free libraries first when suitable, then paid libraries if needed. Do not imply a platform contains a result without checking.
+- **Search specificity:** Include useful modifiers such as 4K, slow motion, macro, close-up, aerial, wide shot, time-lapse, top-down, isolated background or 16:9 only when they help find the required asset. Avoid stuffing irrelevant modifiers into every query.
+
+If live asset browsing is available, inspect candidate asset pages and give direct links only to pages actually opened and checked. Record whether each candidate is a video or image, its source/platform, and any relevant license/attribution condition. If live asset browsing is unavailable, explicitly label the searches **suggested — not checked**; never invent results, asset titles, URLs or availability. A list of search phrases is not proof that matching footage exists.
+
+For scenes where ordinary stock cannot accurately explain the science, say so explicitly and give a separate search for an authoritative diagram, data visualisation or scientific animation. Do not substitute generic cinematic footage for the explanation.
+
 ### C. Required instructions for every shot
 
 For each shot or meaningful visual beat, include:
@@ -1227,14 +1241,24 @@ Use this exact structure for every scene:
 **Narration**
 "[Exact narration line or paragraph for this scene.]"
 
-**Stock footage search**
-- "[Specific search phrase 1]"
-- "[Specific search phrase 2]"
-- "[Specific search phrase 3, if useful]"
+**Stock video search**
+- **Platform:** [Pexels / Pixabay / Mixkit / Storyblocks / Artgrid / Shutterstock / Adobe Stock, as appropriate]
+- "[Specific, ready-to-copy video query 1]"
+- "[Specific, ready-to-copy video query 2]"
+- "[Specific alternate video query, if useful]"
+
+**Stock image search**
+- **Platform:** [Relevant image library or stock platform]
+- "[Specific, ready-to-copy image query 1]"
+- "[Specific, ready-to-copy image query 2, if useful; write "Not needed" if a still image adds no value]"
+
+**Official / scientific media search**
+- **Source:** [Relevant official media library, institution or mission archive; write "Not applicable" only for generic B-roll]
+- "[Specific official-media or scientific-visualisation search query]"
 
 **Visual direction:** [Brief, concrete description of what appears, shot framing and camera movement.]
 
-**Availability:** [Found and verified / Search suggested, not checked / No suitable asset found.]
+**Availability:** [For each relevant asset category, state Found and verified / Search suggested, not checked / No suitable asset found. Never imply a search was performed if it was not.]
 
 **AI fallback:** [Only provide a ready-to-copy AI prompt if suitable official media, stock or an accurate original diagram/animation is unavailable or unsuitable. Otherwise write: "Not needed — use the recommended real asset."]
 
@@ -1248,8 +1272,10 @@ For a long AI fallback prompt, place it directly inside the relevant scene block
 
 A scene is not production-ready if it only says "show a satellite", "show a brain", "show a city" or "use animation". Every shot must have:
 - A concrete visual and camera description.
-- A stock/official-media search phrase.
-- An honest availability status.
+- Separate, copy-ready stock VIDEO searches and, where useful, stock IMAGE searches, each with the relevant platform named.
+- A separate official/scientific media search for real named subjects or scientific evidence.
+- Specific search alternatives rather than one vague phrase; never fabricate candidate assets or links.
+- An honest availability status for each relevant asset category.
 - A recommended real asset route wherever practical.
 - An AI fallback prompt only when the real-asset route is unavailable or unsuitable.
 - Scientific authenticity and licensing notes.
