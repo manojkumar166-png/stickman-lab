@@ -68,6 +68,17 @@ jobs:
           python -m py_compile science-channel/scripts/original_script_studio.py
           python -m unittest discover -s science-channel/scripts -p 'test_original_script_studio.py' -v
 
+      - name: Validate artifact retention input
+        env:
+          RETENTION_DAYS: ${{ inputs.artifact_retention_days }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! [[ "$RETENTION_DAYS" =~ ^[0-9]+$ ]] || (( RETENTION_DAYS < 1 || RETENTION_DAYS > 90 )); then
+            echo "::error::artifact_retention_days must be an integer from 1 to 90."
+            exit 1
+          fi
+
       - name: Mark generation start
         run: touch /tmp/script-studio-start
 
@@ -155,7 +166,9 @@ jobs:
           print(f"- **Language:** {d.get('language','English')}")
           print(f"- **Narration words:** {d.get('actual_narration_word_count','not recorded')}")
           print(f"- **Scenes / sources / claims:** {d.get('scene_count','?')} / {d.get('source_count','?')} / {d.get('claim_count','?')}")
-          print(f"- **AI review:** see quality-review.md; human approval remains pending")
+          review=json.load(open(sys.argv[1].replace("episode.json","quality-review.json"),encoding="utf-8")) if False else {}
+          print(f"- **Human approval:** pending; AI review is advisory only")
+          print("- **Review file:** quality-review.md")
           PY
           elif [[ -n "${PACKAGE_PATH:-}" && -f "$PACKAGE_PATH/topic-candidates.md" ]]; then
             echo "Topic-discovery dry run completed. See topic-candidates.md in the artifact." >> "$GITHUB_STEP_SUMMARY"
