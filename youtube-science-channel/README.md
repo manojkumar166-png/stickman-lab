@@ -14,7 +14,7 @@ The channel creates original, engaging, evidence-led faceless videos about scien
 
 - `MANUAL_AI_SCRIPT_MASTER_PROMPT.md` — full manual prompt for generating a production-ready script package when the automated Gemini run is unavailable.
 - `WORKFLOW_GUIDE.md` — how to run the GitHub Actions script studio, configure it, find outputs, and troubleshoot failures.
-- `PIPELINE_OVERVIEW.md` — end-to-end pipeline, topic-selection logic, output delivery, and current verification status.
+- `PIPELINE_OVERVIEW.md` — end-to-end pipeline, topic-selection logic, output delivery, and current verification status.\n- `IMPROVEMENT_AUDIT_AND_ROADMAP.md` — status of each proposed improvement, implemented safeguards, remaining gaps, and recommended next steps.
 - `RESEARCH_GUIDELINES.md` — source quality, evidence verification, originality, copyright, and pre-publication fact-checking standards.
 - `templates/script-template.md` — reusable structure for a video script, visual plan, claim ledger, sources, and review.
 - `output/` — generated episode packages, topic history, dry-run topic candidates, and failure reports.
