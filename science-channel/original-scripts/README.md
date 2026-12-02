@@ -11,7 +11,7 @@ This is the research and writing stage of a low-cost, faceless YouTube workflow.
 1. Open the repository's **Actions** tab.
 2. Select **Science — Original Script Studio**.
 3. Click **Run workflow** on the **main** branch.
-4. Enter a specific question, such as “How do undersea internet cables carry data?” or “How do lithium-ion batteries work?”
+4. **Optional:** enter a topic in the topic box. Leave it blank and Gemini will search for a current, well-sourced trending topic in the channel niche and select one automatically. A manual topic always takes priority.
 5. Choose a duration, or select **Topic-dependent**.
 6. Select the language input and run the workflow.
 7. When it finishes, open the generated folder under **science-channel/original-scripts/YYYY-MM-DD/topic-slug/** on main.
@@ -50,7 +50,7 @@ Never put API keys in workflow inputs, source files, generated scripts, commits 
 
 | Input | Meaning |
 |---|---|
-| topic | Required topic/question, maximum 180 characters. |
+| topic | Optional manual topic/question, maximum 180 characters. If blank, Gemini uses Google Search grounding to discover and select a timely topic in the channel niche. If supplied, your topic is used instead. |
 | target_duration | Topic-dependent, 5–8, 8–12 or 12–18 minutes. Do not pad a story to reach a duration. |
 | language | A selector is exposed by the workflow. **Known limitation:** the current Python prompt explicitly asks Gemini to write in English and does not use the SCRIPT_LANGUAGE environment variable. Until the generator is updated, this input does not reliably change the output language. |
 
@@ -208,3 +208,12 @@ The generator's Gemini writing prompt now asks for:
 - No mechanical word substitutions intended to evade YouTube moderation.
 
 The automated review prompt also checks for factual issues, sensitive-content and advertiser-suitability concerns, misleading hooks, and robotic/repetitive narration. These checks are advisory: they cannot guarantee compliance, ad suitability, monetisation or freedom from platform review. A human must review flagged passages, check the current YouTube policies, inspect sources and approve the final script before recording or publishing.
+
+
+## Automatic trending topic selection
+
+The topic field is intentionally still available for manual control. When you leave it blank, the generator first asks Gemini to search the web for a current topic within **Science, Technology & How the World Works**, then uses that selected topic for the normal source retrieval, evidence-ledger and script workflow. When you type a topic, automatic discovery is skipped and your manual topic is used.
+
+The discovery prompt looks for recent scientific and technology developments with credible independent coverage and a lasting explanatory angle. It avoids unsupported viral claims and asks Gemini to explain why the topic appears timely. The selected topic and its rationale/signals are saved in `episode.json` under `topic_selection`.
+
+“Trending” here means a topic that appears timely based on Google Search grounding; this is not a YouTube Analytics or Google Trends volume measurement and does not guarantee views, search demand or virality. Review the suggested topic before publishing.
