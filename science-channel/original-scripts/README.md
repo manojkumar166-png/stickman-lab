@@ -13,11 +13,13 @@ This is the research and writing stage of a low-cost, faceless YouTube workflow.
 3. Click **Run workflow** on the **main** branch.
 4. **Optional:** enter a topic in the topic box. Leave it blank and Gemini will search for a current, well-sourced trending topic in the channel niche and select one automatically. A manual topic always takes priority.
 5. Choose a duration, or select **Topic-dependent**.
-6. Select the language input and run the workflow.
-7. When it finishes, open the generated folder under **science-channel/original-scripts/YYYY-MM-DD/topic-slug/** on main.
-8. Read **human-review.md** and inspect the original sources before recording or publishing.
+6. Select the narration language and run the workflow. The language is passed into the script-generation prompt and recorded in episode.json; quality depends on the model's support for that language.
+7. Optionally enable **dry_run** to discover/rank topics only. No script is written and no repository commit is made. You can use this with a blank topic (ranked candidates) or a manual topic (checks the manual choice only).
+8. Set **artifact_retention_days** from 1 to 90; the default is 14.
+9. When a full run finishes, open the generated folder under **science-channel/original-scripts/YYYY-MM-DD/topic-slug/** on main.
+10. Read **human-review.md** and inspect the original sources before recording or publishing.
 
-The workflow also uploads an Actions artifact named **original-science-script-<run number>**, retained for **14 days**. The package is committed to the repository as well.
+The workflow uploads an Actions artifact named **original-science-script-<run number>**. Retention defaults to **14 days** and is configurable from 1–90 days. Full script packages are committed to the repository; topic-discovery dry runs are artifact-only.
 
 ## What it does
 
@@ -31,7 +33,11 @@ Generator: [original_script_studio.py](../scripts/original_script_studio.py)
 5. **Plan scenes:** creates 6–60 scenes depending on the topic; the count is variable, not fixed at 48.
 6. **Plan visuals:** suggests stock-footage/image searches, illustrative AI prompts, animation notes and on-screen source IDs.
 7. **Run an AI quality review:** asks a second model pass to flag unsupported or overstated claims and missing citations.
-8. **Prepare human review:** creates a checklist and leaves the package marked as awaiting human fact-checking.
+8. **Validate output:** checks the scene/source JSON shapes, requires each scene to contain narration, a visual, duration and evidence claim IDs, and rejects references to unknown source/claim IDs. Source URLs are retrieved with GET and redirects followed; inaccessible pages are skipped rather than treated as verified.
+9. **Check duration and narration:** counts spoken words against the selected duration at approximately 150 words per minute, retries one out-of-range draft once, and flags sentences longer than 25 words for TTS review.
+10. **Create production handoff files:** exports render-ready scene records with title, narration, background and action fields, plus pronunciation guidance, alternative hooks/titles and a consistent visual-style prefix.
+11. **Run an AI quality review:** asks a second model pass to flag unsupported or overstated claims, missing citations and YouTube/editorial risks.
+12. **Prepare human review:** creates a checklist and leaves the package marked as awaiting human fact-checking.
 
 This workflow uses the Gemini API and Google Search grounding. API access, model availability, quotas and pricing depend on your Google account and current Gemini API terms.
 
@@ -52,7 +58,9 @@ Never put API keys in workflow inputs, source files, generated scripts, commits 
 |---|---|
 | topic | Optional manual topic/question, maximum 180 characters. If blank, Gemini uses Google Search grounding to discover and select a timely topic in the channel niche. If supplied, your topic is used instead. |
 | target_duration | Topic-dependent, 5–8, 8–12 or 12–18 minutes. Do not pad a story to reach a duration. |
-| language | A selector is exposed by the workflow. **Known limitation:** the current Python prompt explicitly asks Gemini to write in English and does not use the SCRIPT_LANGUAGE environment variable. Until the generator is updated, this input does not reliably change the output language. |
+| language | Passed to the generation prompt and stored in episode.json. Use a language supported well by the selected Gemini model; manually review fluency, terminology and pronunciation. |
+| dry_run | Discover and rank up to five candidates only, or save the supplied manual topic. Does not retrieve sources, write a script or commit files. |
+| artifact_retention_days | Artifact retention from 1 to 90 days; default 14. |
 
 ## Files generated for each episode
 
@@ -61,9 +69,9 @@ Every run creates a new folder under **science-channel/original-scripts/**.
 | File | Purpose |
 |---|---|
 | README.md | Episode overview and review status. |
-| episode.json | Topic, title, date, model and scene/source/claim counts. |
+| episode.json | Topic, title, date, language, model, narration word count, TTS flags and scene/source/claim counts. |
 | script.md | Scene-by-scene narration draft. |
-| scenes.json | Structured scene narration and visual instructions. |
+| scenes.json | Structured scene narration, evidence IDs, visual instructions and per-scene durations. |\n| render-ready-scenes.json | Converted scene objects using title, narration, background and action fields for a downstream renderer adapter. |\n| topic-candidates.md | Ranked candidate shortlist and rationale (automatic discovery runs). |\n| editorial-alternatives.md | Alternative hooks and titles for human selection. |\n| pronunciation-guide.json | Suggested pronunciation notes for narration/TTS. |
 | research-notes.md | Research summary, open questions and story outline. |
 | claim-evidence-ledger.md | Claims, evidence summaries, source IDs, confidence and caveats. |
 | sources.json | Retrieved source metadata and URLs. |
@@ -75,7 +83,7 @@ Every run creates a new folder under **science-channel/original-scripts/**.
 | ai-visual-prompts.md | Optional prompts for illustrative AI visuals. |
 | calculation-animations.md | Notes for equations, calculations and explanatory animations. |
 
-The generator uses source-page text during research but saves source metadata and URLs, not a permanent full copy of each source webpage. Open the original links when fact-checking.
+The generator uses source-page text during research but saves source metadata and URLs, not a permanent full copy of each source webpage. Open the original links when fact-checking. A rolling **topics-used.json** history tracks the latest 30 completed topics (manual and automatically selected) to reduce repeats. Topic discovery scores novelty, visual potential, source availability and evergreen value; these are editorial ratings, not measured trend or audience analytics.
 
 ## Free faceless production workflow
 
@@ -167,7 +175,7 @@ Do not publish directly from an AI-generated package. Complete these checks firs
 - [ ] Review the finished video for factual accuracy, misleading edits and audio/visual rights.
 - [ ] Only then approve the episode for recording and publishing.
 
-The generated human-review.md intentionally remains **PENDING**. An AI quality review is not human approval.
+The generated human-review.md intentionally remains **PENDING**. An AI quality review is not human approval. The workflow does not automatically render a finished video: render-ready-scenes.json is a schema adapter only. No rendering or publishing is triggered, because that stage must wait for explicit human fact-check and approval. Automated schema checks and AI review cannot prove that a source actually supports a claim; human inspection of primary sources remains mandatory.
 
 ## Troubleshooting
 
