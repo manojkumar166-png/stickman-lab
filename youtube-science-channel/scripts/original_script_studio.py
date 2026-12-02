@@ -140,7 +140,10 @@ def duration_bounds(value):
 def validate_json_schema(instance, schema_name):
     schema_path=ROOT/"youtube-science-channel"/"schemas"/schema_name
     schema=json.loads(schema_path.read_text(encoding="utf-8"))
-    jsonschema.validate(instance=instance, schema=schema)
+    try:
+        jsonschema.validate(instance=instance, schema=schema)
+    except jsonschema.ValidationError as exc:
+        raise ValueError(f"{schema_name} validation failed: {exc.message}") from exc
 
 def validate_sources(sources):
     validate_json_schema(sources,"sources.schema.json")
