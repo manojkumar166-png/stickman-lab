@@ -44,3 +44,5 @@ The research stage obtains candidate URLs from Google Search grounding, retrieve
 This is an evidence-assisted process, not a guarantee that every source is authoritative or that every claim is correct. A successful HTTP retrieval does not prove that a source supports a claim. **Every package remains marked as awaiting human fact-check; AI never marks it human-approved.** Open the original sources, check the evidence, calculations, uncertainty, quotations and licensing, then edit and approve the script yourself.
 
 The original daily planner, fixed 48-scene pipeline, Telegram image intake and renderer are not changed by this workflow.
+
+The research search step requires a Gemini model/API configuration that supports Google Search grounding. If grounding is unavailable or too few source pages can be retrieved, the run intentionally fails instead of generating a source-free script.
