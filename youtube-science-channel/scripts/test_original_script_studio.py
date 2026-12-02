@@ -85,6 +85,13 @@ class ScriptStudioTests(unittest.TestCase):
         self.assertIsNone(studio.duration_bounds("Topic-dependent"))
         self.assertEqual(studio.word_count("A curious science story."), 4)
 
+    def test_claim_coverage_rejects_unmapped_claims(self):
+        scenes = [{"claim_ids": ["C1"]}]
+        claims = [{"claim_id": "C1", "source_ids": ["S1"], "evidence_summary": "Evidence"},
+                  {"claim_id": "C2", "source_ids": ["S1"], "evidence_summary": "Evidence"}]
+        with self.assertRaises(ValueError):
+            studio.validate_claim_coverage(scenes, claims, {"S1"})
+
     def test_source_schema_rejects_invalid_url(self):
         with self.assertRaises(ValueError):
             studio.validate_sources([{"source_id": f"S{i}", "url": "http://bad",
