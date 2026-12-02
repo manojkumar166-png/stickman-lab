@@ -84,10 +84,16 @@ jobs:
 
       - name: Identify generated package
         id: package
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
         shell: bash
         run: |
           set -euo pipefail
-          mapfile -t FILES < <(find science-channel/original-scripts -type f \\( -name episode.json -o -name topic-candidates.md \\) -newer /tmp/script-studio-start | sort)
+          if [[ "${DRY_RUN:-false}" == "true" ]]; then
+            mapfile -t FILES < <(find science-channel/original-scripts -type f -name topic-candidates.md -newer /tmp/script-studio-start | sort)
+          else
+            mapfile -t FILES < <(find science-channel/original-scripts -type f -name episode.json -newer /tmp/script-studio-start | sort)
+          fi
           if [ "${#FILES[@]}" -ne 1 ]; then
             echo "Expected exactly one new episode or topic-candidates file; found ${#FILES[@]}."
             printf '%s\n' "${FILES[@]}"
