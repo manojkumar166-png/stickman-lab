@@ -1107,6 +1107,28 @@ For each shot or meaningful visual beat, include:
 
 Do not create an AI prompt automatically for every shot. AI prompts are conditional fallback instructions.
 
+### D. Shot duration and visual pacing
+
+**Use approximately 3–5 seconds as the normal starting duration for an individual stock-footage shot, with 4 seconds as a useful default—not a rigid rule.** The editor should follow the narration, visual action and story rhythm rather than changing shots mechanically every four seconds.
+
+Use these flexible guidelines:
+- Fast action, quick inserts or dramatic reveals: approximately 2–3 seconds.
+- Standard stock-footage B-roll: approximately 3–5 seconds; use 4 seconds as the default starting point.
+- Scientific explanation or footage that needs time to read: approximately 5–8 seconds.
+- Complex diagrams, maps, charts or explanatory animations: approximately 6–12 seconds when viewers need time to understand them.
+- Emotional or cinematic establishing shots: approximately 5–7 seconds, or longer when the moment benefits from breathing room.
+
+For every shot in the scene-by-scene plan:
+1. Give an estimated on-screen duration and timestamp.
+2. Synchronize the cut with the narration beat, meaningful action, reveal or change in explanation.
+3. Do not force a cut simply because four seconds have elapsed; hold a shot longer when it remains informative or emotionally effective.
+4. Avoid leaving one unchanged stock clip on screen while the narration moves through several distinct ideas. Break it into meaningful visual beats, or use purposeful reframing, a crop, a slow push/pan, a cutaway or a relevant graphic when appropriate.
+5. Do not add arbitrary motion effects to every clip. Use restrained camera movement and editing that supports the subject.
+6. Vary shot length naturally. A sequence of identical four-second clips can feel mechanical and should be avoided.
+7. Make the total shot durations align with the estimated narration runtime and overall scene timeline.
+
+The purpose is to maintain visual interest and comprehension—not to maximize the number of cuts. The viewer should have enough time to understand each important visual.
+
 ### D. Rules for AI fallback prompts
 
 Only after the stock/official-media route is unavailable or unsuitable, write a complete, ready-to-copy prompt.
