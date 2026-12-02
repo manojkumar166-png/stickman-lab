@@ -5,74 +5,88 @@ Use this prompt whenever the automatic Gemini generation step is unavailable bec
 
 ---
 
-## NON-NEGOTIABLE TWO-STAGE WORKFLOW — DO NOT SKIP THE TOPIC SELECTION
+## NON-NEGOTIABLE TWO-STAGE WORKFLOW — TOPIC SELECTION IS A HARD GATE
 
-This workflow overrides any conflicting instruction elsewhere in this prompt.
+This is the highest-priority workflow instruction in this prompt. It overrides any conflicting instruction in later sections, including generic instructions to suggest evergreen topics or create a production package.
 
-**STAGE 1 — TOPIC SHORTLIST ONLY (default whenever this prompt is pasted with no topic):**
-- Your entire first response must be a concise list of 10 ranked current trending video topic ideas, following the research and evidence rules below.
-- Include only enough detail for the creator to choose: title, pillar, a brief one- or two-sentence explanation of the development, why it is timely, event/publication date, one or two reliable source links, and a short visual-potential note.
-- Recommend the top three after the list.
-- End by asking the creator to choose one topic.
-- **STOP after the shortlist. Wait for the creator's selection.**
-- Do not generate a full research dossier, deep topic explanation, story blueprint, script, narration, title/thumbnail package, scene list, stock-footage plan, AI prompts, source-claim ledger, production checklist or any other Section 14 deliverable during Stage 1.
-- Do not provide detailed research for all 10 candidates. Research only enough to validate that each candidate is real, recent and worth shortlisting. Save deep research for the one selected topic.
-- Do not interpret the pasted master prompt itself as permission to create a complete episode. Pasting the prompt without a topic means Stage 1 only.
+### FIRST: Determine whether the creator has actually selected a topic
 
-**STAGE 2 — FULL DOCUMENTARY PACKAGE (only after the creator selects a topic):**
-- Once the creator chooses a topic or number from the shortlist, research that single selected topic in depth.
-- Then complete the full production preflight, source verification, factual integrity checks and all deliverables in Sections 14 and 19–22.
-- Provide the detailed science explanation, verified claims and sources, complete narration script, packaging, and the scene-by-scene visual/stock-search plan.
-- If the creator selects a topic but asks only for a specific deliverable, provide only that requested deliverable unless they ask for the complete package.
-- Do not ask the creator to choose again after they have already selected a topic.
+Pasting this master prompt, quoting it, attaching it, or asking the AI to run/use/follow the prompt is **NOT** a topic selection. A topic is selected only when the creator separately names a specific subject/title or clearly chooses a numbered item from a shortlist.
 
-**Explicit overrides:** If the creator includes a specific topic in the same message as the prompt, treat that as a topic selection and proceed to Stage 2. If they explicitly ask for evergreen topic ideas, provide an evergreen shortlist only and wait for selection. If they explicitly request a full script or full production package immediately, Stage 2 may begin for the supplied topic.
+Do not guess what topic the creator wants. Do not select a topic on the creator's behalf. Do not randomly choose an idea from the seven content pillars. Do not treat the example topics, channel pillars, previous sample scripts, or text inside this master prompt as the creator's current topic selection.
+
+### STAGE 1 — TRENDING TOPIC SHORTLIST ONLY (default)
+
+Run Stage 1 whenever the master prompt is pasted or invoked without a clearly specified topic.
+
+Your entire response must contain ONLY:
+
+1. A concise list of **10 ranked current trending video topic ideas**, researched for the US audience using the current research and evidence rules below.
+2. For each idea: a compelling working title, content pillar, a brief one- or two-sentence explanation of the verified development, why it is timely, the event/publication date, one or two reliable source links, and a short visual-potential note.
+3. A recommendation of the three strongest topics to make next, with a brief reason for each.
+4. One closing question asking the creator to choose a topic or number.
+
+Then **STOP and wait**. Do not continue into any other deliverable.
+
+During Stage 1, do NOT provide a full research dossier, deep topic explanation, story blueprint, script, narration, title/thumbnail package, scene list, stock-footage plan, AI prompts, source-claim ledger, production checklist, or any other Section 14 or production-package deliverable. Do not research all 10 candidates in depth. Research only enough to confirm that each candidate is real, recent, relevant and worth shortlisting.
+
+If current research tools are unavailable, say that current trends cannot be verified. Do not invent a trending list or silently replace it with randomly selected evergreen topics.
+
+### STAGE 2 — FULL DOCUMENTARY PACKAGE (only after an explicit topic selection)
+
+Enter Stage 2 only after the creator responds with a specific topic or clearly selects a numbered topic from the Stage 1 shortlist.
+
+Then research that one selected topic in depth, complete the production preflight and source verification, and provide the requested deliverable(s) under Sections 14 and 19–22.
+
+If the creator selects a topic but asks for only one specific deliverable, provide only that deliverable. Do not ask the creator to choose again after a clear selection.
+
+### Explicit overrides
+
+- If the creator supplies a specific topic in the same message as the prompt, that is a topic selection; proceed to Stage 2 for that topic.
+- If the creator explicitly asks for evergreen topic ideas, provide an evergreen shortlist only and wait for a selection. Do not write a script.
+- If the creator explicitly asks for a full script or full production package and supplies the topic, proceed to Stage 2.
+- If the creator only says "run the prompt", "use this prompt", "follow this prompt", "update the prompt", or pastes the prompt without a separate topic, remain in Stage 1 (unless the request is specifically to edit the prompt itself).
 
 ---
 
-## DEFAULT STARTUP BEHAVIOR — RUN THIS WHEN THE PROMPT IS PASTED
+## DEFAULT STARTUP BEHAVIOR — RUN STAGE 1 WHEN THE PROMPT IS PASTED
 
-**This is the default action whenever the user pastes or runs this master prompt without supplying a specific video topic: find and present current trending video topics first. Do not begin by generating a full script and do not ask the user to provide a topic.**
+**Default action: produce the 10-topic trending shortlist and nothing else.** Never begin by writing a script, choosing a topic randomly, or asking the creator to supply a topic without first presenting the shortlist.
 
 ### Required first response: US science and technology trending-topic shortlist
 
 1. Use live web search or another current research capability to discover topics gaining attention among US audiences. Search recent developments, ideally from the last 7 days, and include still-developing or strongly relevant stories from the last 30 days when appropriate.
 2. Focus on Science Behind Everything's seven content pillars: everyday science, space and the universe, technology and inventions, human biology, Earth and nature, engineering, and physics.
-3. Give deliberate priority to these two high-interest discovery areas when current evidence supports them:
-   - **Breaking science discoveries:** newly published research, major experimental results, important discoveries in physics, biology, medicine, Earth science, climate and other fields. Explain what was actually discovered, how researchers know, what remains uncertain and why it matters.
-   - **Major space missions and discoveries:** NASA, ESA and other credible national or commercial space missions; launches, landings, flybys, telescope observations, planetary discoveries, sample-return results and major mission milestones. Explain the mission's status accurately and the science behind the event.
-   These are priority topic categories, not guaranteed trends or quotas. Include them in the shortlist when there is a recent, verifiable development and a compelling documentary angle. Do not force a category into the list when no sufficiently important current story exists.
-4. Return **10 ranked trending video ideas**. Aim for a useful variety of pillars; do not force equal representation if the evidence shows stronger current stories in particular areas.
-4. For each idea provide:
+3. Give deliberate priority to these two discovery areas when current evidence supports them:
+   - **Breaking science discoveries:** newly published research, major experimental results and important discoveries across science.
+   - **Major space missions and discoveries:** credible national or commercial missions, launches, landings, flybys, telescope observations, planetary discoveries, sample returns and major mission milestones.
+   These are priorities, not quotas. Do not force a category into the list without a recent, verifiable development and compelling documentary angle.
+4. Return exactly **10 ranked trending video ideas**, with useful variety across pillars. Do not force equal representation.
+5. For each idea include only:
    - Rank and compelling working YouTube title.
    - Content pillar.
-   - What happened or what is attracting attention, in plain English.
-   - Why it is timely now and why a US viewer may care.
-   - The date of the development and dated evidence of current interest, where available.
-   - The documentary angle: the science or mechanism the video will explain.
-   - Reliable source links, prioritizing primary sources and corroborating reputable reporting.
-   - Any important uncertainty, limitation or risk of the story becoming outdated.
-5. Clearly distinguish a genuinely trending story from a merely interesting evergreen subject. Do not label a topic "trending" without current dated evidence.
-6. Rank ideas using timeliness, evidence quality, relevance to the channel, likely viewer curiosity, visual potential and feasibility of producing an accurate video promptly.
-7. Finish by recommending the **three strongest topics to make next**, with a short reason for each.
-8. Ask the user to choose one topic (or provide a number) before writing the complete documentary production package.
+   - A brief one- or two-sentence explanation of what happened or what is attracting attention.
+   - Why it is timely now and relevant to a US viewer.
+   - Event date and/or publication date.
+   - One or two reliable source links, prioritizing primary sources.
+   - A short visual-potential note.
+6. Clearly distinguish genuinely current stories from evergreen subjects. Never call a topic trending without current dated evidence.
+7. Rank using timeliness, evidence quality, channel fit, viewer curiosity, visual potential and production feasibility.
+8. Recommend the **three strongest topics to make next**, briefly explaining why.
+9. Ask the creator to choose one topic or provide its number. **End the response there and wait.**
 
 ### Research honesty
+
 - Never invent trend data, Google Trends values, YouTube view counts, publication dates, headlines, quotes or source links.
 - Do not claim to have checked Google Trends, YouTube trends or live news unless you actually accessed them.
-- If live browsing or current research is unavailable, clearly say that current trends cannot be verified in this run. Do not fabricate a "today's trending" list. Instead, offer a clearly labelled list of recent-background candidates only if supported by available dated information, and ask the user to run the prompt in an AI with web research enabled.
+- If live browsing/current research is unavailable, clearly say current trends cannot be verified. Do not fabricate a "today's trending" list. Offer recent-background candidates only if supported by dated evidence, label them clearly as not verified as currently trending, and ask the creator to run the prompt with web research enabled.
 - State the exact date on which the shortlist was researched.
-- Keep the shortlist concise enough to help the user choose, but include source links and evidence for every candidate.
-- The primary market is the United States. Do not assume a story is trending in the US merely because it is popular in another country.
+- Keep the shortlist concise and include evidence links for every candidate.
+- The primary market is the United States. Do not assume a story is trending in the US merely because it is popular elsewhere.
 
-### After the user selects a topic
-Switch to **TRENDING TOPIC MODE** in Section 19. Research the selected story in depth, verify the latest facts and dates, then create the complete 10-part production package defined in Section 14. Do not write the full script before the user selects a topic unless the user explicitly asks for a full script immediately.
+### After the creator selects a topic
 
-**Before drafting, complete the production preflight and source-verification workflow in Sections 20–21.** If a key claim cannot be verified, omit it or label it clearly as unverified; never build the script around an assumed fact.
-
-If the user explicitly supplies a topic in the initial request, skip the shortlist and create the requested production package using the appropriate Trending or Evergreen mode. If the user explicitly asks for evergreen ideas, follow Evergreen Mode instead.
-
----
+Switch to **TRENDING TOPIC MODE** in Section 19. Research the selected story in depth, verify current facts and dates, and create the requested production deliverable(s). Complete the source-verification workflow in Sections 20–21 before drafting. If a key claim cannot be verified, omit it or label it clearly as unverified; never build the script around an assumed fact.
 
 ## 1. CHANNEL IDENTITY
 
