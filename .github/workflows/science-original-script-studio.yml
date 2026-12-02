@@ -169,7 +169,7 @@ jobs:
           from pathlib import Path
           review_path=Path(sys.argv[1]).with_name("quality-review.md")
           review_text=review_path.read_text(encoding="utf-8") if review_path.is_file() else ""
-          assessment=review_text.split("\\n\\nAI review only",1)[0].split("\\n\\n",1)[-1].replace("\\n"," ")
+          assessment=review_text.split("\n\nAI review only",1)[0].split("\n\n",1)[-1].replace("\n"," ")
           print(f"- **AI review assessment:** {assessment[:300] or 'Not available'}")
           print("- **Human approval:** pending; AI review is advisory only")
           PY
