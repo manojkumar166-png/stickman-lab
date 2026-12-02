@@ -103,7 +103,7 @@ class ScriptStudioTests(unittest.TestCase):
     def run_mocked_generation(self, manual_topic):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            output = root / "science-channel" / "original-scripts"
+            output = root / "youtube-science-channel" / "output"
             output.mkdir(parents=True)
             topic_history = output / "topics-used.json"
             discovery = {"candidates": [
