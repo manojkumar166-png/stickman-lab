@@ -65,8 +65,21 @@ def gemini(prompt,search=False,temp=0.2):
     raise RuntimeError(f"Gemini failed: {last}")
 
 def main():
-    if not TOPIC or len(TOPIC)>180: raise ValueError("Enter a topic (max 180 characters)")
-    research,meta=gemini(f"""Research this topic for the documentary channel niche Science, Technology & How the World Works: {TOPIC}.
+    topic=TOPIC
+    topic_selection={"mode":"manual","topic":topic,"reason":"User supplied a manual topic."}
+    if not topic:
+        discovery,_=gemini("""Find ONE strong current/trending documentary topic for a faceless YouTube channel in the niche “Science, Technology & How the World Works”.
+Use Google Search grounding to assess what is attracting credible attention RIGHT NOW: recent scientific discoveries, technology developments, space missions, engineering breakthroughs, energy, computing/AI, Earth systems, and surprising explanations of everyday infrastructure. Prefer topics with multiple recent independent, reputable sources and a clear evergreen explanatory angle.
+Do not choose celebrity gossip, politics, generic AI hype, unverified viral claims, or speculation presented as fact. Do not claim popularity without evidence. Choose a compelling topic that can be accurately explained to a general audience and has enough credible source material for a 6–18 minute documentary.
+Return JSON only: {"topic":"A specific compelling video topic phrased as a question or clear premise","why_now":"Why it appears timely, with dates where available","trend_signals":["specific grounded signal"],"evergreen_angle":"The lasting science/technology question beyond the news spike","search_queries":["..."]}. Never invent search trends, traffic numbers, dates or source URLs. If trend evidence is weak, say so clearly.""",True,temp=0.35)
+        topic=str(discovery.get("topic","")).strip()
+        if not topic or len(topic)>180:
+            raise RuntimeError("Gemini did not return a valid automatically selected topic (max 180 characters).")
+        topic_selection={"mode":"automatic_trending","topic":topic,"why_now":discovery.get("why_now",""),
+            "trend_signals":discovery.get("trend_signals",[]),"evergreen_angle":discovery.get("evergreen_angle","")}
+        print(f"Gemini selected current niche topic: {topic}",flush=True)
+    if len(topic)>180: raise ValueError("Topic must be at most 180 characters")
+    research,meta=gemini(f"""Research this topic for the documentary channel niche Science, Technology & How the World Works: {topic}.
 Use Google Search grounding to discover 8-12 credible sources. Prioritise peer-reviewed original research, scientific reviews, NASA/ISRO/NOAA/USGS/NIST, universities and research institutes. Avoid Wikipedia, forums, social posts, SEO farms and unsourced blogs. Seek independent sources, not copies of one press release.
 Return JSON only: {{"research_question":"...","scope":"...","search_queries":["..."]}}. Do not invent source URLs; source URLs must come from grounding metadata.""",True)
     candidates=[]; seen=set()
@@ -90,7 +103,7 @@ Return JSON only: {{"research_question":"...","scope":"...","search_queries":[".
     corpus=[{k:x[k] for k in ("source_id","title","url","domain","text")} for x in sources]
     evidence,_=gemini(f"""Use ONLY the retrieved source text below; do not use outside knowledge. Build a claim-by-claim ledger with 12-25 factual claims. Every claim must cite one or more supplied source IDs and an evidence summary that accurately reflects the text. Important claims should use two independent sources where possible; otherwise mark single_source_human_check. Mark uncertainty and disagreement. Never invent details, quotes, statistics, URLs or page numbers.
 Return JSON: {{"research_summary":"...","claims":[{{"claim_id":"CLM-001","claim":"...","evidence_summary":"...","source_ids":["SRC-01"],"importance":"high|medium|low","confidence":"high|medium|low","review_status":"supported|single_source_human_check|uncertain|unsupported","caveat":"..."}}],"open_questions":["..."],"story_outline":["..."]}}
-Topic: {TOPIC}. Corpus: {json.dumps(corpus,ensure_ascii=False)}""",temp=0.1)
+Topic: {topic}. Corpus: {json.dumps(corpus,ensure_ascii=False)}""",temp=0.1)
     claims=evidence.get("claims",[])
     if len(claims)<5: raise RuntimeError("Too few evidence-backed claims")
     claim_ids=set()
@@ -102,7 +115,7 @@ Topic: {TOPIC}. Corpus: {json.dumps(corpus,ensure_ascii=False)}""",temp=0.1)
             c["review_status"]="single_source_human_check"
             c["caveat"]=(c.get("caveat","")+" High-importance claim has fewer than two independent sources; human check required.").strip()
     length="Choose duration based on topic complexity; do not pad." if DURATION.lower()=="topic-dependent" else f"Target duration {DURATION}; do not pad."
-    episode,_=gemini(f"""Write an original, human-quality documentary narration in English for Science, Technology & How the World Works. Topic: {TOPIC}. Style: documentary storytelling with investigative curiosity and clear conversational explanations. {length}
+    episode,_=gemini(f"""Write an original, human-quality documentary narration in English for Science, Technology & How the World Works. Topic: {topic}. Style: documentary storytelling with investigative curiosity and clear conversational explanations. {length}
 Use ONLY the supplied evidence ledger and source text for factual claims. Never invent facts, numbers, dates, studies, quotes, scientists, experiments or causal mechanisms. Every factual scene must cite claim IDs. Preserve uncertainty; do not present hypotheses as settled facts. If evidence is insufficient, narrow the story or state the gap. No filler, repetitive restatement, clickbait or generic AI intro. Explain how we know, what evidence shows and what remains unknown. Paraphrase source material.
 
 YOUTUBE POLICY-AWARE EDITORIAL STANDARD (apply to meaning, not keyword tricks):
@@ -138,7 +151,7 @@ Script: {json.dumps(episode,ensure_ascii=False)} Ledger: {json.dumps(evidence,en
     folder.mkdir(parents=True)
     pub=[{k:x[k] for k in ("source_id","title","url","domain","retrieved_utc","http_status")} for x in sources]
     (folder/"sources.json").write_text(json.dumps(pub,indent=2,ensure_ascii=False)+"\n")
-    (folder/"episode.json").write_text(json.dumps({"title":episode.get("title",TOPIC),"topic":TOPIC,
+    (folder/"episode.json").write_text(json.dumps({"title":episode.get("title",TOPIC),"topic":topic,"topic_selection":topic_selection,
         "niche":"Science, Technology & How the World Works","date":day,"target_minutes":episode.get("target_minutes",DURATION),
         "scene_count":len(scenes),"source_count":len(sources),"claim_count":len(claims),
         "status":"awaiting_human_fact_check","human_verified":False,"generated_by":MODEL},indent=2,ensure_ascii=False)+"\n")
