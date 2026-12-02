@@ -243,6 +243,7 @@ Only use supplied IDs. Ledger: {json.dumps(evidence,ensure_ascii=False)}. Retrie
             else:
                 raise ValueError(f"Duration gate failed after one revision: {revised_words} words; expected {min_words}-{max_words} for {low:g}-{high:g} minutes")
     episode["actual_narration_word_count"]=actual_words
+    narration_text=" ".join(str(x.get("narration","")) for x in episode.get("scenes",[]) if isinstance(x,dict))
     sentences=[sentence.strip() for sentence in re.split(r"(?<=[.!?])\\s+",narration_text) if sentence.strip()]
     episode["tts_review_flags"]=[sentence for sentence in sentences if word_count(sentence)>25]
     if episode["tts_review_flags"]:
@@ -265,7 +266,7 @@ Script: {json.dumps(episode,ensure_ascii=False)} Ledger: {json.dumps(evidence,en
     (folder/"sources.json").write_text(json.dumps(pub,indent=2,ensure_ascii=False)+"\n")
     (folder/"episode.json").write_text(json.dumps({"title":episode.get("title",topic),"topic":topic,"topic_selection":topic_selection,
         "niche":"Science, Technology & How the World Works","date":day,"language":LANGUAGE,"target_minutes":episode.get("target_minutes",DURATION),
-        "scene_count":len(scenes),"source_count":len(sources),"claim_count":len(claims),
+        "scene_count":len(scenes),"source_count":len(sources),"claim_count":len(claims),\n        "actual_narration_word_count":episode.get("actual_narration_word_count",0),"tts_review_flags":episode.get("tts_review_flags",[]),
         "status":"awaiting_human_fact_check","human_verified":False,"generated_by":MODEL,"topic_candidates":[{"topic":x.get("topic"),"score":x.get("total_score")} for x in topic_candidates]},indent=2,ensure_ascii=False)+"\n")
     (folder/"research-notes.md").write_text("# Research notes\n\n"+evidence.get("research_summary","")+
         "\n\n## Open questions\n"+"\n".join("- "+x for x in evidence.get("open_questions",[]))+
