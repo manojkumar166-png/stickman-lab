@@ -1,4 +1,5 @@
 import json
+import shutil
 import sys
 import tempfile
 import unittest
@@ -110,8 +111,11 @@ class ScriptStudioTests(unittest.TestCase):
     def run_mocked_generation(self, manual_topic):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            output = root / "youtube-science-channel" / "output"
+            project = root / "youtube-science-channel"
+            output = project / "output"
             output.mkdir(parents=True)
+            schema_source = Path(studio.__file__).resolve().parents[1] / "schemas"
+            shutil.copytree(schema_source, project / "schemas")
             topic_history = output / "topics-used.json"
             discovery = {"candidates": [
                 {"topic": "How a New Battery Chemistry Stores Energy", "why_now": "Recent grounded work",
