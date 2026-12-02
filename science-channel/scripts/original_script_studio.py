@@ -6,7 +6,7 @@ from urllib.parse import urlparse
 import requests
 
 ROOT=Path(__file__).resolve().parents[2]
-OUT=ROOT/"science-channel"/"original-scripts"
+OUT=ROOT/"youtube-science-channel"/"output"
 KEY=os.getenv("GEMINI_API_KEY","").strip()
 MODEL=os.getenv("GEMINI_MODEL","gemini-3.5-flash-lite").strip()
 TOPIC=os.getenv("SCRIPT_TOPIC","").strip()
