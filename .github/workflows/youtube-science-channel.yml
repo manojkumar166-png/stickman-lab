@@ -1,0 +1,195 @@
+name: YouTube Science Channel — Episode Studio
+
+on:
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Optional. Enter a topic, or leave blank for Gemini to choose one."
+        required: false
+        default: ""
+        type: string
+      target_duration:
+        description: "Choose a preferred video length. Gemini decides when set to Topic-dependent."
+        required: true
+        default: "Topic-dependent"
+        type: choice
+        options:
+          - Topic-dependent
+          - 5–8 minutes
+          - 8–12 minutes
+          - 12–18 minutes
+      language:
+        description: "Narration and review language."
+        required: true
+        default: "English"
+        type: choice
+        options:
+          - English
+      dry_run:
+        description: "ON = find and rank topic ideas only. No research or script is written."
+        required: true
+        default: false
+        type: boolean
+      artifact_retention_days:
+        description: "How many days to keep downloadable workflow files (1–90)."
+        required: true
+        default: 14
+        type: number
+
+permissions:
+  contents: write
+
+concurrency:
+  group: youtube-science-channel-episode-studio
+  cancel-in-progress: false
+
+jobs:
+  create-episode-package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out main
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          set -euo pipefail
+          python -m pip install --retries 5 --timeout 60 requests jsonschema
+
+      - name: Validate generator and run tests
+        run: |
+          set -euo pipefail
+          python -m py_compile youtube-science-channel/scripts/original_script_studio.py
+          python -m unittest discover -s youtube-science-channel/scripts -p 'test_original_script_studio.py' -v
+
+      - name: Validate artifact retention
+        env:
+          RETENTION_DAYS: ${{ inputs.artifact_retention_days }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! [[ "$RETENTION_DAYS" =~ ^[0-9]+$ ]] || (( RETENTION_DAYS < 1 || RETENTION_DAYS > 90 )); then
+            echo "::error::Choose a whole number from 1 to 90 for artifact retention."
+            exit 1
+          fi
+
+      - name: Mark generation start
+        run: touch /tmp/youtube-science-studio-start
+
+      - name: Generate topic shortlist or researched episode
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.YOUTUBE_SCIENCE_GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
+          SCRIPT_TOPIC: ${{ inputs.topic }}
+          TARGET_DURATION: ${{ inputs.target_duration }}
+          SCRIPT_LANGUAGE: ${{ inputs.language }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+        run: python -u youtube-science-channel/scripts/original_script_studio.py
+
+      - name: Identify generated package
+        id: package
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$DRY_RUN" == "true" ]]; then
+            mapfile -t FILES < <(find youtube-science-channel/output/_topic-discovery -type f -name topic-candidates.md -newer /tmp/youtube-science-studio-start 2>/dev/null | sort)
+          else
+            mapfile -t FILES < <(find youtube-science-channel/output -type f -name episode.json -newer /tmp/youtube-science-studio-start | sort)
+          fi
+          if [ "${#FILES[@]}" -ne 1 ]; then
+            echo "::error::Expected one newly generated package file; found ${#FILES[@]}."
+            printf '%s\n' "${FILES[@]}"
+            exit 1
+          fi
+          PACKAGE_DIR="$(dirname "${FILES[0]}")"
+          echo "path=$PACKAGE_DIR" >> "$GITHUB_OUTPUT"
+          echo "Generated output: $PACKAGE_DIR"
+
+      - name: Commit generated episode files to main
+        if: inputs.dry_run != true
+        env:
+          PACKAGE_PATH: ${{ steps.package.outputs.path }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "$PACKAGE_PATH"
+          if [[ -f youtube-science-channel/output/topics-used.json ]]; then
+            git add -- youtube-science-channel/output/topics-used.json
+          fi
+          if git diff --cached --quiet; then
+            echo "No generated changes to commit."
+            exit 0
+          fi
+          git commit -m "Add YouTube science episode package [skip ci]"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort || true
+              echo "::error::Rebase conflict; refusing to overwrite main."
+              exit 1
+            fi
+            if git push origin HEAD:refs/heads/main; then
+              exit 0
+            fi
+            echo "Push attempt $attempt failed."
+            if [ "$attempt" -lt 3 ]; then sleep $((attempt * 3)); fi
+          done
+          echo "::error::Could not publish generated output after three attempts."
+          exit 1
+
+      - name: Write workflow summary
+        if: always()
+        env:
+          PACKAGE_PATH: ${{ steps.package.outputs.path }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            echo "## YouTube Science Channel — Episode Studio"
+            echo
+            echo "- **Topic input:** ${{ inputs.topic || 'Gemini chooses' }}"
+            echo "- **Preferred duration:** ${{ inputs.target_duration }}"
+            echo "- **Narration language:** English"
+            if [[ "$DRY_RUN" == "true" ]]; then
+              echo "- **Mode:** Topic discovery only; no script generated."
+            else
+              echo "- **Mode:** Research and episode package generation."
+            fi
+            if [[ -n "${PACKAGE_PATH:-}" ]]; then
+              echo "- **Output folder:** `$PACKAGE_PATH`"
+            else
+              echo "- No complete output package was identified. Check the failed step and failure report."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload failure report
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: youtube-science-failure-${{ github.run_number }}
+          path: youtube-science-channel/output/_failures/${{ github.run_id }}.json
+          if-no-files-found: ignore
+          retention-days: ${{ inputs.artifact_retention_days }}
+
+      - name: Upload generated output
+        if: always() && steps.package.outputs.path != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: youtube-science-output-${{ github.run_number }}
+          path: ${{ steps.package.outputs.path }}/
+          if-no-files-found: warn
+          retention-days: ${{ inputs.artifact_retention_days }}
