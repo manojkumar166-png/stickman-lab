@@ -10,8 +10,6 @@ Use this prompt whenever the automatic Gemini generation step is unavailable bec
 This workflow overrides any conflicting instruction elsewhere in this prompt.
 
 **STAGE 1 — TOPIC SHORTLIST ONLY (default whenever this prompt is pasted with no topic):**
-**PILLAR-SELECTION OVERRIDE — TOPIC SHORTLIST ONLY:** If the creator says "let's go for Pillar [number/name]" without supplying a specific video topic, treat that as a request for a shortlist within that pillar, NOT as selection of a video topic. Return 10 candidate video topics belonging to that pillar only. Include a balanced mix of timely/trending candidates (only when current evidence supports them) and strong evergreen candidates; label each clearly. Apply the Hook and Clickability Test in Section 4 to every candidate, show a suggested viewer-facing title and opening-hook angle, rank the candidates, recommend the strongest three, then STOP and wait for the creator to choose one. Do not begin deep research or generate the full episode package until a specific candidate is selected.
-
 - Your entire first response must be a concise list of 10 ranked current trending video topic ideas, following the research and evidence rules below.
 - Include only enough detail for the creator to choose: title, pillar, a brief one- or two-sentence explanation of the development, why it is timely, event/publication date, one or two reliable source links, and a short visual-potential note.
 - Recommend the top three after the list.
@@ -176,29 +174,16 @@ Examples:
 
 ### Pillar 5: Earth and Nature — 10%
 
-Explain the natural processes, living systems and planetary forces that shape Earth and affect life on it. This pillar is broad; the examples below are starting points, not a fixed topic list or limits on coverage.
+Explain natural processes and phenomena that shape our planet.
 
-Topic areas include:
-- **Oceans and water:** ocean currents, tides, deep-sea ecosystems, underwater mountains, ocean circulation, waves, salinity and the water cycle.
-- **Weather and atmosphere:** clouds, rain, lightning, hurricanes, tornadoes, atmospheric rivers, jet streams, droughts and extreme weather.
-- **Climate and Earth's changing systems:** heat transfer, ice sheets, glaciers, sea-level change, carbon cycles, climate feedbacks and long-term environmental shifts. Distinguish weather from climate and explain uncertainty accurately.
-- **Geology and Earth's interior:** earthquakes, tectonic plates, volcanoes, magma, mountains, caves, minerals, the mantle, Earth's core and magnetic field.
-- **Natural hazards:** tsunamis, landslides, wildfires, floods, avalanches and how communities or ecosystems are affected.
-- **Ecosystems and biodiversity:** food webs, keystone species, pollination, forests, coral reefs, soil, migration, extinction and ecosystem recovery.
-- **Earth observation and exploration:** satellites, remote sensing, ocean mapping, seismic monitoring, climate observations and how scientists measure changes across the planet.
-- **Planetary processes:** erosion, weathering, the formation of landscapes, the movement of water and energy, and interactions between Earth's major systems.
-
-Example angles:
-- Why Earth's Oceans Never Stay Still.
-- How Wildfires Can Create Their Own Weather.
-- What Happens Beneath the Ground Before an Earthquake?
-- Why Some Volcanoes Explode While Others Flow.
-- How Satellites Reveal Changes We Cannot See From the Ground.
-- What Happens When a Keystone Species Disappears?
-- How the Ocean Moves Heat Around the Planet.
-- Why the Earth's Magnetic Field Is Always Changing.
-
-Do not treat this list as a quota. Select topics based on evidence, curiosity, story potential, visual explainability and relevance to the channel.
+Examples:
+- Why earthquakes happen.
+- How ocean currents develop.
+- How clouds produce rain.
+- Why the ocean is salty.
+- How volcanoes erupt.
+- How Earth's magnetic field works.
+- How ecosystems maintain balance.
 
 ### Pillar 6: Engineering and Megastructures — 10%
 
@@ -245,35 +230,6 @@ Every topic should:
 8. Support the channel's central promise.
 
 Prefer specific questions over broad textbook subjects.
-
-### Mandatory Hook, Clickability and Story-Potential Test
-
-A scientifically interesting subject is not automatically a strong YouTube video topic. Before shortlisting or recommending any topic—especially when the creator selects a pillar—evaluate the actual viewer-facing angle. Do not assume that a topic is compelling merely because it fits a pillar or has a recent announcement.
-
-For every candidate topic, assess:
-
-1. **Instant clarity:** Can a general US viewer understand the subject and stakes from the title without specialist knowledge?
-2. **Curiosity gap:** Does the title create a specific question the viewer genuinely wants answered?
-3. **Surprise or stakes:** Is there a counterintuitive discovery, consequence, mystery, scale, conflict, risk or meaningful real-world impact?
-4. **Strong opening:** Can the first 15–30 seconds create a vivid, truthful hook without clickbait or unsupported drama?
-5. **Story depth:** Is there enough verified material for a coherent 8–12-minute documentary, with a beginning, progression, discoveries and satisfying payoff—not just a list of facts?
-6. **Visual potential:** Can the story be shown through authentic footage, official media, maps, diagrams, scientific visualizations or accurate animation?
-7. **Evidence and freshness:** Are the central premise and important claims verifiable? For trending stories, is there dated evidence that the development is current?
-8. **Title and thumbnail:** Is there a clear visual focal point and a concise title/thumbnail pairing that communicates one compelling idea?
-
-For each shortlisted candidate, provide:
-- A clear, viewer-facing working title (not merely the name of a scientific subject, mission, satellite or research paper).
-- The central question the episode will answer.
-- The strongest truthful hook angle in one or two sentences.
-- A brief explanation of why the story has enough depth for a documentary.
-- A simple thumbnail concept with one focal subject and a few words at most.
-- A **Hook / Story Potential score out of 10**, with a short reason. This is an editorial judgment, not a prediction of views, click-through rate or virality.
-
-Prefer angles that turn technical subjects into humanly understandable questions. For example, a technical announcement about an Earth-observation satellite should not automatically be titled as a technical mission update. Explore what the satellite observed, what changed on Earth, what scientists learned, or why its observations matter—only where the evidence supports that angle.
-
-Reject or rewrite weak candidates that sound like textbook chapter headings, generic summaries or press-release headlines. Do not exaggerate danger, imply certainty where scientists are uncertain, manufacture urgency, or promise a revelation the video cannot deliver. A high score never guarantees clicks or views.
-
-When the creator chooses a pillar, generate a varied shortlist within that pillar rather than assuming its first example is the best topic. The pillar's examples are illustrative, not a prescribed ranking or restricted topic menu.
 
 Examples:
 
