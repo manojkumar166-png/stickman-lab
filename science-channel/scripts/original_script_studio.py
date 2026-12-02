@@ -69,6 +69,36 @@ def gemini(prompt,search=False,temp=0.2):
             if attempt<2: time.sleep(2**(attempt+1))
     raise RuntimeError(f"Gemini failed: {last}")
 
+def word_count(text):
+    return len(re.findall(r"\\b[\\w’'-]+\\b",str(text or "")))
+
+def duration_bounds(value):
+    nums=[float(x) for x in re.findall(r"\\d+(?:\\.\\d+)?",str(value or ""))]
+    if not nums: return None
+    if len(nums)>=2: return min(nums[0],nums[1]),max(nums[0],nums[1])
+    return nums[0],nums[0]
+
+def validate_sources(sources):
+    if not isinstance(sources,list) or len(sources)<3: raise ValueError("sources.json must contain at least three sources")
+    ids=set()
+    for item in sources:
+        if not isinstance(item,dict) or not item.get("source_id") or item["source_id"] in ids: raise ValueError("sources.json has a missing or duplicate source_id")
+        ids.add(item["source_id"])
+        if not str(item.get("url","")).startswith("https://") or not item.get("domain"): raise ValueError("Every source must have a retrieved HTTPS URL and domain")
+        if not isinstance(item.get("http_status"),int) or item["http_status"]>=400: raise ValueError("A source has an unsuccessful HTTP status")
+    return True
+
+def validate_scenes(scenes,claim_ids,source_ids):
+    if not isinstance(scenes,list) or not 6<=len(scenes)<=60: raise ValueError("scenes.json must contain 6-60 scenes")
+    for i,sc in enumerate(scenes,1):
+        if not isinstance(sc,dict) or sc.get("scene_number")!=i: raise ValueError(f"Scene {i} has an invalid schema or sequence number")
+        for key in ("narration","visual_beat","visual_strategy"):
+            if not str(sc.get(key,"")).strip(): raise ValueError(f"Scene {i} is missing {key}")
+        if not isinstance(sc.get("duration_seconds"),(int,float)) or sc["duration_seconds"]<=0: raise ValueError(f"Scene {i} has invalid duration_seconds")
+        if not sc.get("claim_ids") or any(x not in claim_ids for x in sc.get("claim_ids",[])): raise ValueError(f"Scene {i} must map narration to valid ledger claims")
+        if any(x not in source_ids for x in sc.get("on_screen_citation_ids",[])): raise ValueError(f"Scene {i} cites an unknown source")
+    return True
+
 def read_topic_history():
     try:
         value=json.loads(TOPIC_HISTORY.read_text(encoding="utf-8"))
@@ -182,15 +212,29 @@ Determine the number of scenes from topic complexity and natural visual changes.
 For each scene choose visual strategy stock_video, stock_image, archival_or_scientific_source, ai_image, ai_video, custom_animation, chart_or_diagram or mixed. Give stock search phrases, AI prompts where useful, and equations/units/assumptions/animation steps for calculations. Stock phrases are not proof assets exist. AI visuals are illustrative, not evidence.
 Return JSON: {{"title":"...","alternative_titles":["...","..."],"alternative_hooks":["...","...","..."],"description":"...","target_minutes":"...","estimated_word_count":0,"story_angle":"...","visual_style_prefix":"consistent style for all visuals","pronunciation_guide":[{{"term":"...","pronunciation":"...","note":"..."}}],"scenes":[{{"scene_number":1,"section_title":"...","narration":"...","duration_seconds":30,"visual_beat":"...","claim_ids":["CLM-001"],"visual_strategy":"...","stock_video_search":["..."],"stock_image_search":["..."],"ai_image_prompt":"...","ai_video_prompt":"...","animation_notes":"...","on_screen_citation_ids":["SRC-01"]}}]}}
 Only use supplied IDs. Ledger: {json.dumps(evidence,ensure_ascii=False)}. Retrieved sources: {json.dumps(corpus,ensure_ascii=False)}""",temp=0.5)
+    CURRENT_STAGE="duration_gate"
+    narration_text=" ".join(str(x.get("narration","")) for x in episode.get("scenes",[]) if isinstance(x,dict))
+    actual_words=word_count(narration_text)
+    target=duration_bounds(DURATION if DURATION.lower()!="topic-dependent" else episode.get("target_minutes",""))
+    if target:
+        low,high=target
+        min_words=int(low*135); max_words=int(high*165)
+        if actual_words<min_words or actual_words>max_words:
+            correction,_=gemini(f"""Revise this documentary narration ONCE to fit the target spoken duration without padding or removing essential explanations. Language: {LANGUAGE}. Aim for {int((low+high)/2*150)} spoken words; acceptable range {min_words}-{max_words}. Current narration has {actual_words} words. Preserve factual meaning, scene order, source claim IDs and all uncertainty. Keep 6-60 scenes and return the same complete JSON schema, including duration_seconds for every scene, alternative_titles, alternative_hooks, pronunciation_guide and visual_style_prefix. Do not invent facts or citations. Current episode: {json.dumps(episode,ensure_ascii=False)}""",temp=0.25)
+            revised_words=word_count(" ".join(str(x.get("narration","")) for x in correction.get("scenes",[]) if isinstance(x,dict)))
+            if min_words<=revised_words<=max_words:
+                episode=correction; actual_words=revised_words
+            else:
+                raise ValueError(f"Duration gate failed after one revision: {revised_words} words; expected {min_words}-{max_words} for {low:g}-{high:g} minutes")
+    episode["actual_narration_word_count"]=actual_words
+    sentences=[sentence.strip() for sentence in re.split(r"(?<=[.!?])\\s+",narration_text) if sentence.strip()]
+    episode["tts_review_flags"]=[sentence for sentence in sentences if word_count(sentence)>25]
+    if episode["tts_review_flags"]:
+        print(f"Human/TTS review: {len(episode['tts_review_flags'])} narration sentences exceed 25 words.",flush=True)
     CURRENT_STAGE="scene_validation"
     scenes=episode.get("scenes",[])
     if not 6<=len(scenes)<=60: raise ValueError("Variable scene count must be 6-60; no fixed 48-scene requirement")
-    for i,sc in enumerate(scenes,1):
-        if sc.get("scene_number")!=i or not str(sc.get("narration","")).strip(): raise ValueError(f"Invalid scene {i}: missing ordered number or narration")
-        if not str(sc.get("visual_beat","")).strip() or not str(sc.get("visual_strategy","")).strip(): raise ValueError(f"Invalid scene {i}: visual fields are required")
-        if not isinstance(sc.get("duration_seconds"),(int,float)) or sc["duration_seconds"]<=0: raise ValueError(f"Invalid scene {i}: duration_seconds must be positive")
-        if not sc.get("claim_ids") or any(x not in claim_ids for x in sc.get("claim_ids",[])): raise ValueError(f"Scene {i} must cite valid claim IDs")
-        if any(x not in source_ids for x in sc.get("on_screen_citation_ids",[])): raise ValueError(f"Unknown source ID in scene {i}")
+    validate_scenes(scenes,claim_ids,source_ids)
     CURRENT_STAGE="quality_review"
     review,_=gemini(f"""Adversarially check this script against ONLY its evidence ledger and retrieved text. Flag unsupported/overstated claims, missing citations, wrong numbers or units, hypotheses presented as facts, misleading analogies and missing qualifications. Also audit for YouTube policy/advertiser-suitability risks and natural human delivery: gratuitously graphic or sensational wording, profanity, slurs, sexual detail, dangerous actionable instructions, hateful framing, misleading hooks, AI clichés and repetitive phrasing. Suggest neutral alternatives only when they preserve facts. Never recommend keyword substitutions to evade moderation. If sensitive wording is necessary for accuracy, explain why human contextual review is needed. Do not approve it or invent sources.
 Return JSON: {{"overall_assessment":"...","issues":[{{"severity":"critical|high|medium|low","scene_number":1,"problem":"...","suggested_fix":"...","category":"factual|youtube_safety|advertiser_suitability|human_narration"}}],"missing_evidence":["..."],"human_checks":["..."],"sensitive_content_flags":[{{"scene_number":1,"phrase_or_topic":"...","reason":"...","neutral_alternative":"..."}}],"human_narration_notes":["..."]}}
@@ -201,6 +245,7 @@ Script: {json.dumps(episode,ensure_ascii=False)} Ledger: {json.dumps(evidence,en
     while folder.exists(): folder=base.with_name(base.name+f"-{n:02d}"); n+=1
     folder.mkdir(parents=True)
     pub=[{k:x[k] for k in ("source_id","title","url","domain","retrieved_utc","http_status")} for x in sources]
+    validate_sources(pub)
     (folder/"sources.json").write_text(json.dumps(pub,indent=2,ensure_ascii=False)+"\n")
     (folder/"episode.json").write_text(json.dumps({"title":episode.get("title",topic),"topic":topic,"topic_selection":topic_selection,
         "niche":"Science, Technology & How the World Works","date":day,"language":LANGUAGE,"target_minutes":episode.get("target_minutes",DURATION),
@@ -223,6 +268,11 @@ Script: {json.dumps(episode,ensure_ascii=False)} Ledger: {json.dumps(evidence,en
     for sc in scenes: script += [f"## Scene {sc['scene_number']:02d} — {sc.get('section_title','')}","",sc["narration"],"",
         "Evidence claims: "+(", ".join(sc.get("claim_ids",[])) or "No claim IDs; review narration."),""]
     (folder/"script.md").write_text("\n".join(script))
+    style=str(episode.get("visual_style_prefix","")).strip()
+    if style:
+        for sc in scenes:
+            for key in ("ai_image_prompt","ai_video_prompt"):
+                if sc.get(key) and style.casefold() not in sc[key].casefold(): sc[key]=style+", "+sc[key]
     (folder/"scenes.json").write_text(json.dumps(scenes,indent=2,ensure_ascii=False)+"\n")
     render_scenes=[{"title":sc.get("section_title",""),"narration":sc["narration"],"background":"laboratory","action":"explain","visual":sc.get("visual_beat",""),"duration_seconds":sc["duration_seconds"],"source_claim_ids":sc.get("claim_ids",[])} for sc in scenes]
     (folder/"render-ready-scenes.json").write_text(json.dumps(render_scenes,indent=2,ensure_ascii=False)+"\n")
@@ -258,12 +308,6 @@ Script: {json.dumps(episode,ensure_ascii=False)} Ledger: {json.dumps(evidence,en
     (folder/"README.md").write_text(f"# {episode.get('title',TOPIC)}\n\nNiche: Science, Technology & How the World Works\n\nScenes: {len(scenes)} (variable) | Sources: {len(sources)} | Claims: {len(claims)}\n\nStatus: awaiting human fact-check. Review script.md, claim-evidence-ledger.md, sources-and-references.md, scenes.json, visual-production-plan.md, stock-search-prompts.md, ai-visual-prompts.md, calculation-animations.md, quality-review.md and human-review.md.\n")
     (folder/"pronunciation-guide.json").write_text(json.dumps(episode.get("pronunciation_guide",[]),indent=2,ensure_ascii=False)+"\n")
     (folder/"editorial-alternatives.md").write_text("# Alternative titles and hooks\n\n## Titles\n"+"\n".join("- "+x for x in episode.get("alternative_titles",[]))+"\n\n## Hooks\n"+"\n".join("- "+x for x in episode.get("alternative_hooks",[]))+"\n")
-    style=str(episode.get("visual_style_prefix","")).strip()
-    if style:
-        for sc in scenes:
-            for key in ("ai_image_prompt","ai_video_prompt"):
-                if sc.get(key) and style.casefold() not in sc[key].casefold(): sc[key]=style+", "+sc[key]
-        (folder/"scenes.json").write_text(json.dumps(scenes,indent=2,ensure_ascii=False)+"\n")
     if not TOPIC:
         history=read_topic_history()
         history.append({"topic":topic,"title":episode.get("title",topic),"date":day})
