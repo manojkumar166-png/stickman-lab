@@ -1,44 +1,79 @@
-# YouTube Science Channel
+# YouTube Science Channel — Start Here
 
-This is the dedicated top-level workspace for the YouTube Science Channel project.
+This is the dedicated workspace for the **Science, Technology & How the World Works** faceless YouTube channel.
 
-Keep this project's documentation, prompts, templates, research notes, and generated assets together here. Do not place them in or merge them with other project folders.
+## Important: what is here right now?
 
-## Project scope
+**There is not yet a generated episode in this folder.** The files currently here are the script generator, its tests, schemas, instructions and a blank script template. The actual narration and scene breakdown appear only after the dedicated generator is run successfully with a topic and a working Gemini API key.
 
-Channel niche: **Science, Technology & How the World Works**.
+Do not mistake the template or generator code for a finished narration.
 
-The channel creates original, engaging, evidence-led faceless videos about science, technology, engineering, human biology, space, inventions, and how the world works.
+## Folder map — where everything belongs
 
-## Folder contents
+| Folder / file | What it contains | Is it a finished episode? |
+|---|---|---|
+| `scripts/original_script_studio.py` | Python program that researches a topic and generates the episode package | No — it creates the episode |
+| `scripts/test_original_script_studio.py` | Automated tests for the generator | No |
+| `schemas/scenes.schema.json` | Required structure/fields for scene data | No |
+| `schemas/sources.schema.json` | Required structure/fields for source data | No |
+| `templates/script-template.md` | Empty example layout for a human-written episode | No |
+| `output/` | Destination for generated episodes (created when the generator runs) | Yes — generated files go here |
+| `MANUAL_AI_SCRIPT_MASTER_PROMPT.md` | Prompt for manually preparing a complete script package | No |
+| `RESEARCH_GUIDELINES.md` | Research and fact-check standards | No |
+| `WORKFLOW_GUIDE.md` | How to run the generator and understand its files | No |
+| `PIPELINE_OVERVIEW.md` | Step-by-step explanation of the process | No |
+| `IMPROVEMENT_AUDIT_AND_ROADMAP.md` | Implementation audit and remaining work | No |
 
-- `MANUAL_AI_SCRIPT_MASTER_PROMPT.md` — full manual prompt for generating a production-ready script package when the automated Gemini run is unavailable.
-- `WORKFLOW_GUIDE.md` — how to run the GitHub Actions script studio, configure it, find outputs, and troubleshoot failures.
-- `PIPELINE_OVERVIEW.md` — end-to-end pipeline, topic-selection logic, output delivery, and current verification status.\n- `IMPROVEMENT_AUDIT_AND_ROADMAP.md` — status of each proposed improvement, implemented safeguards, remaining gaps, and recommended next steps.
-- `RESEARCH_GUIDELINES.md` — source quality, evidence verification, originality, copyright, and pre-publication fact-checking standards.
-- `templates/script-template.md` — reusable structure for a video script, visual plan, claim ledger, sources, and review.
-- `output/` — generated episode packages, topic history, dry-run topic candidates, and failure reports.
+## Inside a generated episode: where is the narration and where are the scenes?
 
-## Automated workflow outputs
+After a successful run, an episode should be saved at:
 
-The **Science — Original Script Studio** workflow writes generated files under `youtube-science-channel/output/`.
+`youtube-science-channel/output/YYYY-MM-DD/topic-slug/`
 
-A normal episode is saved under `output/YYYY-MM-DD/topic-slug/`. Topic history is stored in `output/topics-used.json`; failure diagnostics are stored in `output/_failures/`. See `PIPELINE_OVERVIEW.md` for the end-to-end process and `WORKFLOW_GUIDE.md` for run instructions and the full package contents.
+Open these files first:
 
-## Current verification status
+| File | What you will find |
+|---|---|
+| **`script.md`** | The readable, complete voice-over narration, divided into scenes/sections |
+| **`scenes.json`** | Structured scene-by-scene data: narration, visual beat, visual strategy, duration, claim links and citations |
+| **`render-ready-scenes.json`** | Scene data arranged for a later video-rendering step; it is not an MP4 |
+| **`visual-production-plan.md`** | What should appear on screen for each part of the narration |
+| **`ai-visual-prompts.md`** | Prompts for generating visuals |
+| **`stock-search-prompts.md`** | Search phrases for finding stock visuals |
+| **`calculation-animations.md`** | Ideas/instructions for diagrams and numerical animations |
+| **`research-notes.md`** | Research summary, story outline and open questions |
+| **`sources-and-references.md` / `sources.json`** | Source names, URLs and retrieved-source metadata |
+| **`claim-evidence-ledger.md`** | Each important factual claim mapped to its evidence and source IDs |
+| **`quality-review.md`** | Automated review notes; advisory, not approval |
+| **`human-review.md`** | Checklist for your own fact-check and production approval |
+| **`pronunciation-guide.json`** | Names and technical terms that may need pronunciation guidance |
+| **`editorial-alternatives.md`** | Alternative titles and opening hooks |
+| **`episode.json`** | Episode metadata, language, duration, counts and review status |
 
-The workflow and generator are configured to save generated output under this folder. Automatic topic discovery and full script generation still need a successful live GitHub Actions run to confirm end-to-end operation. The language input is passed into narration-generation and duration-revision prompts; English is the default, but language fidelity also needs a live check.
+A dry run creates topic-candidate output only. It does **not** create narration or scenes.
 
-## Project separation
+## Current automation status — important
 
-The existing `science-channel/` folder and its generator source/tests remain in their current locations because another process may depend on them. Only this project's generated outputs and project documentation are organized under this folder.
+The generator copy in `youtube-science-channel/scripts/` is configured to write to `youtube-science-channel/output/`. However, the existing workflow at `.github/workflows/science-original-script-studio.yml` was deliberately restored to the older `science-channel/` project and runs `science-channel/scripts/original_script_studio.py`. It searches for output under `science-channel/original-scripts/`.
 
-The GitHub Actions workflow definition must remain in `.github/workflows/science-original-script-studio.yml` for GitHub Actions to detect it. The workflow has been configured to write generated project outputs under this dedicated folder.
+**Therefore, the existing Actions workflow does not currently run this folder's generator and does not currently populate this folder's `output/`.** The two projects are kept separate. A dedicated workflow for this folder still needs to be added before it can be run from the Actions tab without affecting the older process.
 
-## Human review is mandatory
+Do not change the existing `science-channel/` generator or workflow as part of this project.
 
-Generated scripts and automated quality reviews are drafts, not publication approval. A human must inspect original sources, verify claims and calculations, review visuals and asset licences, and approve the final script before recording or publishing.
+## How to use this folder
 
-## Explicitly out of scope
+1. Read [WORKFLOW_GUIDE.md](WORKFLOW_GUIDE.md).
+2. Use [MANUAL_AI_SCRIPT_MASTER_PROMPT.md](MANUAL_AI_SCRIPT_MASTER_PROMPT.md) if preparing a package manually.
+3. For an automated run, first add a separate workflow that calls this folder's generator. Keep that workflow YAML under `.github/workflows/` (GitHub requirement).
+4. After a successful run, open `output/`, then open `script.md` for narration and `scenes.json` for scene data.
+5. Verify the original sources and complete `human-review.md` before recording or publishing.
 
-No separate ChatGPT fallback guide, Claude fallback guide, or Meta AI fallback/limitations guide is being added. Those documentation items are intentionally left out as requested.
+## What this project does not do yet
+
+The generator prepares a research and script package. It does not itself create a finished voice recording, animate the stickman scenes, edit a timeline, export an MP4 or publish to YouTube. Those are separate production stages.
+
+## Project boundaries
+
+All documentation, prompts, templates, schemas, generator copy, and generated episode files for this project belong under `youtube-science-channel/`. The GitHub Actions YAML must live under `.github/workflows/`. The older `science-channel/` project is separate and must remain untouched.
+
+The ChatGPT fallback, Claude fallback and Meta AI fallback/limitations guides are intentionally excluded.
