@@ -196,3 +196,15 @@ The generated human-review.md intentionally remains **PENDING**. An AI quality r
 ## Responsible-use note
 
 This repository is a production aid, not a substitute for scientific expertise, legal advice or YouTube policy review. You are responsible for the final script, facts, visuals, licences, disclosures and upload. Keep the channel original, useful, accurate and transparent.
+
+
+## YouTube-aware and natural narration standard
+
+The generator's Gemini writing prompt now asks for:
+- Conversational, speakable narration with varied sentence length, story-led transitions, plain-language explanations and original phrasing.
+- No generic AI openings, repetitive rhetorical questions, fake suspense, filler or imitation of another creator's voice.
+- Careful handling of sensitive science and history topics: factual, contextual and non-graphic wording where possible, without changing facts or trivialising harm.
+- No slurs, gratuitous profanity, sensational gore, explicit detail or actionable instructions for dangerous wrongdoing.
+- No mechanical word substitutions intended to evade YouTube moderation.
+
+The automated review prompt also checks for factual issues, sensitive-content and advertiser-suitability concerns, misleading hooks, and robotic/repetitive narration. These checks are advisory: they cannot guarantee compliance, ad suitability, monetisation or freedom from platform review. A human must review flagged passages, check the current YouTube policies, inspect sources and approve the final script before recording or publishing.
