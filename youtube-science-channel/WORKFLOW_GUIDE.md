@@ -1,139 +1,83 @@
-# Workflow Guide — Science Original Script Studio
+# Workflow Guide — YouTube Science Channel
 
-## Improvement status\n\nFor a feature-by-feature assessment of the proposed upgrades, including what is already implemented and what remains, see [IMPROVEMENT_AUDIT_AND_ROADMAP.md](IMPROVEMENT_AUDIT_AND_ROADMAP.md).\n\n## What this workflow is
+## First, understand what is ready and what is not
 
-**Science — Original Script Studio** is a manually triggered, Gemini-powered research and documentary-script pipeline for **Science, Technology & How the World Works**. It prepares an AI-assisted, source-linked script package; it is not a scheduled daily job and does not produce a finished video.
+The project has a generator copy, tests, JSON schemas, research instructions and a blank script template. **There is not yet a generated episode in this folder.** The narration and scene breakdown are created only after a successful full run.
 
-The workflow definition stays at `.github/workflows/science-original-script-studio.yml` for GitHub Actions. Generator and test source files currently remain in `science-channel/scripts/`; generated project outputs are directed to `youtube-science-channel/output/`.
+The current existing GitHub Actions workflow is for the older `science-channel/` project. It was intentionally restored and must not be changed for this project. It does not call this folder's generator. A separate workflow under `.github/workflows/` is still needed to automate this project.
 
-## What happens during a run
+## Where the actual narration and scenes will appear
 
-1. You manually start the workflow from GitHub Actions.
-2. You enter a topic or leave the topic field blank.
-   - **Blank topic:** Gemini uses Google Search grounding to suggest up to five timely topic candidates in the channel niche. The generator checks recent topic history to avoid exact repeats, filters candidates marked high copyright-footage risk, scores candidates for novelty, visual potential, source availability, and evergreen value, then selects the highest-scoring candidate.
-   - **Manual topic:** the supplied topic is used instead of automatic topic discovery.
-3. Gemini researches the selected topic using Google Search grounding. The generator builds research notes, a story outline, source references, and a claim-evidence ledger.
-4. Gemini writes the documentary narration and scene plan using the editorial instructions, duration target, and language input.
-5. The generator validates source metadata, claim references, scene structure, and duration. If the narration falls outside the requested duration range, it requests one revision.
-6. Gemini performs an advisory quality review for evidence support, missing qualifications, sensitive wording, YouTube/advertiser-suitability risks, and natural narration.
-7. The package is written beneath `youtube-science-channel/output/`.
-8. For a normal run, the workflow commits the episode package and topic history to `main`, and uploads the package as a GitHub Actions artifact.
-
-Candidate scores are model-generated editorial assessments, **not measured search volume, view forecasts, or proof that a topic is trending**.
-
-## How to run it
-
-1. Open the repository's **Actions** tab.
-2. Select **Science — Original Script Studio**.
-3. Click **Run workflow**.
-4. Leave **Topic** blank for automatic discovery, or enter your own idea.
-5. Select the target duration and narration language.
-6. Choose whether **Dry run** is enabled.
-7. Set artifact retention and start the run.
-8. Open the run to inspect the summary, logs, and downloadable artifact.
-
-[Open Science — Original Script Studio in GitHub Actions](https://github.com/manojkumar166-png/stickman-lab/actions/workflows/science-original-script-studio.yml).
-
-## Workflow inputs
-
-| Input | Default | What it does |
-|---|---|---|
-| Topic | Blank | Blank invokes automatic topic discovery; a supplied topic bypasses discovery |
-| Target duration | Topic-dependent | Topic-dependent, 5–8, 8–12, or 12–18 minutes |
-| Language | English | Passed into narration-generation and duration-revision prompts |
-| Dry run | false | Discovers/ranks topic candidates only; no topic research or full script |
-| Artifact retention | 14 days | Must be an integer from 1 to 90 days |
-
-### Language selector note
-
-The generator reads the workflow's `SCRIPT_LANGUAGE` input and inserts it into the narration-generation and duration-revision prompts. English is the default; the selector is **not hardcoded to English** in the current generator. However, language quality and end-to-end behaviour have not yet been confirmed by a live run. Review the output carefully.
-
-## Required repository configuration
-
-- Add `GEMINI_API_KEY` as a repository Actions secret.
-- Optionally set the `SCIENCE_GEMINI_MODEL` Actions variable. If unset, the workflow defaults to `gemini-3.5-flash-lite`.
-- Never put API keys in source files, prompts, commits, or workflow inputs.
-
-## Where generated files are saved
-
-All generated project output is directed to:
-
-`youtube-science-channel/output/`
-
-A normal episode package is saved in:
+After the dedicated generator runs successfully, open:
 
 `youtube-science-channel/output/YYYY-MM-DD/topic-slug/`
 
-The generator also maintains:
-- `output/topics-used.json` — recent topic history used to reduce repeat selection.
-- `output/_failures/RUN_ID.json` — diagnostic details when generation fails.
+Then:
 
-**Important:** Older descriptions may refer to `science-channel/original-scripts/`. That is not the current output destination. The workflow and generator have been configured to use `youtube-science-channel/output/` so generated files stay in this dedicated project folder.
+| Open this file | To see this |
+|---|---|
+| **`script.md`** | Full voice-over narration, readable and organised into sections/scenes |
+| **`scenes.json`** | Every scene's narration, visual beat, visual strategy, duration and evidence links |
+| **`render-ready-scenes.json`** | Structured scene data intended for a future renderer |
+| **`visual-production-plan.md`** | Plain-language instructions for what viewers should see |
+| **`ai-visual-prompts.md`** | AI image/video visual prompts |
+| **`stock-search-prompts.md`** | Stock footage/image search phrases |
+| **`calculation-animations.md`** | Diagram and calculation animation directions |
+| `research-notes.md` | Research summary and story outline |
+| `claim-evidence-ledger.md` | Factual claims mapped to source IDs and evidence |
+| `sources-and-references.md` and `sources.json` | Research sources and URLs |
+| `quality-review.md` | AI review notes; not final approval |
+| `human-review.md` | Your fact-check and approval checklist |
+| `pronunciation-guide.json` | Names and technical terms for narration |
+| `editorial-alternatives.md` | Alternative hooks and titles |
+| `episode.json` | Episode metadata and generation status |
 
-## Files in a normal episode package
+**The two most important files are `script.md` (what the narrator says) and `scenes.json` (what happens on screen, scene by scene).**
 
-The generator currently creates files including:
+## Current repository paths
 
-- `episode.json` — topic, title, topic-selection metadata, duration, language, counts, model, and human-verification status.
-- `research-notes.md` — research summary, open questions, and story outline.
-- `sources.json` and `sources-and-references.md` — retrieved source metadata and URLs.
-- `claim-evidence-ledger.md` — claims mapped to evidence and source IDs.
-- `script.md` — documentary narration organised by scene.
-- `scenes.json` and `render-ready-scenes.json` — scene and render-oriented data.
-- `visual-production-plan.md`, `stock-search-prompts.md`, `ai-visual-prompts.md`, and `calculation-animations.md` — visual production guidance.
-- `quality-review.md` — advisory AI review, issues, missing evidence, sensitive-content flags, and narration notes.
-- `human-review.md` — mandatory human fact-check and production checklist; starts pending.
-- `pronunciation-guide.json` — pronunciation guidance for narration/TTS.
-- `editorial-alternatives.md` — alternative titles and hooks.
-- `README.md` — package contents and review status.
-- `topic-candidates.md` — included when topic candidates were generated.
+- Generator for this project: `youtube-science-channel/scripts/original_script_studio.py`
+- Tests: `youtube-science-channel/scripts/test_original_script_studio.py`
+- Scene/source schemas: `youtube-science-channel/schemas/`
+- Blank reusable format: `youtube-science-channel/templates/script-template.md`
+- Intended generated output: `youtube-science-channel/output/`
+- Existing old-project workflow: `.github/workflows/science-original-script-studio.yml`
 
-Exact files vary by run path; a dry run creates candidate output rather than a full episode.
+The generator in this folder is configured to save under its own `output/`. But the existing workflow still runs the old generator in `science-channel/scripts/` and looks for output under `science-channel/original-scripts/`. **Do not use that existing workflow expecting it to populate this folder.**
 
-## Commits and artifacts
+## What must happen before an automated run
 
-- A successful **normal episode run** commits the new episode package and updated `topics-used.json` to `main`.
-- The package is also uploaded as an Actions artifact.
-- Artifact retention defaults to **14 days** and is configurable from 1 to 90 days.
-- A **dry run** uploads topic-candidate output as an artifact; it does not commit a full episode.
-- A failed run may upload a failure-status JSON report if the report was successfully written.
+A separate GitHub Actions workflow needs to be added for this project. It should:
+1. Install this generator's dependencies, including `requests` and `jsonschema`.
+2. Run `youtube-science-channel/scripts/original_script_studio.py`.
+3. Locate and upload the package from `youtube-science-channel/output/`.
+4. Commit only successful output to the project folder.
+5. Leave the existing `science-channel/` workflow and source files unchanged.
 
-To download an artifact, open the workflow run page and use its **Artifacts** section.
+The workflow YAML itself must be stored in `.github/workflows/`, because that is where GitHub Actions discovers workflows.
 
-## What the workflow does not do
+## Manual preparation
 
-- It does not create, render, or export a finished video or MP4.
-- It does not generate a final voice-over, edit footage, add music, or assemble a timeline.
-- It does not automatically publish to YouTube.
-- It does not guarantee YouTube approval, monetization, advertiser suitability, copyright clearance, or factual accuracy.
-- It does not replace human research or fact-checking.
+If you want to prepare an episode manually while the dedicated workflow is not yet available, open [MANUAL_AI_SCRIPT_MASTER_PROMPT.md](MANUAL_AI_SCRIPT_MASTER_PROMPT.md). It requests a complete package including narration, scene breakdown, research, sources, visual prompts and review notes. Save the completed files under a new episode folder inside `youtube-science-channel/output/`.
+
+The blank template at [templates/script-template.md](templates/script-template.md) is only a structure to fill in; it is not a finished script.
+
+## Topic discovery and dry runs
+
+A dry run creates topic candidates only. It does not perform full research or create the narration and scenes. A full generation requires a topic (or topic discovery), a working `GEMINI_API_KEY`, and successful access to the Gemini API and source websites.
+
+## What this generator does not do
+
+It creates a script/research/visual-planning package. It does not record voice-over, create finished animation, edit footage, export an MP4 or publish to YouTube.
 
 ## Human review is mandatory
 
-Every generated package is a draft. The code marks it as awaiting human fact-checking and sets `human_verified` to false. Gemini's quality review is advisory, not approval.
-
 Before recording or publishing:
-- Open original sources and verify that they directly support the claims.
-- Check numbers, dates, units, calculations, context, and scientific uncertainty.
-- Review sensitive-content flags and narration quality.
-- Check image, footage, music, and other asset licences and attribution requirements.
-- Complete `human-review.md` and approve the final script yourself.
+- Open the original sources and verify every important claim.
+- Check dates, numbers, units, calculations and uncertainty.
+- Read the narration aloud and correct awkward phrasing.
+- Check each scene's visual direction against the narration.
+- Confirm licences/permissions for footage, images, music and other assets.
+- Complete `human-review.md` yourself.
 
-## Troubleshooting
-
-- **Missing API key:** confirm `GEMINI_API_KEY` exists as an Actions secret.
-- **HTTP 429/quota:** check the Google AI Studio project, model quota, billing, and usage limits. Retries cannot bypass exhausted quota. Use `MANUAL_AI_SCRIPT_MASTER_PROMPT.md` as a manual alternative if needed.
-- **Transient server/network errors:** inspect Actions logs; the generator retries selected HTTP and connection failures.
-- **No package found:** inspect the first failed workflow step and the failure report under `output/_failures/`.
-- **Syntax or test failure:** the workflow runs Python compilation and unit tests before generation.
-- **Push conflict/failure:** the workflow safely fetches/rebases and retries the push; inspect logs if all attempts fail.
-
-## Live-run verification status
-
-The repository configuration points generated outputs to this dedicated folder. Automatic topic discovery and full research/script generation still need a successful live GitHub Actions run to confirm end-to-end operation. Treat the workflow as configured but not end-to-end verified until a run completes and its package has been inspected.
-
-## Project separation
-
-Keep this project's documentation, templates, and generated assets under `youtube-science-channel/`. Do not move generated output into `science-channel/original-scripts/`.
-
-The workflow YAML must remain in `.github/workflows/`. Generator and test source files currently remain in `science-channel/scripts/` for compatibility with the existing repository setup; these are source files, not generated project output.
+AI review is advisory and never counts as human approval.
