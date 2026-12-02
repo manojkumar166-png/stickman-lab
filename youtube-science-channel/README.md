@@ -14,6 +14,7 @@ The channel creates original, engaging, evidence-led faceless videos about scien
 
 - `MANUAL_AI_SCRIPT_MASTER_PROMPT.md` — full manual prompt for generating a production-ready script package when the automated Gemini run is unavailable.
 - `WORKFLOW_GUIDE.md` — how to run the GitHub Actions script studio, configure it, find outputs, and troubleshoot failures.
+- `PIPELINE_OVERVIEW.md` — end-to-end pipeline, topic-selection logic, output delivery, and current verification status.
 - `RESEARCH_GUIDELINES.md` — source quality, evidence verification, originality, copyright, and pre-publication fact-checking standards.
 - `templates/script-template.md` — reusable structure for a video script, visual plan, claim ledger, sources, and review.
 - `output/` — generated episode packages, topic history, dry-run topic candidates, and failure reports.
@@ -22,7 +23,11 @@ The channel creates original, engaging, evidence-led faceless videos about scien
 
 The **Science — Original Script Studio** workflow writes generated files under `youtube-science-channel/output/`.
 
-A normal episode is saved under `output/YYYY-MM-DD/topic-slug/`. Topic history is stored in `output/topics-used.json`; failure diagnostics are stored in `output/_failures/`. See `WORKFLOW_GUIDE.md` for the full package contents and operating instructions.
+A normal episode is saved under `output/YYYY-MM-DD/topic-slug/`. Topic history is stored in `output/topics-used.json`; failure diagnostics are stored in `output/_failures/`. See `PIPELINE_OVERVIEW.md` for the end-to-end process and `WORKFLOW_GUIDE.md` for run instructions and the full package contents.
+
+## Current verification status
+
+The workflow and generator are configured to save generated output under this folder. Automatic topic discovery and full script generation still need a successful live GitHub Actions run to confirm end-to-end operation. The language input is passed into narration-generation and duration-revision prompts; English is the default, but language fidelity also needs a live check.
 
 ## Project separation
 
