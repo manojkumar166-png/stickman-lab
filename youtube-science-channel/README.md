@@ -2,18 +2,38 @@
 
 This is the dedicated top-level workspace for the YouTube Science Channel project.
 
-Keep this project's prompts, documentation, research notes, and future project-specific assets here. Do not place them in or merge them with other project folders.
+Keep this project's documentation, prompts, templates, research notes, and generated assets together here. Do not place them in or merge them with other project folders.
 
-## Contents
+## Project scope
 
-- `MANUAL_AI_SCRIPT_MASTER_PROMPT.md` — manual fallback prompt to use when Gemini is busy, rate-limited, or out of quota.
+Channel niche: **Science, Technology & How the World Works**.
 
-## Important separation note
+The channel creates original, engaging, evidence-led faceless videos about science, technology, engineering, human biology, space, inventions, and how the world works.
 
-The existing `science-channel/` folder and its automation are left untouched because they may be used by another process. GitHub Actions workflow definitions must remain under the repository's `.github/workflows/` directory to be detected by GitHub Actions. Any future workflow integration should be added as a separate workflow with its own files and should not alter existing workflows without approval.
+## Folder contents
+
+- `MANUAL_AI_SCRIPT_MASTER_PROMPT.md` — full manual prompt for generating a production-ready script package when the automated Gemini run is unavailable.
+- `WORKFLOW_GUIDE.md` — how to run the GitHub Actions script studio, configure it, find outputs, and troubleshoot failures.
+- `RESEARCH_GUIDELINES.md` — source quality, evidence verification, originality, copyright, and pre-publication fact-checking standards.
+- `templates/script-template.md` — reusable structure for a video script, visual plan, claim ledger, sources, and review.
+- `output/` — generated episode packages, topic history, dry-run topic candidates, and failure reports.
 
 ## Automated workflow outputs
 
-The **Science — Original Script Studio** workflow saves all generated episode packages, topic history, dry-run candidate lists, and failure reports under `youtube-science-channel/output/`.
+The **Science — Original Script Studio** workflow writes generated files under `youtube-science-channel/output/`.
 
-Each completed episode is stored in a dated topic folder. The workflow definition remains in `.github/workflows/` because GitHub Actions requires workflow files to be stored there. The generator and its tests remain in their existing source-code location; only generated output is redirected to this dedicated project folder.
+A normal episode is saved under `output/YYYY-MM-DD/topic-slug/`. Topic history is stored in `output/topics-used.json`; failure diagnostics are stored in `output/_failures/`. See `WORKFLOW_GUIDE.md` for the full package contents and operating instructions.
+
+## Project separation
+
+The existing `science-channel/` folder and its generator source/tests remain in their current locations because another process may depend on them. Only this project's generated outputs and project documentation are organized under this folder.
+
+The GitHub Actions workflow definition must remain in `.github/workflows/science-original-script-studio.yml` for GitHub Actions to detect it. The workflow has been configured to write generated project outputs under this dedicated folder.
+
+## Human review is mandatory
+
+Generated scripts and automated quality reviews are drafts, not publication approval. A human must inspect original sources, verify claims and calculations, review visuals and asset licences, and approve the final script before recording or publishing.
+
+## Explicitly out of scope
+
+No separate ChatGPT fallback guide, Claude fallback guide, or Meta AI fallback/limitations guide is being added. Those documentation items are intentionally left out as requested.
