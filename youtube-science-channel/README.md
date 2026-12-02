@@ -1,84 +1,134 @@
 # YouTube Science Channel — Start Here
 
-This is the dedicated workspace for the **Science, Technology & How the World Works** faceless YouTube channel.
+Welcome to the dedicated workspace for the **Science, Technology & How the World Works** faceless YouTube channel.
 
-## Important: what is here right now?
+This project has its own scripts, research, episode folders, visual assets and production workflow. It is kept separate from the existing `science-channel/` project.
 
-**There is not yet a generated episode in this folder.** The files currently here are the script generator, its tests, schemas, instructions and a blank script template. The actual narration and scene breakdown appear only after the dedicated generator is run successfully with a topic and a working Gemini API key.
+## 1. Where everything is
 
-Do not mistake the template or generator code for a finished narration.
+The folder layout follows the same practical organization as the existing Science Channel project, adapted for this channel:
 
-## Folder map — where everything belongs
+```text
+youtube-science-channel/
+│
+├── README.md                         # This guide — start here
+├── STRUCTURE_GUIDE.md                # Detailed explanation of every folder
+│
+├── character/                        # Stickman / presenter references
+├── colab/                            # Optional Google Colab notebooks and tools
+│
+├── daily-episodes/                   # Date-organized completed episode archive
+│   └── YYYY-MM/
+│       └── YYYY-MM-DD/
+│           └── episode-NNN-topic/
+│               ├── README.md
+│               ├── script.md         # Readable voice-over narration
+│               ├── scenes.json       # Scene-by-scene breakdown
+│               ├── episode.json      # Episode metadata
+│               ├── image-prompts.md  # Prompts for episode visuals
+│               └── images/
+│                   └── incoming/     # Images collected for each scene
+│
+├── history/                          # Topic history / duplicate prevention
+├── original-scripts/                 # Reviewed narration and script archive
+│
+├── output/                           # Generator's immediate output location
+│
+├── schemas/                          # JSON format rules for scenes and sources
+├── scripts/                          # Generator and automated tests
+├── templates/                        # Blank reusable script templates
+│
+├── telegram-uploads/                 # Optional incoming Telegram files
+│
+├── MANUAL_AI_SCRIPT_MASTER_PROMPT.md # Prompt for manual script-package creation
+├── RESEARCH_GUIDELINES.md            # Research and fact-check rules
+├── PIPELINE_OVERVIEW.md              # Pipeline explained step by step
+├── WORKFLOW_GUIDE.md                 # How to run and understand the generator
+└── IMPROVEMENT_AUDIT_AND_ROADMAP.md  # Implemented items and remaining work
+```
 
-| Folder / file | What it contains | Is it a finished episode? |
-|---|---|---|
-| `scripts/original_script_studio.py` | Python program that researches a topic and generates the episode package | No — it creates the episode |
-| `scripts/test_original_script_studio.py` | Automated tests for the generator | No |
-| `schemas/scenes.schema.json` | Required structure/fields for scene data | No |
-| `schemas/sources.schema.json` | Required structure/fields for source data | No |
-| `templates/script-template.md` | Empty example layout for a human-written episode | No |
-| `output/` | Destination for generated episodes (created when the generator runs) | Yes — generated files go here |
-| `MANUAL_AI_SCRIPT_MASTER_PROMPT.md` | Prompt for manually preparing a complete script package | No |
-| `RESEARCH_GUIDELINES.md` | Research and fact-check standards | No |
-| `WORKFLOW_GUIDE.md` | How to run the generator and understand its files | No |
-| `PIPELINE_OVERVIEW.md` | Step-by-step explanation of the process | No |
-| `IMPROVEMENT_AUDIT_AND_ROADMAP.md` | Implementation audit and remaining work | No |
+For details about the folders, read [STRUCTURE_GUIDE.md](STRUCTURE_GUIDE.md).
 
-## Inside a generated episode: where is the narration and where are the scenes?
+## 2. Where is the narration? Where are the scenes?
 
-After a successful run, an episode should be saved at:
+These are the two main files you will use when producing an episode:
+
+| File | Meaning |
+|---|---|
+| **`script.md`** | The complete, readable voice-over narration. This is what the narrator reads. |
+| **`scenes.json`** | The scene-by-scene plan. It connects each narration section to its visual idea, timing, claims and sources. |
+
+The generator's immediate output is configured to go under:
 
 `youtube-science-channel/output/YYYY-MM-DD/topic-slug/`
 
-Open these files first:
+A successful full generation also creates supporting files:
 
-| File | What you will find |
+| File | What it is for |
 |---|---|
-| **`script.md`** | The readable, complete voice-over narration, divided into scenes/sections |
-| **`scenes.json`** | Structured scene-by-scene data: narration, visual beat, visual strategy, duration, claim links and citations |
-| **`render-ready-scenes.json`** | Scene data arranged for a later video-rendering step; it is not an MP4 |
-| **`visual-production-plan.md`** | What should appear on screen for each part of the narration |
-| **`ai-visual-prompts.md`** | Prompts for generating visuals |
-| **`stock-search-prompts.md`** | Search phrases for finding stock visuals |
-| **`calculation-animations.md`** | Ideas/instructions for diagrams and numerical animations |
-| **`research-notes.md`** | Research summary, story outline and open questions |
-| **`sources-and-references.md` / `sources.json`** | Source names, URLs and retrieved-source metadata |
-| **`claim-evidence-ledger.md`** | Each important factual claim mapped to its evidence and source IDs |
-| **`quality-review.md`** | Automated review notes; advisory, not approval |
-| **`human-review.md`** | Checklist for your own fact-check and production approval |
-| **`pronunciation-guide.json`** | Names and technical terms that may need pronunciation guidance |
-| **`editorial-alternatives.md`** | Alternative titles and opening hooks |
-| **`episode.json`** | Episode metadata, language, duration, counts and review status |
+| `render-ready-scenes.json` | Scene data prepared for a future renderer; not a video file |
+| `visual-production-plan.md` | What viewers should see during each narration section |
+| `ai-visual-prompts.md` | Prompts for generating images or other visuals |
+| `stock-search-prompts.md` | Search phrases for stock footage and images |
+| `calculation-animations.md` | Diagram and numerical-animation ideas |
+| `research-notes.md` | Research summary, story outline and open questions |
+| `sources-and-references.md` and `sources.json` | Research sources and their details |
+| `claim-evidence-ledger.md` | Important factual claims mapped to supporting evidence |
+| `quality-review.md` | Automated quality-check notes |
+| `human-review.md` | Checklist for manual fact-checking and approval |
+| `pronunciation-guide.json` | Names and technical terms that may need pronunciation help |
+| `editorial-alternatives.md` | Alternative titles and opening hooks |
+| `episode.json` | Episode metadata, language, duration and review status |
 
-A dry run creates topic-candidate output only. It does **not** create narration or scenes.
+**Important:** `output/` is the generator's working destination. `daily-episodes/` is the organized archive for reviewed episodes. They are separate locations; an archive/copy step must be run to move an approved package into the date-based archive.
 
-## Current automation status — important
+## 3. What is actually in the repository now?
 
-The generator copy in `youtube-science-channel/scripts/` is configured to write to `youtube-science-channel/output/`. However, the existing workflow at `.github/workflows/science-original-script-studio.yml` was deliberately restored to the older `science-channel/` project and runs `science-channel/scripts/original_script_studio.py`. It searches for output under `science-channel/original-scripts/`.
+The folder structure, documentation, generator copy, tests, schemas and blank template are present.
 
-**Therefore, the existing Actions workflow does not currently run this folder's generator and does not currently populate this folder's `output/`.** The two projects are kept separate. A dedicated workflow for this folder still needs to be added before it can be run from the Actions tab without affecting the older process.
+**There is not yet a newly generated episode in this project.** The presence of `script-template.md` does not mean a narration has been written. The narration and scene files are created only after the generator completes a full run with a topic and a working Gemini API key.
 
-Do not change the existing `science-channel/` generator or workflow as part of this project.
+A dry run may produce topic candidates, but it does not create the complete narration and scene package.
 
-## How to use this folder
+## 4. How to create an episode
 
-1. Read [WORKFLOW_GUIDE.md](WORKFLOW_GUIDE.md).
-2. Use [MANUAL_AI_SCRIPT_MASTER_PROMPT.md](MANUAL_AI_SCRIPT_MASTER_PROMPT.md) if preparing a package manually.
-3. For an automated run, first add a separate workflow that calls this folder's generator. Keep that workflow YAML under `.github/workflows/` (GitHub requirement).
-4. After a successful run, open `output/`, then open `script.md` for narration and `scenes.json` for scene data.
-5. Verify the original sources and complete `human-review.md` before recording or publishing.
+1. Choose an evergreen science or technology topic.
+2. Read [RESEARCH_GUIDELINES.md](RESEARCH_GUIDELINES.md) and [WORKFLOW_GUIDE.md](WORKFLOW_GUIDE.md).
+3. Run `scripts/original_script_studio.py` with the topic and required Gemini API configuration.
+4. Open the generated episode folder under `output/`.
+5. Read `script.md` for the narration.
+6. Read `scenes.json` and `visual-production-plan.md` for the scene visuals.
+7. Check the sources and complete `human-review.md`.
+8. After approval, archive the episode under `daily-episodes/YYYY-MM/YYYY-MM-DD/`.
 
-## What this project does not do yet
+The manual alternative is described in [MANUAL_AI_SCRIPT_MASTER_PROMPT.md](MANUAL_AI_SCRIPT_MASTER_PROMPT.md).
 
-The generator prepares a research and script package. It does not itself create a finished voice recording, animate the stickman scenes, edit a timeline, export an MP4 or publish to YouTube. Those are separate production stages.
+## 5. GitHub Actions status
 
-## Project boundaries
+The existing workflow `.github/workflows/science-original-script-studio.yml` belongs to the older `science-channel/` project. It runs that project's generator and writes to that project's output location.
 
-All documentation, prompts, templates, schemas, generator copy, and generated episode files for this project belong under `youtube-science-channel/`. The GitHub Actions YAML must live under `.github/workflows/`. The older `science-channel/` project is separate and must remain untouched.
+**It does not run this `youtube-science-channel/` generator.** A separate workflow must be created for this project before it can be generated through its own GitHub Actions run. The separate workflow YAML must live under `.github/workflows/` because that is where GitHub Actions discovers workflows.
 
-The ChatGPT fallback, Claude fallback and Meta AI fallback/limitations guides are intentionally excluded.
+Do not edit the existing Science Channel workflow to operate this project.
 
+## 6. What the generator does not create
 
-## Full project folder structure
+The generator creates a written research and episode package. It does not currently create:
+- A recorded voice-over audio file
+- Finished stickman illustrations or animation
+- A fully edited video timeline
+- An exported MP4
+- A published YouTube video
 
-The workspace now also includes the familiar production folders for character references, Colab tools, date-organized daily episodes, topic history, reviewed original scripts and optional Telegram uploads. See [STRUCTURE_GUIDE.md](STRUCTURE_GUIDE.md) for the complete folder map and what belongs in each location. These are clean folders for this project; old episode content and settings were not copied.
+Those are later production steps.
+
+## 7. Keep the two projects separate
+
+- Put this channel's documentation, prompts, templates, schemas, scripts, history, assets and episode outputs under `youtube-science-channel/`.
+- Keep the GitHub Actions YAML for this project under `.github/workflows/`, using a separate workflow filename.
+- Do not modify or write generated files into the older `science-channel/` folder.
+- The ChatGPT fallback, Claude fallback and Meta AI fallback/limitations guides are intentionally excluded.
+
+---
+
+**Quick links:** [Structure guide](STRUCTURE_GUIDE.md) · [Workflow guide](WORKFLOW_GUIDE.md) · [Pipeline overview](PIPELINE_OVERVIEW.md) · [Research guidelines](RESEARCH_GUIDELINES.md)
