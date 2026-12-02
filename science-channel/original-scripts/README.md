@@ -32,12 +32,11 @@ Generator: [original_script_studio.py](../scripts/original_script_studio.py)
 4. **Write an original narration draft:** creates a documentary-style script based on the retrieved evidence.
 5. **Plan scenes:** creates 6–60 scenes depending on the topic; the count is variable, not fixed at 48.
 6. **Plan visuals:** suggests stock-footage/image searches, illustrative AI prompts, animation notes and on-screen source IDs.
-7. **Run an AI quality review:** asks a second model pass to flag unsupported or overstated claims and missing citations.
-8. **Validate output:** checks the scene/source JSON shapes, requires each scene to contain narration, a visual, duration and evidence claim IDs, and rejects references to unknown source/claim IDs. Source URLs are retrieved with GET and redirects followed; inaccessible pages are skipped rather than treated as verified.
-9. **Check duration and narration:** counts spoken words against the selected duration at approximately 150 words per minute, retries one out-of-range draft once, and flags sentences longer than 25 words for TTS review.
-10. **Create production handoff files:** exports render-ready scene records with title, narration, background and action fields, plus pronunciation guidance, alternative hooks/titles and a consistent visual-style prefix.
-11. **Run an AI quality review:** asks a second model pass to flag unsupported or overstated claims, missing citations and YouTube/editorial risks.
-12. **Prepare human review:** creates a checklist and leaves the package marked as awaiting human fact-checking.
+7. **Validate output:** checks the scene/source JSON shapes, requires each scene to contain narration, a visual, duration and evidence claim IDs, and rejects references to unknown source/claim IDs. Source URLs are retrieved with GET and redirects followed; inaccessible pages are skipped rather than treated as verified.
+8. **Check duration and narration:** counts spoken words against the selected duration at approximately 150 words per minute, retries one out-of-range draft once, and flags sentences longer than 25 words for TTS review.
+9. **Create production handoff files:** exports render-ready scene records with title, narration, background and action fields, plus pronunciation guidance, alternative hooks/titles and a consistent visual-style prefix.
+10. **Run an AI quality review:** asks a second model pass to flag unsupported or overstated claims, missing citations and YouTube/editorial risks.
+11. **Prepare human review:** creates a checklist and leaves the package marked as awaiting human fact-checking.
 
 This workflow uses the Gemini API and Google Search grounding. API access, model availability, quotas and pricing depend on your Google account and current Gemini API terms.
 
