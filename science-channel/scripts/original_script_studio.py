@@ -160,6 +160,12 @@ def main():
             (folder/"topic-candidates.md").write_text("\n".join(lines),encoding="utf-8")
             print(f"Dry run complete: {folder.relative_to(ROOT)}",flush=True)
             return
+    if DRY_RUN and topic:
+        folder=OUT/"_topic-discovery"/f"{dt.date.today().isoformat()}-{RUN_ID}"
+        folder.mkdir(parents=True,exist_ok=True)
+        (folder/"topic-candidates.md").write_text("# Topic discovery dry run\\n\\nManual topic retained exactly as supplied:\\n\\n- "+topic+"\\n",encoding="utf-8")
+        print(f"Dry run complete: {folder.relative_to(ROOT)}",flush=True)
+        return
     if not topic: raise RuntimeError("No topic was selected.")
     if len(topic)>180: raise ValueError("Topic must be at most 180 characters")
     CURRENT_STAGE="research_sources"
