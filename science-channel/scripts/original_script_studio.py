@@ -125,6 +125,19 @@ Return JSON only: {"candidates":[{"topic":"specific premise","why_now":"grounded
     if not valid: raise RuntimeError("No valid, non-repeated topic candidates were returned.")
     return valid[:5]
 
+def choose_topic(manual_topic,candidates=None):
+    manual=str(manual_topic or "").strip()
+    if manual:
+        return manual,{"mode":"manual","topic":manual,"reason":"User supplied a manual topic."}
+    if not candidates:
+        raise ValueError("Automatic topic selection requires a candidate")
+    winner=candidates[0]
+    name=str(winner.get("topic","")).strip()
+    if not name or len(name)>180: raise ValueError("Selected topic is empty or too long")
+    return name,{"mode":"automatic_trending","topic":name,"why_now":winner.get("why_now",""),
+        "trend_signals":winner.get("trend_signals",[]),"evergreen_angle":winner.get("evergreen_angle",""),
+        "selection_rationale":winner.get("rationale",""),"score":winner.get("total_score")}
+
 def main():
     global CURRENT_STAGE
     topic=TOPIC
@@ -133,11 +146,8 @@ def main():
     if not topic:
         CURRENT_STAGE="topic_discovery"
         topic_candidates=discover_topics()
+        topic,topic_selection=choose_topic("",topic_candidates)
         winner=topic_candidates[0]
-        topic=str(winner["topic"]).strip()
-        topic_selection={"mode":"automatic_trending","topic":topic,"why_now":winner.get("why_now",""),
-            "trend_signals":winner.get("trend_signals",[]),"evergreen_angle":winner.get("evergreen_angle",""),
-            "selection_rationale":winner.get("rationale",""),"score":winner.get("total_score")}
         print(f"Gemini selected top-ranked niche topic: {topic}",flush=True)
         if DRY_RUN:
             folder=OUT/"_topic-discovery"/f"{dt.date.today().isoformat()}-{RUN_ID}"
@@ -307,11 +317,17 @@ Script: {json.dumps(episode,ensure_ascii=False)} Ledger: {json.dumps(evidence,en
         "- [ ] Edit narration for originality, clarity and natural delivery.\n- [ ] Approve for recording.\n\nReviewer: \nReview date: \nDecision: PENDING\n")
     (folder/"README.md").write_text(f"# {episode.get('title',TOPIC)}\n\nNiche: Science, Technology & How the World Works\n\nScenes: {len(scenes)} (variable) | Sources: {len(sources)} | Claims: {len(claims)}\n\nStatus: awaiting human fact-check. Review script.md, claim-evidence-ledger.md, sources-and-references.md, scenes.json, visual-production-plan.md, stock-search-prompts.md, ai-visual-prompts.md, calculation-animations.md, quality-review.md and human-review.md.\n")
     (folder/"pronunciation-guide.json").write_text(json.dumps(episode.get("pronunciation_guide",[]),indent=2,ensure_ascii=False)+"\n")
+    if topic_candidates:
+        lines=["# Topic candidates and ranking",""]
+        for i,item in enumerate(topic_candidates,1):
+            lines.extend([f"## {i}. {item.get('topic','')} — {item.get('total_score',0)}/20","",
+                f"- Why now: {item.get('why_now','')}",f"- Evergreen angle: {item.get('evergreen_angle','')}",
+                f"- Rationale: {item.get('rationale','')}",""])
+        (folder/"topic-candidates.md").write_text("\n".join(lines),encoding="utf-8")
     (folder/"editorial-alternatives.md").write_text("# Alternative titles and hooks\n\n## Titles\n"+"\n".join("- "+x for x in episode.get("alternative_titles",[]))+"\n\n## Hooks\n"+"\n".join("- "+x for x in episode.get("alternative_hooks",[]))+"\n")
-    if not TOPIC:
-        history=read_topic_history()
-        history.append({"topic":topic,"title":episode.get("title",topic),"date":day})
-        TOPIC_HISTORY.write_text(json.dumps(history[-30:],indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+    history=read_topic_history()
+    history.append({"topic":topic,"title":episode.get("title",topic),"date":day})
+    TOPIC_HISTORY.write_text(json.dumps(history[-30:],indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     print(f"Created {folder.relative_to(ROOT)}: {len(scenes)} scenes, {len(sources)} retrieved sources, {len(claims)} claims. Human approval pending.",flush=True)
 
 def write_failure(exc):
