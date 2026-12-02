@@ -13,7 +13,11 @@ Use this prompt whenever the automatic Gemini generation step is unavailable bec
 
 1. Use live web search or another current research capability to discover topics gaining attention among US audiences. Search recent developments, ideally from the last 7 days, and include still-developing or strongly relevant stories from the last 30 days when appropriate.
 2. Focus on Science Behind Everything's seven content pillars: everyday science, space and the universe, technology and inventions, human biology, Earth and nature, engineering, and physics.
-3. Return **10 ranked trending video ideas**. Aim for a useful variety of pillars; do not force equal representation if the evidence shows stronger current stories in particular areas.
+3. Give deliberate priority to these two high-interest discovery areas when current evidence supports them:
+   - **Breaking science discoveries:** newly published research, major experimental results, important discoveries in physics, biology, medicine, Earth science, climate and other fields. Explain what was actually discovered, how researchers know, what remains uncertain and why it matters.
+   - **Major space missions and discoveries:** NASA, ESA and other credible national or commercial space missions; launches, landings, flybys, telescope observations, planetary discoveries, sample-return results and major mission milestones. Explain the mission's status accurately and the science behind the event.
+   These are priority topic categories, not guaranteed trends or quotas. Include them in the shortlist when there is a recent, verifiable development and a compelling documentary angle. Do not force a category into the list when no sufficiently important current story exists.
+4. Return **10 ranked trending video ideas**. Aim for a useful variety of pillars; do not force equal representation if the evidence shows stronger current stories in particular areas.
 4. For each idea provide:
    - Rank and compelling working YouTube title.
    - Content pillar.
