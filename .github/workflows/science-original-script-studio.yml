@@ -1,0 +1,117 @@
+name: Science — Original Script Studio
+
+on:
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Video topic or question to research and turn into an original script"
+        required: true
+        type: string
+      target_duration:
+        description: "Preferred duration; Topic-dependent lets the research determine the right length"
+        required: true
+        default: "Topic-dependent"
+        type: choice
+        options:
+          - Topic-dependent
+          - 5–8 minutes
+          - 8–12 minutes
+          - 12–18 minutes
+      language:
+        description: "Script language"
+        required: true
+        default: "English"
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: science-original-script-studio-main-writer
+  cancel-in-progress: false
+
+jobs:
+  create-original-script:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out main
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.11"
+
+      - name: Install research dependency
+        run: |
+          set -euo pipefail
+          python -m pip install --retries 5 --timeout 60 requests
+
+      - name: Validate script studio syntax
+        run: python -m py_compile science-channel/scripts/original_script_studio.py
+
+      - name: Mark generation start
+        run: touch /tmp/script-studio-start
+
+      - name: Research topic and create original script package
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.SCIENCE_GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
+          SCRIPT_TOPIC: ${{ inputs.topic }}
+          TARGET_DURATION: ${{ inputs.target_duration }}
+          SCRIPT_LANGUAGE: ${{ inputs.language }}
+        run: python -u science-channel/scripts/original_script_studio.py
+
+      - name: Identify generated package
+        id: package
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t FILES < <(find science-channel/original-scripts -type f -name episode.json -newer /tmp/script-studio-start | sort)
+          if [ "${#FILES[@]}" -ne 1 ]; then
+            echo "Expected exactly one new episode.json; found ${#FILES[@]}."
+            printf '%s\n' "${FILES[@]}"
+            exit 1
+          fi
+          EPISODE_DIR="$(dirname "${FILES[0]}")"
+          echo "path=$EPISODE_DIR" >> "$GITHUB_OUTPUT"
+          echo "Generated package: $EPISODE_DIR"
+
+      - name: Commit package to main with safe retry
+        env:
+          PACKAGE_PATH: ${{ steps.package.outputs.path }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$PACKAGE_PATH"
+          git commit -m "Add researched original science script"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort || true
+              echo "Rebase conflict; refusing to overwrite main."
+              exit 1
+            fi
+            if git push origin HEAD:refs/heads/main; then
+              exit 0
+            fi
+            echo "Push attempt $attempt failed."
+            if [ "$attempt" -lt 3 ]; then sleep $((attempt * 3)); fi
+          done
+          echo "Could not publish the package after 3 attempts."
+          exit 1
+
+      - name: Upload script package artifact
+        if: always() && steps.package.outputs.path != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: original-science-script-${{ github.run_number }}
+          path: ${{ steps.package.outputs.path }}/
+          if-no-files-found: warn
+          retention-days: 14
