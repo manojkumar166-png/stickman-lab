@@ -323,6 +323,21 @@ Script: {json.dumps(episode,ensure_ascii=False)} Ledger: {json.dumps(evidence,en
         "- [ ] Independently verify dates, figures, units and calculations.\n- [ ] Preserve scientific uncertainty.\n"
         "- [ ] Verify quotations and historical details.\n- [ ] Check asset licences and attribution.\n"
         "- [ ] Edit narration for originality, clarity and natural delivery.\n- [ ] Approve for recording.\n\nReviewer: \nReview date: \nDecision: PENDING\n")
+    with (folder/"quality-review.md").open("a",encoding="utf-8") as fh:
+        fh.write("\n## Sensitive-content flags\n")
+        for flag in review.get("sensitive_content_flags",[]):
+            fh.write(f"- Scene {flag.get('scene_number')}: {flag.get('phrase_or_topic')} — {flag.get('reason')} Suggested alternative: {flag.get('neutral_alternative')}\n")
+        fh.write("\n## Human narration notes\n")
+        for note in review.get("human_narration_notes",[]):
+            fh.write(f"- {note}\n")
+    with (folder/"human-review.md").open("a",encoding="utf-8") as fh:
+        fh.write("\n## TTS and editorial checks\n")
+        fh.write(f"- Sentences longer than 25 words flagged for review: {len(episode.get('tts_review_flags',[]))}\n")
+        for sentence in episode.get("tts_review_flags",[]):
+            fh.write(f"- Review sentence: {sentence}\n")
+        fh.write("- [ ] Check pronunciation-guide.json and record pronunciations for TTS.\n")
+        fh.write("- [ ] Select or rewrite the alternative title and opening hook.\n")
+        fh.write("- [ ] Review every sensitive-content flag in quality-review.md.\n")
     (folder/"README.md").write_text(f"# {episode.get('title',TOPIC)}\n\nNiche: Science, Technology & How the World Works\n\nScenes: {len(scenes)} (variable) | Sources: {len(sources)} | Claims: {len(claims)}\n\nStatus: awaiting human fact-check. Review script.md, claim-evidence-ledger.md, sources-and-references.md, scenes.json, visual-production-plan.md, stock-search-prompts.md, ai-visual-prompts.md, calculation-animations.md, quality-review.md and human-review.md.\n")
     (folder/"pronunciation-guide.json").write_text(json.dumps(episode.get("pronunciation_guide",[]),indent=2,ensure_ascii=False)+"\n")
     if topic_candidates:
