@@ -145,13 +145,13 @@ Only use supplied IDs. Ledger: {json.dumps(evidence,ensure_ascii=False)}. Retrie
     review,_=gemini(f"""Adversarially check this script against ONLY its evidence ledger and retrieved text. Flag unsupported/overstated claims, missing citations, wrong numbers or units, hypotheses presented as facts, misleading analogies and missing qualifications. Also audit for YouTube policy/advertiser-suitability risks and natural human delivery: gratuitously graphic or sensational wording, profanity, slurs, sexual detail, dangerous actionable instructions, hateful framing, misleading hooks, AI clichés and repetitive phrasing. Suggest neutral alternatives only when they preserve facts. Never recommend keyword substitutions to evade moderation. If sensitive wording is necessary for accuracy, explain why human contextual review is needed. Do not approve it or invent sources.
 Return JSON: {{"overall_assessment":"...","issues":[{{"severity":"critical|high|medium|low","scene_number":1,"problem":"...","suggested_fix":"...","category":"factual|youtube_safety|advertiser_suitability|human_narration"}}],"missing_evidence":["..."],"human_checks":["..."],"sensitive_content_flags":[{{"scene_number":1,"phrase_or_topic":"...","reason":"...","neutral_alternative":"..."}}],"human_narration_notes":["..."]}}
 Script: {json.dumps(episode,ensure_ascii=False)} Ledger: {json.dumps(evidence,ensure_ascii=False)} Sources: {json.dumps(corpus,ensure_ascii=False)}""",temp=0.1)
-    day=dt.date.today().isoformat(); slug=re.sub(r"[^a-z0-9]+","-",episode.get("title",TOPIC).casefold()).strip("-")[:70] or "science-topic"
+    day=dt.date.today().isoformat(); slug=re.sub(r"[^a-z0-9]+","-",episode.get("title",topic).casefold()).strip("-")[:70] or "science-topic"
     base=OUT/day/slug; folder=base; n=2
     while folder.exists(): folder=base.with_name(base.name+f"-{n:02d}"); n+=1
     folder.mkdir(parents=True)
     pub=[{k:x[k] for k in ("source_id","title","url","domain","retrieved_utc","http_status")} for x in sources]
     (folder/"sources.json").write_text(json.dumps(pub,indent=2,ensure_ascii=False)+"\n")
-    (folder/"episode.json").write_text(json.dumps({"title":episode.get("title",TOPIC),"topic":topic,"topic_selection":topic_selection,
+    (folder/"episode.json").write_text(json.dumps({"title":episode.get("title",topic),"topic":topic,"topic_selection":topic_selection,
         "niche":"Science, Technology & How the World Works","date":day,"target_minutes":episode.get("target_minutes",DURATION),
         "scene_count":len(scenes),"source_count":len(sources),"claim_count":len(claims),
         "status":"awaiting_human_fact_check","human_verified":False,"generated_by":MODEL},indent=2,ensure_ascii=False)+"\n")
