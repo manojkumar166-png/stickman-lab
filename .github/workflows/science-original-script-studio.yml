@@ -60,13 +60,13 @@ jobs:
       - name: Install research dependency
         run: |
           set -euo pipefail
-          python -m pip install --retries 5 --timeout 60 requests jsonschema
+          python -m pip install --retries 5 --timeout 60 requests
 
       - name: Validate script studio syntax and tests
         run: |
           set -euo pipefail
-          python -m py_compile youtube-science-channel/scripts/original_script_studio.py
-          python -m unittest discover -s youtube-science-channel/scripts -p 'test_original_script_studio.py' -v
+          python -m py_compile science-channel/scripts/original_script_studio.py
+          python -m unittest discover -s science-channel/scripts -p 'test_original_script_studio.py' -v
 
       - name: Validate artifact retention input
         env:
@@ -91,7 +91,7 @@ jobs:
           SCRIPT_LANGUAGE: ${{ inputs.language }}
           DRY_RUN: ${{ inputs.dry_run }}
           GITHUB_RUN_ID: ${{ github.run_id }}
-        run: python -u youtube-science-channel/scripts/original_script_studio.py
+        run: python -u science-channel/scripts/original_script_studio.py
 
       - name: Identify generated package
         id: package
@@ -101,9 +101,9 @@ jobs:
         run: |
           set -euo pipefail
           if [[ "${DRY_RUN:-false}" == "true" ]]; then
-            mapfile -t FILES < <(find youtube-science-channel/output -type f -name topic-candidates.md -newer /tmp/script-studio-start | sort)
+            mapfile -t FILES < <(find science-channel/original-scripts -type f -name topic-candidates.md -newer /tmp/script-studio-start | sort)
           else
-            mapfile -t FILES < <(find youtube-science-channel/output -type f -name episode.json -newer /tmp/script-studio-start | sort)
+            mapfile -t FILES < <(find science-channel/original-scripts -type f -name episode.json -newer /tmp/script-studio-start | sort)
           fi
           if [ "${#FILES[@]}" -ne 1 ]; then
             echo "Expected exactly one new episode or topic-candidates file; found ${#FILES[@]}."
@@ -129,8 +129,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add "$PACKAGE_PATH"
-          if [[ -f youtube-science-channel/output/topics-used.json ]]; then
-            git add youtube-science-channel/output/topics-used.json
+          if [[ -f science-channel/original-scripts/topics-used.json ]]; then
+            git add science-channel/original-scripts/topics-used.json
           fi
           git commit -m "Add researched original science script [skip ci]"
           for attempt in 1 2 3; do
@@ -184,7 +184,7 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: original-science-script-failure-${{ github.run_number }}
-          path: youtube-science-channel/output/_failures/${{ github.run_id }}.json
+          path: science-channel/original-scripts/_failures/${{ github.run_id }}.json
           if-no-files-found: ignore
           retention-days: ${{ inputs.artifact_retention_days }}
 
