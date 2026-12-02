@@ -70,10 +70,10 @@ def gemini(prompt,search=False,temp=0.2):
     raise RuntimeError(f"Gemini failed: {last}")
 
 def word_count(text):
-    return len(re.findall(r"\\b[\\w’'-]+\\b",str(text or "")))
+    return len(re.findall(r"\b[\w’'-]+\b",str(text or "")))
 
 def duration_bounds(value):
-    nums=[float(x) for x in re.findall(r"\\d+(?:\\.\\d+)?",str(value or ""))]
+    nums=[float(x) for x in re.findall(r"\d+(?:\.\d+)?",str(value or ""))]
     if not nums: return None
     if len(nums)>=2: return min(nums[0],nums[1]),max(nums[0],nums[1])
     return nums[0],nums[0]
