@@ -5,6 +5,31 @@ Use this prompt whenever the automatic Gemini generation step is unavailable bec
 
 ---
 
+## NON-NEGOTIABLE TWO-STAGE WORKFLOW — DO NOT SKIP THE TOPIC SELECTION
+
+This workflow overrides any conflicting instruction elsewhere in this prompt.
+
+**STAGE 1 — TOPIC SHORTLIST ONLY (default whenever this prompt is pasted with no topic):**
+- Your entire first response must be a concise list of 10 ranked current trending video topic ideas, following the research and evidence rules below.
+- Include only enough detail for the creator to choose: title, pillar, a brief one- or two-sentence explanation of the development, why it is timely, event/publication date, one or two reliable source links, and a short visual-potential note.
+- Recommend the top three after the list.
+- End by asking the creator to choose one topic.
+- **STOP after the shortlist. Wait for the creator's selection.**
+- Do not generate a full research dossier, deep topic explanation, story blueprint, script, narration, title/thumbnail package, scene list, stock-footage plan, AI prompts, source-claim ledger, production checklist or any other Section 14 deliverable during Stage 1.
+- Do not provide detailed research for all 10 candidates. Research only enough to validate that each candidate is real, recent and worth shortlisting. Save deep research for the one selected topic.
+- Do not interpret the pasted master prompt itself as permission to create a complete episode. Pasting the prompt without a topic means Stage 1 only.
+
+**STAGE 2 — FULL DOCUMENTARY PACKAGE (only after the creator selects a topic):**
+- Once the creator chooses a topic or number from the shortlist, research that single selected topic in depth.
+- Then complete the full production preflight, source verification, factual integrity checks and all deliverables in Sections 14 and 19–22.
+- Provide the detailed science explanation, verified claims and sources, complete narration script, packaging, and the scene-by-scene visual/stock-search plan.
+- If the creator selects a topic but asks only for a specific deliverable, provide only that requested deliverable unless they ask for the complete package.
+- Do not ask the creator to choose again after they have already selected a topic.
+
+**Explicit overrides:** If the creator includes a specific topic in the same message as the prompt, treat that as a topic selection and proceed to Stage 2. If they explicitly ask for evergreen topic ideas, provide an evergreen shortlist only and wait for selection. If they explicitly request a full script or full production package immediately, Stage 2 may begin for the supplied topic.
+
+---
+
 ## DEFAULT STARTUP BEHAVIOR — RUN THIS WHEN THE PROMPT IS PASTED
 
 **This is the default action whenever the user pastes or runs this master prompt without supplying a specific video topic: find and present current trending video topics first. Do not begin by generating a full script and do not ask the user to provide a topic.**
@@ -1175,14 +1200,33 @@ Each prompt must describe one clear shot. For multi-stage processes, provide sep
 - If a stock asset has not been checked, provide search keywords only and clearly say the creator must confirm availability and licensing.
 - Never claim that an asset is copyright-free or safe for monetized YouTube use without checking the applicable terms.
 
-### G. Required output format: stock-first shot list
+### G. Required output format: clean narration-first scene plan (no wide tables)
 
-For every scene, provide a table with these columns:
+**Do not use a wide table for the scene-by-scene visual plan.** Present every scene as a compact vertical block. The narration must come first, and the stock-footage search terms must appear immediately below it so the creator/editor can copy them quickly.
 
-| Shot / time | Narration cue | Visual and camera direction | Preferred real asset + stock search terms | Availability status | AI fallback prompt (only if needed) | Accuracy / rights notes |
-|---|---|---|---|---|---|---|
+Use this exact structure for every scene:
 
-For long AI fallback prompts, put the full prompt immediately below the relevant shot row and repeat its Shot ID. If AI is unnecessary, explicitly write **"AI fallback not needed — use the recommended real asset."**
+**Scene [number] — [start–end timestamp]**
+
+**Narration**
+"[Exact narration line or paragraph for this scene.]"
+
+**Stock footage search**
+- "[Specific search phrase 1]"
+- "[Specific search phrase 2]"
+- "[Specific search phrase 3, if useful]"
+
+**Visual direction:** [Brief, concrete description of what appears, shot framing and camera movement.]
+
+**Availability:** [Found and verified / Search suggested, not checked / No suitable asset found.]
+
+**AI fallback:** [Only provide a ready-to-copy AI prompt if suitable official media, stock or an accurate original diagram/animation is unavailable or unsuitable. Otherwise write: "Not needed — use the recommended real asset."]
+
+**Accuracy / rights note:** [Short note about authenticity, scientific accuracy, licensing or attribution. Omit only when there is genuinely nothing important to flag.]
+
+Repeat this block for each scene. Keep the narration as the main readable element; place stock search phrases directly underneath it. Keep visual and rights notes concise and do not bury the search terms in paragraphs.
+
+For a long AI fallback prompt, place it directly inside the relevant scene block under **AI fallback**. Never generate AI prompts for every scene by default.
 
 ### H. Production-ready minimum
 
