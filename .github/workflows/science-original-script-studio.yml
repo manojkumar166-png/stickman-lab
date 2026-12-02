@@ -59,11 +59,11 @@ jobs:
 
       - name: Research topic and create original script package
         env:
-          GEMINI_API_KEY: \${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: \${{ vars.SCIENCE_GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
-          SCRIPT_TOPIC: \${{ inputs.topic }}
-          TARGET_DURATION: \${{ inputs.target_duration }}
-          SCRIPT_LANGUAGE: \${{ inputs.language }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.SCIENCE_GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
+          SCRIPT_TOPIC: ${{ inputs.topic }}
+          TARGET_DURATION: ${{ inputs.target_duration }}
+          SCRIPT_LANGUAGE: ${{ inputs.language }}
         run: python -u science-channel/scripts/original_script_studio.py
 
       - name: Identify generated package
@@ -72,18 +72,18 @@ jobs:
         run: |
           set -euo pipefail
           mapfile -t FILES < <(find science-channel/original-scripts -type f -name episode.json -newer /tmp/script-studio-start | sort)
-          if [ "\${#FILES[@]}" -ne 1 ]; then
-            echo "Expected exactly one new episode.json; found \${#FILES[@]}."
-            printf '%s\n' "\${FILES[@]}"
+          if [ "${#FILES[@]}" -ne 1 ]; then
+            echo "Expected exactly one new episode.json; found ${#FILES[@]}."
+            printf '%s\n' "${FILES[@]}"
             exit 1
           fi
-          EPISODE_DIR="$(dirname "\${FILES[0]}")"
+          EPISODE_DIR="$(dirname "${FILES[0]}")"
           echo "path=$EPISODE_DIR" >> "$GITHUB_OUTPUT"
           echo "Generated package: $EPISODE_DIR"
 
       - name: Commit package to main with safe retry
         env:
-          PACKAGE_PATH: \${{ steps.package.outputs.path }}
+          PACKAGE_PATH: ${{ steps.package.outputs.path }}
         shell: bash
         run: |
           set -euo pipefail
@@ -111,7 +111,7 @@ jobs:
         if: always() && steps.package.outputs.path != ''
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: original-science-script-\${{ github.run_number }}
-          path: \${{ steps.package.outputs.path }}/
+          name: original-science-script-${{ github.run_number }}
+          path: ${{ steps.package.outputs.path }}/
           if-no-files-found: warn
           retention-days: 14
