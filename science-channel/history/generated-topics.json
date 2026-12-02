@@ -59,7 +59,8 @@
     "How do noise-canceling headphones silence sound?",
     "How do compasses find true north?",
     "Why do geysers erupt?",
-    "Why do gas giant planets have strong magnetic fields?"
+    "Why do gas giant planets have strong magnetic fields?",
+    "How do owls pinpoint sounds in total darkness?"
   ],
   "topic_details": [
     {
@@ -346,6 +347,11 @@
       "title": "Why do gas giant planets have strong magnetic fields?",
       "angle": "Explore how swirling liquid metal deep inside planets like Jupiter and Saturn acts as a planetary dynamo to generate invisible magnetic shields far stronger than Earth's.",
       "pillar": "Moon, planets and the solar system"
+    },
+    {
+      "title": "How do owls pinpoint sounds in total darkness?",
+      "angle": "Explore the asymmetrical ear placement and facial disc anatomy that allow owls to calculate the exact horizontal and vertical coordinates of prey using only sound waves.",
+      "pillar": "Animal senses and abilities"
     }
   ]
 }
