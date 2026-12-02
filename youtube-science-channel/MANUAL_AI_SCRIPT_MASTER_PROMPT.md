@@ -519,7 +519,7 @@ Resolve the central question.
 ### F. Natural call to action
 Encourage viewers to subscribe, comment or watch a related video. Keep it natural and relevant.
 
-The script must be ready for narration. Do not include production directions inside spoken dialogue.
+The script must be ready for narration. Do not include production directions inside spoken dialogue. Do not divide the narration into chapters or add chapter titles, numbered sections, subheadings or internal section labels. Present it as one continuous narration from first spoken line to final spoken line, using only natural paragraph breaks for readability.
 
 ---
 
@@ -616,8 +616,8 @@ Return the complete production package in this exact order:
    - Write an engaging, accurate YouTube description.
 
 5. **Complete narration script**
-   - Full voice-over narration.
-   - Clear section headings.
+   - Full voice-over narration as one continuous, uninterrupted script.
+   - No chapters, chapter titles, numbered sections, subheadings or internal headings in the narration; use natural paragraph breaks only.
    - Do not substitute an outline for the actual script.
 
 6. **Scene-by-scene visual and asset production plan**
@@ -654,12 +654,12 @@ Return the complete production package in this exact order:
 
 **This rule is mandatory for every complete documentary production package. It clarifies and overrides any conflicting presentation instruction elsewhere in this prompt. Keep the existing 10-part order above. Within that order, Part 1 is deliverable 5 and Part 2 is deliverable 6.**
 
-**PART 1 — COMPLETE NARRATION SCRIPT (deliverable 5)**
+**PART 1 — COMPLETE NARRATION SCRIPT (deliverable 5; NO CHAPTERS OR HEADINGS)**
 
 - Present the entire voice-over script first, as one complete, continuous narration section from the opening hook through the final spoken call to action or closing line.
-- Include every chapter and paragraph in the intended recording order. The creator must be able to read this section from beginning to end and record the episode without consulting the visual plan.
+- Include every narration paragraph in the intended recording order, but do not add chapter headings, chapter titles, numbered sections, subheadings or internal labels. The creator must be able to read this section from beginning to end and record the episode without consulting the visual plan. Use natural paragraph breaks only; the narration must read as one continuous piece.
 - Do not insert stock searches, asset links, visual directions, shot IDs, camera instructions, editing notes, sound effects, licensing notes or other production instructions anywhere inside the narration.
-- Keep chapter headings clearly identifiable as headings and not spoken dialogue. Apart from such headings and clearly marked non-spoken section labels, include only words intended to be narrated.
+- Do not include chapter headings or any other internal headings in Part 1. Apart from the single outer label identifying the deliverable as the complete narration script, include only words intended to be narrated, separated into natural paragraphs.
 - Never replace the full script with an outline, summary, sample, selected excerpts or shortened version. Do not use phrases such as "[continues]", "rest of script", or ellipses to stand in for omitted narration.
 - Give the actual spoken-word count, the assumed delivery rate in words per minute, and the estimated spoken runtime. Calculate these from the complete narration that is actually supplied; do not estimate from a target or an earlier draft. State separately if pauses or visual breathing room add to the finished video runtime.
 - Do not silently change, shorten or rewrite the narration later in Part 2.
@@ -668,7 +668,7 @@ Return the complete production package in this exact order:
 
 - Begin this section only after Part 1, including its complete final line and runtime calculation, is finished.
 - Divide the whole narration into consecutive scene/shot blocks in the same order as Part 1. The plan must cover the opening line through the final spoken line, with no skipped paragraphs, missing sentences, invented dialogue or unexplained gaps.
-- Under each scene, include a **Narration** cue containing the exact corresponding passage copied verbatim from Part 1. Do not paraphrase, summarize, polish, reorder or silently edit this cue. It is a locating/matching reference, not a second version of the script.
+- Under each scene, include a **Narration** cue containing the exact corresponding passage copied verbatim from Part 1. Do not paraphrase, summarize, polish, reorder or silently edit this cue. It is a locating/matching reference, not a second version of the script. Scene headings and scene numbers belong only in Part 2; they must never be inserted into or used to chapterize Part 1.
 - Use enough scene blocks to cover all of the narration. A scene may contain several consecutive sentences or a paragraph when they share a visual idea; split it into multiple visual beats when the narration introduces distinct ideas that need different visuals. Do not reduce a long section to one short opening sentence.
 - After each exact narration cue, put the separate **Stock video search** and **Stock image search** sections required by Section 22B1, followed by official/scientific media search where relevant, visual direction, availability, AI fallback and accuracy/rights notes. Keep search terms directly below the narration cue as required by Section 22G.
 - Every spoken word in Part 1 must appear exactly once in the narration cues across Part 2, in the same order. Do not omit repeated lines, the CTA, or the conclusion. Do not add narration that is absent from Part 1.
