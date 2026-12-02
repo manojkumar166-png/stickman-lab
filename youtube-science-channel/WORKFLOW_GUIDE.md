@@ -1,6 +1,6 @@
 # Workflow Guide — Science Original Script Studio
 
-## What this workflow is
+## Improvement status\n\nFor a feature-by-feature assessment of the proposed upgrades, including what is already implemented and what remains, see [IMPROVEMENT_AUDIT_AND_ROADMAP.md](IMPROVEMENT_AUDIT_AND_ROADMAP.md).\n\n## What this workflow is
 
 **Science — Original Script Studio** is a manually triggered, Gemini-powered research and documentary-script pipeline for **Science, Technology & How the World Works**. It prepares an AI-assisted, source-linked script package; it is not a scheduled daily job and does not produce a finished video.
 
