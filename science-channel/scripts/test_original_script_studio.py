@@ -39,7 +39,7 @@ def evidence_ledger():
 
 
 def episode_draft():
-    narration = " ".join(["A supported science fact"] * 150)
+    narration = " ".join(["supported", "science", "fact"] * 50)
     return {"title": "A Test of How the World Works", "description": "A mocked documentary.",
             "target_minutes": "6 minutes", "alternative_titles": ["Alternative title"],
             "alternative_hooks": ["Alternative hook"], "visual_style_prefix": "clean scientific illustration",
