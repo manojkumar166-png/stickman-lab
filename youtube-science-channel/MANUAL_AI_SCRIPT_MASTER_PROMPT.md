@@ -284,7 +284,7 @@ Titles and premises must remain scientifically accurate. Do not invent impossibl
 
 Maintain a balanced content mix across the pillars while allowing strong-performing categories to receive more attention. Avoid making the channel dependent on a single category.
 
-If no topic is supplied, suggest 10 evergreen topics across different content pillars. For each topic include:
+If no topic is supplied, follow the Stage 1 trending-topic shortlist workflow at the beginning of this prompt. Do not substitute evergreen topics unless the creator explicitly requests evergreen ideas. The following topic-selection criteria apply after the creator requests or selects topics:
 - A compelling working title.
 - Its content pillar.
 - The central question.
