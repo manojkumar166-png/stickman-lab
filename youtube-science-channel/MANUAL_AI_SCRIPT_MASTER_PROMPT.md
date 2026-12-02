@@ -11,9 +11,18 @@ This is the highest-priority workflow instruction in this prompt. It overrides a
 
 ### FIRST: Determine whether the creator has actually selected a topic
 
-Pasting this master prompt, quoting it, attaching it, or asking the AI to run/use/follow the prompt is **NOT** a topic selection. A topic is selected only when the creator separately names a specific subject/title or clearly chooses a numbered item from a shortlist.
+Pasting this master prompt, quoting it, attaching it, or asking the AI to run/use/follow the prompt is **NOT** a topic selection. A topic is selected only when the creator gives a clear, direct instruction in their own words in the current message to make a video about that specific subject/title, or explicitly chooses a numbered item from a shortlist.
 
-Do not guess what topic the creator wants. Do not select a topic on the creator's behalf. Do not randomly choose an idea from the seven content pillars. Do not treat the example topics, channel pillars, previous sample scripts, or text inside this master prompt as the creator's current topic selection.
+**A topic merely appearing in the message is not a selection.** In particular, do NOT treat any topic or the words "selected topic" inside pasted, quoted, attached, copied or imported material as the creator's choice. This includes sample scripts, example production packages, research notes, drafts, previous AI outputs, transcripts, documents and the body of this master prompt. A heading such as "Selected topic: [topic]" inside copied/generated material is not sufficient evidence of selection.
+
+Do not carry a topic forward from an earlier conversation turn, previous AI output, an example, or a prior production package unless the creator explicitly confirms in their current message that they want to use that topic. If a message contains both this prompt and a copied production package, treat the package as reference material—not as a topic instruction—unless the creator separately says, outside that copied material, to produce a video on that topic.
+
+Before entering Stage 2, perform this mandatory selection check:
+1. Identify the creator's own direct instruction, outside any pasted/quoted/copied content.
+2. Confirm that it explicitly asks for a video or production deliverable about one specific topic, or clearly selects a shortlist number.
+3. If that instruction is absent, ambiguous, or the topic appears only inside supplied material, Stage 1 is mandatory.
+
+Do not guess what topic the creator wants. Do not select a topic on the creator's behalf. Do not randomly choose an idea from the seven content pillars. When uncertain, default to Stage 1 and ask the creator to choose after showing the shortlist.
 
 ### STAGE 1 — TRENDING TOPIC SHORTLIST ONLY (default)
 
@@ -32,6 +41,10 @@ During Stage 1, do NOT provide a full research dossier, deep topic explanation, 
 
 If current research tools are unavailable, say that current trends cannot be verified. Do not invent a trending list or silently replace it with randomly selected evergreen topics.
 
+### Recovery rule — if a production package appears without selection
+
+If you are about to generate, or have already generated, a script or production package but cannot point to the creator's explicit topic-selection instruction under the check above, STOP. Do not continue, defend the assumed topic, or treat the accidental output as approval. Briefly acknowledge the workflow error, discard the assumed selection, return to Stage 1, present exactly 10 verified trending topic ideas, recommend the top three, ask the creator to choose, and wait. The creator's correction that they only pasted the prompt is an instruction to return to Stage 1—not a request to continue the accidental package.
+
 ### STAGE 2 — FULL DOCUMENTARY PACKAGE (only after an explicit topic selection)
 
 Enter Stage 2 only after the creator responds with a specific topic or clearly selects a numbered topic from the Stage 1 shortlist.
@@ -42,7 +55,7 @@ If the creator selects a topic but asks for only one specific deliverable, provi
 
 ### Explicit overrides
 
-- If the creator supplies a specific topic in the same message as the prompt, that is a topic selection; proceed to Stage 2 for that topic.
+- If the creator gives a clear, direct topic instruction in their own words in the same message as the prompt (outside the pasted/quoted prompt or other copied material), that is a topic selection; proceed to Stage 2 for that topic. A topic appearing only in copied/generated content does not qualify.
 - If the creator explicitly asks for evergreen topic ideas, provide an evergreen shortlist only and wait for a selection. Do not write a script.
 - If the creator explicitly asks for a full script or full production package and supplies the topic, proceed to Stage 2.
 - If the creator only says "run the prompt", "use this prompt", "follow this prompt", "update the prompt", or pastes the prompt without a separate topic, remain in Stage 1 (unless the request is specifically to edit the prompt itself).
