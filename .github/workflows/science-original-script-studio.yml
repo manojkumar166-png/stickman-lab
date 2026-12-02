@@ -4,8 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       topic:
-        description: "Video topic or question to research and turn into an original script"
-        required: true
+        description: "Optional manual topic. Leave blank and Gemini will choose a current trending topic in the channel niche."
+        required: false
+        default: ""
         type: string
       target_duration:
         description: "Preferred duration; Topic-dependent lets the research determine the right length"
