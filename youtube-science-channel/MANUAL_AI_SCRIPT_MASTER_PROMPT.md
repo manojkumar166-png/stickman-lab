@@ -600,4 +600,42 @@ Do not create a generic science article. Create a compelling episode for Science
 
 ---
 
-**Manual fallback instructions:** When the automated Gemini workflow cannot run, paste this complete prompt into an AI assistant that can perform web research. Fill in the topic and target duration. Keep the narration in English. Save the returned script, research sources and production notes for human review before production. If the assistant cannot browse, require it to disclose that limitation and not pretend that sources were checked.
+**Manual fallback instructionsI would start with these 12 videos:
+#	Video title	Category
+1	What Would Happen If Earth Stopped Rotating?	Space
+2	How Does the Internet Actually Work?	Technology
+3	What Happens Inside Your Brain When You Sleep?	Biology
+4	Why Is Venus Hotter Than Mercury?	Space
+5	How Does an Air Conditioner Actually Work?	Everyday science
+6	What Would Happen If the Sun Disappeared?	Space
+7	How Does Your Heart Pump Blood?	Biology
+8	How Do Airplanes Stay in the Air?	Engineering
+9	What Happens When You Fall Into a Black Hole?	Space
+10	How Does GPS Find Your Exact Location?	Technology
+11	Why Do Earth's Oceans Never Stay Still?	Nature
+12	How Do Batteries Store Electricity?	Technology
+
+These are proposed topics, not verified scripts. Research each before production.
+4. My recommended launch strategy
+First 90 days
+2
+Long videos per week
+
+8–12
+Minutes per video initially
+
+20–30
+Videos before major niche reassessment
+
+1
+Consistent documentary identity
+
+
+
+Evaluate:
+- Thumbnail click-through rate.
+- Audience retention.
+- Average view duration.
+- Returning viewers.
+- Subscribers gained per video.
+- Which topics attract viewers who watch other categories.
