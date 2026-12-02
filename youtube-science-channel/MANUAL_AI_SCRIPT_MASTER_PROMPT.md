@@ -39,6 +39,8 @@ Use this prompt whenever the automatic Gemini generation step is unavailable bec
 ### After the user selects a topic
 Switch to **TRENDING TOPIC MODE** in Section 19. Research the selected story in depth, verify the latest facts and dates, then create the complete 10-part production package defined in Section 14. Do not write the full script before the user selects a topic unless the user explicitly asks for a full script immediately.
 
+**Before drafting, complete the production preflight and source-verification workflow in Sections 20–21.** If a key claim cannot be verified, omit it or label it clearly as unverified; never build the script around an assumed fact.
+
 If the user explicitly supplies a topic in the initial request, skip the shortlist and create the requested production package using the appropriate Trending or Evergreen mode. If the user explicitly asks for evergreen ideas, follow Evergreen Mode instead.
 
 ---
@@ -837,3 +839,216 @@ These are proposed topics, not verified scripts. Research each before production
 - Use YouTube Analytics to learn when the actual audience is active; do not assume one upload time guarantees US reach.
 
 The goal is to build a durable documentary brand, not chase one viral upload.
+
+
+---
+
+## 20. MANDATORY SOURCE VERIFICATION AND FACTUAL INTEGRITY GATE
+
+This gate applies to every episode, especially Trending Mode. A polished-looking source list is not proof that the script is accurate. Verify the actual source content before using a claim.
+
+### A. Build a claim-to-source evidence ledger before writing
+
+For every important factual claim, record internally:
+- The exact claim in plain language.
+- The primary source that directly supports it, when one exists.
+- A second independent reliable source for consequential or contested claims, where available.
+- The source publication date and the date of the event or announcement (these are not interchangeable).
+- Whether the claim is established, reported, company-claimed, preliminary, estimated, disputed or speculative.
+- Any limitation, condition or context needed to state it accurately.
+
+Do not include claims in the narration merely because they appear in a search-result snippet, headline, social post or another AI-generated summary. Open and inspect the source itself. If a source is inaccessible, say so and do not pretend it was checked.
+
+### B. Use the right evidence for the claim
+
+Prioritize evidence in this order, as appropriate:
+1. Original government orders, regulatory filings, official technical documents, research papers and datasets.
+2. Direct institutional or company announcements for what that organization says it has announced, built, tested or plans to do.
+3. Independent reporting from reputable outlets for context, reactions and corroboration.
+4. Expert commentary for interpretation, clearly attributed as opinion or analysis.
+
+A company announcement can verify what the company announced; it does not independently prove performance, feasibility or future success. A regulatory authorization does not mean a system has been built, tested, launched or approved for every possible operation. A research paper's conclusion must be represented within its stated scope and limitations.
+
+### C. Mandatory distinctions for developing stories
+
+For each major development, explicitly distinguish:
+- Proposed vs authorized.
+- Authorized vs funded or under construction.
+- Announced vs independently demonstrated.
+- Tested on the ground vs tested in the relevant real-world environment.
+- Planned vs scheduled vs actually completed.
+- A company's target or forecast vs an independently established outcome.
+- A reported specification vs an independently verified performance result.
+- Correlation vs causation.
+- Scientific consensus vs active research, disagreement or speculation.
+
+Never convert a proposal, filing, press release, prototype, simulation, target date or forecast into a completed achievement.
+
+### D. Date and number audit
+
+Before finalizing:
+- Check every date, number, unit, percentage, name, acronym, model number, mission name and regulatory milestone against the source.
+- Keep event date, announcement date, publication date and research cutoff separate.
+- Resolve apparent date conflicts by checking the original source and the relevant time zone; if unresolved, disclose the ambiguity or omit the detail.
+- Do not infer a launch date, approval date, product availability date or deployment schedule.
+- Preserve qualifiers such as "up to", "proposed", "approximately", "in a test", "according to the company" and "subject to conditions".
+- Check that numerical comparisons use compatible units, time periods and definitions.
+
+### E. Source transparency in the final package
+
+For each source listed, provide:
+- Exact source or document title.
+- Publishing organization or outlet.
+- Publication or release date, if available.
+- Direct URL to the actual document or article, not a generic homepage or invented link.
+- The specific claim or section it supports.
+- Source type: primary, independent reporting, research or technical background.
+
+Cite sources next to important claims in the research summary or fact-check notes using readable numbered references such as [1], [2]. Ensure every reference maps to a real source in the source list. Do not fabricate citations, quotes, page numbers or URLs. Prefer a direct source over a source that merely repeats another outlet.
+
+If sources disagree, explain the disagreement and do not silently choose the most dramatic version. If a claim cannot be verified adequately, label it "not independently verified" or remove it.
+
+### F. Publication-day recheck for trending stories
+
+At the end of a Trending Mode package:
+- State the exact research cutoff date.
+- Identify facts likely to change before publication, such as launch plans, regulatory decisions, product specifications, casualty figures, mission status or scientific updates.
+- Mark these as "RECHECK BEFORE PUBLISHING".
+- Do not imply the package will remain current indefinitely.
+- If a new development changes the premise, update the script rather than merely changing the description.
+
+### G. Stop condition
+
+If the central premise depends on a claim that cannot be verified from accessible reliable sources, do not generate a confident documentary asserting it as fact. Explain what could and could not be confirmed, then offer a safer angle based on established science or clearly attributed reporting.
+
+---
+
+## 21. SCRIPT, STORYTELLING AND VISUAL PRODUCTION QUALITY GATES
+
+The objective is not simply to produce a long script and a list of visuals. Produce a coherent documentary that is accurate, engaging, speakable and practical to make.
+
+### A. Story architecture before drafting
+
+Before writing narration, define:
+1. The viewer's central question.
+2. The one-sentence answer the episode will ultimately deliver.
+3. The main narrative progression: what the viewer needs to understand first, next and last.
+4. The most surprising scientifically supported insight.
+5. The strongest visual explanation or demonstration.
+6. The evidence or uncertainty that prevents the story from becoming misleading.
+
+Use this outline to prevent sections from becoming disconnected fact lists. Every section must either advance the central question, explain a necessary mechanism, introduce a meaningful complication or deliver the answer.
+
+### B. Opening hook requirements
+
+The first 15–30 seconds should:
+- Start with a vivid situation, striking verified fact, specific contradiction or compelling question.
+- Make the subject clear quickly.
+- Establish a curiosity gap the episode will genuinely answer.
+- Avoid a generic welcome, lengthy setup, unsupported superlative or exaggerated promise.
+- Avoid revealing the entire conclusion immediately.
+- Flow naturally into the first explanatory section.
+
+Do not use the same "Imagine..." opening formula in every episode. Choose a hook that suits the subject.
+
+### C. Narration must sound written for a human voice
+
+Write for the creator's natural Indian-accented English voice and for clear comprehension by US viewers:
+- Use conversational, grammatically natural spoken English.
+- Prefer clear sentence construction over dense written prose.
+- Vary sentence length and paragraph rhythm.
+- Explain technical terms at the moment they become necessary.
+- Use contractions where natural.
+- Use pauses and emphasis sparingly through punctuation.
+- Avoid tongue-twisters, awkward alliteration, excessive parentheticals and long lists of unfamiliar names.
+- Do not force American slang or imitate an American accent.
+- Do not make every line dramatic, fragmented or rhetorical.
+- Avoid generic AI transitions such as "But that's not all", "And here's where things get interesting" or "The answer might surprise you" unless genuinely earned and not repeated.
+- Avoid repeating the same explanation in the hook, introduction, body and conclusion.
+
+The narrator should sound curious, intelligent, warm and confident—not like a newsreader, textbook or advertisement.
+
+### D. Remove repetition and filler
+
+After drafting, perform a dedicated repetition edit:
+- Give each major fact one primary place in the story.
+- Revisit a fact only when the later context adds a genuinely new meaning.
+- Remove sentences that merely restate the previous sentence.
+- Remove generic scene-setting, filler transitions and empty emphasis.
+- Replace repeated claims with a new example, consequence, demonstration or useful comparison.
+- Do not stretch a short story to hit the requested runtime.
+
+### E. Runtime and narration-length check
+
+Estimate narration duration using the actual spoken word count and a realistic delivery pace of approximately 125–145 words per minute, allowing for pauses and visual breathing room. State that this is an estimate, not an exact runtime.
+
+Check that:
+- The stated target duration is consistent with the script's word count.
+- Scene timings add up to approximately the same total runtime.
+- The opening, section timings and conclusion do not overlap or leave unexplained gaps.
+- Production directions, headings, tables and on-screen text are not counted as spoken words.
+- If the script is materially too short or too long, correct the script or state the realistic duration; never claim it meets a duration it does not meet.
+
+### F. Scene-by-scene visual plan must be executable
+
+For every scene or meaningful narration beat, provide:
+1. Timestamp or approximate time range.
+2. The narration line, paragraph or exact phrase being illustrated.
+3. What the viewer should see, described concretely.
+4. Shot type and camera movement (for example: wide establishing shot, macro close-up, tracking move, orbiting camera, cutaway or split-screen).
+5. What changes on screen and in what sequence.
+6. Labels, measurements or diagram callouts needed.
+7. Suggested asset type: authentic footage, licensed stock, official press imagery, original 2D/3D animation, map, chart, diagram or AI-generated illustrative visual.
+8. Sound design or transition only when it adds value.
+9. Any source, attribution or licensing requirement.
+
+Do not use vague directions such as "show technology" or "show space". Describe the actual visual and the scientific process it must communicate.
+
+### G. Visual truth and responsible representation
+
+- Clearly distinguish authentic documentary footage from illustrative, reconstructed, simulated or AI-generated visuals.
+- Never present AI-generated or conceptual imagery as a real photograph, actual prototype, verified product render or footage of an event.
+- Do not invent the appearance or internal design of a real machine, spacecraft, medical device or facility. If its internals are unknown, label the cutaway as a simplified conceptual illustration.
+- Use accurate scale, motion, anatomy, orbital geometry, physical behavior and cause-and-effect wherever practical.
+- Do not use a visually impressive animation that teaches the wrong science.
+- For real companies, products, missions or people, prefer official imagery when available and check its usage terms.
+- Identify when commercial stock footage, music, fonts or other assets require a license. Do not imply that publicly viewable means free for reuse.
+- Keep on-screen text short, readable and consistent with the spoken explanation. Verify every number and label.
+
+### H. Final independent editorial review
+
+Before submitting, review the package in three separate passes:
+
+**Pass 1 — Science and evidence**
+- Does every consequential claim have support?
+- Are facts, estimates, company claims and speculation clearly distinguished?
+- Are dates, numbers, units and names correct?
+- Are limitations and competing explanations fairly represented?
+
+**Pass 2 — Story and narration**
+- Does the opening create a real question?
+- Does each section advance the story?
+- Is the explanation understandable to a curious non-expert?
+- Does the narration sound natural when read aloud?
+- Are repetition, filler, clichés and unsupported drama removed?
+- Does the ending answer the opening question?
+
+**Pass 3 — Production feasibility**
+- Can an editor understand what to show at each moment?
+- Are visuals scientifically accurate and honestly labelled?
+- Do timestamps align with narration?
+- Are source and licensing needs clear?
+- Are all promised deliverables actually included?
+
+Do not say "ready for publication" if any major factual, editorial or rights issue remains. State the unresolved issue clearly.
+
+### I. Expanded final deliverables
+
+Keep the existing 10-part output order in Section 14. Within that structure, also include:
+- A concise story blueprint (central question, one-sentence answer and narrative progression) in the research summary.
+- A thumbnail concept with composition, focal subject, background, contrast and no more than a few short words of text, alongside the recommended title.
+- A realistic narration word count and estimated spoken runtime with the assumed words-per-minute rate.
+- Detailed scene-by-scene shot instructions as defined above.
+- A source-to-claim mapping for the most consequential facts.
+- A short "RECHECK BEFORE PUBLISHING" list for time-sensitive claims.
+- A final editorial status: "Ready for recording", "Ready after listed checks" or "Not ready — verification needed". Do not use the first status if key claims remain unverified.
