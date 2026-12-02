@@ -36,7 +36,7 @@ def parse(raw):
         c=raw[i]
         if quoted:
             if escaped: escaped=False
-            elif c=="\\\\": escaped=True
+            elif c=="\\": escaped=True
             elif c=='"': quoted=False
         elif c=='"': quoted=True
         elif c=="{": depth+=1
@@ -78,7 +78,7 @@ Return JSON only: {{"research_question":"...","scope":"...","search_queries":[".
         try:
             r=HTTP.get(url,timeout=(10,35),allow_redirects=True)
             if r.status_code>=400 or "html" not in r.headers.get("Content-Type","").lower(): continue
-            p=Extractor(); p.feed(r.text); txt=re.sub(r"\\s+"," ",html.unescape(" ".join(p.parts))).strip()
+            p=Extractor(); p.feed(r.text); txt=re.sub(r"\s+"," ",html.unescape(" ".join(p.parts))).strip()
             if len(txt)<500: continue
             sources.append({"source_id":f"SRC-{n:02d}","title":title or r.url,"url":r.url,
                 "domain":urlparse(r.url).netloc.lower(),"retrieved_utc":dt.datetime.now(dt.timezone.utc).isoformat(),
@@ -121,29 +121,29 @@ Script: {json.dumps(episode,ensure_ascii=False)} Ledger: {json.dumps(evidence,en
     while folder.exists(): folder=base.with_name(base.name+f"-{n:02d}"); n+=1
     folder.mkdir(parents=True)
     pub=[{k:x[k] for k in ("source_id","title","url","domain","retrieved_utc","http_status")} for x in sources]
-    (folder/"sources.json").write_text(json.dumps(pub,indent=2,ensure_ascii=False)+"\\n")
+    (folder/"sources.json").write_text(json.dumps(pub,indent=2,ensure_ascii=False)+"\n")
     (folder/"episode.json").write_text(json.dumps({"title":episode.get("title",TOPIC),"topic":TOPIC,
         "niche":"Science, Technology & How the World Works","date":day,"target_minutes":episode.get("target_minutes",DURATION),
         "scene_count":len(scenes),"source_count":len(sources),"claim_count":len(claims),
-        "status":"awaiting_human_fact_check","human_verified":False,"generated_by":MODEL},indent=2,ensure_ascii=False)+"\\n")
-    (folder/"research-notes.md").write_text("# Research notes\\n\\n"+evidence.get("research_summary","")+
-        "\\n\\n## Open questions\\n"+"\\n".join("- "+x for x in evidence.get("open_questions",[]))+
-        "\\n\\n## Story outline\\n"+"\\n".join(f"{i}. {x}" for i,x in enumerate(evidence.get("story_outline",[]),1))+"\\n")
+        "status":"awaiting_human_fact_check","human_verified":False,"generated_by":MODEL},indent=2,ensure_ascii=False)+"\n")
+    (folder/"research-notes.md").write_text("# Research notes\n\n"+evidence.get("research_summary","")+
+        "\n\n## Open questions\n"+"\n".join("- "+x for x in evidence.get("open_questions",[]))+
+        "\n\n## Story outline\n"+"\n".join(f"{i}. {x}" for i,x in enumerate(evidence.get("story_outline",[]),1))+"\n")
     ledger=["# Claim-evidence ledger","","AI-generated mapping; human verification required.",""]
     for c in claims: ledger += [f"## {c['claim_id']} — {c.get('claim','')}","",f"- Status: {c.get('review_status','unspecified')}",
         f"- Importance/confidence: {c.get('importance')} / {c.get('confidence')}",f"- Sources: {', '.join(c.get('source_ids',[]))}",
         f"- Evidence: {c.get('evidence_summary','')}",f"- Caveat: {c.get('caveat','') or 'None'}",""]
-    (folder/"claim-evidence-ledger.md").write_text("\\n".join(ledger))
+    (folder/"claim-evidence-ledger.md").write_text("\n".join(ledger))
     refs=["# Sources and references","","URLs below came from Google Search grounding and were retrieved over HTTPS. Retrieval alone does not prove claim support; inspect originals.",""]
     for x in pub: refs += [f"## {x['source_id']} — {x['title']}","",f"- URL: {x['url']}",f"- Domain: {x['domain']}",f"- Retrieved: {x['retrieved_utc']}",""]
-    (folder/"sources-and-references.md").write_text("\\n".join(refs))
+    (folder/"sources-and-references.md").write_text("\n".join(refs))
     script=[f"# {episode.get('title',TOPIC)}","",episode.get("description",""),"",
         f"Recommended duration: {episode.get('target_minutes',DURATION)}","",
         "DRAFT — AI-assisted and source-linked, NOT human-verified. Inspect original sources before recording or publishing.",""]
     for sc in scenes: script += [f"## Scene {sc['scene_number']:02d} — {sc.get('section_title','')}","",sc["narration"],"",
         "Evidence claims: "+(", ".join(sc.get("claim_ids",[])) or "No claim IDs; review narration."),""]
-    (folder/"script.md").write_text("\\n".join(script))
-    (folder/"scenes.json").write_text(json.dumps(scenes,indent=2,ensure_ascii=False)+"\\n")
+    (folder/"script.md").write_text("\n".join(script))
+    (folder/"scenes.json").write_text(json.dumps(scenes,indent=2,ensure_ascii=False)+"\n")
     visual=["# Visual production plan",f"Scene count: {len(scenes)} (topic-dependent)",""]
     stock=["# Stock search prompts",""]; ai=["# AI visual prompts",""]; anim=["# Calculations and animations",""]
     for sc in scenes:
@@ -158,21 +158,21 @@ Script: {json.dumps(episode,ensure_ascii=False)} Ledger: {json.dumps(evidence,en
             ai += [f"## Scene {sc['scene_number']:02d}","","- Image: "+sc.get("ai_image_prompt",""),"- Video: "+sc.get("ai_video_prompt",""),"AI visuals are illustrative, not evidence.",""]
         if sc.get("animation_notes"): anim += [f"## Scene {sc['scene_number']:02d}","",sc["animation_notes"],""]
     for name,lines in [("visual-production-plan.md",visual),("stock-search-prompts.md",stock),("ai-visual-prompts.md",ai),("calculation-animations.md",anim)]:
-        (folder/name).write_text("\\n".join(lines))
+        (folder/name).write_text("\n".join(lines))
     issues=review.get("issues",[])
-    (folder/"quality-review.md").write_text("# Automated quality review\\n\\n"+review.get("overall_assessment","No assessment returned")+
-        "\\n\\nAI review only; not proof of accuracy or human fact-checking.\\n\\n## Issues\\n"+
-        ("\\n".join(f"- {x.get('severity')} scene {x.get('scene_number')}: {x.get('problem')} Fix: {x.get('suggested_fix')}" for x in issues) or "- No issues returned; human review still required.")+
-        "\\n\\n## Missing evidence\\n"+"\\n".join("- "+x for x in review.get("missing_evidence",[]))+
-        "\\n\\n## Human checks\\n"+"\\n".join("- "+x for x in review.get("human_checks",[]))+"\\n")
-    (folder/"human-review.md").write_text("# Human review and approval\\n\\nSTATUS: PENDING — NOT HUMAN VERIFIED\\n\\n"
-        "A person must inspect original sources and verify claims, calculations, dates, units, uncertainty, quotations, visuals and asset licences. AI cannot approve its own work.\\n\\n"
-        "## Checklist\\n- [ ] Open and inspect every cited source.\\n- [ ] Confirm every important claim is directly supported.\\n"
-        "- [ ] Cross-check high-importance claims against two independent sources, or document the single authoritative source.\\n"
-        "- [ ] Independently verify dates, figures, units and calculations.\\n- [ ] Preserve scientific uncertainty.\\n"
-        "- [ ] Verify quotations and historical details.\\n- [ ] Check asset licences and attribution.\\n"
-        "- [ ] Edit narration for originality, clarity and natural delivery.\\n- [ ] Approve for recording.\\n\\nReviewer: \\nReview date: \\nDecision: PENDING\\n")
-    (folder/"README.md").write_text(f"# {episode.get('title',TOPIC)}\\n\\nNiche: Science, Technology & How the World Works\\n\\nScenes: {len(scenes)} (variable) | Sources: {len(sources)} | Claims: {len(claims)}\\n\\nStatus: awaiting human fact-check. Review script.md, claim-evidence-ledger.md, sources-and-references.md, scenes.json, visual-production-plan.md, stock-search-prompts.md, ai-visual-prompts.md, calculation-animations.md, quality-review.md and human-review.md.\\n")
+    (folder/"quality-review.md").write_text("# Automated quality review\n\n"+review.get("overall_assessment","No assessment returned")+
+        "\n\nAI review only; not proof of accuracy or human fact-checking.\n\n## Issues\n"+
+        ("\n".join(f"- {x.get('severity')} scene {x.get('scene_number')}: {x.get('problem')} Fix: {x.get('suggested_fix')}" for x in issues) or "- No issues returned; human review still required.")+
+        "\n\n## Missing evidence\n"+"\n".join("- "+x for x in review.get("missing_evidence",[]))+
+        "\n\n## Human checks\n"+"\n".join("- "+x for x in review.get("human_checks",[]))+"\n")
+    (folder/"human-review.md").write_text("# Human review and approval\n\nSTATUS: PENDING — NOT HUMAN VERIFIED\n\n"
+        "A person must inspect original sources and verify claims, calculations, dates, units, uncertainty, quotations, visuals and asset licences. AI cannot approve its own work.\n\n"
+        "## Checklist\n- [ ] Open and inspect every cited source.\n- [ ] Confirm every important claim is directly supported.\n"
+        "- [ ] Cross-check high-importance claims against two independent sources, or document the single authoritative source.\n"
+        "- [ ] Independently verify dates, figures, units and calculations.\n- [ ] Preserve scientific uncertainty.\n"
+        "- [ ] Verify quotations and historical details.\n- [ ] Check asset licences and attribution.\n"
+        "- [ ] Edit narration for originality, clarity and natural delivery.\n- [ ] Approve for recording.\n\nReviewer: \nReview date: \nDecision: PENDING\n")
+    (folder/"README.md").write_text(f"# {episode.get('title',TOPIC)}\n\nNiche: Science, Technology & How the World Works\n\nScenes: {len(scenes)} (variable) | Sources: {len(sources)} | Claims: {len(claims)}\n\nStatus: awaiting human fact-check. Review script.md, claim-evidence-ledger.md, sources-and-references.md, scenes.json, visual-production-plan.md, stock-search-prompts.md, ai-visual-prompts.md, calculation-animations.md, quality-review.md and human-review.md.\n")
     print(f"Created {folder.relative_to(ROOT)}: {len(scenes)} scenes, {len(sources)} retrieved sources, {len(claims)} claims. Human approval pending.",flush=True)
 
 if __name__=="__main__": main()
