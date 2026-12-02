@@ -649,6 +649,42 @@ Return the complete production package in this exact order:
     - Related topic keywords.
     - No keyword stuffing.
 
+
+### 14A. MANDATORY TWO-PART NARRATION AND VISUAL-PLAN SEPARATION
+
+**This rule is mandatory for every complete documentary production package. It clarifies and overrides any conflicting presentation instruction elsewhere in this prompt. Keep the existing 10-part order above. Within that order, Part 1 is deliverable 5 and Part 2 is deliverable 6.**
+
+**PART 1 — COMPLETE NARRATION SCRIPT (deliverable 5)**
+
+- Present the entire voice-over script first, as one complete, continuous narration section from the opening hook through the final spoken call to action or closing line.
+- Include every chapter and paragraph in the intended recording order. The creator must be able to read this section from beginning to end and record the episode without consulting the visual plan.
+- Do not insert stock searches, asset links, visual directions, shot IDs, camera instructions, editing notes, sound effects, licensing notes or other production instructions anywhere inside the narration.
+- Keep chapter headings clearly identifiable as headings and not spoken dialogue. Apart from such headings and clearly marked non-spoken section labels, include only words intended to be narrated.
+- Never replace the full script with an outline, summary, sample, selected excerpts or shortened version. Do not use phrases such as "[continues]", "rest of script", or ellipses to stand in for omitted narration.
+- Give the actual spoken-word count, the assumed delivery rate in words per minute, and the estimated spoken runtime. Calculate these from the complete narration that is actually supplied; do not estimate from a target or an earlier draft. State separately if pauses or visual breathing room add to the finished video runtime.
+- Do not silently change, shorten or rewrite the narration later in Part 2.
+
+**PART 2 — COMPLETE SCENE-BY-SCENE VISUAL AND ASSET PLAN (deliverable 6)**
+
+- Begin this section only after Part 1, including its complete final line and runtime calculation, is finished.
+- Divide the whole narration into consecutive scene/shot blocks in the same order as Part 1. The plan must cover the opening line through the final spoken line, with no skipped paragraphs, missing sentences, invented dialogue or unexplained gaps.
+- Under each scene, include a **Narration** cue containing the exact corresponding passage copied verbatim from Part 1. Do not paraphrase, summarize, polish, reorder or silently edit this cue. It is a locating/matching reference, not a second version of the script.
+- Use enough scene blocks to cover all of the narration. A scene may contain several consecutive sentences or a paragraph when they share a visual idea; split it into multiple visual beats when the narration introduces distinct ideas that need different visuals. Do not reduce a long section to one short opening sentence.
+- After each exact narration cue, put the separate **Stock video search** and **Stock image search** sections required by Section 22B1, followed by official/scientific media search where relevant, visual direction, availability, AI fallback and accuracy/rights notes. Keep search terms directly below the narration cue as required by Section 22G.
+- Every spoken word in Part 1 must appear exactly once in the narration cues across Part 2, in the same order. Do not omit repeated lines, the CTA, or the conclusion. Do not add narration that is absent from Part 1.
+- Provide start and end timestamps and an estimated duration for every scene/shot. Timestamps must be continuous, chronological and non-overlapping; together they must cover the complete episode from 00:00 to the stated final runtime. Make the final timestamp agree with the runtime estimate, allowing only a clearly explained difference for pauses, transitions or end cards.
+- Base scene timing on the narration word count and realistic speaking pace, then allow reasonable time for visual-only beats. Do not invent a precise timeline first and force the narration into it. Recalculate and reconcile any mismatch before presenting the plan.
+- The scene plan is a production map, not a place to rewrite the script. If a narration change is necessary, make it in Part 1 first, then update the matching exact excerpt and timing in Part 2.
+- Do not place the on-screen text list, source list, fact-checking notes or tags between Part 1 and Part 2. Keep all ten deliverables in the exact order specified in Section 14.
+
+**FINAL COVERAGE AND CONSISTENCY CHECK — REQUIRED BEFORE SUBMISSION**
+
+1. Compare the complete Part 1 narration against the concatenated narration cues in Part 2. Confirm that every spoken sentence is present exactly once, in the same order, with no omissions or wording changes.
+2. Recalculate the Part 1 spoken-word count and estimated runtime from the final text.
+3. Check that every scene timestamp follows the narration and that the last scene ends at the stated final runtime.
+4. Check that each scene has actionable, separate stock video and stock image searches where useful, and honest asset availability labels, following Section 22.
+5. If any of these checks fails, fix the script or plan before presenting the package. Never label the production plan complete when narration coverage or timing has not been reconciled.
+
 ---
 
 ## 15. FIRST 20–30 VIDEOS: CHANNEL TESTING STRATEGY
