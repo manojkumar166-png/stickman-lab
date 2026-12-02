@@ -133,7 +133,7 @@ class ScriptStudioTests(unittest.TestCase):
                  patch.object(studio, "gemini", side_effect=responses) as gemini_mock, \
                  patch.object(studio.HTTP, "get", side_effect=lambda url, **kwargs: FakeResponse(url)):
                 studio.main()
-            packages = [p for p in output.iterdir() if p.is_dir() and (p / "episode.json").exists()]
+            packages = [p.parent for p in output.rglob("episode.json")]
             self.assertEqual(len(packages), 1)
             saved = json.loads((packages[0] / "episode.json").read_text(encoding="utf-8"))
             self.assertEqual(saved["language"], "English")
