@@ -17,6 +17,7 @@ DRY_RUN=os.getenv("DRY_RUN","false").lower()=="true"
 RUN_ID=os.getenv("GITHUB_RUN_ID",dt.datetime.now().strftime("%Y%m%d%H%M%S"))
 TOPIC_HISTORY=OUT/"topics-used.json"
 CURRENT_STAGE="startup"
+CURRENT_EPISODE_FOLDER=None
 API=f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent"
 HTTP=requests.Session()
 HTTP.headers["User-Agent"]="ScienceScriptStudio/1.0 (educational research)"
@@ -168,6 +169,10 @@ def validate_scenes(scenes,claim_ids,source_ids):
         if any(x not in source_ids for x in sc.get("on_screen_citation_ids",[])): raise ValueError(f"Scene {i} cites an unknown source")
     return True
 
+def validate_render_ready_scenes(scenes):
+    validate_json_schema(scenes,"render-ready-scenes.schema.json")
+    return True
+
 def validate_claim_coverage(scenes, claims, source_ids):
     claim_map={c.get("claim_id"):c for c in claims if isinstance(c,dict)}
     used={cid for scene in scenes for cid in scene.get("claim_ids",[])}
@@ -219,7 +224,8 @@ def choose_topic(manual_topic,candidates=None):
         "selection_rationale":winner.get("rationale",""),"score":winner.get("total_score")}
 
 def main():
-    global CURRENT_STAGE
+    global CURRENT_STAGE, CURRENT_EPISODE_FOLDER
+    CURRENT_EPISODE_FOLDER=None
     topic=TOPIC
     topic_selection={"mode":"manual","topic":topic,"reason":"User supplied a manual topic."}
     topic_candidates=[]
@@ -342,6 +348,8 @@ Script: {json.dumps(episode,ensure_ascii=False)} Ledger: {json.dumps(evidence,en
     base=OUT/day/slug; folder=base; n=2
     while folder.exists(): folder=base.with_name(base.name+f"-{n:02d}"); n+=1
     folder.mkdir(parents=True)
+    global CURRENT_EPISODE_FOLDER
+    CURRENT_EPISODE_FOLDER=folder
     pub=[{k:x[k] for k in ("source_id","title","url","domain","retrieved_utc","http_status")} for x in sources]
     validate_sources(pub)
     (folder/"sources.json").write_text(json.dumps(pub,indent=2,ensure_ascii=False)+"\n")
@@ -374,6 +382,7 @@ Script: {json.dumps(episode,ensure_ascii=False)} Ledger: {json.dumps(evidence,en
                 if sc.get(key) and style.casefold() not in sc[key].casefold(): sc[key]=style+", "+sc[key]
     (folder/"scenes.json").write_text(json.dumps(scenes,indent=2,ensure_ascii=False)+"\n")
     render_scenes=[{"title":sc.get("section_title",""),"narration":sc["narration"],"background":"laboratory","action":"explain","visual":sc.get("visual_beat",""),"duration_seconds":sc["duration_seconds"],"source_claim_ids":sc.get("claim_ids",[])} for sc in scenes]
+    validate_render_ready_scenes(render_scenes)
     (folder/"render-ready-scenes.json").write_text(json.dumps(render_scenes,indent=2,ensure_ascii=False)+"\n")
     visual=["# Visual production plan",f"Scene count: {len(scenes)} (topic-dependent)",""]
     stock=["# Stock search prompts",""]; ai=["# AI visual prompts",""]; anim=["# Calculations and animations",""]
@@ -436,6 +445,13 @@ Script: {json.dumps(episode,ensure_ascii=False)} Ledger: {json.dumps(evidence,en
 
 def write_failure(exc):
     try:
+        episode_folder=CURRENT_EPISODE_FOLDER
+        if episode_folder and (episode_folder/"episode.json").is_file():
+            episode_path=episode_folder/"episode.json"
+            episode_data=json.loads(episode_path.read_text(encoding="utf-8"))
+            episode_data["status"]="failed"
+            episode_data["failure"]={"run_id":RUN_ID,"stage":CURRENT_STAGE,"error_type":type(exc).__name__,"error":str(exc)[:1500]}
+            episode_path.write_text(json.dumps(episode_data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
         folder=OUT/"_failures"; folder.mkdir(parents=True,exist_ok=True)
         data={"run_id":RUN_ID,"timestamp_utc":dt.datetime.now(dt.timezone.utc).isoformat(),"stage":CURRENT_STAGE,
               "error_type":type(exc).__name__,"error":str(exc)[:1500],"status":"failed"}
