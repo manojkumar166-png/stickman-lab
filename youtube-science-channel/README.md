@@ -103,13 +103,13 @@ A dry run may produce topic candidates, but it does not create the complete narr
 
 The manual alternative is described in [MANUAL_AI_SCRIPT_MASTER_PROMPT.md](MANUAL_AI_SCRIPT_MASTER_PROMPT.md).
 
-## 5. GitHub Actions status
+## 5. GitHub Actions
 
-The existing workflow `.github/workflows/science-original-script-studio.yml` belongs to the older `science-channel/` project. It runs that project's generator and writes to that project's output location.
+This project has its own manually triggered workflow: [`.github/workflows/science-original-script-studio.yml`](../.github/workflows/science-original-script-studio.yml). It runs tests first, then invokes only `youtube-science-channel/scripts/original_script_studio.py`, uses this folder's schemas and writes generated packages under this folder's `output/` directory.
 
-**It does not run this `youtube-science-channel/` generator.** A separate workflow must be created for this project before it can be generated through its own GitHub Actions run. The separate workflow YAML must live under `.github/workflows/` because that is where GitHub Actions discovers workflows.
+Use the workflow's **Run workflow** button to provide an optional topic, target duration, narration/review language, dry-run setting and artifact retention. A blank topic lets Gemini rank a topic candidate; dry run produces a shortlist only. Full generation requires the `GEMINI_API_KEY` repository secret.
 
-Do not edit the existing Science Channel workflow to operate this project.
+The separate `science-channel/` project and its own tools/workflow remain unchanged. Do not redirect either workflow to the other project.
 
 ## 6. What the generator does not create
 
