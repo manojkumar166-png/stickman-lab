@@ -32,17 +32,13 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           set -euo pipefail
-          for name in CF_ACCOUNT_ID CF_API_TOKEN TELEGRAM_BOT_TOKEN TELEGRAM_CHAT_ID; do
+          for name in GEMINI_API_KEY CF_ACCOUNT_ID CF_API_TOKEN TELEGRAM_BOT_TOKEN TELEGRAM_CHAT_ID; do
             if [[ -z "${!name:-}" ]]; then
               echo "::error::Required repository secret $name is missing. Configure it before running AI Video Experiment."
               exit 1
             fi
           done
-          if [[ -z "${GEMINI_API_KEY:-}" ]]; then
-            echo "::notice::GEMINI_API_KEY is not configured. Topic/story generation will try configured Groq/OpenRouter keys, then Kilo, OVH, LLM7 anonymous models, and finally the offline generator. topics.txt remains the style reference."
-          else
-            echo "Gemini is configured as the primary topic/story generator. It will use topics.txt as the style reference and avoid topic_history.json repeats; other providers remain fallbacks."
-          fi
+          echo "Gemini is required as the primary story planner. It selects from topics.txt; Cloudflare Workers AI generates the scene images; the finished draft is delivered to Telegram."
       - name: Restore Cloudflare image progress
         shell: bash
         run: |
