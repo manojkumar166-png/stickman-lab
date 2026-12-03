@@ -510,7 +510,7 @@ def generate_story(root: Path, config: dict) -> dict:
     if not topics_path.is_file():
         raise RuntimeError(f"Topic reference file is missing: {topics_path}")
     category_aliases = {
-        "all": None,
+        "random": None,
         "family": {"love and family"},
         "funny": {"funny and relatable"},
         "motivate": {"motivation"},
@@ -518,7 +518,7 @@ def generate_story(root: Path, config: dict) -> dict:
         "friendship": {"friendship"},
         "self-care": {"self-care and mental health"},
     }
-    requested_category = os.environ.get("STORY_CATEGORY", "all").strip().lower() or "all"
+    requested_category = os.environ.get("STORY_CATEGORY", "random").strip().lower() or "random"
     if requested_category not in category_aliases:
         raise RuntimeError(f"Unknown STORY_CATEGORY: {requested_category}")
     topic_groups = {}
@@ -547,7 +547,7 @@ def generate_story(root: Path, config: dict) -> dict:
     unused_topics = [topic for topic in topics if not _is_repeat(topic, history)]
     curated_topics_exhausted = not unused_topics
     selected_topic = random.choice(unused_topics) if unused_topics else ""
-    selected_category_label = requested_category if requested_category != "all" else "all story categories"
+    selected_category_label = requested_category if requested_category != "random" else "random category selection"
     if curated_topics_exhausted:
         print(f"All curated topics for '{selected_category_label}' have been used; switching to AI-created topics in the same style.", flush=True)
     else:
@@ -586,7 +586,7 @@ def generate_story(root: Path, config: dict) -> dict:
                 f"The curated topics for the selected category '{selected_category_label}' have all been used. "
                 "Invent ONE completely new topic for this run, then build the story around it. "
                 "The new topic must feel like a natural next idea from the examples: short, relatable, emotionally clear, "
-                f"social-media-friendly, and strictly within '{selected_category_label}'. "
+                f"social-media-friendly, and within the same category/style as the example topics. " if requested_category == "random" else f"social-media-friendly, and strictly within '{selected_category_label}'. "
                 "Do not copy or lightly reword an example. Do not repeat or closely resemble any topic in the used-topic history. "
                 "Return the newly invented topic as the story's \"topic\" value."
             )
