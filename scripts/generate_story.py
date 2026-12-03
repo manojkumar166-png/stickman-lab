@@ -509,22 +509,47 @@ def generate_story(root: Path, config: dict) -> dict:
     topics_path = root / "topics.txt"
     if not topics_path.is_file():
         raise RuntimeError(f"Topic reference file is missing: {topics_path}")
-    topics = [
-        line.strip() for line in topics_path.read_text(encoding="utf-8").splitlines()
-        if line.strip() and not line.lstrip().startswith("#")
-    ]
+    category_aliases = {
+        "all": None,
+        "family": {"love and family"},
+        "funny": {"funny and relatable"},
+        "motivate": {"motivation"},
+        "happy": {"happy"},
+        "friendship": {"friendship"},
+        "self-care": {"self-care and mental health"},
+    }
+    requested_category = os.environ.get("STORY_CATEGORY", "all").strip().lower() or "all"
+    if requested_category not in category_aliases:
+        raise RuntimeError(f"Unknown STORY_CATEGORY: {requested_category}")
+    topic_groups = {}
+    active_heading = "uncategorized"
+    for line in topics_path.read_text(encoding="utf-8").splitlines():
+        value = line.strip()
+        if not value:
+            continue
+        if value.startswith("#"):
+            active_heading = value.lstrip("#").strip().lower()
+            continue
+        topic_groups.setdefault(active_heading, []).append(value)
+    all_topics = [topic for group in topic_groups.values() for topic in group]
+    allowed_groups = category_aliases[requested_category]
+    if allowed_groups is None:
+        topics = all_topics
+    else:
+        topics = [topic for heading, group in topic_groups.items() if heading in allowed_groups for topic in group]
     if not topics:
-        raise RuntimeError("topics.txt has no usable example topics.")
+        raise RuntimeError(f"topics.txt has no topics for selected category: {requested_category}")
 
     history_path = root / config.get("topic_history_file", "topic_history.json")
     history = _read_history(history_path)
-    # Phase 1: use every curated topic once. Phase 2: ask Gemini to invent
-    # fresh topics in the same voice and category mix after the curated list is exhausted.
+    # Use every curated topic in the selected category first. Once exhausted,
+    # Gemini creates fresh topics that match the same examples and category.
     unused_topics = [topic for topic in topics if not _is_repeat(topic, history)]
     curated_topics_exhausted = not unused_topics
     selected_topic = random.choice(unused_topics) if unused_topics else ""
+    selected_category_label = requested_category if requested_category != "all" else "all story categories"
     if curated_topics_exhausted:
-        print("All curated topics have been used; switching to AI-created topics in the same style.", flush=True)
+        print(f"All curated topics for '{selected_category_label}' have been used; switching to AI-created topics in the same style.", flush=True)
     else:
         print(f"Selected unused curated topic from topics.txt: {selected_topic}", flush=True)
     examples = "\n".join(f"- {topic}" for topic in topics)
@@ -549,7 +574,7 @@ def generate_story(root: Path, config: dict) -> dict:
         print("A manual workflow prompt will guide the generated story.", flush=True)
 
     for generation_attempt in range(3):
-        category = "one of the five story themes represented in topics.txt"
+        category = selected_category_label
         print(f"Creative direction ({generation_attempt + 1}/3): {category}", flush=True)
         user_prompt_section = (
             "USER'S RUN-SPECIFIC PROMPT — treat this as the controlling creative brief. "
@@ -558,10 +583,10 @@ def generate_story(root: Path, config: dict) -> dict:
         )
         if curated_topics_exhausted:
             topic_selection_instruction = (
-                "The curated topics.txt list has been fully used. Invent ONE completely new topic for this run, "
-                "then build the story around it. The new topic must feel like a natural next idea from the examples: "
-                "short, relatable, emotionally clear, social-media-friendly, and belonging to the same five themes "
-                "(friendship, motivation, funny/relatable, self-care/mental health, or love/family). "
+                f"The curated topics for the selected category '{selected_category_label}' have all been used. "
+                "Invent ONE completely new topic for this run, then build the story around it. "
+                "The new topic must feel like a natural next idea from the examples: short, relatable, emotionally clear, "
+                f"social-media-friendly, and strictly within '{selected_category_label}'. "
                 "Do not copy or lightly reword an example. Do not repeat or closely resemble any topic in the used-topic history. "
                 "Return the newly invented topic as the story's \"topic\" value."
             )
@@ -577,7 +602,8 @@ def generate_story(root: Path, config: dict) -> dict:
         prompt = f"""
 Create an original, emotionally engaging short-form storybook video concept for social media. This is NOT a science explainer, lecture, or educational presentation. Tell a small, relatable visual story with a clear emotional hook, a few meaningful visual beats, and a memorable ending.
 
-TOPIC IDEAS FROM topics.txt:
+SELECTED CATEGORY: {selected_category_label}
+TOPIC IDEAS FROM topics.txt FOR THIS RUN:
 {examples}
 
 TOPIC PHASE:
