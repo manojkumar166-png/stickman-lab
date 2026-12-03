@@ -2,6 +2,7 @@ import json
 import os
 import random
 import re
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -59,7 +60,7 @@ def choose_topic_and_prompt():
         choices = [topic for topic in choices if category.casefold() in topic.casefold()] or choices
 
     model = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash").strip()
-    endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+    endpoint_template = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     request_text = f"""
 Choose ONE compelling, original short-video topic from this list. You are responsible for selecting the topic.
 Then write ONE detailed, production-ready image-to-video prompt for Cloudflare FLUX 3 Video, using the supplied fixed character reference image as the opening frame.
@@ -79,9 +80,56 @@ Previously used topics to avoid:
         "contents": [{"role": "user", "parts": [{"text": request_text}]}],
         "generationConfig": {"temperature": 0.8, "responseMimeType": "application/json"}
     }
-    response = requests.post(endpoint, headers={"x-goog-api-key": api_key},
-                             json=payload, timeout=(15, 120))
-    response.raise_for_status()
+    # A 503 is usually a temporary Gemini capacity/service issue. Retry with
+    # exponential backoff, then try supported Flash fallbacks if the primary
+    # model remains unavailable.
+    fallback_models = [model]
+    for fallback in ("gemini-3.7-flash", "gemini-3.6-flash"):
+        if fallback not in fallback_models:
+            fallback_models.append(fallback)
+
+    response = None
+    active_model = model
+    last_error = None
+    for candidate_model in fallback_models:
+        endpoint = endpoint_template.format(model=candidate_model)
+        for attempt in range(1, 4):
+            try:
+                response = requests.post(
+                    endpoint,
+                    headers={"x-goog-api-key": api_key},
+                    json=payload,
+                    timeout=(15, 120)
+                )
+                if response.status_code == 429 or response.status_code in (500, 502, 503, 504):
+                    last_error = f"Gemini {candidate_model} returned HTTP {response.status_code}: {response.text[:800]}"
+                    if attempt < 3:
+                        delay = 5 * (2 ** (attempt - 1))
+                        print(f"{last_error}. Retrying in {delay}s.", flush=True)
+                        time.sleep(delay)
+                        continue
+                    break
+                response.raise_for_status()
+                active_model = candidate_model
+                last_error = None
+                break
+            except requests.RequestException as exc:
+                last_error = f"Gemini {candidate_model} request failed: {exc}"
+                if attempt < 3:
+                    delay = 5 * (2 ** (attempt - 1))
+                    print(f"{last_error}. Retrying in {delay}s.", flush=True)
+                    time.sleep(delay)
+                else:
+                    break
+        if last_error is None:
+            break
+        print(f"Trying Gemini fallback model after: {last_error}", flush=True)
+
+    if last_error is not None or response is None:
+        raise RuntimeError(
+            "Gemini topic/prompt generation failed after retries on "
+            + ", ".join(fallback_models) + ". Last error: " + str(last_error)
+        )
     data = response.json()
     candidates = data.get("candidates") or []
     if not candidates:
@@ -92,7 +140,7 @@ Previously used topics to avoid:
     prompt = str(result.get("video_prompt", "")).strip()
     if not topic or len(prompt) < 40:
         raise RuntimeError("Gemini must return a topic and a detailed video_prompt.")
-    return topic, prompt, model
+    return topic, prompt, active_model
 
 
 def send_video_to_telegram(video_path: Path, topic: str) -> None:
