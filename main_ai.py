@@ -101,7 +101,7 @@ def main():
 
     topic_slug = re.sub(r"[^a-z0-9]+", "-", story["topic"].lower()).strip("-")[:80].strip("-") or "science-video"
     video_path = OUT / f"{topic_slug}-{run_key}.mp4"
-    renderer = "ffmpeg"  # Enforce the SFX-only soundtrack.()
+    renderer = "ffmpeg"  # Enforce the SFX-only soundtrack.
     # Force one fresh Remotion render after the image-only composition change.
     # The marker prevents a Telegram-only retry from needlessly rendering again.
     remotion_refresh_marker = OUT / f"remotion-image-only-v1-{run_key}.done"
