@@ -19,12 +19,10 @@ on:
           - 8–12 minutes
           - 12–18 minutes
       language:
-        description: "Narration and review language (English)."
+        description: "Narration and AI review language (for example English, Hindi or Tamil)."
         required: true
         default: "English"
-        type: choice
-        options:
-          - English
+        type: string
       dry_run:
         description: "ON = find and rank topic ideas only. No research or script is written."
         required: true
@@ -90,7 +88,7 @@ jobs:
           GEMINI_MODEL: ${{ vars.YOUTUBE_SCIENCE_GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
           SCRIPT_TOPIC: ${{ inputs.topic }}
           TARGET_DURATION: ${{ inputs.target_duration }}
-          SCRIPT_LANGUAGE: English
+          SCRIPT_LANGUAGE: ${{ inputs.language }}
           DRY_RUN: ${{ inputs.dry_run }}
           GITHUB_RUN_ID: ${{ github.run_id }}
         run: python -u youtube-science-channel/scripts/original_script_studio.py
