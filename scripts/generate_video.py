@@ -162,7 +162,7 @@ def generate_cloudflare_video(scenes, scene_dir: Path, output_path: Path, config
     if not account_id or not token:
         raise RuntimeError("Cloudflare credentials are missing; refusing to fall back to still-image video.")
 
-    model = os.getenv("CF_VIDEO_MODEL", MODEL_DEFAULT).strip() or MODEL_DEFAULT
+    model = os.getenv("CF_VIDEO_MODEL", config.get("cloudflare_video_model", MODEL_DEFAULT)).strip() or MODEL_DEFAULT
     total_duration = float(config.get("video_duration_seconds", float(config.get("target_minutes", 1)) * 60))
     if total_duration <= 0:
         raise RuntimeError("Configured video duration must be positive.")
@@ -194,7 +194,7 @@ def generate_cloudflare_video(scenes, scene_dir: Path, output_path: Path, config
             flush=True,
         )
         raw_video = _request_clip(image_path, prompt, clip_duration, model)
-        temporary = clip_path.with_suffix(".mp4.tmp")
+        temporary = clip_path.with_name(clip_path.stem + ".tmp.mp4")
         temporary.write_bytes(raw_video)
         # Strip any unexpected model audio to enforce the project's no-voice/no-music policy.
         subprocess.run(
