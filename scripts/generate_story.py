@@ -633,6 +633,12 @@ Target duration: about {target_duration_seconds} seconds (one continuous visual 
  "unique_angle": "the distinctive emotional perspective of this story",
  "learning_objective": "the feeling or reflection viewers should take away",
  "audience_takeaway": "a short memorable takeaway",
+ "captions": [
+   {"text": "short original emotional line", "start_seconds": 0, "end_seconds": 4},
+   {"text": "next story beat", "start_seconds": 4, "end_seconds": 8},
+   {"text": "next story beat", "start_seconds": 8, "end_seconds": 13},
+   {"text": "memorable closing line", "start_seconds": 13, "end_seconds": 20}
+ ],
  "scenes": [
    {{
      "title": "short scene heading",
@@ -757,6 +763,33 @@ CRITICAL SCENE COUNT: Output exactly {desired_scene_count} scene objects. Every 
         for key, fallback in defaults.items():
             if not isinstance(scene.get(key), str) or not scene[key].strip():
                 scene[key] = fallback
+
+    # Timed, original on-screen emotional captions are part of the final MP4.
+    duration = float(config.get("video_duration_seconds", 20))
+    raw_captions = story.get("captions", [])
+    if not isinstance(raw_captions, list) or not raw_captions:
+        takeaway = str(story.get("audience_takeaway", "")).strip()
+        raw_captions = [{"text": takeaway or "Even a small moment can change everything.",
+                         "start_seconds": 0, "end_seconds": duration}]
+    captions = []
+    for item in raw_captions[:6]:
+        if not isinstance(item, dict):
+            continue
+        text = " ".join(str(item.get("text", "")).split()).strip()
+        if not text:
+            continue
+        try:
+            start = max(0.0, min(duration, float(item.get("start_seconds", 0))))
+            end = max(0.0, min(duration, float(item.get("end_seconds", duration))))
+        except (TypeError, ValueError):
+            continue
+        if end - start < 0.8:
+            continue
+        captions.append({"text": text[:120], "start_seconds": start, "end_seconds": end})
+    if not captions:
+        raise RuntimeError("Story planner did not provide any usable timed emotional captions.")
+    captions.sort(key=lambda item: item["start_seconds"])
+    story["captions"] = captions
 
     final_topic = str(story.get("topic", "")).strip()
     if not final_topic or _is_repeat(final_topic, history):
