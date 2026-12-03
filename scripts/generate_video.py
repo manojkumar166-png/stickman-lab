@@ -20,7 +20,7 @@ CHARACTER_BIBLE = (
 )
 STYLE = (
     "Cinematic painterly storybook animation, beautifully composed environments, soft painterly brushwork, "
-    "warm natural light, expressive but subtle character acting, tasteful rich colors, 16:9 composition. "
+    "warm natural light, expressive but subtle character acting, tasteful rich colors, vertical 9:16 composition designed for Instagram Reels, TikTok, and Facebook Reels. Keep important subjects and all text within central vertical safe areas. "
     "No logos, watermarks, borders, or graphic overlays. "
     "Silent video: do not generate speech, music, or sound effects."
 )
@@ -52,7 +52,7 @@ def _request_clip(image_path: Path, prompt: str, duration: int, model: str) -> b
             "prompt": prompt,
             "keyframes": f"data:image/png;base64,{image_b64}",
             "duration": duration,
-            "aspect_ratio": "16:9",
+            "aspect_ratio": "9:16",
             "resolution": "hd",
             "generate_audio": False,
         },
