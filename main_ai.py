@@ -13,6 +13,20 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "output"
 OUT.mkdir(exist_ok=True)
 
+# Fixed recurring character identity; keep this design unchanged across videos.
+CHARACTER_BIBLE = (
+    "RECURRING MAIN CHARACTER — the same small, charming storybook boy in every video: "
+    "a large round youthful head, warm pale skin, large simple dark expressive eyes, "
+    "a tiny nose and subtle mouth, and abundant messy, fluffy dark-brown tousled hair "
+    "with loose curls and tufts. He always wears the same loose cream/beige "
+    "long-sleeved oversized top, slim very dark brown/charcoal trousers, and simple "
+    "clean white sneakers. His neck is completely bare: absolutely no scarf or "
+    "neckwear. No hats, glasses, jewellery, bags, or extra accessories. Keep his "
+    "face, eye style, hair silhouette, skin tone, clothing, shoe design, body "
+    "proportions, and overall silhouette identical. Only pose, expression, gesture, "
+    "and action may change. Never redesign, age, replace, or restyle him."
+)
+
 
 def choose_topic_and_prompt():
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
@@ -48,6 +62,8 @@ def choose_topic_and_prompt():
 Choose ONE compelling, original short-video topic from this list. You are responsible for selecting the topic.
 Then write ONE detailed, production-ready text-to-video prompt for Cloudflare FLUX 3 Video.
 The finished video must be a coherent, visually engaging vertical 9:16 short, exactly 20 seconds.
+The recurring main character MUST match this fixed design exactly: {CHARACTER_BIBLE}
+Include the complete character description explicitly in the returned video_prompt. Preserve the same identity, face, hair, proportions, and outfit from the first frame to the last frame and across every new video. Do not substitute or redesign the character.
 Describe the subject, setting, action and motion over time, camera movement, lighting, visual style,
 and a clear beginning, development and ending. Do not ask for images or reference frames.
 Do not include subtitles, captions, title cards, logos, watermarks or instructions for editing.
