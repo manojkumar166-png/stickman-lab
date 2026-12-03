@@ -154,7 +154,7 @@ def main():
                 video_path.unlink(missing_ok=True)
         if not rendered_with_remotion:
             print("Rendering video with the existing FFmpeg renderer; AI images and narration are preserved.", flush=True)
-            render_video(scene_dir, narration_path, video_path, story, config)
+            render_video(scene_dir, narration_path, video_path, story, config, OUT / f"sfx-{run_key}")
             if not valid_media(video_path, 100000):
                 raise RuntimeError("Video-render stage did not produce a valid MP4.")
 
