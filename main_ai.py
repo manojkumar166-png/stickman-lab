@@ -95,6 +95,29 @@ Previously used topics to avoid:
     return topic, prompt, model
 
 
+def send_video_to_telegram(video_path: Path, topic: str) -> None:
+    """Send the finished MP4 to the configured Telegram chat."""
+    bot_token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    if not bot_token or not chat_id:
+        raise RuntimeError("TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID are required to deliver the video.")
+
+    endpoint = f"https://api.telegram.org/bot{bot_token}/sendVideo"
+    caption = f"🎬 {topic}"[:1024]
+    with video_path.open("rb") as video_file:
+        response = requests.post(
+            endpoint,
+            data={"chat_id": chat_id, "caption": caption, "supports_streaming": "true"},
+            files={"video": (video_path.name, video_file, "video/mp4")},
+            timeout=(30, 600)
+        )
+    response.raise_for_status()
+    result = response.json()
+    if not result.get("ok"):
+        raise RuntimeError(f"Telegram delivery failed: {json.dumps(result)[:1200]}")
+    print(f"TELEGRAM_SENT_CHAT={chat_id}", flush=True)
+
+
 def main():
     config = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
     topic, video_prompt, model = choose_topic_and_prompt()
@@ -111,6 +134,7 @@ def main():
     )
     video_path = OUT / f"{slug}-{run_key}.mp4"
     generate_text_to_video(video_prompt, video_path, config)
+    send_video_to_telegram(video_path, topic)
     history_file = ROOT / config.get("topic_history_file", "topic_history.json")
     try:
         history = json.loads(history_file.read_text(encoding="utf-8")) if history_file.exists() else []
