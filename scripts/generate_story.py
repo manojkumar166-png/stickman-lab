@@ -626,7 +626,7 @@ Avoid repeating any previously used topic or story premise:
 
 The topic/title must clearly reflect the selected topic. Build a coherent original story that can be understood visually without narration. Scene descriptions should specify the character's action, emotion, setting, camera/composition, and visual progression. Keep any on-screen caption short, original, and emotionally resonant; do not place text inside generated image artwork.
 
-Target duration: about {target_duration_seconds} seconds (one continuous visual scene designed to carry a 20-second animated clip). Return ONLY valid JSON with this schema:
+Target duration: about {target_duration_seconds} seconds (one continuous visual scene designed to carry a 20-second animated clip). Create 3–5 original emotional on-screen captions for the story. Each caption should be concise (ideally 3–9 words), natural and emotionally resonant; avoid narration, labels, hashtags, emojis, and generic motivational clichés. Give each caption a start_seconds and end_seconds within the full video duration, in chronological order, with no overlaps and enough screen time to read. The final caption should land on the emotional ending. These captions will be burned into the final MP4. Return ONLY valid JSON with this schema:
 {{
  "topic": "a concise title based on the selected topic",
  "description": "one-sentence summary of the original visual story",
