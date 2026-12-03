@@ -520,8 +520,12 @@ def generate_story(root: Path, config: dict) -> dict:
 
     history_path = root / config.get("topic_history_file", "topic_history.json")
     history = _read_history(history_path)
-    # Seed examples are style references, not a fixed queue. Never deliberately
-    # reuse one if it already appears in the published topic history.
+    # Each run starts from one of the user's curated topic ideas in topics.txt.
+    # Avoid topics already used in the published topic history where possible.
+    unused_topics = [topic for topic in topics if not _is_repeat(topic, history)]
+    topic_pool = unused_topics or topics
+    selected_topic = random.choice(topic_pool)
+    print(f"Selected seed topic from topics.txt: {selected_topic}", flush=True)
     examples = "\n".join(f"- {topic}" for topic in topics)
     recent_history = history[-150:]
     data = None
@@ -534,9 +538,8 @@ def generate_story(root: Path, config: dict) -> dict:
     target_words_low = target_minutes * 140
     target_words_high = target_minutes * 160
 
-    # The original default remains science. The animated explainer workflow can
-    # select another broad niche without changing existing science workflows.
-    niche = str(config.get("content_niche", "science")).strip() or "science"
+    # This repository produces short-form emotional/storybook videos.
+    niche = str(config.get("content_niche", "original emotional story")).strip() or "original emotional story"
     niche = niche[:80]
 
     # Preserve the supplied prompt directly; a separate rewrite pass adds latency.
@@ -545,61 +548,62 @@ def generate_story(root: Path, config: dict) -> dict:
         print("A manual workflow prompt will guide the generated story.", flush=True)
 
     for generation_attempt in range(3):
-        category = random.choice(TOPIC_CATEGORIES) if niche.lower() == "science" else niche
-        print(f"Content niche ({generation_attempt + 1}/3): {category}", flush=True)
+        category = "one of the five story themes represented in topics.txt"
+        print(f"Creative direction ({generation_attempt + 1}/3): {category}", flush=True)
         user_prompt_section = (
-            "USER'S RUN-SPECIFIC PROMPT — treat this as the controlling topic and creative brief. "
-            "Preserve its intent; expand it into the complete explainer.\n"
-            + user_prompt + "\n"
+            "USER'S RUN-SPECIFIC PROMPT — treat this as the controlling creative brief. "
+            "Preserve its intent.\\n" + user_prompt + "\\n"
             if user_prompt else ""
         )
         topic_selection_instruction = (
-            "Use the user's prompt as the controlling subject and creative brief. Do not substitute "
-            "an unrelated topic; turn the requested subject into one clear, curiosity-driven question."
-            if user_prompt else
-            f"Choose ONE fresh, specific, curiosity-driven question in this category or niche: {category}. "
-            "Generate a different subject/question each time, drawing from the selected niche."
+            f"Build the entire video around this exact selected topic idea from topics.txt: {selected_topic!r}. "
+            "Keep its core meaning; you may lightly polish its wording for the final title, but do not switch topics."
+            if not user_prompt else
+            "Use the user's run-specific prompt as the controlling creative brief while retaining the selected topic's theme."
         )
         prompt = f"""
-Create an original, factually careful educational {niche} explainer for a colorful animated-character video. Design this episode around a distinctive teaching angle, not a reusable fill-in-the-blank template.
+Create an original, emotionally engaging short-form storybook video concept for social media. This is NOT a science explainer, lecture, or educational presentation. Tell a small, relatable visual story with a clear emotional hook, a few meaningful visual beats, and a memorable ending.
 
-TOPIC STYLE REFERENCE — read these examples from the repository's topics.txt:
+TOPIC IDEAS FROM topics.txt:
 {examples}
+
+SELECTED TOPIC FOR THIS RUN:
+{selected_topic}
 
 {topic_selection_instruction}
 {user_prompt_section}
-Use topics.txt only as a guide to concise, accessible storytelling style, not as a subject list when the selected niche is not science.
-Do not simply copy a seed topic or make a minor wording change to one when no run-specific prompt is supplied.
-Do NOT repeat or closely rephrase any previously used topic in this history:
+Do not copy any existing video, film, artwork, script, or creator. Invent original characters, situations, scene actions, and visual metaphors. The recurring main character must match this permanent design in every scene: human-like storybook character, messy/fluffy dark-brown hair, cream oversized sweatshirt, dark trousers, simple white sneakers, gentle expressive eyes, no scarf. Keep face, hairstyle, clothing, body proportions, and silhouette consistent; vary only pose, expression, and action.
+
+Visual direction: cinematic painterly storybook illustration, beautiful atmospheric environments, expressive composition, warm natural lighting, rich but tasteful colors, emotionally legible gestures, polished high-quality art. Do not imitate the uploaded reference frame-for-frame; use it only as broad inspiration for concise visual storytelling and mood.
+
+Audio policy: no narration, no voiceover, no dialogue, and no background music. Sound effects only; if no approved licensed SFX are supplied, the final video must remain silent. Do not rely on spoken words to communicate the story.
+
+Avoid repeating any previously used topic or story premise:
 {json.dumps(recent_history, ensure_ascii=False)}
 
-The title must be a concise natural question in an approachable style.
-Return the selected topic in the JSON "topic" field and make the entire explainer answer that exact question.
+The topic/title must clearly reflect the selected topic. Build a coherent original story that can be understood visually without narration. Scene descriptions should specify the character's action, emotion, setting, camera/composition, and visual progression. Keep any on-screen caption short, original, and emotionally resonant; do not place text inside generated image artwork.
 
-Target narration duration: about {target_minutes} minutes, approximately {target_words_low}-{target_words_high} spoken words.
-Return ONLY valid JSON with this schema:
+Target duration: about {target_minutes} minutes. Return ONLY valid JSON with this schema:
 {{
- "topic": "a concise title",
- "description": "one sentence",
- "unique_angle": "the distinctive explanation or perspective that makes this episode different",
- "learning_objective": "what viewers should understand or be able to explain afterward",
- "audience_takeaway": "one practical, memorable takeaway",
+ "topic": "a concise title based on the selected topic",
+ "description": "one-sentence summary of the original visual story",
+ "unique_angle": "the distinctive emotional perspective of this story",
+ "learning_objective": "the feeling or reflection viewers should take away",
+ "audience_takeaway": "a short memorable takeaway",
  "scenes": [
    {{
-    "title": "short scene heading",
-    "narration": "natural voiceover, about 23-27 words",
-    "visual": "a concrete, drawable scene description, no written text in image",
-    "teaching_method": "analogy, experiment, worked example, comparison, demonstration, misconception correction, or visual proof",
-    "example_or_demonstration": "a specific example or demonstration that advances this scene's explanation",
-    "background": "one of: sky, lab, space, ocean, forest, city, home, cave, desert, mountain",
-    "action": "one of: explain, walk, point, run, think, surprised, celebrate, observe",
-    "factual_claims": [
-      {"claim": "one specific checkable factual statement used in this scene", "sources": ["URL of a credible primary or authoritative source"]}
-    ]
+     "title": "short scene heading",
+     "narration": "leave empty because this project has no narration",
+     "visual": "a concrete cinematic storybook illustration description with the same recurring character and no text in the image",
+     "teaching_method": "visual storytelling",
+     "example_or_demonstration": "the emotional beat or action that advances the story",
+     "background": "one of: sky, home, forest, city, bedroom, park, street, beach, mountain, cafe",
+     "action": "one of: explain, walk, point, run, think, surprised, celebrate, observe",
+     "factual_claims": []
    }}
  ]
 }}
-CRITICAL SCENE COUNT: Output exactly {desired_scene_count} scene objects in the scenes array — not {desired_scene_count - 1}, not {desired_scene_count + 1}. Count the objects before returning JSON. The final array must contain {desired_scene_count} complete objects. Do not stop early to save tokens; keep each narration within the requested 23-27 words. Create exactly {desired_scene_count} scenes. The total narration should match approximately {target_minutes} minutes at 140-160 words per minute. Begin with a surprising hook, build curiosity, explain the subject accurately in plain language, and end with a memorable takeaway. Make this episode substantively distinct: use a fresh explanatory structure, concrete examples or demonstrations, varied teaching methods, and a clear learning objective. Do not pad the runtime, restate the same fact, or reuse generic scene beats. Every scene must advance the explanation in a different way. Supply unique_angle, learning_objective, audience_takeaway, teaching_method, and example_or_demonstration fields. Avoid fabricated statistics, unsupported claims, medical advice, and repetitive filler. Use age-friendly language. Each narration must be a complete spoken paragraph of 23-27 words. Make visual descriptions easy to illustrate with simple cartoon shapes. Do not put text or labels inside scene images. JSON only, no Markdown fences.
+CRITICAL SCENE COUNT: Output exactly {desired_scene_count} scene objects. Every scene must advance the same original story; avoid repetitive filler and repeated compositions. No factual claims are required. JSON only, no Markdown fences.
 """
 
         data = None
