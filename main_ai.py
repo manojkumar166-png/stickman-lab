@@ -1,121 +1,109 @@
-import os, json, subprocess, shutil, asyncio, re
+import json
+import os
+import random
+import re
+from datetime import datetime, timezone
 from pathlib import Path
-from datetime import date
-from scripts.generate_story import generate_story
-from scripts.make_art import make_scene_art, generate_all_ai_images
-from scripts.make_voice import make_voice
-from scripts.render_video import render_video
-from scripts.generate_video import generate_cloudflare_video
+
+import requests
+
+from scripts.generate_video import generate_text_to_video
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "output"
 OUT.mkdir(exist_ok=True)
 
 
-def valid_media(path, minimum_size):
-    if not path.is_file() or path.stat().st_size < minimum_size:
-        return False
-    probe = subprocess.run(
-        ["ffprobe", "-v", "error", "-show_entries", "format=duration",
-         "-of", "default=noprint_wrappers=1:nokey=1", str(path)],
-        capture_output=True, text=True
-    )
-    if probe.returncode != 0:
-        return False
+def choose_topic_and_prompt():
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not api_key:
+        raise RuntimeError("GEMINI_API_KEY is required. Gemini is the only topic and prompt planner.")
+
+    topics_file = ROOT / "topics.txt"
+    if not topics_file.is_file():
+        raise RuntimeError("topics.txt is missing.")
+
+    ideas = [line.strip() for line in topics_file.read_text(encoding="utf-8").splitlines()
+             if line.strip() and not line.lstrip().startswith("#")]
+    if not ideas:
+        raise RuntimeError("topics.txt contains no topic ideas.")
+
+    history_file = ROOT / "topic_history.json"
     try:
-        return float(probe.stdout.strip()) > 0
-    except (TypeError, ValueError):
-        return False
+        history = json.loads(history_file.read_text(encoding="utf-8")) if history_file.exists() else []
+    except (OSError, ValueError):
+        history = []
+    if not isinstance(history, list):
+        history = []
+    unused = [topic for topic in ideas if topic.casefold() not in {str(x).casefold() for x in history}]
+    choices = unused or ideas
+
+    category = os.environ.get("STORY_CATEGORY", "random").strip()
+    if category and category != "random":
+        choices = [topic for topic in choices if category.casefold() in topic.casefold()] or choices
+
+    model = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash").strip()
+    endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+    request_text = f"""
+Choose ONE compelling, original short-video topic from this list. You are responsible for selecting the topic.
+Then write ONE detailed, production-ready text-to-video prompt for Cloudflare FLUX 3 Video.
+The finished video must be a coherent, visually engaging vertical 9:16 short, exactly 20 seconds.
+Describe the subject, setting, action and motion over time, camera movement, lighting, visual style,
+and a clear beginning, development and ending. Do not ask for images or reference frames.
+Do not include subtitles, captions, title cards, logos, watermarks or instructions for editing.
+Return JSON only with exactly these string fields: topic, video_prompt.
+Topic options:
+{json.dumps(choices[:100], ensure_ascii=False)}
+Previously used topics to avoid:
+{json.dumps(history[-150:], ensure_ascii=False)}
+"""
+    payload = {
+        "contents": [{"role": "user", "parts": [{"text": request_text}]}],
+        "generationConfig": {"temperature": 0.8, "responseMimeType": "application/json"}
+    }
+    response = requests.post(endpoint, headers={"x-goog-api-key": api_key},
+                             json=payload, timeout=(15, 120))
+    response.raise_for_status()
+    data = response.json()
+    candidates = data.get("candidates") or []
+    if not candidates:
+        raise RuntimeError(f"Gemini returned no candidate: {json.dumps(data)[:1000]}")
+    raw = "".join(part.get("text", "") for part in candidates[0].get("content", {}).get("parts", []))
+    result = json.loads(raw)
+    topic = str(result.get("topic", "")).strip()
+    prompt = str(result.get("video_prompt", "")).strip()
+    if not topic or len(prompt) < 40:
+        raise RuntimeError("Gemini must return a topic and a detailed video_prompt.")
+    return topic, prompt, model
 
 
 def main():
-    if not shutil.which("ffmpeg") or not shutil.which("ffprobe"):
-        raise RuntimeError("FFmpeg and ffprobe are required.")
-
     config = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
-    today = date.today().isoformat()
-
-    # A failed run is identified by its saved, incomplete story JSON. The
-    # workflow restores output/ from ai-image-progress before this script runs.
-    pending = []
-    for candidate in OUT.glob("story-*.json"):
-        try:
-            saved = json.loads(candidate.read_text(encoding="utf-8"))
-            scenes = saved.get("scenes")
-            if isinstance(scenes, list) and len(scenes) == int(config["scene_count"]) and saved.get("completed") is not True:
-                pending.append((candidate.stat().st_mtime_ns, candidate, saved))
-        except Exception:
-            continue
-
-    if pending:
-        _, story_path, story = max(pending, key=lambda item: item[0])
-        run_key = story_path.stem.removeprefix("story-")
-        # Make the resumed story the newest checkpoint so downstream workflow
-        # steps resolve the same run key even when several old stories exist.
-        story_path.touch()
-        print(f"Resuming saved pipeline checkpoint: {story_path.name}", flush=True)
-    else:
-        run_key = today
-        story_path = OUT / f"story-{run_key}.json"
-        suffix = 1
-        while story_path.exists():
-            suffix += 1
-            run_key = f"{today}-{suffix}"
-            story_path = OUT / f"story-{run_key}.json"
-        story = generate_story(ROOT, config)
-        story["completed"] = False
-        temporary_story = story_path.with_name(story_path.name + ".tmp")
-        temporary_story.write_text(json.dumps(story, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        os.replace(temporary_story, story_path)
-        print(f"Saved new story checkpoint: {story_path.name}", flush=True)
-
-    print(f"Topic: {story['topic']}", flush=True)
-    scene_dir = OUT / f"scenes-{run_key}"
-    scene_dir.mkdir(parents=True, exist_ok=True)
-
-    images_data = asyncio.run(
-        generate_all_ai_images(
-            story["scenes"], scene_dir, config["width"], config["height"], story_path=story_path
-        )
+    topic, video_prompt, model = choose_topic_and_prompt()
+    run_key = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
+    slug = re.sub(r"[^a-z0-9]+", "-", topic.lower()).strip("-")[:70] or "ai-video"
+    prompt_record = {
+        "topic": topic,
+        "video_prompt": video_prompt,
+        "gemini_model": model,
+        "created_at": datetime.now(timezone.utc).isoformat()
+    }
+    (OUT / f"prompt-{run_key}.json").write_text(
+        json.dumps(prompt_record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
-    ai_images = {index: image_data for index, image_data in images_data}
-
-    # Do not rewrite valid scene files on a resumed run.
-    for index, scene in enumerate(story["scenes"], 1):
-        scene_file = scene_dir / f"scene-{index:03d}.png"
-        if scene_file.is_file() and scene_file.stat().st_size > 1000:
-            try:
-                from PIL import Image
-                with Image.open(scene_file) as image:
-                    image.verify()
-                continue
-            except Exception:
-                scene_file.unlink(missing_ok=True)
-        make_scene_art(
-            scene, index, len(story["scenes"]), scene_file,
-            config["width"], config["height"], ai_image_data=ai_images.get(index)
-        )
-
-    # Visual storytelling only: no spoken narration or voice generation.
-    narration_path = None
-    print("Narration disabled by project audio policy.", flush=True)
-
-    topic_slug = re.sub(r"[^a-z0-9]+", "-", story["topic"].lower()).strip("-")[:80].strip("-") or "storybook-video"
-    video_path = OUT / f"{topic_slug}-{run_key}.mp4"
-
-    if valid_media(video_path, 100000):
-        print(f"Reusing completed Cloudflare video checkpoint: {video_path.name}", flush=True)
-    else:
-        generate_cloudflare_video(
-            story["scenes"], scene_dir, video_path, config, run_key,
-            OUT / f"sfx-{run_key}", story.get("captions", [])
-        )
-        if not valid_media(video_path, 100000):
-            raise RuntimeError("Cloudflare video-generation stage did not produce a valid MP4.")
-
-    print(f"PIPELINE_VIDEO={video_path}", flush=True)
-    print(f"PIPELINE_RUN_KEY={run_key}", flush=True)
-    print(f"Finished or resumed pipeline: {video_path}", flush=True)
+    video_path = OUT / f"{slug}-{run_key}.mp4"
+    generate_text_to_video(video_prompt, video_path, config)
+    history_file = ROOT / config.get("topic_history_file", "topic_history.json")
+    try:
+        history = json.loads(history_file.read_text(encoding="utf-8")) if history_file.exists() else []
+    except (OSError, ValueError):
+        history = []
+    if not isinstance(history, list):
+        history = []
+    history.append(topic)
+    history_file.write_text(json.dumps(history[-200:], ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"TOPIC={topic}", flush=True)
+    print(f"VIDEO_PATH={video_path}", flush=True)
 
 
 if __name__ == "__main__":
