@@ -15,7 +15,7 @@ CHARACTER_BIBLE = (
     "He ALWAYS wears a loose cream/beige long-sleeved oversized tunic or sweatshirt, with a completely bare neck and no scarf or neckwear, "
     "wrapped around his neck with two flowing ends, slim very dark brown/charcoal trousers, and simple understated "
     "dark shoes. Never add a scarf, neckwear, or neck accessory. "
-    "Preserve the same face, hair silhouette, eye style, skin tone, clothing colors, body proportions, "
+    "Preserve the same face, hair silhouette, eye style, skin tone, clothing colors, white sneaker design, body proportions, "
     "and overall silhouette. No hats, glasses, extra accessories, or costume changes. "
     "Only pose, expression, gesture, and action may change. "
 )
