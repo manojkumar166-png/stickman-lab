@@ -1435,6 +1435,38 @@ For every narration scene, use this detailed format:
 - **Recommended visual approach:** choose the strongest combination of stock footage, stock stills, AI-generated video, AI-generated stills, original animation, diagrams, maps, charts or typography. Explain why.
 - **Shot-by-shot sequence:** number each shot (e.g. N01-S01, N01-S02). For every shot specify duration, exact subject/action, composition, shot size or camera angle, camera movement where appropriate, what changes on screen, connection to the spoken idea, and whether it is authentic footage, generic stock, AI-generated, conceptual or an original graphic.
 
+
+### Mandatory narration-to-visual matching — do this line by line
+
+This is one of the most important requirements in the entire blueprint: **tell the editor exactly which visual should appear while each specific narration sentence or short passage is being spoken.** Do not give a generic list of stock searches, AI prompts or animations and expect the editor to guess where they belong.
+
+For every sentence or tightly connected group of sentences in each narration scene, create a chronological **Narration-to-Visual Match Table**. Keep the narration wording or a short, unmistakable excerpt as the anchor so the editor can find the exact moment in Deliverable A. Do not rewrite the narration or insert visual notes into Deliverable A.
+
+Use these columns:
+
+| Narration line / exact phrase from Deliverable A | What the audience must understand or feel | Visual type to use at this exact moment | Exact visual and how it matches the words | Asset search / generation prompt / animation build instruction | Editing direction and timing |
+|---|---|---|---|---|---|
+
+For the **Visual type** column, make a clear decision for each narration beat. Choose one primary type and, only if useful, a secondary type:
+- **STOCK VIDEO** — explain what footage should be visible during this line and give a ready-to-copy search query and platform.
+- **STOCK IMAGE** — specify the exact still photograph or scientific image, its search query/platform, and any pan, zoom, crop, parallax or highlight treatment.
+- **AI VIDEO CLIP** — provide the complete ready-to-copy prompt for the exact line it illustrates; specify the clip's duration and mark it as conceptual/illustrative where appropriate.
+- **AI IMAGE** — provide the complete prompt for the still image that belongs under that line and explain how it should be framed or animated in the edit.
+- **ORIGINAL ANIMATION / DIAGRAM** — provide the build steps, elements, labels, movement and timing that explain the spoken concept.
+- **ON-SCREEN TEXT / INFOGRAPHIC / CHART / MAP** — give the exact text or data-led graphic, when it appears, and its source/accuracy requirements.
+- **PRESENTER-FREE NARRATION OVER B-ROLL** — use suitable supporting footage without adding a new explanatory graphic when the line is straightforward.
+- **HOLD / PAUSE / VISUAL BREATH** — intentionally hold a meaningful image or let the screen simplify when that improves pacing.
+
+Be specific, not vague. For example, do not write “show a diamond” for a line explaining an atomic defect inside a diamond. Instead, match that line to a scientifically accurate lattice/defect animation or a clearly labelled conceptual AI macro visual, and explain that a normal gemstone close-up cannot show an atomic defect. Do not recommend a stock clip simply because its search title contains the topic keyword; explain why the actual visual supports the spoken meaning.
+
+If one narration sentence contains two distinct ideas, split it into two visual beats with separate timings. If several consecutive sentences explain one continuous mechanism, one visual may span them, but specify the exact start and end phrase. Keep the visual changes synchronized with the information being revealed in the narration.
+
+Every row must be actionable. If the selected type is stock, include the search query and platform. If it is AI, include the full prompt in the row or clearly point to its matching prompt ID below (for example, AI-V03). If it is an animation, include the build specification or its matching animation ID (AN-02). If it is text, include the exact wording. Never leave the editor wondering which asset belongs to which sentence.
+
+After the match table, provide the detailed asset instructions under the relevant Stock video, Stock image, AI video, AI image, Animation, and On-screen text headings. Give every asset a unique ID and repeat that ID in the match table. This avoids duplicating long prompts while preserving an exact one-to-one link.
+
+**Required rule:** no narration beat may be left visually unmapped. If no additional visual is needed, explicitly say “Continue previous shot” or “Narration over existing B-roll” and explain why. Do not force every visual category into every line.
+
 **Stock video searches**
 - Give 2–5 targeted, ready-to-copy queries when stock footage is appropriate.
 - Name the platform for each search (prioritize Pexels when suitable; also consider Pixabay, Mixkit and other legitimate libraries).
