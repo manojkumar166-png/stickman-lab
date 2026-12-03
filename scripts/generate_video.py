@@ -157,8 +157,65 @@ def _attach_licensed_sfx(silent_video: Path, output_path: Path, sfx_dir: Path | 
     print("Attached only commercially cleared SFX; no narration or music.", flush=True)
 
 
+def _ass_time(seconds: float) -> str:
+    centiseconds = max(0, round(float(seconds) * 100))
+    hours, remainder = divmod(centiseconds, 360000)
+    minutes, remainder = divmod(remainder, 6000)
+    whole_seconds, fraction = divmod(remainder, 100)
+    return f"{hours}:{minutes:02d}:{whole_seconds:02d}.{fraction:02d}"
+
+
+def _burn_story_captions(video_path: Path, captions: list, output_path: Path,
+                         duration: float, width: int, height: int):
+    """Burn timed story captions into the MP4; captions are not separate subtitles."""
+    if not captions:
+        raise RuntimeError("No story captions were supplied; refusing to export a text-free video.")
+    ass_path = output_path.with_suffix(".captions.ass")
+    header = (
+        "[Script Info]\\nScriptType: v4.00+\\nPlayResX: {width}\\nPlayResY: {height}\\n"
+        "WrapStyle: 2\\nScaledBorderAndShadow: yes\\n\\n"
+        "[V4+ Styles]\\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, "
+        "OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, "
+        "Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\\n"
+        "Style: Story,DejaVu Serif,38,&H00FFFFFF,&H0000FFFF,&H80000000,&H70000000,"
+        "0,0,0,0,100,100,0,0,3,1.4,0,2,90,90,72,1\\n\\n"
+        "[Events]\\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\\n"
+    ).format(width=width, height=height)
+    events = []
+    previous_end = 0.0
+    for item in captions:
+        text = " ".join(str(item.get("text", "")).split()).strip()
+        if not text:
+            continue
+        start = max(0.0, min(duration, float(item.get("start_seconds", 0))))
+        end = max(0.0, min(duration, float(item.get("end_seconds", duration))))
+        if end <= start:
+            continue
+        # ASS reserves braces for formatting; escape them and preserve intentional line wrapping.
+        text = text.replace("{", "(").replace("}", ")").replace("\\n", " ")
+        events.append(f"Dialogue: 0,{_ass_time(start)},{_ass_time(end)},Story,,0,0,0,,{text}")
+        previous_end = end
+    if not events:
+        raise RuntimeError("No valid timed captions remained for rendering.")
+    ass_path.write_text(header + "\\n".join(events) + "\\n", encoding="utf-8")
+    try:
+        subprocess.run(
+            ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(video_path),
+             "-vf", f"subtitles={ass_path.name}:fontsdir=/usr/share/fonts/truetype/dejavu",
+             "-map", "0:v:0", "-map", "0:a?", "-c:v", "libx264", "-preset", "veryfast",
+             "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "copy", "-t", str(duration),
+             "-movflags", "+faststart", str(output_path)],
+            check=True, timeout=1800, cwd=str(video_path.parent),
+        )
+    finally:
+        ass_path.unlink(missing_ok=True)
+    if not _valid_video(output_path):
+        raise RuntimeError("Caption-burned MP4 failed validation.")
+    print(f"Burned {len(events)} timed emotional story captions into the video.", flush=True)
+
+
 def generate_cloudflare_video(scenes, scene_dir: Path, output_path: Path, config: dict,
-                              run_key: str, sfx_dir: Path | None = None):
+                              run_key: str, sfx_dir: Path | None = None, captions: list | None = None):
     """Animate Cloudflare-generated scene keyframes with Cloudflare's FLUX 3 Video model."""
     if not shutil_which("ffmpeg") or not shutil_which("ffprobe"):
         raise RuntimeError("FFmpeg and ffprobe are required to assemble Cloudflare-generated clips.")
@@ -232,7 +289,13 @@ def generate_cloudflare_video(scenes, scene_dir: Path, output_path: Path, config
          "-crf", "19", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(silent_output)],
         check=True, timeout=3600,
     )
-    _attach_licensed_sfx(silent_output, output_path, sfx_dir, total_duration)
+    captioned_output = output_path.with_name(output_path.stem + "-captioned.mp4")
+    _burn_story_captions(
+        silent_output, captions or [], captioned_output, total_duration,
+        int(config.get("width", 1280)), int(config.get("height", 720)),
+    )
+    _attach_licensed_sfx(captioned_output, output_path, sfx_dir, total_duration)
+    captioned_output.unlink(missing_ok=True)
     silent_output.unlink(missing_ok=True)
     if not _valid_video(output_path):
         raise RuntimeError("Final Cloudflare-generated video failed MP4 validation.")
