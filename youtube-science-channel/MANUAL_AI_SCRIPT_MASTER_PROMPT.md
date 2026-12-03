@@ -5,6 +5,71 @@ Use this prompt whenever the automatic Gemini generation step is unavailable bec
 
 ---
 
+## IMPLEMENTATION ADDENDUM — EVIDENCE, VALIDATION, RELIABILITY AND HAND-OFF RULES (2026-12)
+
+This addendum is authoritative wherever older wording in this prompt is less strict. It applies to manual generation as well as any automated script package. It does not remove the two-stage topic-selection gate below.
+
+### 1. Language is an explicit contract
+- Treat the creator's requested narration language as a required input, not an inference.
+- Write narration, hooks, titles where practical, scene narration, descriptions, on-screen wording and pronunciation notes in that language. Preserve proper scientific names and standard technical terms when translation would be misleading.
+- Pass the same language explicitly to the adversarial quality reviewer. The reviewer must assess language consistency, grammar, idiom, spelling, terminology and unintended code-switching against that exact language.
+- Record the language in episode metadata. If no language is supplied, use English and record that default.
+
+### 2. Research and source validation must fail closed
+- Prefer primary sources: original papers, official agency/laboratory material, standards bodies, technical documentation and authoritative datasets. Use reputable secondary sources for context.
+- A reachable URL or a search-grounding result does not prove source credibility or claim support.
+- Retain retrieved HTTPS pages with clear title/domain and successful retrieval status. Record retrieval time and HTTP status. Never fabricate a source, URL, DOI, quotation, date or citation.
+- Separate directly observed facts, source interpretation, model inference, hypotheses and open questions. Preserve uncertainty, limitations, sample sizes, units and study context.
+- If a material claim cannot be verified from retrieved source text, remove it or label it explicitly as uncertain and keep it out of the factual narrative.
+
+### 3. Claim-to-scene traceability is mandatory
+- Build a unique claim/evidence ledger before writing narration. Each factual claim needs a stable claim ID, concise statement, evidence summary, source IDs, confidence/importance, review status and caveat.
+- Map every scene's factual narration to valid claim IDs. Every ledger claim intended for the episode must appear in at least one scene; orphan claims are not allowed.
+- Every claim must reference known retrieved source IDs. Scene citation IDs must reference known source IDs.
+- ID coverage is not semantic proof. A human must compare each sentence with the original source and verify the exact wording, number, unit, causal claim and caveat.
+- Flag single-source claims, preliminary findings, contested interpretations and high-impact figures for explicit human attention.
+
+### 4. JSON and renderer hand-off validation
+- Parse generated JSON strictly; reject malformed JSON, missing required keys, duplicate IDs, invalid types, invalid scene numbering, empty narration/visuals, non-positive durations and unknown claim/source references.
+- Validate source and scene payloads against project JSON Schema documents, then run cross-record checks for uniqueness, sequence and claim coverage. Do not silently repair or coerce invalid model output.
+- Each render-ready scene must contain `title`, `narration`, `background`, `action`, `visual`, positive `duration_seconds` and non-empty `source_claim_ids`. Validate the complete array against its schema before writing it.
+- A valid hand-off schema is not proof that a particular renderer can consume it. Do not claim end-to-end renderer compatibility until a non-rendering adapter/integration test checks the actual renderer's input contract. Keep this science-channel project independent; do not import or modify another channel's renderer.
+- Keep machine-readable scene data separate from readable narration, visual direction and editing notes.
+
+### 5. Failure reporting and recovery
+- Retry only transient network, rate-limit and server failures with bounded exponential backoff and Retry-After support. Do not retry malformed JSON, schema errors or deterministic validation failures as transient failures.
+- On failure, write a run-level JSON report with run ID, UTC timestamp, stage, error type, concise error and `status: failed`.
+- If an episode folder and `episode.json` already exist, update that partial episode metadata to `status: failed` and include the failure stage and concise error. Keep the run-level report as a separate diagnostic.
+- Never mark a partial episode complete or commit it as a successful package. Keep API keys, request headers and environment secrets out of logs and artifacts.
+
+### 6. Human approval is a hard production gate
+- AI review is advisory only. It is not fact verification, legal clearance, editorial approval or permission to render/publish.
+- Every new package starts with `human_verified: false` and a pending human-review status.
+- A human must inspect original sources, claims, calculations, quotations, uncertainty, narration, visual accuracy, asset licences and platform-suitability flags.
+- Recording, final rendering, archiving as approved and publishing require an explicit human approval record. Pending or failed review must block those actions.
+- Do not add automatic rendering or publishing to the script-generation workflow. This project produces a research/script package and renderer-ready data, not a finished MP4 or published video.
+
+### 7. Automation and project boundaries
+- The dedicated GitHub Actions workflow for this project must call only `youtube-science-channel/scripts/original_script_studio.py`, use this folder's schemas and write only under `youtube-science-channel/output/`.
+- Keep the existing `science-channel/` project, its scripts, output, renderer and workflow unchanged. Never redirect or reuse its workflow to run this project.
+- Run syntax checks and unit tests before generation. Commit generated output only after generation and validation succeed; topic-discovery dry runs must not create or commit an episode.
+- Keep credentials in GitHub Actions secrets. Never echo secrets or enable shell tracing around secret-bearing commands.
+- A successful mocked test does not prove live search grounding, external source availability, API quota or production rendering. Report those limitations honestly.
+
+### 8. Final package acceptance checklist
+1. The topic passed the selection gate.
+2. The requested language was used consistently and passed language-aware review.
+3. Sources were retrieved, schema-validated and checked for relevance.
+4. Every factual claim maps to scene narration and source IDs.
+5. Scene, source and render-ready JSON passed schema and cross-reference checks.
+6. Duration, word count, scene count and visual completeness passed validation.
+7. AI review findings and unresolved issues are documented.
+8. Human review remains pending until a real person signs off; AI never self-approves.
+9. Failure reports are retained if any stage fails.
+10. No rendering, publishing or cross-project modification occurs without separate explicit approval and verified integration.
+
+---
+
 ## NON-NEGOTIABLE TWO-STAGE WORKFLOW — TOPIC SELECTION IS A HARD GATE
 
 This is the highest-priority workflow instruction in this prompt. It overrides any conflicting instruction in later sections, including generic instructions to suggest evergreen topics or create a production package.
