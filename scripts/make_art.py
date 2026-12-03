@@ -2,10 +2,16 @@ import os, random, hashlib, asyncio, aiohttp, io, urllib.parse, base64, time, re
 from PIL import Image, ImageDraw, ImageFont
 
 CHARACTER_BIBLE = (
-    "Recurring main character, identical design in every scene: a gentle human-like storybook character "
-    "with messy fluffy dark-brown hair, expressive gentle eyes, a cream oversized sweatshirt, dark trousers, "
-    "and simple white sneakers; no scarf, no hat, no accessories. Keep the same face, hair shape and color, "
-    "clothing, body proportions, and silhouette across every image. Only pose, expression, and action may change. "
+    "CANONICAL CHARACTER — match the user's approved Whimsical Boy Character Storybook Sheet. "
+    "A small, charming, human-like storybook boy with a large round youthful head, soft pale warm skin, "
+    "large simple dark expressive eyes, a tiny nose and subtle mouth, and abundant messy fluffy dark-brown hair "
+    "with tousled curls and loose tufts. He ALWAYS wears the same cream/beige loose long-sleeved oversized tunic "
+    "or sweatshirt, a vivid warm red scarf wrapped at the neck with two flowing ends, slim very dark brown/charcoal "
+    "trousers, and simple understated dark shoes. Keep the red scarf: it is a signature permanent part of the design. "
+    "Keep the same face, eye style, hair silhouette and color, skin tone, scarf shape and red color, cream top, "
+    "trouser color, small body proportions, and overall silhouette in every frame. Never remove or recolor the scarf. "
+    "No hats, glasses, extra accessories, costume changes, photorealism, or alternate character designs. "
+    "Only pose, expression, gesture, and action may change. "
 )
 
 STYLE = (
