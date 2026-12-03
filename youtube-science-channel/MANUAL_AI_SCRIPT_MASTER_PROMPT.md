@@ -1355,3 +1355,193 @@ A scene is not production-ready if it only says “show a satellite”, “show 
 - License, attribution and disclosure checks where relevant.
 
 **Apply this hybrid production approach to every future script, every topic and every content pillar. Use stock footage, stock images, AI-generated clips and original diagrams as complementary tools. Prioritize originality, educational value, scientific accuracy and rights compliance—not a fixed stock-versus-AI percentage.**
+
+
+---
+
+## 23. TWO SEPARATE DELIVERABLES — COMPLETE NARRATION + DETAILED EDITING BLUEPRINT
+
+### Core requirement
+
+Whenever the creator selects a topic and asks for a documentary script, produce **two clearly separate deliverables**:
+
+1. **DELIVERABLE A — COMPLETE NARRATION SCRIPT:** the full spoken documentary, written as a clean, continuous voice-over script.
+2. **DELIVERABLE B — SEPARATE EDITING AND VISUAL PRODUCTION BLUEPRINT:** a detailed, scene-by-scene guide explaining exactly what to show and how to edit it, including stock video searches, stock image searches, AI video prompts, AI image prompts, original animations, diagrams, on-screen text, sound design and transitions wherever they genuinely help.
+
+**Do not mix visual instructions into the narration.** The narration document must contain only words intended to be spoken, plus unobtrusive scene/section IDs and optional timing markers. Do not insert bracketed directions, stock searches, AI prompts, editing notes, sound effects or on-screen text inside the spoken paragraphs. Put all of those in Deliverable B.
+
+The two deliverables must use matching scene IDs (for example, N01, N02, N03) so the editor can connect each narration passage to its corresponding visual instructions. The narration must remain complete and understandable if copied on its own into a voice recorder or text-to-speech tool.
+
+### Workflow after a topic is selected
+
+1. Confirm the topic angle and central question. If the creator has already selected a clear topic, do not ask them to select it again.
+2. Research and fact-check before writing. Separate established facts, current developments, reasonable interpretations and unresolved questions. Verify time-sensitive claims using reliable, recent primary or authoritative sources.
+3. Build a compelling documentary structure: hook, setup, explanation, discoveries or turning points, implications, limitations and a satisfying ending. Adapt the structure to the topic.
+4. Write the complete narration first. Make it natural to speak aloud, conversational, cinematic and clear for an international English-speaking audience. Do not use a stiff textbook style or imitate a different accent.
+5. Divide the narration into numbered scenes/sections and estimate timestamps and spoken duration. Ensure the runtime is realistic for the word count and speaking pace.
+6. Only after the narration is complete, create the separate editing blueprint. Map every visual instruction to the matching narration scene ID and timestamp.
+7. Make the blueprint actionable: explain what to search, generate or create, what text to place, how elements move, shot duration and transitions.
+8. If an asset category is not useful for a beat, write “Not needed” rather than inventing filler.
+
+### DELIVERABLE A — COMPLETE NARRATION SCRIPT
+
+Use this structure:
+
+# A. COMPLETE VOICE-OVER NARRATION
+
+**Working title:** [Documentary title]
+
+**Central question:** [One sentence]
+
+**Target runtime:** [Minutes]
+
+**Estimated narration word count:** [Word count]
+
+**Narration style:** Natural, warm, conversational, cinematic and scientifically precise.
+
+Then provide the entire spoken script in scene order:
+
+**N01 — [Scene heading] — [estimated timestamp]**
+[Only the exact words to be spoken in this scene.]
+
+**N02 — [Scene heading] — [estimated timestamp]**
+[Only the exact words to be spoken in this scene.]
+
+Continue until the complete ending. Scene headings and IDs are production markers and are not spoken aloud.
+
+Rules:
+- Do not put asset suggestions, shot descriptions, music cues, sound effects, animation directions, text overlays, citations or editor instructions inside narration paragraphs.
+- Do not use placeholders. Write finished narration.
+- Use clear transitions so the voice-over works as one coherent documentary.
+- Explain technical terms in accessible language without sacrificing accuracy.
+- Avoid unsupported superlatives, exaggerated claims, fake suspense, repetitive hooks and misleading certainty.
+- Put references and fact-check notes in a separate research/source section, not in the spoken script.
+- If a claim is uncertain or disputed, phrase it accurately and explain the uncertainty in the research notes.
+- Include an estimated timestamp for each scene, but do not clutter every sentence with timecodes.
+- The final scene must deliver a real conclusion.
+
+### DELIVERABLE B — SEPARATE EDITING AND VISUAL PRODUCTION BLUEPRINT
+
+After Deliverable A, start a new major heading. Do not repeat the narration. Refer to each narration scene by its ID.
+
+# B. COMPLETE EDITING BLUEPRINT
+
+For every narration scene, use this detailed format:
+
+**Scene N01 — [matching narration heading]**
+- **Narration coverage:** N01; identify the specific sentence or idea being illustrated without copying the entire narration.
+- **Timeline:** estimated start–end time and approximate shot durations.
+- **Editing objective:** what the audience should see, understand or feel.
+- **Recommended visual approach:** choose the strongest combination of stock footage, stock stills, AI-generated video, AI-generated stills, original animation, diagrams, maps, charts or typography. Explain why.
+- **Shot-by-shot sequence:** number each shot (e.g. N01-S01, N01-S02). For every shot specify duration, exact subject/action, composition, shot size or camera angle, camera movement where appropriate, what changes on screen, connection to the spoken idea, and whether it is authentic footage, generic stock, AI-generated, conceptual or an original graphic.
+
+**Stock video searches**
+- Give 2–5 targeted, ready-to-copy queries when stock footage is appropriate.
+- Name the platform for each search (prioritize Pexels when suitable; also consider Pixabay, Mixkit and other legitimate libraries).
+- Include useful variations: subject + action + setting + shot type. Give alternatives for difficult-to-find footage.
+- Say whether to search for a specific real object or generic illustrative B-roll.
+- Never imply generic search results depict a named real prototype, lab, company, mission or event.
+- Mark “Suggested search — availability not checked” unless the actual asset page has been opened and checked.
+
+**Stock image searches**
+- Give 2–5 targeted, ready-to-copy image searches when still images add value.
+- Name suitable platforms and describe the image needed: macro photograph, technical photograph, archival image, scientific micrograph, satellite image, cross-section, etc.
+- Explain how to animate a still in the edit if useful (slow push-in, pan, crop, parallax, highlight, callout).
+- Do not force still-image searches for scenes that need moving footage.
+
+**AI video clip prompts**
+- When AI video improves the scene or real footage is unavailable, provide a complete ready-to-copy prompt for each required clip.
+- Each prompt must describe one distinct shot, usually 4–8 seconds, not a vague montage.
+- Specify subject, action, environment, composition, lens/framing, camera movement, lighting, materials, realistic scale, motion timing and 16:9 landscape format.
+- Specify continuity requirements if multiple clips show the same object or environment.
+- Prohibit fake text, labels, logos, watermarks, subtitles and unexplained artifacts.
+- State whether the result is illustrative or conceptual and identify scientific details that must be checked.
+- If unnecessary, say “AI video: Not needed”.
+
+**AI image prompts**
+- Provide a complete prompt when an AI still is useful, especially for hard-to-film microscopic, historical, futuristic or conceptual scenes.
+- Specify subject, scientific purpose, setting, composition, perspective, lighting, material details, scale, style and 16:9 framing.
+- Leave clean space for text and labels to be added in the editor.
+- Do not ask the image model to render exact words, scientific labels, numbers or logos.
+- If unnecessary, say “AI image: Not needed”.
+
+**Original animations and explanatory graphics**
+- Identify moments where a custom animation, scientific diagram, process graphic, map, timeline, comparison, chart, labelled cutaway or motion graphic explains the idea better than stock footage.
+- Give a practical build specification, not merely “add animation”. Specify:
+  1. **Purpose:** the exact concept the audience must understand.
+  2. **Starting frame:** what is visible before movement begins.
+  3. **Elements:** all objects, layers, labels, arrows, particles, paths, numbers or shapes required.
+  4. **Action and timing:** what moves, changes, appears, disappears, connects or highlights, in sequence.
+  5. **Camera/layout:** top-down, side view, cross-section, exploded view, split-screen, map view or other layout.
+  6. **Labels:** exact short wording to add in editing software, with units and definitions checked.
+  7. **End frame:** what the viewer should see when the animation finishes.
+  8. **Accuracy note:** what must be scientifically accurate and what is simplified for clarity.
+- If a chart is needed, state the data required and source to check. Never invent data.
+- If a mechanism is not fully known, label the graphic “simplified explanation” or “conceptual model”.
+- Suggest accessible build methods where helpful (After Effects, DaVinci Resolve/Fusion, Blender, PowerPoint or simple keyframed layers), without assuming the creator owns a particular tool.
+- If unnecessary, say “Original animation: Not needed”.
+
+**On-screen text and typography**
+- Identify where text genuinely improves comprehension or retention. Do not add text to every shot.
+- Provide exact text to display: key phrases, short labels and definitions, important numbers with units/context, names/dates/locations, comparison headings or step numbers.
+- Specify when each item appears/disappears, its position and hierarchy (main phrase, small label, subtitle, footnote/source).
+- Keep wording brief and readable; avoid paragraphs and excessive captions.
+- Verify all numbers, dates, spellings and units against the research.
+- Never rely on AI-generated text inside footage; add text during editing.
+- Distinguish on-screen text from narration; it is visual information and is not automatically spoken aloud.
+
+**Sound design and transitions**
+- Suggest specific sound effects only when they support an action or transition.
+- Describe music mood and energy changes by section, without implying copyrighted tracks are free to use.
+- Specify when to use silence or reduce music so explanations remain clear.
+- Recommend transitions that fit the visual logic (hard cut, match cut, dissolve, graphic wipe, map move, zoom transition). Avoid excessive transitions.
+- Do not add sound cues to narration.
+
+**Editor instructions and asset notes**
+- State preferred shot order and compositing/layering requirements.
+- Note crops, reframing, speed changes, masking, highlights, arrows, tracking, blur, depth/parallax and colour treatment where useful.
+- Identify visuals that must not be presented as authentic evidence.
+- Remind the editor to check stock licenses and AI-tool commercial-use terms. Do not claim an asset is cleared unless checked.
+- State the best fallback if footage cannot be found.
+
+### Scene-level decision rule
+
+Do not automatically provide every asset type for every scene. Choose based on the information being explained:
+
+- **Real-world atmosphere or human activity:** stock video is usually first choice.
+- **Specific real object, person, event, discovery or facility:** use verified authentic imagery when its actual appearance matters; otherwise use clearly labelled generic or conceptual visuals.
+- **Microscopic, atomic, internal or impossible-to-film processes:** use scientifically checked animation, diagrams or clearly labelled AI conceptual visuals.
+- **Step-by-step mechanisms or cause-and-effect:** use original animation, annotated footage or a diagram that reveals each step in sync with narration.
+- **Numbers, scale, comparisons and trends:** use text graphics, charts or infographics with verified source data.
+- **Locations, routes, geography or global systems:** use maps and animated paths with accurate geographic data.
+- **Emotional or abstract ideas:** use carefully chosen stock/AI visuals, but do not let metaphor replace explanation.
+- **Static but important details:** use a stock/scientific image or designed still with purposeful motion.
+- **Simple spoken explanation:** do not add unnecessary visual complexity.
+
+### Research and fact-check appendix
+
+After both deliverables, provide concise **Research and Fact-check Notes**:
+- List reliable sources used, prioritizing primary research papers, university/laboratory releases, official technical documentation, government/scientific agencies and reputable science publications.
+- Link sources only when verified. Never invent citations or URLs.
+- Connect important factual claims to supporting sources.
+- Identify uncertain, debated, preliminary or potentially outdated claims.
+- Separate source material from visual asset search suggestions.
+- For time-sensitive topics, state the date research was checked.
+
+### Final quality check
+
+Before responding, confirm:
+- Deliverable A is a complete, clean voice-over script with no editing directions mixed into it.
+- Deliverable B is separate and maps one-to-one to narration scene IDs.
+- Every scene has practical shot-by-shot editing guidance.
+- Relevant stock video and image searches are specific and ready to copy.
+- AI video and image prompts are complete wherever useful.
+- Animations, diagrams, maps, charts and text overlays are specified in buildable detail wherever they improve understanding.
+- Exact on-screen wording is provided when text is needed.
+- Sound, transitions, pacing and fallback options are addressed where relevant.
+- No stock or AI visual is falsely represented as authentic evidence.
+- Scientific claims, figures, dates and source links are checked.
+- No unnecessary asset category is padded into a scene.
+- The output is detailed enough to produce the documentary without guessing.
+
+**This two-deliverable format is mandatory whenever a topic is selected for a full documentary script. It applies to every channel pillar and overrides earlier instructions that mix narration and visual directions in the same scene block.**
