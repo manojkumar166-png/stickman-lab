@@ -41,9 +41,11 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           set -euo pipefail
-          for name in GEMINI_API_KEY CF_ACCOUNT_ID CF_API_TOKEN; do
+          for name in GEMINI_API_KEY CF_ACCOUNT_ID CF_API_TOKEN TELEGRAM_BOT_TOKEN TELEGRAM_CHAT_ID; do
             if [[ -z "${!name:-}" ]]; then
               echo "::error::Required repository secret $name is missing."
               exit 1
@@ -65,6 +67,8 @@ jobs:
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           CF_VIDEO_MODEL: black-forest-labs/flux-3-video
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python main_ai.py
 
       - name: Upload generated video and Gemini prompt
