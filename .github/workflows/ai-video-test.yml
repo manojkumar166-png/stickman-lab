@@ -362,6 +362,7 @@ jobs:
             output/monetization-preflight-${{ steps.get_topic.outputs.run_key }}.json
             output/rights-manifest-${{ steps.get_topic.outputs.run_key }}.json
             output/content-safety-review-${{ steps.get_topic.outputs.run_key }}.json
+            output/sfx-${{ steps.get_topic.outputs.run_key }}/
             rights/asset-register.json
             SOCIAL_CONTENT_SAFETY.md
           if-no-files-found: error
