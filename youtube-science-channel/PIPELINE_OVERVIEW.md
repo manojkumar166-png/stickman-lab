@@ -43,9 +43,9 @@ A dry run only creates topic-candidate information. It does not create `script.m
 
 ## Important workflow separation
 
-The generator copy in `youtube-science-channel/scripts/original_script_studio.py` writes to this folder's `output/`. But the existing workflow `.github/workflows/science-original-script-studio.yml` was restored to the older `science-channel/` project and invokes `science-channel/scripts/original_script_studio.py`, looking for output in `science-channel/original-scripts/`.
+The dedicated workflow `.github/workflows/science-original-script-studio.yml` runs `youtube-science-channel/scripts/original_script_studio.py`, uses this folder's JSON schemas and writes to this folder's `output/`. It runs syntax checks and unit tests before generation, accepts an optional topic and narration/review language, supports a topic-discovery dry run, uploads artifacts and commits only a successful full package.
 
-So the existing Actions workflow does **not** currently run this new folder's generator. A separate workflow must be created for this project before automated runs can populate this output directory. The older workflow and `science-channel/` files are intentionally left alone.
+The separate `science-channel/` project, renderer and workflow remain independent and are intentionally left unchanged.
 
 ## Not included in this pipeline
 
