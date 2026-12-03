@@ -84,7 +84,7 @@ def main():
                 errors.append("Declared SFX files are missing: " + ", ".join(missing))
                 add("SFX-only audio", "FAIL", "One or more declared SFX files are missing or lack licence metadata.")
             else:
-                add("Narration + licensed SFX only", "REVIEW", f"{len(effects)} SFX asset(s) declared; verify each asset's commercial and cross-platform licence.")
+                add("SFX-only audio", "REVIEW", f"{len(effects)} SFX asset(s) declared; verify each asset's commercial and cross-platform licence.")
                 review_items.append("Confirm every SFX asset has documented commercial-use permission for Facebook, Instagram and X; retain its licence evidence.")
     else:
         add("SFX-only audio", "REVIEW", "No SFX manifest supplied; the export will be silent rather than include narration or music.")
