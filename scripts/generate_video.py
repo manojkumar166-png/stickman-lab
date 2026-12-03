@@ -228,7 +228,7 @@ def generate_cloudflare_video(scenes, scene_dir: Path, output_path: Path, config
         )
         prompt = (
             f"{CHARACTER_BIBLE}{STYLE} Animate the supplied opening frame as the exact visual reference. "
-            f"Scene action: {visual}. Character movement and camera motion: {movement or 'gentle natural movement, subtle camera drift'}. "
+            f"Scene action: {visual}. Character movement and camera motion: {movement or 'gentle character movement with a locked-off camera'}. "
             f"{caption_direction} Preserve character identity and clothing. Keep motion graceful and coherent; no scene cuts."
         )
         print(
