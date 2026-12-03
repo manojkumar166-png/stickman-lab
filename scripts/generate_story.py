@@ -419,13 +419,13 @@ def _repair_missing_scenes(api_key, model, story, desired_count):
         batch_number += 1
         missing = min(8, desired_count - len(scenes))
         prompt = f"""
-Continue this educational science explainer as a seamless continuation.
+Continue this original, narration-free emotional storybook video as a seamless continuation.
 Topic: {story.get("topic", "")}
 Description: {story.get("description", "")}
 The story currently has {len(scenes)} complete scenes and needs exactly {missing} additional scenes in this batch.
 The final existing scenes are:
 {json.dumps(scenes[-5:], ensure_ascii=False)}
-Return ONLY valid JSON in this shape: {{"scenes":[{{"title":"short heading","narration":"23-27 spoken words","visual":"drawable cartoon scene without text","teaching_method":"analogy, experiment, worked example, comparison, demonstration, misconception correction, or visual proof","example_or_demonstration":"specific example that advances the explanation","background":"sky, lab, space, ocean, forest, city, home, cave, desert, or mountain","action":"explain, walk, point, run, think, surprised, celebrate, observe","factual_claims":[{"claim":"specific checkable factual statement","sources":["https://reliable-source.example/page"]}]}}]}}
+Return ONLY valid JSON in this shape: {{"scenes":[{{"title":"short heading","narration":"","visual":"drawable cartoon scene without text","teaching_method":"visual storytelling","example_or_demonstration":"specific example that advances the explanation","background":"sky, home, forest, city, bedroom, park, street, beach, mountain, or cafe","action":"explain, walk, point, run, think, surprised, celebrate, observe","factual_claims":[{"claim":"specific checkable factual statement","sources":["https://reliable-source.example/page"]}]}}]}}
 Return exactly {missing} new scenes. Do not repeat earlier explanations. Keep the narration factually careful and make the final scene of the whole story a memorable conclusion.
 """
         batch_added = False
@@ -439,8 +439,6 @@ Return exactly {missing} new scenes. Do not repeat earlier explanations. Keep th
                 accepted = [
                     item for item in new_scenes
                     if isinstance(item, dict)
-                    and isinstance(item.get("narration"), str)
-                    and item.get("narration", "").strip()
                     and isinstance(item.get("visual"), str)
                     and item.get("visual", "").strip()
                 ]
@@ -520,12 +518,15 @@ def generate_story(root: Path, config: dict) -> dict:
 
     history_path = root / config.get("topic_history_file", "topic_history.json")
     history = _read_history(history_path)
-    # Each run starts from one of the user's curated topic ideas in topics.txt.
-    # Avoid topics already used in the published topic history where possible.
+    # Phase 1: use every curated topic once. Phase 2: ask Gemini to invent
+    # fresh topics in the same voice and category mix after the curated list is exhausted.
     unused_topics = [topic for topic in topics if not _is_repeat(topic, history)]
-    topic_pool = unused_topics or topics
-    selected_topic = random.choice(topic_pool)
-    print(f"Selected seed topic from topics.txt: {selected_topic}", flush=True)
+    curated_topics_exhausted = not unused_topics
+    selected_topic = random.choice(unused_topics) if unused_topics else ""
+    if curated_topics_exhausted:
+        print("All curated topics have been used; switching to AI-created topics in the same style.", flush=True)
+    else:
+        print(f"Selected unused curated topic from topics.txt: {selected_topic}", flush=True)
     examples = "\n".join(f"- {topic}" for topic in topics)
     recent_history = history[-150:]
     data = None
@@ -555,20 +556,35 @@ def generate_story(root: Path, config: dict) -> dict:
             "Preserve its intent.\\n" + user_prompt + "\\n"
             if user_prompt else ""
         )
-        topic_selection_instruction = (
-            f"Build the entire video around this exact selected topic idea from topics.txt: {selected_topic!r}. "
-            "Keep its core meaning; you may lightly polish its wording for the final title, but do not switch topics."
-            if not user_prompt else
-            "Use the user's run-specific prompt as the controlling creative brief while retaining the selected topic's theme."
-        )
+        if curated_topics_exhausted:
+            topic_selection_instruction = (
+                "The curated topics.txt list has been fully used. Invent ONE completely new topic for this run, "
+                "then build the story around it. The new topic must feel like a natural next idea from the examples: "
+                "short, relatable, emotionally clear, social-media-friendly, and belonging to the same five themes "
+                "(friendship, motivation, funny/relatable, self-care/mental health, or love/family). "
+                "Do not copy or lightly reword an example. Do not repeat or closely resemble any topic in the used-topic history. "
+                "Return the newly invented topic as the story's \"topic\" value."
+            )
+        else:
+            topic_selection_instruction = (
+                f"Build the entire video around this exact unused topic idea from topics.txt: {selected_topic!r}. "
+                "Keep its core meaning; you may lightly polish its wording for the final title, but do not switch topics."
+            )
+        if user_prompt:
+            topic_selection_instruction += (
+                " Also respect the user's run-specific prompt without changing the required topic phase."
+            )
         prompt = f"""
 Create an original, emotionally engaging short-form storybook video concept for social media. This is NOT a science explainer, lecture, or educational presentation. Tell a small, relatable visual story with a clear emotional hook, a few meaningful visual beats, and a memorable ending.
 
 TOPIC IDEAS FROM topics.txt:
 {examples}
 
+TOPIC PHASE:
+{"AI-INVENTED TOPIC (curated list exhausted)" if curated_topics_exhausted else "UNUSED CURATED TOPIC"}
+
 SELECTED TOPIC FOR THIS RUN:
-{selected_topic}
+{selected_topic if selected_topic else "Invent one new topic in the style of the examples above."}
 
 {topic_selection_instruction}
 {user_prompt_section}
@@ -700,10 +716,10 @@ CRITICAL SCENE COUNT: Output exactly {desired_scene_count} scene objects. Every 
         if not isinstance(scene, dict):
             raise RuntimeError("AI returned a malformed scene; rerun.")
         defaults = {
-            "title": "Science discovery",
-            "narration": "Let's explore this idea step by step.",
-            "visual": "A stickman points at a simple illustration",
-            "background": "lab",
+            "title": "A new story moment",
+            "narration": "",
+            "visual": "The recurring storybook character experiences a clear emotional moment in a cinematic setting",
+            "background": "home",
             "action": "point",
         }
         for key, fallback in defaults.items():
