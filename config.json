@@ -1,6 +1,6 @@
 {
   "target_minutes": 1,
-  "scene_count": 2,
+  "scene_count": 1,
   "width": 1280,
   "height": 720,
   "fps": 24,
@@ -19,5 +19,5 @@
   "include_narration": false,
   "cloudflare_video_model": "black-forest-labs/flux-3-video",
   "cloudflare_clip_duration_seconds": 20,
-  "video_duration_seconds": 40
+  "video_duration_seconds": 20
 }
