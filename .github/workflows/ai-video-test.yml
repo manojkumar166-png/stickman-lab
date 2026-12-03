@@ -28,7 +28,7 @@ concurrency:
 jobs:
   generate-ai:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -52,8 +52,8 @@ jobs:
               exit 1
             fi
           done
-          echo "Gemini is required as the primary story planner. It selects from topics.txt; Cloudflare Workers AI generates the scene images; the finished draft is delivered to Telegram."
-      - name: Restore Cloudflare image progress
+          echo "Gemini plans the original story. Cloudflare generates opening-frame images and FLUX 3 Video animates each scene into real video clips. FFmpeg only assembles the clips; the draft is delivered to Telegram."
+      - name: Restore Cloudflare generation progress
         shell: bash
         run: |
           set -euo pipefail
@@ -498,7 +498,7 @@ jobs:
           git commit -m "Save AI video experiment progress"
           for attempt in 1 2 3 4 5; do
             if git push --force origin HEAD:refs/heads/ai-image-progress; then
-              echo "Cloudflare image checkpoint saved."
+              echo "Cloudflare video-generation progress checkpoint saved."
               exit 0
             fi
             echo "Checkpoint push attempt $attempt failed."
@@ -507,12 +507,14 @@ jobs:
           echo "Could not save Cloudflare image checkpoint after five attempts."
           exit 1
 
-      - name: Preserve generated images for failed runs
+      - name: Preserve generated media for failed runs
         if: failure()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: ai-video-scene-images-failed-run
-          path: output/*-gemini/images/
+          path: |
+            output/*-gemini/images/
+            output/video-scenes-*/
           if-no-files-found: ignore
           retention-days: 2
           compression-level: 0
