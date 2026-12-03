@@ -560,9 +560,10 @@ def generate_story(root: Path, config: dict) -> dict:
     last_duplicate = None
     last_scene_count = None
     desired_scene_count = int(config.get("scene_count", 48))
-    target_minutes = max(1, int(config.get("target_minutes", 8)))
-    target_words_low = target_minutes * 140
-    target_words_high = target_minutes * 160
+    target_duration_seconds = int(config.get("video_duration_seconds", max(1, int(config.get("target_minutes", 8))) * 60))
+    target_minutes = max(1, int(round(target_duration_seconds / 60)))
+    target_words_low = max(20, int(target_duration_seconds * 1.5))
+    target_words_high = max(target_words_low + 10, int(target_duration_seconds * 2))
 
     # This repository produces short-form emotional/storybook videos.
     niche = str(config.get("content_niche", "original emotional story")).strip() or "original emotional story"
@@ -625,7 +626,7 @@ Avoid repeating any previously used topic or story premise:
 
 The topic/title must clearly reflect the selected topic. Build a coherent original story that can be understood visually without narration. Scene descriptions should specify the character's action, emotion, setting, camera/composition, and visual progression. Keep any on-screen caption short, original, and emotionally resonant; do not place text inside generated image artwork.
 
-Target duration: about {target_minutes} minutes. Return ONLY valid JSON with this schema:
+Target duration: about {target_duration_seconds} seconds (two visual scenes, each designed to carry a continuous 20-second animated clip). Return ONLY valid JSON with this schema:
 {{
  "topic": "a concise title based on the selected topic",
  "description": "one-sentence summary of the original visual story",
@@ -740,8 +741,8 @@ CRITICAL SCENE COUNT: Output exactly {desired_scene_count} scene objects. Every 
 
     print(f"Story generated with {used_model}: {story['topic']}")
     scenes = story.get("scenes", [])
-    if not isinstance(scenes, list) or len(scenes) < 5:
-        raise RuntimeError("AI returned too few scenes; rerun.")
+    if not isinstance(scenes, list) or len(scenes) != desired_scene_count:
+        raise RuntimeError(f"AI returned an invalid scene count; expected exactly {desired_scene_count}.")
 
     for scene in scenes:
         if not isinstance(scene, dict):
