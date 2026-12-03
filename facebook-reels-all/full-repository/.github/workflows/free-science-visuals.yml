@@ -1,0 +1,266 @@
+name: Free Science Visuals — Render Ready Episode
+on:
+  push:
+    branches: [main]
+    paths:
+      - "science-channel/daily-episodes/**/images/incoming/**"
+      - "!science-channel/daily-episodes/**/images/incoming/.gitkeep"
+      - "science-channel/daily-episodes/**/READY.txt"
+  workflow_dispatch:
+    inputs:
+      episode_path:
+        description: "Optional exact episode folder (for example science-channel/daily-episodes/October 2026/2026-10-30/episode-001)"
+        required: false
+        type: string
+        default: ""
+permissions:
+  contents: write
+concurrency:
+  group: stickman-lab-main-writer
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Validate Telegram secrets before rendering
+        shell: bash
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          set -euo pipefail
+          for name in TELEGRAM_BOT_TOKEN TELEGRAM_CHAT_ID; do
+            if [[ -z "${!name:-}" ]]; then
+              echo "::error::Required repository secret $name is missing. Configure it before rendering an episode."
+              exit 1
+            fi
+          done
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.11"
+      - name: Cache Whisper model
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ${{ runner.temp }}/huggingface
+          key: faster-whisper-small-${{ runner.os }}-v1
+      - name: Install rendering tools
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3; do
+            if sudo apt-get update; then break; fi
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            sleep $((attempt * 10))
+          done
+          for attempt in 1 2 3; do
+            if sudo apt-get install -y ffmpeg fonts-dejavu-core; then break; fi
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            sleep $((attempt * 10))
+          done
+          python -m pip --retries 5 --timeout 60 install --upgrade pip
+          python -m pip install --retries 5 --timeout 60 edge-tts gTTS faster-whisper
+      - name: Verify TTS clients and compile episode renderer
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from importlib.metadata import version
+          import edge_tts
+          from gtts import gTTS
+          print("edge-tts:", version("edge-tts"))
+          print("gTTS:", version("gTTS"))
+          print("Edge TTS and Google TTS fallback imports OK.")
+          PY
+          python -m compileall -q science-channel/scripts
+          echo "Science-channel Python syntax check passed."
+      - name: Resolve exact episode path
+        id: episode
+        shell: bash
+        env:
+          MANUAL_EPISODE_PATH: ${{ inputs.episode_path }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            P="$MANUAL_EPISODE_PATH"
+            if [ -z "$P" ]; then
+              # If no path is supplied, select the newest episode with a READY marker or incoming images.
+              P=""
+              while IFS= read -r f; do
+                candidate="${f%/READY.txt}"
+                if [[ "$f" == */images/incoming/* ]]; then
+                  candidate="${f%%/images/incoming/*}"
+                fi
+                if [ -z "$P" ] || [[ "$candidate" > "$P" ]]; then P="$candidate"; fi
+              done < <(find science-channel/daily-episodes -type f \( -name READY.txt -o \( -path '*/images/incoming/*' ! -name '.gitkeep' \) \) | sort)
+              if [ -z "$P" ]; then
+                echo "skip=true" >> "$GITHUB_OUTPUT"
+                echo "No episode has incoming images or READY.txt; nothing to render. Exiting successfully."
+                exit 0
+              fi
+            fi
+          else
+            # Ignore deletion-only cleanup commits: they must not trigger an empty render.
+            git diff-tree --no-commit-id --name-only --diff-filter=AM -r "${{ github.event.before }}" "${{ github.sha }}" > /tmp/changed.txt
+            mapfile -t EPISODES < <(grep -E '^science-channel/daily-episodes/.+/(images/incoming/|READY\.txt)' /tmp/changed.txt | sed -E 's#/(images/incoming/.*|READY\.txt)$##' | sort -u)
+            if [ "${#EPISODES[@]}" -eq 0 ]; then
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              echo "No added/modified incoming images or READY marker; skipping cleanup-only push successfully."
+              exit 0
+            fi
+            if [ "${#EPISODES[@]}" -ne 1 ]; then
+              echo "Ambiguous push: expected changes for one episode, found ${#EPISODES[@]}. Use workflow_dispatch for the intended episode."
+              exit 1
+            fi
+            P="${EPISODES[0]}"
+          fi
+          EPISODE_PATH_REGEX='^science-channel/daily-episodes/[A-Za-z]+ [0-9]{4}/[0-9]{4}-[0-9]{2}-[0-9]{2}/episode-[A-Za-z0-9][A-Za-z0-9._-]*$'
+          if [[ ! "$P" =~ $EPISODE_PATH_REGEX ]]; then
+            echo "Invalid episode path: $P"
+            exit 1
+          fi
+          test -f "$P/episode.json" || { echo "episode.json not found in $P"; exit 1; }
+          echo "path=$P" >> "$GITHUB_OUTPUT"
+      - name: Validate, narrate and render
+        if: steps.episode.outputs.skip != 'true'
+        env:
+          HF_HOME: ${{ runner.temp }}/huggingface
+          KARAOKE_WHISPER_BACKEND: faster-whisper
+          EPISODE_PATH: ${{ steps.episode.outputs.path }}
+        run: |
+          set -euo pipefail
+          python -u science-channel/scripts/render_episode.py "$EPISODE_PATH"
+      - name: Resolve topic-based artifact name
+        if: steps.episode.outputs.skip != 'true'
+        id: artifact
+        env:
+          EPISODE_PATH: ${{ steps.episode.outputs.path }}
+        run: |
+          python - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          metadata = json.loads((Path(os.environ["EPISODE_PATH"]) / "episode.json").read_text(encoding="utf-8"))
+          title = str(metadata.get("title", "")).strip()
+          if not title:
+              raise SystemExit("episode.json is missing its topic title")
+          slug = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")[:80].strip("-")
+          if not slug:
+              raise SystemExit("Could not create a valid artifact name from the episode title")
+          filename = re.sub(r'[<>:"/\\|?*\r\n]', "", title)
+          filename = re.sub(r"\s+", " ", filename).strip().rstrip(".")[:120].rstrip(".")
+          if not filename or filename in {".", ".."}:
+              raise SystemExit("Could not create a valid MP4 filename from the episode title")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"filename={filename}.mp4\n")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"name=science-channel-{slug}\n")
+          PY
+      - name: Rename final video to the exact episode topic
+        if: steps.episode.outputs.skip != 'true'
+        env:
+          EPISODE_PATH: ${{ steps.episode.outputs.path }}
+          VIDEO_FILENAME: ${{ steps.artifact.outputs.filename }}
+        run: |
+          test -f "$EPISODE_PATH/output/final-video.mp4"
+          mv "$EPISODE_PATH/output/final-video.mp4" "$EPISODE_PATH/output/$VIDEO_FILENAME"
+      - name: Upload final MP4 only
+        if: steps.episode.outputs.skip != 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: ${{ steps.artifact.outputs.name }}
+          path: ${{ steps.episode.outputs.path }}/output/${{ steps.artifact.outputs.filename }}
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 2
+      - name: Send finished video to Telegram
+        if: steps.episode.outputs.skip != 'true'
+        id: telegram
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_CAPTION: "🎬 Episode rendered: ${{ steps.episode.outputs.path }}"
+          EPISODE_PATH: ${{ steps.episode.outputs.path }}
+          VIDEO_FILENAME: ${{ steps.artifact.outputs.filename }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -u scripts/send_telegram_video.py "$EPISODE_PATH/output/$VIDEO_FILENAME"
+      - name: Require successful Telegram delivery
+        if: steps.episode.outputs.skip != 'true' && steps.telegram.outcome != 'success'
+        shell: bash
+        run: |
+          echo "::error::The MP4 artifact was created, but Telegram delivery failed. Uploaded images and READY.txt are intentionally retained for a safe retry."
+          exit 1
+      - name: Remove uploaded ZIP, scene images and READY marker from main
+        if: steps.episode.outputs.skip != 'true' && steps.telegram.outcome == 'success'
+        env:
+          EPISODE_PATH: ${{ steps.episode.outputs.path }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          incoming="$EPISODE_PATH/images/incoming"
+          # Delete every uploaded file but preserve .gitkeep. This also removes
+          # dream.zip, allowing that exact filename to be uploaded again later.
+          if [ -d "$incoming" ]; then
+            find "$incoming" -maxdepth 1 -type f ! -name '.gitkeep' -delete
+          fi
+          rm -f "$EPISODE_PATH/READY.txt"
+          git add -A -- "$incoming"
+          if git ls-files --error-unmatch "$EPISODE_PATH/READY.txt" >/dev/null 2>&1; then
+            git rm -f -- "$EPISODE_PATH/READY.txt"
+          fi
+          if git diff --cached --quiet; then
+            echo "No uploaded files or READY marker need cleanup."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Clean up episode uploads after Telegram delivery"
+          for attempt in 1 2 3 4 5; do
+            if ! git fetch origin main; then
+              echo "Fetch attempt $attempt failed; retrying."
+              if [ "$attempt" -lt 5 ]; then sleep $((attempt * 3)); fi
+              continue
+            fi
+            if ! git rebase origin/main; then
+              git rebase --abort || true
+              echo "Rebase conflict; refusing to overwrite concurrent main-branch changes."
+              exit 1
+            fi
+            if git push origin HEAD:main; then
+              echo "Cleanup committed to main. The same ZIP filename can now be uploaded again."
+              exit 0
+            fi
+            echo "Push attempt $attempt failed; retrying."
+            sleep 3
+          done
+          echo "ERROR: Could not push upload cleanup to main."
+          exit 1
+      - name: Alert Telegram when workflow fails
+        if: failure()
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          WORKFLOW_NAME: ${{ github.workflow }}
+          JOB_NAME: ${{ github.job }}
+          RUN_NUMBER: ${{ github.run_number }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          BRANCH_NAME: ${{ github.ref_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "${TELEGRAM_BOT_TOKEN:-}" || -z "${TELEGRAM_CHAT_ID:-}" ]]; then
+            echo "Telegram alert skipped: TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID is not configured."
+            exit 0
+          fi
+          MESSAGE="$(printf '%s\n' '🚨 GitHub Actions workflow failed' "Workflow: $WORKFLOW_NAME" "Job: $JOB_NAME" "Branch: $BRANCH_NAME" "Run: #$RUN_NUMBER" "$RUN_URL")"
+          curl --fail --silent --show-error \
+            --connect-timeout 15 --max-time 30 \
+            --retry 3 --retry-all-errors --retry-delay 2 \
+            -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text=${MESSAGE}"
