@@ -5,6 +5,7 @@ from scripts.generate_story import generate_story
 from scripts.make_art import make_scene_art, generate_all_ai_images
 from scripts.make_voice import make_voice
 from scripts.render_video import render_video
+from scripts.generate_video import generate_cloudflare_video
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "output"
@@ -99,50 +100,18 @@ def main():
     narration_path = None
     print("Narration disabled by project audio policy.", flush=True)
 
-    topic_slug = re.sub(r"[^a-z0-9]+", "-", story["topic"].lower()).strip("-")[:80].strip("-") or "science-video"
+    topic_slug = re.sub(r"[^a-z0-9]+", "-", story["topic"].lower()).strip("-")[:80].strip("-") or "storybook-video"
     video_path = OUT / f"{topic_slug}-{run_key}.mp4"
-    renderer = "ffmpeg"  # Enforce the SFX-only soundtrack.
-    # Force one fresh Remotion render after the image-only composition change.
-    # The marker prevents a Telegram-only retry from needlessly rendering again.
-    remotion_refresh_marker = OUT / f"remotion-image-only-v1-{run_key}.done"
-    force_remotion_render = renderer == "remotion" and not remotion_refresh_marker.is_file()
 
-    if valid_media(video_path, 100000) and not force_remotion_render:
-        print(f"Reusing completed render checkpoint: {video_path.name}", flush=True)
+    if valid_media(video_path, 100000):
+        print(f"Reusing completed Cloudflare video checkpoint: {video_path.name}", flush=True)
     else:
-        rendered_with_remotion = False
-        if renderer == "remotion":
-            remotion_output = OUT / f"remotion-{run_key}.mp4"
-            if force_remotion_render:
-                print("Refreshing the saved video with the image-only Remotion composition.", flush=True)
-                # The prior subtitle render is based on the old video, so it must
-                # be regenerated from the newly rendered image-only video.
-                (OUT / f"subtitled-{run_key}.mp4").unlink(missing_ok=True)
-                (OUT / f"subtitles-{run_key}.done").unlink(missing_ok=True)
-                (OUT / f"karaoke-captions-{run_key}.ass").unlink(missing_ok=True)
-            print("Trying Remotion image-only render. Original AI images and narration remain untouched.", flush=True)
-            try:
-                subprocess.run(
-                    ["node", str(ROOT / "ai-video-experiment" / "remotion" / "render.mjs"), run_key],
-                    cwd=ROOT, check=True, timeout=3600
-                )
-                if not valid_media(remotion_output, 100000):
-                    raise RuntimeError("Remotion output did not pass MP4 validation.")
-                shutil.copy2(remotion_output, video_path)
-                rendered_with_remotion = valid_media(video_path, 100000)
-                if not rendered_with_remotion:
-                    video_path.unlink(missing_ok=True)
-                    raise RuntimeError("Copied Remotion video failed validation.")
-                remotion_refresh_marker.touch()
-                print("Image-only Remotion render validated successfully.", flush=True)
-            except Exception as exc:
-                print(f"Remotion render failed; falling back to the original FFmpeg renderer: {exc}", flush=True)
-                video_path.unlink(missing_ok=True)
-        if not rendered_with_remotion:
-            print("Rendering video with the existing FFmpeg renderer; AI images and narration are preserved.", flush=True)
-            render_video(scene_dir, narration_path, video_path, story, config, OUT / f"sfx-{run_key}")
-            if not valid_media(video_path, 100000):
-                raise RuntimeError("Video-render stage did not produce a valid MP4.")
+        generate_cloudflare_video(
+            story["scenes"], scene_dir, video_path, config, run_key,
+            OUT / f"sfx-{run_key}"
+        )
+        if not valid_media(video_path, 100000):
+            raise RuntimeError("Cloudflare video-generation stage did not produce a valid MP4.")
 
     print(f"PIPELINE_VIDEO={video_path}", flush=True)
     print(f"PIPELINE_RUN_KEY={run_key}", flush=True)
