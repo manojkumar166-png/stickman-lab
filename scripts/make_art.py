@@ -7,9 +7,9 @@ CHARACTER_BIBLE = (
     "large simple dark expressive eyes, a tiny nose and subtle mouth, and abundant messy fluffy dark-brown hair "
     "with tousled curls and loose tufts. He ALWAYS wears the same cream/beige loose long-sleeved oversized tunic "
     "or sweatshirt, slim very dark brown/charcoal "
-    "trousers, and simple understated dark shoes. He has a completely bare neck with no scarf or neckwear. "
+    "trousers, and simple clean white sneakers. He has a completely bare neck with no scarf or neckwear. "
     "Keep the same face, eye style, hair silhouette and color, skin tone, cream top, "
-    "trouser color, small body proportions, and overall silhouette in every frame. Never add a scarf or neckwear. "
+    "trouser color, white sneaker design, small body proportions, and overall silhouette in every frame. Never add a scarf or neckwear. "
     "No hats, glasses, extra accessories, costume changes, photorealism, or alternate character designs. "
     "Only pose, expression, gesture, and action may change. "
 )
