@@ -75,9 +75,26 @@ def main():
     add("Original or properly licensed voice", "REVIEW" if narration_path.is_file() else "FAIL",
         "Edge TTS narration file found; commercial-use permissions for the selected voice/service must be verified." if narration_path.is_file() else "Narration file missing.")
     review_items.append("Verify the applicable Microsoft/Edge TTS service terms for commercial social-media use of this generated narration; do not assume free access means commercial rights.")
-    add("Commercially cleared music and sound effects", "REVIEW",
-        "The current renderer does not intentionally add a music or sound-effects track. Confirm no untracked audio was mixed in; if music/SFX are added later, record the asset and commercial licence before use.")
-    review_items.append("Confirm the final audio contains only narration unless a separately documented, commercially licensed music/SFX asset is added.")
+    sfx_dir = out / f"sfx-{args.run_key}"
+    sfx_manifest = sfx_dir / "manifest.json"
+    if sfx_manifest.is_file():
+        manifest = read_json(sfx_manifest, {})
+        if manifest.get("music") or manifest.get("background_music"):
+            errors.append("Background music is forbidden by project policy.")
+            add("No background music; SFX only", "FAIL", "Music was declared in the SFX manifest.")
+        else:
+            effects = manifest.get("effects", [])
+            missing = [str(item.get("file", "")) for item in effects if not (sfx_dir / str(item.get("file", ""))).is_file()]
+            if missing:
+                errors.append("Declared SFX files are missing: " + ", ".join(missing))
+                add("Narration + licensed SFX only", "FAIL", "One or more declared SFX files are missing.")
+            else:
+                add("Narration + licensed SFX only", "REVIEW", f"{len(effects)} SFX asset(s) declared; verify each asset's commercial and cross-platform licence.")
+                review_items.append("Confirm every SFX asset has documented commercial-use permission for Facebook, Instagram and X; retain its licence evidence.")
+    else:
+        add("No background music; SFX only", "PASS", "No music track is included. This render contains narration only because no SFX manifest was supplied.")
+        review_items.append("No SFX were supplied for this run. Add commercially cleared sound effects to output/sfx-<run_key>/ and list them in manifest.json if sound effects are desired.")
+    review_items.append("Keep background music out of the generated export. Add music separately inside Facebook or Instagram only when the selected track is permitted for the account and intended use.")
 
     if not video_path.is_file() or video_path.stat().st_size < 100_000:
         errors.append("Final video is missing or unexpectedly small.")
