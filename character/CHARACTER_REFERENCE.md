@@ -8,15 +8,15 @@ The approved visual reference is the user-supplied image titled **Whimsical Boy 
 - Warm pale skin; large simple dark expressive eyes; tiny nose and subtle mouth.
 - Abundant messy/fluffy dark-brown tousled hair with loose curls and tufts.
 - Loose cream/beige long-sleeved oversized top.
-- **Vivid warm red scarf wrapped at the neck with two flowing ends. This is a permanent signature feature.**
+- No scarf, neckwear, or other neck accessories.
 - Slim very dark brown/charcoal trousers.
 - Simple understated dark shoes.
 - Small expressive storybook proportions and a warm, painterly, cinematic illustrated finish.
 
 ## Continuity rules
 
-1. Keep the same face, eye style, hair silhouette and color, skin tone, scarf shape and red color, clothing colors, body proportions, and overall silhouette in every image and video clip.
-2. Never remove, hide, or recolor the red scarf.
+1. Keep the same face, eye style, hair silhouette and color, skin tone, clothing colors, body proportions, and overall silhouette in every image and video clip.
+2. Never add a scarf, neckwear, or neck accessory.
 3. Never add hats, glasses, or other accessories; no costume changes.
 4. Change only pose, expression, gesture, action, camera framing, and environment.
 5. Use the supplied character sheet as the visual authority. Do not imitate its individual story panels or copy another creator's artwork.
