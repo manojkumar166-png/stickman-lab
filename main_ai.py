@@ -59,8 +59,8 @@ def choose_topic_and_prompt():
     if category and category != "random":
         choices = [topic for topic in choices if category.casefold() in topic.casefold()] or choices
 
-    model = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash").strip()
-    endpoint_template = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+    preferred_model = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash").strip()
+    models_endpoint = "https://generativelanguage.googleapis.com/v1beta/models"
     request_text = f"""
 Choose ONE compelling, original short-video topic from this list. You are responsible for selecting the topic.
 Then write ONE detailed, production-ready image-to-video prompt for Cloudflare FLUX 3 Video, using the supplied fixed character reference image as the opening frame.
@@ -80,19 +80,73 @@ Previously used topics to avoid:
         "contents": [{"role": "user", "parts": [{"text": request_text}]}],
         "generationConfig": {"temperature": 0.8, "responseMimeType": "application/json"}
     }
-    # A 503 is usually a temporary Gemini capacity/service issue. Retry with
-    # exponential backoff, then try supported Flash fallbacks if the primary
-    # model remains unavailable.
-    fallback_models = [model]
-    for fallback in ("gemini-3.7-flash", "gemini-3.6-flash"):
-        if fallback not in fallback_models:
-            fallback_models.append(fallback)
+
+    # Discover the text-generation models enabled for this API key. Try
+    # Flash-Lite first, then Flash, then Pro and other Gemini text models.
+    available_models = []
+    page_token = None
+    try:
+        while True:
+            params = {"pageSize": 100}
+            if page_token:
+                params["pageToken"] = page_token
+            listing = requests.get(
+                models_endpoint,
+                headers={"x-goog-api-key": api_key},
+                params=params,
+                timeout=(15, 45)
+            )
+            listing.raise_for_status()
+            listing_data = listing.json()
+            for item in listing_data.get("models", []):
+                name = str(item.get("name", "")).removeprefix("models/")
+                methods = item.get("supportedGenerationMethods", [])
+                if name.startswith("gemini-") and "generateContent" in methods:
+                    available_models.append(name)
+            page_token = listing_data.get("nextPageToken")
+            if not page_token:
+                break
+    except (requests.RequestException, ValueError) as exc:
+        print(f"Could not list Gemini models; using known model fallback order: {exc}", flush=True)
+
+    def model_priority(name):
+        lowered = name.casefold()
+        if "flash-lite" in lowered:
+            return (0, name)
+        if "flash" in lowered:
+            return (1, name)
+        if "pro" in lowered:
+            return (2, name)
+        return (3, name)
+
+    # Keep only the base text models, remove duplicates, and always include
+    # the configured model as a final fallback if model discovery omits it.
+    available_models = [
+        name for name in dict.fromkeys(available_models)
+        if not any(tag in name.casefold() for tag in ("-image", "-tts", "-audio", "-embedding"))
+    ]
+    ordered_models = sorted(available_models, key=model_priority)
+    if preferred_model in ordered_models:
+        ordered_models.remove(preferred_model)
+    ordered_models.append(preferred_model)
+    if not ordered_models:
+        ordered_models = [
+            "gemini-3.5-flash-lite",
+            "gemini-3.1-flash-lite",
+            "gemini-3.8-flash",
+            "gemini-3.6-flash",
+            "gemini-2.5-flash",
+            "gemini-2.5-pro",
+            preferred_model
+        ]
+        ordered_models = list(dict.fromkeys(ordered_models))
 
     response = None
-    active_model = model
+    active_model = None
     last_error = None
-    for candidate_model in fallback_models:
-        endpoint = endpoint_template.format(model=candidate_model)
+    for candidate_model in ordered_models:
+        endpoint = f"{models_endpoint}/{candidate_model}:generateContent"
+        model_succeeded = False
         for attempt in range(1, 4):
             try:
                 response = requests.post(
@@ -102,33 +156,44 @@ Previously used topics to avoid:
                     timeout=(15, 120)
                 )
                 if response.status_code == 429 or response.status_code in (500, 502, 503, 504):
-                    last_error = f"Gemini {candidate_model} returned HTTP {response.status_code}: {response.text[:800]}"
+                    last_error = (
+                        f"Gemini {candidate_model} returned HTTP "
+                        f"{response.status_code}: {response.text[:800]}"
+                    )
                     if attempt < 3:
                         delay = 5 * (2 ** (attempt - 1))
-                        print(f"{last_error}. Retrying in {delay}s.", flush=True)
+                        print(
+                            f"{last_error}. Retry {attempt}/3 in {delay}s.",
+                            flush=True
+                        )
                         time.sleep(delay)
                         continue
                     break
                 response.raise_for_status()
                 active_model = candidate_model
                 last_error = None
+                model_succeeded = True
+                print(f"Gemini selected model: {active_model}", flush=True)
                 break
             except requests.RequestException as exc:
                 last_error = f"Gemini {candidate_model} request failed: {exc}"
                 if attempt < 3:
                     delay = 5 * (2 ** (attempt - 1))
-                    print(f"{last_error}. Retrying in {delay}s.", flush=True)
+                    print(
+                        f"{last_error}. Retry {attempt}/3 in {delay}s.",
+                        flush=True
+                    )
                     time.sleep(delay)
                 else:
                     break
-        if last_error is None:
+        if model_succeeded:
             break
-        print(f"Trying Gemini fallback model after: {last_error}", flush=True)
+        print(f"Moving to next available Gemini model after: {last_error}", flush=True)
 
-    if last_error is not None or response is None:
+    if active_model is None or response is None:
         raise RuntimeError(
-            "Gemini topic/prompt generation failed after retries on "
-            + ", ".join(fallback_models) + ". Last error: " + str(last_error)
+            "All discovered Gemini models failed after retries. Last error: "
+            + str(last_error)
         )
     data = response.json()
     candidates = data.get("candidates") or []
