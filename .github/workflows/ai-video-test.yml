@@ -230,6 +230,15 @@ jobs:
           python scripts/monetization_preflight.py --run-key "$RUN_KEY" --video "$VIDEO"
           echo "Preflight report and rights manifest created for $RUN_KEY."
 
+      - name: Run Facebook, Instagram and X content-safety gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          RUN_KEY="${{ steps.get_topic.outputs.run_key }}"
+          VIDEO="output/${{ steps.get_topic.outputs.filename }}"
+          python scripts/content_safety_gate.py --run-key "$RUN_KEY" --video "$VIDEO"
+          echo "Content-safety report created. REVIEW_REQUIRED means the video is a draft and is not cleared for public posting."
+
       - name: Record topic after successful video generation
         shell: bash
         run: |
@@ -352,6 +361,9 @@ jobs:
             output/${{ steps.get_topic.outputs.filename }}
             output/monetization-preflight-${{ steps.get_topic.outputs.run_key }}.json
             output/rights-manifest-${{ steps.get_topic.outputs.run_key }}.json
+            output/content-safety-review-${{ steps.get_topic.outputs.run_key }}.json
+            rights/asset-register.json
+            SOCIAL_CONTENT_SAFETY.md
           if-no-files-found: error
           retention-days: 7
       - name: Commit topic history safely to main
@@ -396,7 +408,7 @@ jobs:
           bot_token: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           chat_id: ${{ secrets.TELEGRAM_CHAT_ID }}
           files: output/telegram-${{ steps.get_topic.outputs.run_key }}.mp4
-          message: "🎨 AI Video Experiment — created by workflow: AI Video Experiment\nTopic: ${{ steps.get_topic.outputs.topic }}"
+          message: "DRAFT — NOT CLEARED FOR PUBLICATION. Complete the content-safety and licence review before posting to Facebook, Instagram or X.\nTopic: ${{ steps.get_topic.outputs.topic }}"
 
       - name: Mark Telegram delivery checkpoint
         if: steps.telegram_check.outputs.sent != 'true' && steps.telegram.outcome == 'success'
