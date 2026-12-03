@@ -64,7 +64,7 @@ jobs:
           mkdir -p output
           REMOTE_PROGRESS="$(git ls-remote --heads origin refs/heads/facebook-reels-all-image-progress)"
           if [[ -n "$REMOTE_PROGRESS" ]]; then
-            git fetch origin +refs/heads/ai-image-progress:refs/remotes/origin/facebook-reels-all-image-progress
+            git fetch origin +refs/heads/facebook-reels-all-image-progress:refs/remotes/origin/facebook-reels-all-image-progress
             git archive origin/facebook-reels-all-image-progress progress | tar -x -C .
             if [[ -d progress ]]; then cp -a progress/. output/; fi
             rm -rf progress
@@ -427,7 +427,7 @@ jobs:
         with:
           bot_token: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           chat_id: ${{ secrets.TELEGRAM_CHAT_ID }}
-          files: output/telegram-${{ steps.get_topic.outputs.run_key }}.mp4
+          files: facebook-reels-all/output/telegram-${{ steps.get_topic.outputs.run_key }}.mp4
           message: "DRAFT — NOT CLEARED FOR PUBLICATION. Complete the content-safety and licence review before posting to Facebook, Instagram or X.\nTopic: ${{ steps.get_topic.outputs.topic }}"
 
       - name: Mark Telegram delivery checkpoint
@@ -467,13 +467,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          REMOTE_PROGRESS="$(git ls-remote --heads origin refs/heads/ai-image-progress)"
+          REMOTE_PROGRESS="$(git ls-remote --heads origin refs/heads/facebook-reels-all-image-progress)"
           if [[ -z "$REMOTE_PROGRESS" ]]; then
             echo "No saved checkpoint to clear."
             exit 0
           fi
           for attempt in 1 2 3; do
-            if git push origin --delete ai-image-progress; then
+            if git push origin --delete facebook-reels-all-image-progress; then
               echo "Cleared completed-run checkpoint."
               exit 0
             fi
@@ -483,18 +483,18 @@ jobs:
           echo "::error::Could not clear the completed checkpoint after three attempts; saving the completed state before retrying."
           exit 1
 
-      - name: Save failed-run progress to ai-image-progress
+      - name: Save failed-run progress to facebook-reels-all-image-progress
         if: failure()
         shell: bash
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          CHECKPOINT_DIR="$RUNNER_TEMP/ai-image-progress"
+          CHECKPOINT_DIR="$RUNNER_TEMP/facebook-reels-all-image-progress"
           rm -rf "$CHECKPOINT_DIR"
           mkdir -p "$CHECKPOINT_DIR"
           if [[ -d output ]]; then cp -a output/. "$CHECKPOINT_DIR"/; fi
-          git checkout --orphan ai-image-progress
+          git checkout --orphan facebook-reels-all-image-progress
           git rm -rf . >/dev/null 2>&1 || true
           mkdir -p progress
           cp -a "$CHECKPOINT_DIR"/. progress/
@@ -505,7 +505,7 @@ jobs:
           fi
           git commit -m "Save AI video experiment progress"
           for attempt in 1 2 3 4 5; do
-            if git push --force origin HEAD:refs/heads/ai-image-progress; then
+            if git push --force origin HEAD:refs/heads/facebook-reels-all-image-progress; then
               echo "Cloudflare video-generation progress checkpoint saved."
               exit 0
             fi
@@ -521,8 +521,8 @@ jobs:
         with:
           name: ai-video-scene-images-failed-run
           path: |
-            output/*-gemini/images/
-            output/video-scenes-*/
+            facebook-reels-all/output/*-gemini/images/
+            facebook-reels-all/output/video-scenes-*/
           if-no-files-found: ignore
           retention-days: 2
           compression-level: 0
