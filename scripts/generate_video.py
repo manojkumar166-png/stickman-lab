@@ -9,9 +9,15 @@ import requests
 
 MODEL_DEFAULT = "black-forest-labs/flux-3-video"
 CHARACTER_BIBLE = (
-    "The same recurring storybook character: messy fluffy dark-brown hair, gentle expressive eyes, "
-    "cream oversized sweatshirt, dark trousers, simple white sneakers; no scarf, hat, or accessories. "
-    "Preserve the exact face, hair, clothing, body proportions, and silhouette from the supplied opening image. "
+    "CANONICAL CHARACTER — match the approved Whimsical Boy Character Storybook Sheet in every scene. "
+    "A small charming storybook boy with a large round youthful head, warm pale skin, large simple dark expressive eyes, "
+    "tiny nose and subtle mouth, and abundant messy fluffy dark-brown tousled hair with loose curls and tufts. "
+    "He ALWAYS wears a loose cream/beige long-sleeved oversized tunic or sweatshirt, a vivid warm red scarf "
+    "wrapped around his neck with two flowing ends, slim very dark brown/charcoal trousers, and simple understated "
+    "dark shoes. The red scarf is a permanent signature feature: never remove it, hide it, or change its color. "
+    "Preserve the same face, hair silhouette, eye style, skin tone, scarf, clothing colors, body proportions, "
+    "and overall silhouette. No hats, glasses, extra accessories, or costume changes. "
+    "Only pose, expression, gesture, and action may change. "
 )
 STYLE = (
     "Cinematic painterly storybook animation, beautifully composed environments, soft painterly brushwork, "
