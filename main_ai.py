@@ -95,27 +95,13 @@ def main():
             config["width"], config["height"], ai_image_data=ai_images.get(index)
         )
 
-    narration_path = OUT / f"narration-{run_key}.mp3"
-    narration_text = "\n\n".join(scene["narration"].strip() for scene in story["scenes"])
-    if valid_media(narration_path, 1000):
-        print(f"Reusing completed narration checkpoint: {narration_path.name}", flush=True)
-    else:
-        print("Generating narration; previous story and images are preserved.", flush=True)
-        make_voice(narration_text, narration_path, config)
-        if not valid_media(narration_path, 1000):
-            raise RuntimeError("Narration stage did not produce a valid MP3.")
-
-    probe = subprocess.run(
-        ["ffprobe", "-v", "error", "-show_entries", "format=duration",
-         "-of", "default=noprint_wrappers=1:nokey=1", str(narration_path)],
-        capture_output=True, text=True, check=True
-    )
-    duration = float(probe.stdout.strip())
-    print(f"Narration length: {duration / 60:.1f} min", flush=True)
+    # Visual storytelling only: no spoken narration or voice generation.
+    narration_path = None
+    print("Narration disabled by project audio policy.", flush=True)
 
     topic_slug = re.sub(r"[^a-z0-9]+", "-", story["topic"].lower()).strip("-")[:80].strip("-") or "science-video"
     video_path = OUT / f"{topic_slug}-{run_key}.mp4"
-    renderer = os.environ.get("AI_VIDEO_RENDERER", "ffmpeg").strip().lower()
+    renderer = "ffmpeg"  # Enforce the SFX-only soundtrack.()
     # Force one fresh Remotion render after the image-only composition change.
     # The marker prevents a Telegram-only retry from needlessly rendering again.
     remotion_refresh_marker = OUT / f"remotion-image-only-v1-{run_key}.done"
