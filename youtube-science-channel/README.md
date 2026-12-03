@@ -105,7 +105,7 @@ The manual alternative is described in [MANUAL_AI_SCRIPT_MASTER_PROMPT.md](MANUA
 
 ## 5. GitHub Actions
 
-This project has its own manually triggered workflow: [`.github/workflows/science-original-script-studio.yml`](../.github/workflows/science-original-script-studio.yml). It runs tests first, then invokes only `youtube-science-channel/scripts/original_script_studio.py`, uses this folder's schemas and writes generated packages under this folder's `output/` directory.
+This project has its own manually triggered workflow: [`.github/workflows/science-original-script-studio.yml`](../.github/workflows/science-original-script-studio.yml). A separate [test workflow](../.github/workflows/youtube-science-channel-tests.yml) runs on relevant pushes and pull requests. The production workflow runs tests first, then invokes only `youtube-science-channel/scripts/original_script_studio.py`, uses this folder's schemas and writes generated packages under this folder's `output/` directory.
 
 Use the workflow's **Run workflow** button to provide an optional topic, target duration, narration/review language, dry-run setting and artifact retention. A blank topic lets Gemini rank a topic candidate; dry run produces a shortlist only. Full generation requires the `GEMINI_API_KEY` repository secret.
 
