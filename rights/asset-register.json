@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "instructions": "Do not mark an asset cleared until a human has checked the exact provider/model terms and saved the evidence URL or licence document. Entries must explicitly cover Facebook, Instagram and X.",
+  "assets": [
+    {
+      "type": "generated_images",
+      "provider": "Cloudflare Workers AI",
+      "model": "Record the exact model used for this run",
+      "commercial_use": false,
+      "platforms": [],
+      "evidence_url": "",
+      "verified_by": "",
+      "verified_at": "",
+      "notes": "Set commercial_use to true only after checking the applicable terms and any model-specific restrictions."
+    },
+    {
+      "type": "narration",
+      "provider": "Microsoft Edge TTS via edge-tts",
+      "model": "Record the exact voice used for this run",
+      "commercial_use": false,
+      "platforms": [],
+      "evidence_url": "",
+      "verified_by": "",
+      "verified_at": "",
+      "notes": "Do not assume that free access or technical availability grants commercial social-media rights."
+    }
+  ]
+}
