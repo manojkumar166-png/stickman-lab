@@ -13,18 +13,20 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "output"
 OUT.mkdir(exist_ok=True)
 
-# Fixed recurring character identity; keep this design unchanged across videos.
+# This is the established Stickman Lab character from stickman-films/latest/preview-01.jpg.
 CHARACTER_BIBLE = (
-    "RECURRING MAIN CHARACTER — the same small, charming storybook boy in every video: "
-    "a large round youthful head, warm pale skin, large simple dark expressive eyes, "
-    "a tiny nose and subtle mouth, and abundant messy, fluffy dark-brown tousled hair "
-    "with loose curls and tufts. He always wears the same loose cream/beige "
-    "long-sleeved oversized top, slim very dark brown/charcoal trousers, and simple "
-    "clean white sneakers. His neck is completely bare: absolutely no scarf or "
-    "neckwear. No hats, glasses, jewellery, bags, or extra accessories. Keep his "
-    "face, eye style, hair silhouette, skin tone, clothing, shoe design, body "
-    "proportions, and overall silhouette identical. Only pose, expression, gesture, "
-    "and action may change. Never redesign, age, replace, or restyle him."
+    "THE SAME RECURRING STICKMAN LAB CHARACTER: a minimalist, flat 2D cartoon "
+    "boy with an oversized smooth pale-cream circular bald head (no hair), tiny "
+    "dark round dot eyes, short dark eyebrows, a tiny simple muted-brown straight "
+    "mouth, and no detailed nose. He has a simple rounded coral-red/orange tunic "
+    "torso with short rounded arms, slim dark navy-blue legs, and small dark navy "
+    "shoes. Keep the exact same circular head shape and size, face spacing, "
+    "eyebrows, eye and mouth style, cream skin tone, coral-red tunic, navy legs "
+    "and shoes, flat-vector 2D illustration style, and body proportions in every "
+    "video. No hair, no scarf, no neckwear, no hats, no glasses, no jewellery, "
+    "and no extra accessories. Props may appear only when the story requires "
+    "them and must not become part of his permanent design. Only pose, facial "
+    "expression, and action may change. Never redesign or replace him."
 )
 
 
@@ -60,12 +62,12 @@ def choose_topic_and_prompt():
     endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     request_text = f"""
 Choose ONE compelling, original short-video topic from this list. You are responsible for selecting the topic.
-Then write ONE detailed, production-ready text-to-video prompt for Cloudflare FLUX 3 Video.
+Then write ONE detailed, production-ready image-to-video prompt for Cloudflare FLUX 3 Video, using the supplied fixed character reference image as the opening frame.
 The finished video must be a coherent, visually engaging vertical 9:16 short, exactly 20 seconds.
 The recurring main character MUST match this fixed design exactly: {CHARACTER_BIBLE}
-Include the complete character description explicitly in the returned video_prompt. Preserve the same identity, face, hair, proportions, and outfit from the first frame to the last frame and across every new video. Do not substitute or redesign the character.
+Include the complete character description explicitly in the returned video_prompt. Preserve the same identity, face, proportions, and outfit from the reference frame through the last frame and across every new video. Do not substitute or redesign the character.
 Describe the subject, setting, action and motion over time, camera movement, lighting, visual style,
-and a clear beginning, development and ending. Do not ask for images or reference frames.
+and a clear beginning, development and ending. Continue naturally from the supplied opening reference frame; do not describe a different character or change the character design.
 Do not include subtitles, captions, title cards, logos, watermarks or instructions for editing.
 Return JSON only with exactly these string fields: topic, video_prompt.
 Topic options:
