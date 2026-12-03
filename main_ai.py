@@ -240,6 +240,12 @@ def send_video_to_telegram(video_path: Path, topic: str) -> None:
 def main():
     config = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
     topic, video_prompt, model = choose_topic_and_prompt()
+    print("\\n========== GEMINI GENERATED CONTENT ==========", flush=True)
+    print(f"[GEMINI][TOPIC] {topic}", flush=True)
+    print("[GEMINI][VIDEO_PROMPT][BEGIN]", flush=True)
+    print(video_prompt, flush=True)
+    print("[GEMINI][VIDEO_PROMPT][END]", flush=True)
+    print("========== END GEMINI GENERATED CONTENT ==========\\n", flush=True)
     run_key = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
     slug = re.sub(r"[^a-z0-9]+", "-", topic.lower()).strip("-")[:70] or "ai-video"
     prompt_record = {
