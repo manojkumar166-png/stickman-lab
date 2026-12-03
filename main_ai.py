@@ -126,9 +126,6 @@ Previously used topics to avoid:
         if not any(tag in name.casefold() for tag in ("-image", "-tts", "-audio", "-embedding"))
     ]
     ordered_models = sorted(available_models, key=model_priority)
-    if preferred_model in ordered_models:
-        ordered_models.remove(preferred_model)
-    ordered_models.append(preferred_model)
     if not ordered_models:
         ordered_models = [
             "gemini-3.5-flash-lite",
@@ -136,10 +133,12 @@ Previously used topics to avoid:
             "gemini-3.8-flash",
             "gemini-3.6-flash",
             "gemini-2.5-flash",
-            "gemini-2.5-pro",
-            preferred_model
+            "gemini-2.5-pro"
         ]
-        ordered_models = list(dict.fromkeys(ordered_models))
+    if preferred_model in ordered_models:
+        ordered_models.remove(preferred_model)
+    ordered_models.append(preferred_model)
+    ordered_models = list(dict.fromkeys(ordered_models))
 
     response = None
     active_model = None
