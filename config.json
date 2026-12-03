@@ -19,5 +19,6 @@
   "include_narration": false,
   "cloudflare_video_model": "black-forest-labs/flux-3-video",
   "cloudflare_clip_duration_seconds": 20,
-  "video_duration_seconds": 20
+  "video_duration_seconds": 20,
+  "character_reference_image": "https://raw.githubusercontent.com/manojkumar166-png/stickman-lab/main/stickman-films/latest/preview-01.jpg"
 }
