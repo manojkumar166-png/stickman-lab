@@ -108,7 +108,7 @@ def main():
     else:
         generate_cloudflare_video(
             story["scenes"], scene_dir, video_path, config, run_key,
-            OUT / f"sfx-{run_key}"
+            OUT / f"sfx-{run_key}", story.get("captions", [])
         )
         if not valid_media(video_path, 100000):
             raise RuntimeError("Cloudflare video-generation stage did not produce a valid MP4.")
