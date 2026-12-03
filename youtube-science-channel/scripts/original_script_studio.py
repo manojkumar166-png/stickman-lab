@@ -451,12 +451,15 @@ def write_failure(exc):
             episode_data["status"]="failed"
             episode_data["failure"]={"run_id":RUN_ID,"stage":CURRENT_STAGE,"error_type":type(exc).__name__,"error":str(exc)[:1500]}
             episode_path.write_text(json.dumps(episode_data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+    except Exception as log_error:
+        print(f"Could not update partial episode status: {type(log_error).__name__}",flush=True)
+    try:
         folder=OUT/"_failures"; folder.mkdir(parents=True,exist_ok=True)
         data={"run_id":RUN_ID,"timestamp_utc":dt.datetime.now(dt.timezone.utc).isoformat(),"stage":CURRENT_STAGE,
               "error_type":type(exc).__name__,"error":str(exc)[:1500],"status":"failed"}
         (folder/f"{RUN_ID}.json").write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     except Exception as log_error:
-        print(f"Could not write failure status: {type(log_error).__name__}",flush=True)
+        print(f"Could not write run failure report: {type(log_error).__name__}",flush=True)
 
 if __name__=="__main__":
     try: main()
