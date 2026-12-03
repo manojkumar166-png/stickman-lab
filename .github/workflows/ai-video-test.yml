@@ -6,10 +6,10 @@ on:
       category:
         description: "Choose the story type for this video"
         required: true
-        default: all
+        default: random
         type: choice
         options:
-          - all
+          - random
           - family
           - funny
           - motivate
@@ -102,7 +102,7 @@ jobs:
         env:
           AI_VIDEO_RENDERER: ffmpeg
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          STORY_CATEGORY: ${{ github.event.inputs.category || 'all' }}
+          STORY_CATEGORY: ${{ github.event.inputs.category || 'random' }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.8-flash' }}
           GEMINI_FALLBACK_MODELS: ${{ vars.GEMINI_FALLBACK_MODELS || 'gemini-3.8-flash,gemini-3.5-flash-lite' }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
