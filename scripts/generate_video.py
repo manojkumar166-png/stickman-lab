@@ -7,10 +7,14 @@ from pathlib import Path
 import requests
 
 MODEL_DEFAULT = "black-forest-labs/flux-3-video"
+CHARACTER_REFERENCE_DEFAULT = (
+    "https://raw.githubusercontent.com/manojkumar166-png/stickman-lab/"
+    "main/stickman-films/latest/preview-01.jpg"
+)
 
 
 def generate_text_to_video(prompt: str, output_path: Path, config: dict) -> Path:
-    """Send Gemini's text prompt directly to Cloudflare FLUX 3 Video (text-to-video)."""
+    """Generate with Cloudflare FLUX 3 Video using the fixed Stickman Lab opening-frame reference."""
     account_id = os.environ.get("CF_ACCOUNT_ID", "").strip()
     token = os.environ.get("CF_API_TOKEN", "").strip()
     if not account_id or not token:
@@ -21,12 +25,21 @@ def generate_text_to_video(prompt: str, output_path: Path, config: dict) -> Path
     if not 5 <= duration <= 20:
         raise RuntimeError("Cloudflare FLUX 3 Video duration must be between 5 and 20 seconds.")
 
+    reference_image = (
+        os.environ.get("CF_CHARACTER_REFERENCE_IMAGE", "").strip()
+        or str(config.get("character_reference_image", "")).strip()
+        or CHARACTER_REFERENCE_DEFAULT
+    )
+    if not reference_image.startswith("https://"):
+        raise RuntimeError("The character reference image must be a public HTTPS URL.")
+
     endpoint = f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run"
     body = {
         "model": model,
         "input": {
-            "mode": "t2v",
+            "mode": "i2v",
             "prompt": prompt,
+            "keyframes": [reference_image],
             "duration": duration,
             "aspect_ratio": "9:16",
             "resolution": "hd",
