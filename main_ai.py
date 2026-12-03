@@ -154,6 +154,13 @@ Previously used topics to avoid:
                     json=payload,
                     timeout=(15, 120)
                 )
+                if response.status_code == 404:
+                    last_error = (
+                        f"Gemini model '{candidate_model}' is not available (HTTP 404). "
+                        "Skipping this model without retry."
+                    )
+                    print(f"[GEMINI][SKIP] {last_error}", flush=True)
+                    break
                 if response.status_code == 429 or response.status_code in (500, 502, 503, 504):
                     last_error = (
                         f"Gemini {candidate_model} returned HTTP "
@@ -172,7 +179,7 @@ Previously used topics to avoid:
                 active_model = candidate_model
                 last_error = None
                 model_succeeded = True
-                print(f"Gemini selected model: {active_model}", flush=True)
+                print(f"[GEMINI][SUCCESS] Topic and prompt generated using model: {active_model}", flush=True)
                 break
             except requests.RequestException as exc:
                 last_error = f"Gemini {candidate_model} request failed: {exc}"
@@ -187,7 +194,7 @@ Previously used topics to avoid:
                     break
         if model_succeeded:
             break
-        print(f"Moving to next available Gemini model after: {last_error}", flush=True)
+        print(f"[GEMINI][FALLBACK] Moving to next model. Reason: {last_error}", flush=True)
 
     if active_model is None or response is None:
         raise RuntimeError(
