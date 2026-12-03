@@ -172,13 +172,13 @@ def generate_cloudflare_video(scenes, scene_dir: Path, output_path: Path, config
     total_duration = float(config.get("video_duration_seconds", float(config.get("target_minutes", 1)) * 60))
     if total_duration <= 0:
         raise RuntimeError("Configured video duration must be positive.")
-    if len(scenes) != 2:
-        raise RuntimeError(f"This short-video pipeline expects exactly 2 scenes/clips; received {len(scenes)}.")
+    if len(scenes) != 1:
+        raise RuntimeError(f"This short-video pipeline expects exactly 1 scene/clip; received {len(scenes)}.")
     clip_duration = int(config.get("cloudflare_clip_duration_seconds", 20))
     if not 5 <= clip_duration <= 20:
         raise RuntimeError("Cloudflare FLUX 3 Video supports clips from 5 to 20 seconds.")
     if abs(total_duration - (clip_duration * len(scenes))) > 0.01:
-        raise RuntimeError(f"Configured final duration ({total_duration}s) must equal 2 Cloudflare clips x {clip_duration}s.")
+        raise RuntimeError(f"Configured final duration ({total_duration}s) must equal 1 Cloudflare clip x {clip_duration}s.")
     clips_dir = output_path.parent / f"video-scenes-{run_key}"
     clips_dir.mkdir(parents=True, exist_ok=True)
     clip_paths = []
