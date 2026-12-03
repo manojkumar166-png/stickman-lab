@@ -214,10 +214,14 @@ def generate_cloudflare_video(scenes, scene_dir: Path, output_path: Path, config
             "The emotional story captions must be generated visibly INSIDE the animated video frames "
             "as part of the scene itself, not added in editing or as a subtitle track. "
             "Render the exact quoted words, correctly spelled, in elegant, highly readable, "
-            "cinematic storybook typography, centered near the lower third with generous margins "
-            "and subtle contrast against the moving background. Each caption appears only during "
-            "its stated time range, then gently fades away before the next line. "
-            "Do not invent, paraphrase, duplicate, or misspell any words. "
+            "cinematic storybook typography, centered horizontally at a fixed screen position "
+            "near the lower third with generous margins and subtle contrast against the moving background. "
+            "The caption is locked to the screen: keep its horizontal and vertical position, alignment, "
+            "size, and baseline identical in every frame while it is visible. Absolutely no drifting, "
+            "sliding, scrolling, tracking, panning, wobbling, or gradual movement to the left or right. "
+            "Do not let camera motion move the caption; animate the scene behind the stationary text. "
+            "Each caption appears only during its stated time range, then gently fades out in place "
+            "before the next line. Do not invent, paraphrase, duplicate, or misspell any words. "
             + " ".join(caption_lines)
             if caption_lines else
             "Show no text other than naturally occurring scene details."
