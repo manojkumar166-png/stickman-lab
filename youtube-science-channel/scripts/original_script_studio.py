@@ -348,7 +348,6 @@ Script: {json.dumps(episode,ensure_ascii=False)} Ledger: {json.dumps(evidence,en
     base=OUT/day/slug; folder=base; n=2
     while folder.exists(): folder=base.with_name(base.name+f"-{n:02d}"); n+=1
     folder.mkdir(parents=True)
-    global CURRENT_EPISODE_FOLDER
     CURRENT_EPISODE_FOLDER=folder
     pub=[{k:x[k] for k in ("source_id","title","url","domain","retrieved_utc","http_status")} for x in sources]
     validate_sources(pub)
