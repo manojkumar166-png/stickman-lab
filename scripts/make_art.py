@@ -1,14 +1,21 @@
 import os, random, hashlib, asyncio, aiohttp, io, urllib.parse, base64, time, requests, json
 from PIL import Image, ImageDraw, ImageFont
 
-STYLE = ("high-quality Pixar-inspired 3D animated feature-film style, polished stylized 3D rendering, "
-         "appealing expressive 3D characters when relevant, detailed dimensional environments, "
-         "rich colors, carefully crafted materials and textures, cinematic composition, "
-         "soft global illumination, natural depth, beautiful movie-quality lighting and shadows, "
-         "immersive family-friendly animated world, 16:9 landscape composition; "
-         "clearly three-dimensional, not flat 2D vector art, not a 2D cartoon illustration, "
-         "no bold 2D outlines, no flat color fills, no simplistic vector shapes, "
-         "no text, captions, logos, watermarks, title bars, blue strips, black bars, subtitle panels, borders or graphic overlays, not photorealistic live-action")
+CHARACTER_BIBLE = (
+    "Recurring main character, identical design in every scene: a gentle human-like storybook character "
+    "with messy fluffy dark-brown hair, expressive gentle eyes, a cream oversized sweatshirt, dark trousers, "
+    "and simple white sneakers; no scarf, no hat, no accessories. Keep the same face, hair shape and color, "
+    "clothing, body proportions, and silhouette across every image. Only pose, expression, and action may change. "
+)
+
+STYLE = (
+    "cinematic painterly storybook illustration, beautifully composed hand-painted visual storytelling, "
+    "soft painterly brushwork with refined details, atmospheric environments, expressive character acting, "
+    "warm natural light, subtle filmic depth, rich but tasteful colors, emotional visual storytelling, "
+    "high-quality illustrated storybook art, 16:9 landscape composition; "
+    "not photorealistic, not 3D plastic animation, not flat vector art, "
+    "no text, captions, logos, watermarks, title bars, blue strips, black bars, subtitle panels, borders or graphic overlays"
+)
 
 def font(size, bold=False):
     try:
@@ -17,8 +24,8 @@ def font(size, bold=False):
         return ImageFont.load_default()
 
 def build_prompt(visual):
-    clean = " ".join(visual.split()).replace('"', "")[:250]
-    return f"{clean}, {STYLE}"
+    clean = " ".join(visual.split()).replace('"', "")[:900]
+    return f"{CHARACTER_BIBLE} Scene: {clean}. Maintain the exact same recurring character design. {STYLE}"
 
 # --- CLOUDFLARE CREDENTIALS ---
 CF_ACCOUNT_ID = os.getenv("CF_ACCOUNT_ID")
