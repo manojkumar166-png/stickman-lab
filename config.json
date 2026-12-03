@@ -12,9 +12,9 @@
   "use_ai_art": true,
   "audio_policy": {
     "background_music": false,
-    "include_narration": true,
+    "include_narration": false,
     "sound_effects": "licensed_sfx_only",
-    "sfx_manifest": "output/sfx-{run_key}/manifest.json",
-    "music_added_by": "Facebook or Instagram app at publishing time"
-  }
+    "sfx_manifest": "output/sfx-{run_key}/manifest.json"
+  },
+  "include_narration": false
 }
