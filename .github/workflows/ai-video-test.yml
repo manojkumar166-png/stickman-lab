@@ -372,6 +372,7 @@ jobs:
           name: ai-topic-video-and-preflight
           path: |
             output/${{ steps.get_topic.outputs.filename }}
+            output/video-scenes-${{ steps.get_topic.outputs.run_key }}/
             output/monetization-preflight-${{ steps.get_topic.outputs.run_key }}.json
             output/rights-manifest-${{ steps.get_topic.outputs.run_key }}.json
             output/content-safety-review-${{ steps.get_topic.outputs.run_key }}.json
