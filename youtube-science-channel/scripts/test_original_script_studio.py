@@ -86,6 +86,30 @@ class ScriptStudioTests(unittest.TestCase):
         self.assertIsNone(studio.duration_bounds("Topic-dependent"))
         self.assertEqual(studio.word_count("A curious science story."), 4)
 
+    def test_render_ready_scene_contract(self):
+        scenes = [{"title": f"Scene {i}", "narration": "Explain the mechanism.",
+                   "background": "laboratory", "action": "explain", "visual": "A labelled diagram.",
+                   "duration_seconds": 20, "source_claim_ids": ["C1"]} for i in range(1, 7)]
+        self.assertTrue(studio.validate_render_ready_scenes(scenes))
+        scenes[0].pop("source_claim_ids")
+        with self.assertRaises(ValueError):
+            studio.validate_render_ready_scenes(scenes)
+
+    def test_failure_updates_partial_episode_and_keeps_run_report(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "output"
+            episode_folder = output / "episode"
+            episode_folder.mkdir(parents=True)
+            episode_path = episode_folder / "episode.json"
+            episode_path.write_text(json.dumps({"status": "generating"}), encoding="utf-8")
+            with patch.object(studio, "OUT", output), patch.object(studio, "RUN_ID", "failure-test"), patch.object(studio, "CURRENT_STAGE", "quality_review"), patch.object(studio, "CURRENT_EPISODE_FOLDER", episode_folder):
+                studio.write_failure(RuntimeError("simulated failure"))
+            saved = json.loads(episode_path.read_text(encoding="utf-8"))
+            self.assertEqual(saved["status"], "failed")
+            self.assertEqual(saved["failure"]["stage"], "quality_review")
+            report = json.loads((output / "_failures" / "failure-test.json").read_text(encoding="utf-8"))
+            self.assertEqual(report["status"], "failed")
+
     def test_claim_coverage_rejects_unmapped_claims(self):
         scenes = [{"claim_ids": ["C1"]}]
         claims = [{"claim_id": "C1", "source_ids": ["S1"], "evidence_summary": "Evidence"},
