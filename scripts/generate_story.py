@@ -696,6 +696,11 @@ CRITICAL SCENE COUNT: Output exactly {desired_scene_count} scene objects. Every 
         last_scene_count = None
 
         candidate_topic = str(candidate_story.get("topic", "")).strip()
+        if selected_topic:
+            # Preserve the exact curated phrase in history so that this
+            # entry is reliably marked as used on future runs.
+            candidate_topic = selected_topic
+            candidate_story["topic"] = selected_topic
         if _is_repeat(candidate_topic, history):
             last_duplicate = candidate_topic or "(empty title)"
             print(f"Keyless provider returned a repeated/too-similar topic: {last_duplicate!r}; choosing another category.")
