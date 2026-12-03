@@ -44,13 +44,7 @@ def run(cmd, timeout=300):
             last_output = str(exc)
     raise RuntimeError("Command failed after retries:\\n" + " ".join(map(str, cmd)) + "\\n" + last_output)
 
-def duration_seconds(audio):
-    p=subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","default=noprint_wrappers=1:nokey=1",str(audio)],
-                     stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
-    if p.returncode: raise RuntimeError("ffprobe failed: "+p.stderr)
-    return float(p.stdout.strip())
-
-def render_video(scene_dir: Path, audio_path: Path, output_path: Path, story: dict, config: dict, sfx_dir: Path | None = None):
+def render_video(scene_dir: Path, audio_path: Path | None, output_path: Path, story: dict, config: dict, sfx_dir: Path | None = None):
     if not shutil.which("ffmpeg") or not shutil.which("ffprobe"):
         raise RuntimeError("FFmpeg and ffprobe must be installed.")
     images=sorted(scene_dir.glob("scene-*.png"))
@@ -58,8 +52,9 @@ def render_video(scene_dir: Path, audio_path: Path, output_path: Path, story: di
     
     width,height=int(config["width"]),int(config["height"])
     fps=int(config.get("fps",24))
-    audio_len=duration_seconds(audio_path)
-    per_scene=audio_len/len(images)
+    total_duration = float(config.get("video_duration_seconds", float(config.get("target_minutes", 1)) * 60))
+    if total_duration <= 0: raise RuntimeError("Video duration must be positive.")
+    per_scene=total_duration/len(images)
     
     with tempfile.TemporaryDirectory(prefix="stickman_clips_") as td:
         td=Path(td)
@@ -86,49 +81,42 @@ def render_video(scene_dir: Path, audio_path: Path, output_path: Path, story: di
         run(["ffmpeg","-y","-loglevel","error","-f","concat","-safe","0","-i",str(concat),
              "-c","copy","-an",str(silent)], timeout=300)
              
-        # The soundtrack is deliberately narration + licensed sound effects only.
-        # There is no music input, music bed, or music-generation path in this renderer.
-        sfx_manifest = (sfx_dir / "manifest.json") if sfx_dir else None
-        sfx_entries = []
-        if sfx_manifest and sfx_manifest.is_file():
-            manifest = json.loads(sfx_manifest.read_text(encoding="utf-8"))
-            if manifest.get("music") or manifest.get("background_music"):
-                raise RuntimeError("Music is forbidden: remove music/background_music from the SFX manifest.")
+        # SFX only: spoken narration and background music are prohibited.
+        manifest_path = (sfx_dir / "manifest.json") if sfx_dir else None
+        effects = []
+        if manifest_path and manifest_path.is_file():
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            if manifest.get("music") or manifest.get("background_music") or manifest.get("narration"):
+                raise RuntimeError("Only SFX are allowed; narration and music are forbidden.")
             for item in manifest.get("effects", []):
-                if not isinstance(item, dict):
-                    raise RuntimeError("Each SFX entry must be an object.")
+                if not isinstance(item, dict): raise RuntimeError("Invalid SFX manifest entry.")
                 filename = str(item.get("file", "")).strip()
-                if not filename or Path(filename).name != filename:
-                    raise RuntimeError("SFX file must be a plain filename inside the SFX folder.")
+                if not filename or Path(filename).name != filename: raise RuntimeError("SFX filename must be local to the SFX folder.")
                 source = sfx_dir / filename
-                if not source.is_file():
-                    raise RuntimeError(f"Declared SFX file is missing: {source}")
+                if not source.is_file(): raise RuntimeError("Missing SFX file: " + filename)
+                if item.get("commercial_use") is not True or not item.get("license_url"): raise RuntimeError("SFX licence evidence missing: " + filename)
+                if not all(p in item.get("platforms", []) for p in ("facebook", "instagram", "x")): raise RuntimeError("SFX licence must cover Facebook, Instagram and X: " + filename)
                 start = max(0.0, float(item.get("start_seconds", 0)))
                 volume = float(item.get("volume", 0.18))
-                if not 0.0 <= volume <= 1.0:
-                    raise RuntimeError(f"SFX volume must be between 0 and 1: {filename}")
-                sfx_entries.append((source, start, volume))
-        if sfx_entries:
-            cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(silent), "-i", str(audio_path)]
-            for source, _, _ in sfx_entries:
-                cmd.extend(["-i", str(source)])
-            filters = ["[1:a]volume=1.0[narration]"]
-            mix_inputs = ["[narration]"]
-            for index, (_, start, volume) in enumerate(sfx_entries, start=2):
-                delay_ms = round(start * 1000)
-                filters.append(f"[{index}:a]volume={volume},adelay={delay_ms}|{delay_ms}[sfx{index}]")
-                mix_inputs.append(f"[sfx{index}]")
-            filters.append("".join(mix_inputs) + f"amix=inputs={len(mix_inputs)}:duration=first:dropout_transition=0[aout]")
-            cmd.extend(["-filter_complex", ";".join(filters), "-map", "0:v:0", "-map", "[aout]"])
-            cmd.extend(["-c:v", "libx264", "-preset", "veryfast", "-crf", "19",
-                        "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(output_path)])
-            print(f"Encoding narration with {len(sfx_entries)} sound effect(s); background music is disabled.", flush=True)
+                if not 0.0 <= volume <= 1.0: raise RuntimeError("SFX volume must be between 0 and 1.")
+                effects.append((source, start, volume))
+        if effects:
+            cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(silent)]
+            for source, _, _ in effects: cmd.extend(["-i", str(source)])
+            filters, inputs = [], []
+            for index, (_, start, volume) in enumerate(effects, start=1):
+                delay = round(start * 1000)
+                filters.append(f"[{index}:a]volume={volume},adelay={delay}|{delay}[sfx{index}]")
+                inputs.append(f"[sfx{index}]")
+            filters.append("".join(inputs) + f"amix=inputs={len(inputs)}:duration=longest,apad[aout]")
+            cmd.extend(["-filter_complex", ";".join(filters), "-map", "0:v:0", "-map", "[aout]",
+                        "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-c:a", "aac",
+                        "-b:a", "192k", "-t", str(total_duration), "-shortest", "-movflags", "+faststart", str(output_path)])
+            print("Rendering with licensed SFX only; no voice or music.", flush=True)
             run(cmd, timeout=1800)
         else:
-            print("Encoding narration only; no licensed SFX manifest was supplied. Background music is disabled.", flush=True)
-            run(["ffmpeg","-y","-loglevel","error","-i",str(silent),"-i",str(audio_path),
-                 "-map","0:v:0","-map","1:a:0","-c:v","libx264","-preset","veryfast","-crf","19",
-                 "-c:a","aac","-b:a","128k","-shortest","-movflags","+faststart",str(output_path)],
-                timeout=1800)
+            print("No SFX supplied; exporting silent visual video (no narration or music).", flush=True)
+            run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(silent), "-map", "0:v:0",
+                 "-c:v", "copy", "-an", "-t", str(total_duration), "-movflags", "+faststart", str(output_path)], timeout=1800)
         if not output_path.is_file() or output_path.stat().st_size < 100000:
             raise RuntimeError("FFmpeg did not produce a valid final MP4.")
