@@ -191,6 +191,24 @@ Examples:
 - Cold wind and snowstorm ambience.
 - Footsteps in snow where visible and appropriate.
 
+### REQUIRED SOUND-EFFECT SEARCH KEYWORD LIBRARY
+
+For every Reel, include a dedicated **Sound Effects Search Keywords** section. Do not only name the sound types: give copy-and-paste English search phrases grouped by the Reel's relevant scene. Include suitable close-up, distant, ambience, natural recording and cinematic variation searches where useful.
+
+Use this starter library and select/adapt the relevant terms for the chosen topic:
+
+| Reel content | Sound-effect search terms |
+|---|---|
+| Thunderstorm | Distant thunder rumble; heavy thunderstorm; lightning thunder |
+| Rainy roads | Rain on wet road; rain on car windshield; wet traffic ambience |
+| Waterfalls | Powerful waterfall; flowing river; water stream ambience |
+| Forests | Forest ambience; wind through trees; birds morning forest |
+| Ocean | Ocean waves crashing; deep sea waves; coastal wind |
+| Snow and mountains | Cold mountain wind; snowstorm wind; winter ambience |
+| Cinematic transitions | Cinematic whoosh; deep impact; cinematic riser |
+
+For other topics, create an equally specific group of at least 3–5 relevant search phrases. For example, sunrise/sunset: morning birds ambience, gentle mountain breeze, soft wind in grass, distant nature ambience; foggy roads: quiet road ambience, distant traffic in fog, wind through trees. Never add thunder or other effects that do not match the visuals.
+
 For each Reel, provide:
 1. Exact SFX list and English search keywords.
 2. Suitable sources to search, without inventing verified asset links or licences.
