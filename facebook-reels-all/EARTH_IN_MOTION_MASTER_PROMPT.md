@@ -110,7 +110,9 @@ Adapt the shot count and timings to the selected footage. State the exact total 
 
 ## STEP 5 — EMOTIONAL ON-SCREEN CAPTIONS
 
-For every Reel, include **one short narration for the entire video**, recorded in my own voice. Do not write separate voice lines for individual clips. Keep it brief, warm, expressive and natural—usually 5–12 words, maximum about 15. It should sound like a genuine reaction or feeling, not a lecture. Use these examples as the style guide, adapting wording to the actual footage:
+For **every topic I select**, create a tailored set of short narration recommendations—not just for the seven example topics below. This applies to all 15 menu choices, including any topic I choose under “Other”. First give me **5 different short narration options** suited specifically to the selected topic and footage. Keep each option warm, expressive, conversational and natural, usually 5–12 words and no more than about 15 words. The options should vary in feeling or angle (for example: wonder, peace, excitement, freedom, reflection) rather than repeat the same wording. Then recommend the strongest option and explain briefly why it fits. The examples below are style references, not a limited topic list; always create new topic-specific options for the selected topic.
+
+For the final Reel, include **one short narration for the entire video**, recorded in my own voice. Do not write separate narration lines for individual clips. It should sound like a genuine reaction or feeling, not a lecture. Use these examples as the style guide, adapting wording to the actual footage:
 
 | Video topic | Short narration |
 |---|---|
@@ -374,7 +376,7 @@ After I choose a topic, provide the work in this order:
 2. 10–15 stock-video search queries.
 3. Selected 7–9 shot requirements.
 4. Exact 18–20-second timeline.
-5. One short whole-video narration in my own voice (script, timing and delivery), plus five emotional on-screen phrases and best selection.
+5. Five topic-specific short narration recommendations for the selected topic, best selection and exact whole-video narration timing/delivery; plus five emotional on-screen phrases and best selection.
 6. Colour-grading plan.
 7. Transition plan.
 8. Music, detailed SFX plan and voice/music/SFX mixing instructions.
