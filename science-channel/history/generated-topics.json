@@ -60,7 +60,8 @@
     "How do compasses find true north?",
     "Why do geysers erupt?",
     "Why do gas giant planets have strong magnetic fields?",
-    "How do owls pinpoint sounds in total darkness?"
+    "How do owls pinpoint sounds in total darkness?",
+    "Why are auroras different colors?"
   ],
   "topic_details": [
     {
@@ -352,6 +353,11 @@
       "title": "How do owls pinpoint sounds in total darkness?",
       "angle": "Explore the asymmetrical ear placement and facial disc anatomy that allow owls to calculate the exact horizontal and vertical coordinates of prey using only sound waves.",
       "pillar": "Animal senses and abilities"
+    },
+    {
+      "title": "Why are auroras different colors?",
+      "angle": "Explaining how solar particles crashing into different gases at various altitudes paint the night sky in green, pink, and purple.",
+      "pillar": "Space and astronomy"
     }
   ]
 }
