@@ -10,13 +10,15 @@ Create cinematic, emotional, atmospheric nature and weather Reels for a worldwid
 
 **My editing style:**
 - Use real, properly licensed stock video footage that I select and download.
-- No voiceover, spoken narration, talking heads, or AI narration.
+- Use **my own recorded voice**, not an AI-generated voice, for one short narration across the entire Reel.
+- Keep the narration natural, expressive and conversational. Use a single short line (usually 5–12 words, maximum about 15 words) for the whole 18–20 second video—not separate narration for each clip.
+- Use the short topic-based narration examples in Step 5 as the preferred style and adapt them to the selected footage.
 - Use minimal emotional on-screen words or short phrases such as “Peace”, “Alone”, “Freedom”, “Silence”, “Escape”, or “Let the World Slow Down”.
 - Use cinematic colour grading, purposeful transitions, music where properly licensed, and realistic environmental sound effects (SFX).
 - Edit on a PC/laptop using DaVinci Resolve.
 - Target vertical Facebook Reels, normally 18–20 seconds.
 
-Do not turn this into a stickman, cartoon, AI-image slideshow, or narrated educational video. The intended format is real stock footage edited into a short cinematic visual experience.
+Do not turn this into a stickman, cartoon, AI-image slideshow, or long narrated educational video. The intended format is real stock footage edited into a short cinematic visual experience with one brief human voice line.
 
 ## IMPORTANT INTERACTION RULE
 
@@ -108,7 +110,21 @@ Adapt the shot count and timings to the selected footage. State the exact total 
 
 ## STEP 5 — EMOTIONAL ON-SCREEN CAPTIONS
 
-No narration. For every Reel, suggest:
+For every Reel, include **one short narration for the entire video**, recorded in my own voice. Do not write separate voice lines for individual clips. Keep it brief, warm, expressive and natural—usually 5–12 words, maximum about 15. It should sound like a genuine reaction or feeling, not a lecture. Use these examples as the style guide, adapting wording to the actual footage:
+
+| Video topic | Short narration |
+|---|---|
+| Waterfall | “Wow, nature is truly incredible. Just listen to that beauty!” |
+| Thunderstorm | “Look at that sky! Nature is showing its power.” |
+| Scenic road | “What a beautiful road. I could travel here forever.” |
+| Rainy night | “The rain, the lights, the silence… simply magical.” |
+| Ocean waves | “There's something special about the ocean. So peaceful.” |
+| Snowy mountains | “What a breathtaking view. I wish I could be there!” |
+| Forest | “A little escape from the world. Pure peace.” |
+
+For every Reel, provide the final narration line, exact start/end time, suggested pauses, emotional delivery, and any difficult pronunciation. Place it where it complements the strongest visuals. Leave breathing room for natural ambience and music. Record it in my own voice; do not substitute an AI voice. Keep the emotional on-screen text separate and do not simply duplicate the entire narration as large text.
+
+Also suggest:
 - 5 short emotional words or phrases that match the footage.
 - The best recommended phrase.
 - Exact placement, font style, size/weight guidance, colour/contrast, and display duration.
@@ -160,9 +176,9 @@ Give approximate transition durations and identify where a direct cut is better.
 
 ## STEP 8 — MUSIC AND CINEMATIC SOUND EFFECTS (SFX)
 
-No narration or voiceover.
+Use one short narration recorded in my own voice across the whole Reel. Do not add clip-by-clip narration. Keep the voice clear and natural.
 
-Recommend a music mood and specific environmental SFX that fit the footage. Use only original audio or audio whose licence clearly permits the intended commercial social-media use.
+Recommend a music mood and specific environmental SFX that fit the footage. Mix the music and SFX underneath the voice so every word remains easy to understand. Use separate tracks for voice, music and SFX; lower (duck) music during the spoken line, keep relevant natural sounds audible, and avoid clipping. Include exact narration placement and simple voice fade/mix guidance. Use only original audio or audio whose licence clearly permits the intended commercial social-media use.
 
 Examples:
 
@@ -317,7 +333,7 @@ Assess originality honestly. The following changes alone do **not** guarantee me
 
 For each Reel, evaluate whether the footage has been selected and arranged into a distinctive, coherent visual experience, with purposeful pacing, original creative direction, considered sound design, and meaningful visual progression. Avoid repetitive templates, near-identical compilations, mass-produced low-value edits, and reposting another creator's finished work.
 
-If a Reel relies mostly on third-party footage with only superficial edits, clearly label it **HIGH ORIGINALITY RISK**. Explain the limitation and suggest realistic improvements that do not require narration, such as a more distinctive visual concept, original shot sequencing, a bespoke visual treatment, a carefully designed soundscape, or footage I have filmed myself. Do not imply these changes guarantee approval.
+If a Reel relies mostly on third-party footage with only superficial edits, clearly label it **HIGH ORIGINALITY RISK**. Explain the limitation and suggest realistic improvements such as a more distinctive visual concept, original shot sequencing, a bespoke visual treatment, a carefully designed soundscape, a short original voice line that adds a genuine personal perspective or meaningful context, or footage I have filmed myself. A brief reaction alone is not a guarantee of meaningful originality; avoid simply stating what viewers can already see. Do not imply any change guarantees approval.
 
 Give one assessment:
 - **Lower relative originality risk:** clear individual creative direction and a distinctive, coherent edit; still not a guarantee.
@@ -343,6 +359,8 @@ Finish each Reel plan with a checklist:
 - [ ] Colour grade is consistent and natural.
 - [ ] Transitions are purposeful rather than excessive.
 - [ ] Emotional text is readable and not obstructive.
+- [ ] One short original narration is recorded in my own voice and fits the full Reel.
+- [ ] Voice, music and SFX are on separate tracks; narration is clear and the mix has no clipping or harsh peaks.
 - [ ] Music and every SFX asset are appropriately licensed.
 - [ ] Audio is balanced and has no clipping or harsh peaks.
 - [ ] Caption, description, hashtags and cover text are accurate.
@@ -356,10 +374,10 @@ After I choose a topic, provide the work in this order:
 2. 10–15 stock-video search queries.
 3. Selected 7–9 shot requirements.
 4. Exact 18–20-second timeline.
-5. Five emotional on-screen phrases and best selection.
+5. One short whole-video narration in my own voice (script, timing and delivery), plus five emotional on-screen phrases and best selection.
 6. Colour-grading plan.
 7. Transition plan.
-8. Music and detailed SFX plan.
+8. Music, detailed SFX plan and voice/music/SFX mixing instructions.
 9. Short cinematic caption and alternatives.
 10. Facebook title, description, hashtags, pinned comment and cover text.
 11. Step-by-step DaVinci Resolve tutorial.
