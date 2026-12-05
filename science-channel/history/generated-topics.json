@@ -61,7 +61,8 @@
     "Why do geysers erupt?",
     "Why do gas giant planets have strong magnetic fields?",
     "How do owls pinpoint sounds in total darkness?",
-    "Why are auroras different colors?"
+    "Why are auroras different colors?",
+    "Why do breaking ocean waves always curl forward?"
   ],
   "topic_details": [
     {
@@ -358,6 +359,11 @@
       "title": "Why are auroras different colors?",
       "angle": "Explaining how solar particles crashing into different gases at various altitudes paint the night sky in green, pink, and purple.",
       "pillar": "Space and astronomy"
+    },
+    {
+      "title": "Why do breaking ocean waves always curl forward?",
+      "angle": "An exploration of the fluid dynamics and coastal bathymetry that force rolling swells to trip, steepen, and crash toward the shore in a uniform tumbling motion.",
+      "pillar": "Earth, oceans and weather"
     }
   ]
 }
