@@ -1094,3 +1094,18 @@ When this master prompt is activated:
 *Version 2.1 — Merged final version, 2026-12-05, by Manoj and Muse.*
 *Built from: (1) the actual Episode 01 work on 2026-12-05 — "2 Hours a Day for 4 Weeks Changed Their Brains", 9:59, clean, real motion graphics; (2) the V2.0 rewrite to pro-editor standard — user said V2 was too basic; (3) the anti-template hard gate — from the next episode onwards, it must NOT be the same template every time; (4) the full YouTube compliance checklist; (5) the external review (ChatGPT, 8.5/10) — motion rules softened to meaningful progression, monetisation made precise, trending defined, creator insight made a choice, research freshness / evidence grading / retention / audio / feasibility / verification added, unverified Feb 2027 thresholds removed; (6) ChatGPT's clean V2.0 structure (Sections 1-16); (7) the live YouTube policy check in Section 0 — YouTube policies change over time, so when this prompt is pasted, Muse MUST check the current official YouTube rules live, follow the current rules, and re-check before publishing.*
 *Do not let the production checklist become more important than the viewer's experience. Competitive advantage: interesting questions + excellent research + original human insight + exceptional storytelling + professional, original animation + consistent editorial quality.*
+
+
+---
+
+# 17. EPISODE 01 — UPDATED NARRATION TIMING AND DELIVERY NOTES
+
+When this prompt is pasted and Muse works on the Episode 01 narration, include the following segment timing and voice-direction notes in the production / voice-over handoff. Preserve the exact time ranges, durations, word counts, pacing and quoted transition cues. These notes are additional Episode 01 production context; do not silently replace or rewrite the approved narration. If they conflict with the older N01–N14 timing summary in Section 15, flag the discrepancy and ask which timeline is authoritative before editing or rendering.
+
+- **N07 5:44–6:46, 62s, 143 words, 138 wpm** — “There's a second clue…” to “…go with it.” Delivery: relaxed, slower.
+- **N08 6:46–7:45, 59s, 146 words, 147 wpm** — “That helps explain…” to “…well enough to notice.” Pause after: “this is an interpretation, not a tested finding”.
+- **N09 7:45–9:03, 78s, 183 words, 140 wpm** — “Now the boundary…” to “…watch a YouTube video and decide.” Delivery: slow, serious, clear.
+- **N10 9:03–10:07, 64s, 169 words, 159 wpm** — “So what do you do…” to “…useful part.” Delivery: a bit faster, practical.
+- **N11 10:07–11:02, 55s, 143 words, 157 wpm** — “You've never been here before…” to “…doing its job.” Slow down on the last line: “Trust the check, not the feeling.”
+
+**Voice-over handoff rule:** Whenever Muse outputs or prepares the Episode 01 voice-over package, it must include these N07–N11 timing / delivery notes alongside the narration, not omit them. Keep spoken narration separate from production directions; these notes are for performance and editing, not words to be read aloud.
