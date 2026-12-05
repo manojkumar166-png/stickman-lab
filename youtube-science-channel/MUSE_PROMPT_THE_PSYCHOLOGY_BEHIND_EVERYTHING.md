@@ -1109,3 +1109,81 @@ When this prompt is pasted and Muse works on the Episode 01 narration, include t
 - **N11 10:07–11:02, 55s, 143 words, 157 wpm** — “You've never been here before…” to “…doing its job.” Slow down on the last line: “Trust the check, not the feeling.”
 
 **Voice-over handoff rule:** Whenever Muse outputs or prepares the Episode 01 voice-over package, it must include these N07–N11 timing / delivery notes alongside the narration, not omit them. Keep spoken narration separate from production directions; these notes are for performance and editing, not words to be read aloud.
+
+
+---
+
+# 18. NARRATION STYLE AND FORMAT — EPISODE 02 REFERENCE (MANDATORY)
+
+The creator has supplied the following approved narration as the reference standard for how complete episode narration should be written and presented. Use it as the model for future narration: natural spoken English; a compelling opening question or contradiction; clear explanations built in layers; concrete examples; research details and limitations integrated into the story; careful separation of evidence from interpretation; a meaningful clinical / ethical boundary where relevant; practical takeaways; and a memorable closing callback.
+
+## Required narration presentation
+
+Whenever the creator asks for a full narration, present it in this format:
+
+1. Episode heading: `THE PSYCHOLOGY BEHIND EVERYTHING — Episode [number]`.
+2. The episode title on the next line, in quotation marks.
+3. Heading: `FULL NARRATION WITH TIMESTAMPS`.
+4. State the total spoken word count and total runtime.
+5. Divide the narration into numbered scene blocks `[N01  0:00-…]`, `[N02 …]`, etc.
+6. Put only the words to be spoken inside each scene block. Do not insert camera directions, animation notes, sound cues, editor instructions, or bracketed performance directions into the spoken paragraphs.
+7. Give every scene a realistic timestamp range. Make the scene durations add up to the stated runtime, and make the reported word count match the actual narration. Calculate realistic words per minute; do not invent or round figures in a way that misrepresents the pace.
+8. Keep narration conversational, precise, emotionally engaging, and easy to speak aloud. Avoid academic-paper phrasing, generic AI filler, repetitive rhetorical patterns, sensationalism, and unsupported certainty.
+9. Explain technical terms in plain language at the point they first appear. Use transitions that make each scene lead naturally into the next.
+10. Integrate study design, sample sizes, findings, evidence grades and limitations without turning the narration into a list of research facts. Clearly label interpretations as interpretations, not tested findings.
+11. Preserve a strong story arc: hook → define the experience → explain the mechanism → show how researchers investigated it → present supporting / alternative evidence → qualify the interpretation → establish important boundaries → practical takeaway → memorable closing.
+12. The narration itself must stand alone as a complete voice-over script. Keep source URLs, citations, scene visual descriptions, and production notes in separate deliverables.
+
+## Episode 02 — creator-supplied reference narration
+
+Use this exact text as a style and formatting reference. Do not treat the scientific claims below as automatically verified for another episode. When reusing this Episode 02 script, preserve its wording unless the creator explicitly asks for edits; verify its research and sources independently before publication.
+
+THE PSYCHOLOGY BEHIND EVERYTHING — Episode 02
+"Déjà Vu Is Not A Glitch — It's Your Brain Catching A False Memory"
+
+FULL NARRATION WITH TIMESTAMPS
+Total: 1,619 words, 11:02
+
+[N01  0:00-0:40]
+
+You've never been here before. You know that. The light through the window, the chairs, the way the conversation pauses — you've never seen any of this. And yet, for three seconds, it feels like you have. Like you've lived this exact moment before. You haven't. Your brain knows you haven't. So why does it feel so certain? That feeling has a name. Déjà vu. And for a long time, we treated it like a glitch. A misfire. A trick of memory. What if it's the opposite? What if that strange, certain feeling is your brain catching its own mistake, in real time?
+
+[N02  0:40-1:38]
+
+Déjà vu means already seen. It's not remembering something. It's a feeling of recognition, arriving at the same time as the knowledge that it cannot be real. That clash is the definition. A subjective feeling of familiarity, next to an objective assessment that this is new. And it's common. A systematic review in 2024 pooled ten studies of healthy people and found about three in four had experienced ordinary déjà vu. Not three in four in one survey — three in four across pooled surveys, with a range from about two in three to about four in five. Most episodes last only a few seconds. A few times a year, at most, for most people. It is not rare. It is not a sign that something is wrong with you. It is a normal feature of a normal memory system — and that is exactly what makes it interesting.
+
+[N03  1:38-2:31]
+
+To understand it, you have to split memory in two. Familiarity is fast. It's a feeling: I've met this before. Recollection is slower. It's evidence: I met this person at work, last Tuesday, by the lift. Normally, they agree. Déjà vu is what happens when they come apart. Familiarity fires hard. Recollection returns nothing. And you are left with a compelling feeling, attached to a scene you cannot place, and know to be new. Think of the butcher on the bus. You see a face you know intensely, out of context, and you cannot say why. That's familiarity without recollection. Déjà vu is that same split, only stronger — and with a second part. You don't just feel it. You notice that you shouldn't feel it. That noticing is the whole story.
+
+[N04  2:31-3:31]
+
+How do you study something that lasts three seconds and arrives without warning? You build it in the lab. At the University of St Andrews, researchers used word lists. Wet. Snow. Winter. Ice. Freeze. All circling a word that never appeared: cold. Read enough related words, and cold starts to feel familiar, even though you never saw it. That is the false-memory part. Then they added a check. While you read each list, you counted words beginning with a certain pair of letters. For the key lists, the count was zero. So when cold appeared later, you had proof. You knew it was new. And still, it felt familiar. The researchers called those words resolved critical lures — familiar at first glance, but provably new. That is the exact conflict déjà vu needs. Not just familiarity. Familiarity, plus proof that it is wrong.
+
+[N05  3:31-4:43]
+
+Then they put people in a scanner and ran the same task. Twenty-one volunteers, aged nineteen to twenty-four, all of whom had experienced déjà vu before. Sixteen of them reported déjà vu in the lab. And this is the part that changed the story. The regions that lit up were not mainly the memory regions in the temporal lobe. They were frontal regions — the anterior cingulate cortex, the medial prefrontal cortex, and a stretch of parietal cortex. Those are regions linked to catching conflict, monitoring your own thinking, and resolving a clash between signals. The feeling, in other words, was not just a memory firing. It was a check firing. A note of caution: this was a small study, and the déjà vu moment itself could be examined in only six volunteers. The lab version was also milder and briefer than real déjà vu. So this is evidence for the conflict account, Grade C, not proof. But it points in a clear direction: away from the back of the brain, and toward the front.
+
+[N06  4:43-5:44]
+
+So where does the false familiarity come from in the first place? One answer comes from virtual reality. In 2012, Anne Cleary and colleagues built a village in virtual reality, with scenes that secretly shared the same spatial layout — a statue in a museum in the same place as a potted plant in a courtyard, benches and rugs in the same positions. When a new scene matched an earlier scene in layout, but people could not recall the earlier scene, familiarity ratings went up, and reports of déjà vu went up too. The more the layout matched, the stronger the effect. You don't need the same place. You need the same arrangement. A room you've never entered can feel familiar because its layout maps onto a room you have forgotten. Familiarity, in this account, is not a memory returning. It's a pattern matching — and failing to name its source.
+
+[N07  5:44-6:46]
+
+There's a second clue, from a very different lab. In 2025, researchers in Poland and France asked ninety-six people to do a long, boring vigilance task — watch monotonous stimuli, respond only to rare signals. While they waited, they pressed a button whenever a spontaneous thought arrived. Involuntary memories of the past were the most common. Déjà vu was second. People who reported more involuntary memories also tended to report more déjà vu. The researchers' proposal is that the two share the same early stage. Strong activation gives you a specific memory. Weaker activation gives you only a feeling of familiarity, with no content attached — and that is experienced as déjà vu. In other words, your memory system never really switches off. When attention is low, it keeps monitoring, and sometimes it fires a feeling without a memory to go with it.
+
+[N08  6:46-7:45]
+
+That helps explain a puzzle that has bothered researchers for years. Déjà vu is most common in teenagers and young adults, roughly fifteen to twenty-five, and then it declines steadily with age. If déjà vu were simply a memory error, you would expect the opposite — more errors as memory gets worse. The conflict account offers a possible explanation, and I want to be clear: this is an interpretation, not a tested finding in that scanner study. The frontal systems that catch tiny mismatches tend to weaken with age. A brain that stops noticing the small contradiction simply lets it slide. No clash, no eerie feeling. It doesn't prove the explanation is right. But it fits the pattern in a way the simple glitch story does not. The feeling may depend less on memory failing, and more on a check still working well enough to notice.
+
+[N09  7:45-9:03]
+
+Now the boundary, because this matters. Healthy déjà vu is brief, and you know it isn't real. That knowing is part of it. There is a different experience, called déjà vécu — already lived — where people do more than feel familiarity. They become convinced they have already lived through an event, and may act on that belief. That is described in clinical cases, often linked to memory disorders and dementia, and it is not the same as ordinary déjà vu. Déjà vu can also occur in temporal lobe epilepsy, where stimulation of medial temporal lobe structures can trigger a déjà vu-like feeling. Again, that is a different population, and a different experience. The 2024 review concluded that healthy déjà vu, déjà vu between seizures, and déjà vu during seizures are not one homogenous experience. So do not use this episode to diagnose yourself, or anyone else. Brief déjà vu, with insight intact, is common. Frequent, long, or distressing episodes, especially with other symptoms, are a reason to talk to a doctor — not a reason to watch a YouTube video and decide.
+
+[N10  9:03-10:07]
+
+So what do you do with this, the next time it happens? First, notice the two parts. The feeling says: this is familiar. The check says: there is no evidence for that. In healthy déjà vu, the check wins, in seconds. That is the system working. Second, don't trust the feeling as a prediction. Feeling like you know what happens next is not the same as knowing. The familiarity is real as a feeling. It is not evidence about the world. And third, don't try to force the memory. If there is a source — a room with the same layout, a scene you half-remember — it may come to you later, or it may not. The point is not to solve every déjà vu. The point is to see what it reveals: your brain does not just store memories. It checks them. It weighs a feeling against evidence, and when they disagree, it tells you. That telling is the eerie part. And it is also the useful part.
+
+[N11  10:07-11:02]
+
+You've never been here before. And for three seconds, your brain told you otherwise — then corrected itself. That correction is not a failure. It is the reason you can trust your memory most of the time. Familiarity is a fast signal. Recollection is slow evidence. When they disagree, a third system steps in, notices the clash, and flags it. Déjà vu is that flag, made conscious. So the next time a new place feels lived-in, don't ask: did I dream this? Ask: what is my brain checking right now? Trust the check, not the feeling. Because the strangest thing about déjà vu is not that your brain gets it wrong. It's that, in those three seconds, your brain catches itself getting it wrong — and lets you watch it happen. That is not a glitch. That is your mind, doing its job.
