@@ -4,7 +4,9 @@
 
 > **For Muse — paste this whole prompt into Muse. Your friend can then pick a topic, and Muse will follow the same rules we used for Episode 01.**
 >
-> **Version 2.1 (2026-12-05):** This is the merged final version. It keeps ChatGPT's clean V2.0 structure (Sections 1-16) AND Manoj's Episode 01 specifics — the verified study, the exact script, the voice IDs, the V1/V2 history, the clean-video rules, and the progress-bar status rule. It also adds the live YouTube policy check in Section 0 — see below.
+> **Version 2.3 (2026-12-05):** Adds Sections 17, 18 and 19 below, on top of v2.2. Section 17: Episode 01 updated narration timing notes N07-N11 as supplied by Manoj. Section 18: Episode 02 narration as the mandatory reference standard for full narration format. Section 19: Visual Beat Rule — cut every 5-10 seconds, 20-25 visual segments, agreed 2026-12-05 after Manoj said the Ep02 video was boring because the same visual stayed for a whole narration scene.
+>
+> **Version 2.2 (2026-12-05):** Adds Section 8B — Creator Voice Replacement. The creator (Manoj) will record his OWN real voice and replace the AI narration in the final video. Muse must always deliver, with every episode, (1) the full video WITH AI narration as a pacing reference, (2) a visuals-only version with NO narration audio, same timings, and (3) a Voice Pacing Guide (Section 8B) so his recording matches the visuals scene by scene. A real recording is literally the creator — a clone is synthetic, YouTube has no voice-ID check.
 >
 > **Quality bar, read this first:** This is NOT a slideshow, NOT a PowerPoint with fades, NOT "text on a coloured background with dots moving". The motion graphics must look like a professional editor made it — Vox / Kurzgesagt-level explainer quality in craft, not in copying their style. If a scene looks basic, it is wrong. Rebuild it.
 >
@@ -587,6 +589,27 @@ Audio quality must match the visual quality.
 - Fallback: `avocado_v2:vd2_r8_rep1k_0369_v068_28k_g5k` — "Grounded Cup", masculine, Indian, mid-range, calm.
 - Language: en, speed 100 for the first render. Actual TTS delivered ~151 wpm, so 1,358 words = 539 seconds (8 min 59 sec), not 10:03.
 - For the final 10-minute version, narration was slowed to 0.90x with ffmpeg atempo=0.90 (pitch preserved) = ~599 seconds (9 min 59 sec), ~135 wpm as planned. Do NOT cut narration words to hit duration.
+
+## 8B. CREATOR VOICE REPLACEMENT — RECORD YOUR OWN NARRATION (HARD RULE)
+
+The creator will record his OWN real voice and replace the AI narration. This is the preferred voice for the channel — a real recording is literally him, a clone is synthetic, and YouTube has no voice-ID check to prove a clone is him.
+
+**The video Muse creates MUST have voice in it.** Deliver the full video WITH AI narration. Do NOT deliver a silent-only video as the main video. The creator himself will remove the AI voice later in his own editor and lay his own voice on top. Muse's job is to make the voiced reference video, plus a silent copy for him to record over.
+
+Muse must deliver, with EVERY episode:
+1. **Full video WITH AI narration** — as a pacing reference only, and as the video the creator will strip the voice from. The creator listens to it scene by scene to learn the speed, pauses and emphasis, then removes that audio track himself.
+2. **Visuals-only version, NO narration audio** — same video, same scene timings, same motion graphics, silent. File name: `...-visuals-only.mp4`. The creator records over this, or mutes the AI track in his editor and lays his voice on top.
+3. **Voice Pacing Guide** — in the delivery message AND in the episode README. For every scene N01…: start time, end time, exact duration in seconds, word count, target words-per-minute, first 5 words, last 5 words, and pacing notes (where to pause, where to slow down, where to speed up). Also give the overall totals: total words, total duration, average wpm. The pacing guide MUST include, for any scene with a Grade D interpretation, the exact qualification line from the script as a pause point — e.g. Episode 02, age scene: "this is an interpretation, not a tested finding" — pause after it, slow down for it, do not rush past it.
+
+**How the creator records to match:**
+- Record scene by scene, NOT one long take. One audio file per scene, same scene IDs.
+- Quiet room, same mic distance every scene, no background noise, no echo. Phone voice recorder or Audacity is enough.
+- Play the AI reference scene in one ear (or listen first, then record immediately after) and speak along at the same speed. Target is about 24-25 words per 10 seconds at ~147 wpm — count it, do not guess.
+- Match the scene duration within ±2 seconds. If a scene is a little fast or slow, do NOT re-record the whole episode: in Audacity / CapCut / DaVinci, time-stretch that scene's audio by up to ±10% with pitch preserved (Audacity: Effect > Change Tempo; ffmpeg: atempo=0.90-1.10), or trim silence at the start/end, to land on the target duration.
+- Keep the pauses in the script: pause after the paradox question, pause after a key finding, slow down for a complex explanation (e.g. scanner scene), speed up slightly for setup. The pacing notes in the guide say where. In particular, pause after the interpretation qualification — "this is an interpretation, not a tested finding" — and say it slowly and clearly, so the viewer hears it is not proven.
+- Do NOT change the words to fit your speed. If you cannot hit the duration, stretch the audio, do not cut words — the visuals are timed to those words.
+- After replacing, check 3 sync points: the headline words must land as the headline appears, the diagram label must be spoken as it lights up, and the closing line must land on the closing visual. If a headline is early/late by more than 1 second, nudge that audio clip.
+- Export the final with YOUR voice only, no AI voice underneath. In the description, remove "Narration is an AI voice" and write "Narration: Manoj" / "Voiced by the creator" instead.
 
 ## Sound design
 
@@ -1187,3 +1210,18 @@ So what do you do with this, the next time it happens? First, notice the two par
 [N11  10:07-11:02]
 
 You've never been here before. And for three seconds, your brain told you otherwise — then corrected itself. That correction is not a failure. It is the reason you can trust your memory most of the time. Familiarity is a fast signal. Recollection is slow evidence. When they disagree, a third system steps in, notices the clash, and flags it. Déjà vu is that flag, made conscious. So the next time a new place feels lived-in, don't ask: did I dream this? Ask: what is my brain checking right now? Trust the check, not the feeling. Because the strangest thing about déjà vu is not that your brain gets it wrong. It's that, in those three seconds, your brain catches itself getting it wrong — and lets you watch it happen. That is not a glitch. That is your mind, doing its job.
+
+
+---
+
+# 19. VISUAL BEAT RULE — CUT EVERY 5-10 SECONDS, 20-25 SEGMENTS (HARD RULE, AGREED 2026-12-05)
+
+Manoj said Episode 02 was boring because the same video stayed on screen for a whole narration scene. One scene lasting 40-78 seconds, one layout, one background, with only small things moving, reads as 'same video for the whole narration'.
+
+**Do NOT do that again. This rule overrides the 'meaningful progression every 2-4 seconds' guidance in Section 7 where they conflict — a visual beat must actually change, not just move a little.**
+
+1. **Cut every 5-10 seconds, not every 60.** Keep the narration going straight through — no cuts in the voice — but change the visual beat underneath it: new diagram, new zoom, new layout, a cutaway. No single visual stays on screen for a whole minute.
+2. **Split an ~11-minute episode into 20-25 visual segments**, each with a different layout. 11 scenes for 11 minutes is too long per scene. The segments give a different layout per idea, and the 5-10 second beats inside each segment stop any one visual from sitting there.
+3. **Completely different, not stock.** 100% motion graphics only, no stock footage, no stock video, no stock clips at all. A completely different look per segment — different layout, different diagram type, different colours, different opening — not just a colour change on the same template.
+4. **In an 11-minute video, aim for roughly 70-80 visual changes**, not 11. If a visual plan lists only 11 visuals, it is wrong — rebuild the plan before rendering.
+5. **Do NOT create / rebuild a video on this rule until Manoj approves the beat-by-beat visual plan** — mapping each 5-10 second chunk to what is on screen. Discuss first, build after approval. This was agreed in discussion on 2026-12-05 17:36 IST, before any rebuild.
