@@ -1,0 +1,369 @@
+{
+  "topics": [
+    "How do migrating birds read Earth's quantum compass?",
+    "How do plants communicate underground?",
+    "How do glassfrogs render themselves completely transparent?",
+    "How do pistol shrimp create underwater shockwaves hotter than the Sun?",
+    "What if the universe has a hidden speed limit faster than light?",
+    "What happens to the human body if we live in lunar gravity for fifty years?",
+    "How could engineers build a floating skyscraper that anchors to an asteroid?",
+    "What if a simple kitchen mistake accidentally invented the material protecting modern astronauts?",
+    "What if the Moon completely vanished tonight?",
+    "Could we survive a year trapped inside a completely sealed indoor biosphere?",
+    "How do wood frogs completely freeze solid and wake up months later?",
+    "What lives inside the mile-deep rock that hasn't seen the sun in two billion years?",
+    "What would happen if your body temperature dropped to room temperature and you woke back up?",
+    "What happens when you cut a suspension bridge cable thick enough to hold an aircraft carrier?",
+    "What if the Sun suddenly blinked out of existence for just one hour?",
+    "Why do leaves change color in autumn?",
+    "Why do stars twinkle?",
+    "Why does onions make us cry?",
+    "Why does time seem to speed up as we get older?",
+    "Why do deserts sing?",
+    "Why do rivers meander?",
+    "Why do songs get stuck in your head?",
+    "Why does soap make bubbles?",
+    "Why do pinecones open and close?",
+    "Why do we yawn?",
+    "Why do clouds float?",
+    "Why are planets round?",
+    "How do electric eels generate high-voltage shocks?",
+    "How do scientists find colors in fossilized feathers?",
+    "Why does the universe look different depending on which way you look?",
+    "Why do sunflowers track the Sun?",
+    "Why do bamboo stalks grow so fast?",
+    "Why do pine needles stay green all winter?",
+    "Why do our fingers prune in water?",
+    "Why do we blush?",
+    "Why do fluorescent lights hum?",
+    "Why do rings form around planets?",
+    "Why does copper turn green?",
+    "Why are sunsets on Mars blue?",
+    "Why do cats purr?",
+    "How do snakes 'see' heat?",
+    "Why do joints crack?",
+    "Why do we get brain freeze?",
+    "Why do we experience the past differently than the future?",
+    "Why does oil look like a rainbow?",
+    "How do touchscreens know where your finger is?",
+    "Why do caves echo?",
+    "Why do we get dizzy when we spin?",
+    "Why do hot pavement surfaces look wet?",
+    "Why do raindrops fall as teardrops instead of spheres?",
+    "How do amber fossils preserve tiny insects in 3D?",
+    "Why does popcorn pop?",
+    "Why do our stomachs rumble when we are hungry?",
+    "How do fiber optic cables bend light around corners?",
+    "Why do gas giant planets have stripes?",
+    "Why do we feel phantom vibrations in our phones?",
+    "How do noise-canceling headphones silence sound?",
+    "How do compasses find true north?",
+    "Why do geysers erupt?",
+    "Why do gas giant planets have strong magnetic fields?",
+    "How do owls pinpoint sounds in total darkness?",
+    "Why are auroras different colors?",
+    "Why do breaking ocean waves always curl forward?"
+  ],
+  "topic_details": [
+    {
+      "title": "How do pistol shrimp create underwater shockwaves hotter than the Sun?",
+      "angle": "",
+      "pillar": "Animals and animal superpowers"
+    },
+    {
+      "title": "What if the universe has a hidden speed limit faster than light?",
+      "angle": "Exploring the mind-bending physics of cosmic inflation and warp bubbles to reveal why empty space itself isn't bound by the speed of light, and what that means for our cosmic horizon.",
+      "pillar": "Mysteries of science and the universe"
+    },
+    {
+      "title": "What happens to the human body if we live in lunar gravity for fifty years?",
+      "angle": "Explore the profound, unsettling ways our bones, blood, and internal organs would structurally adapt and potentially degrade over generations living in one-sixth Earth gravity.",
+      "pillar": "Future possibilities and human survival"
+    },
+    {
+      "title": "How could engineers build a floating skyscraper that anchors to an asteroid?",
+      "angle": "Explores the extreme architectural and tension physics of space-tethered mega-structures, revealing how gravity manipulation and ultra-strong carbon materials could one day suspend buildings from the sky.",
+      "pillar": "Engineering and mega-structures"
+    },
+    {
+      "title": "What if a simple kitchen mistake accidentally invented the material protecting modern astronauts?",
+      "angle": "Explore how an accidental spill of a strange polymer on a chemist's lab shoe birthed heat-resistant aerogels, taking viewers from a ruined experiment to the astonishing science of capturing stardust in space.",
+      "pillar": "Inventions and scientific breakthroughs"
+    },
+    {
+      "title": "What if the Moon completely vanished tonight?",
+      "angle": "Explore the chaotic, immediate ripple effects on Earth's oceans, animal behavior, and axial tilt if our lunar companion suddenly disappeared.",
+      "pillar": "Space and astronomy"
+    },
+    {
+      "title": "Could we survive a year trapped inside a completely sealed indoor biosphere?",
+      "angle": "Hooking viewers with the claustrophobic stakes of the historic Biosphere 2 failure, this episode reveals the surprising and unsettling ways complex ecosystems rebel against human control when cut off from Earth's atmosphere.",
+      "pillar": "Future possibilities and human survival"
+    },
+    {
+      "title": "How do wood frogs completely freeze solid and wake up months later?",
+      "angle": "Explores the physiological magic of creatures that turn their bodies into solid ice during winter and thaw out alive in spring, revealing how scientists are studying this cellular freeze-drying to revolutionize human organ preservation.",
+      "pillar": "Animals and animal superpowers"
+    },
+    {
+      "title": "What lives inside the mile-deep rock that hasn't seen the sun in two billion years?",
+      "angle": "The episode hooks viewers by exploring the bizarre, shadow-dwelling ecosystems thriving deep beneath Earth's crust, revealing how life survives entirely on radiation rather than sunlight and transforming our understanding of where life could exist in the universe.",
+      "pillar": "Hidden mysteries and unseen worlds"
+    },
+    {
+      "title": "What would happen if your body temperature dropped to room temperature and you woke back up?",
+      "angle": "Explores the astonishing limits of human suspended animation by examining the real-world medical science of deep hypothermia, showing how metabolic shutdown can turn the human body into a state resembling clinical death while leaving the door open for a miraculous recovery.",
+      "pillar": "Impossible-sounding science"
+    },
+    {
+      "title": "What happens when you cut a suspension bridge cable thick enough to hold an aircraft carrier?",
+      "angle": "Explores the extreme engineering feats, hidden redundancy systems, and terrifying physics required to keep mega-bridges from tearing themselves apart under impossible loads.",
+      "pillar": "Engineering and mega-structures"
+    },
+    {
+      "title": "What if the Sun suddenly blinked out of existence for just one hour?",
+      "angle": "This episode hooks viewers with a terrifying cosmic blackout, then reveals the strange, cascading physics of why Earth would keep glowing, orbiting, and freezing in slow motion.",
+      "pillar": "Space and astronomy"
+    },
+    {
+      "title": "Why do leaves change color in autumn?",
+      "angle": "An exploration of the chemical breakdown of chlorophyll and the hidden pigments that reveal themselves just before deciduous trees shed their leaves.",
+      "pillar": "Plants and the natural world"
+    },
+    {
+      "title": "Why do stars twinkle?",
+      "angle": "Explore how starlight travels across light-years of empty space only to be bent and scrambled in the final milliseconds by Earth's moving atmosphere.",
+      "pillar": "Light, sound and vision"
+    },
+    {
+      "title": "Why does onions make us cry?",
+      "angle": "An exploration of the volatile sulfur compounds released when cell walls break and how they react with moisture in our eyes.",
+      "pillar": "Food and everyday chemistry"
+    },
+    {
+      "title": "Why does time seem to speed up as we get older?",
+      "angle": "Explores the cognitive and neurological reasons why our perception of the passage of time accelerates as we age, from proportional memory scaling to neural processing rates.",
+      "pillar": "Brain, memory and senses"
+    },
+    {
+      "title": "Why do deserts sing?",
+      "angle": "Exploring the acoustic physics behind booming sand dunes and how shifting grains create mysterious, deep-toned musical frequencies in the desert wind.",
+      "pillar": "Earth's geology and natural processes"
+    },
+    {
+      "title": "Why do rivers meander?",
+      "angle": "Explore the physical fluid dynamics and geological feedback loops that force flowing water to carve sweeping, snake-like curves across the landscape.",
+      "pillar": "Earth's geology and natural processes"
+    },
+    {
+      "title": "Why do songs get stuck in your head?",
+      "angle": "Explore the neural loops and memory mechanisms that cause certain catchy tunes to replay endlessly in our minds.",
+      "pillar": "Brain, memory and senses"
+    },
+    {
+      "title": "Why does soap make bubbles?",
+      "angle": "Explore the unique molecular structure of surfactants that allows water to stretch into thin, shimmering films filled with air.",
+      "pillar": "Chemistry and materials around us"
+    },
+    {
+      "title": "Why do pinecones open and close?",
+      "angle": "We explore the clever, non-living mechanical engineering inside pinecones that allows them to sense humidity and time their seed release without using a single muscle.",
+      "pillar": "Plants and the natural world"
+    },
+    {
+      "title": "Why do we yawn?",
+      "angle": "Explore the surprising neurology and social mechanics behind contagious yawning, moving beyond simple tiredness to uncover its role in brain cooling and social bonding.",
+      "pillar": "Human body and mind"
+    },
+    {
+      "title": "Why do clouds float?",
+      "angle": "An exploration of how rising warm air, tiny aerosol particles, and droplet surface tension allow massive water masses to defy gravity and stay aloft.",
+      "pillar": "Earth, oceans and weather"
+    },
+    {
+      "title": "Why are planets round?",
+      "angle": "An exploration of how gravity relentlessly pulls matter from all directions toward a center of mass, and why smaller space rocks manage to stay lumpy.",
+      "pillar": "Space and astronomy"
+    },
+    {
+      "title": "How do electric eels generate high-voltage shocks?",
+      "angle": "Exploring the specialized cellular machinery that allows electric fish to combine thousands of living batteries into a powerful biological taser.",
+      "pillar": "Animal senses and abilities"
+    },
+    {
+      "title": "How do scientists find colors in fossilized feathers?",
+      "angle": "Explore how microscopic structures called melanosomes preserved in ancient rock allow researchers to reconstruct the true colors and patterns of dinosaurs.",
+      "pillar": "Dinosaurs, fossils and ancient Earth"
+    },
+    {
+      "title": "Why does the universe look different depending on which way you look?",
+      "angle": "Exploring the subtle cosmic asymmetries and large-scale structures that reveal how space is not entirely uniform in every direction.",
+      "pillar": "Science of time and space"
+    },
+    {
+      "title": "Why do sunflowers track the Sun?",
+      "angle": "Explore the hidden internal clock and hydraulic pressure shifts that allow young sunflowers to effortlessly sweep across the sky every single day.",
+      "pillar": "Plants and the natural world"
+    },
+    {
+      "title": "Why do bamboo stalks grow so fast?",
+      "angle": "Explore the incredible hydraulic pressure and specialized cellular mechanics that allow certain bamboo species to shoot up nearly a meter in a single day.",
+      "pillar": "Plants and the natural world"
+    },
+    {
+      "title": "Why do pine needles stay green all winter?",
+      "angle": "Explore the microscopic antifreeze proteins and specialized cellular architecture that allow evergreen trees to endure freezing temperatures without losing their foliage.",
+      "pillar": "Earth, oceans and weather"
+    },
+    {
+      "title": "Why do our fingers prune in water?",
+      "angle": "Explore how water immersion triggers an involuntary nervous system response that creates wrinkles on our fingers and toes to improve grip on wet surfaces.",
+      "pillar": "Human body everyday mysteries"
+    },
+    {
+      "title": "Why do we blush?",
+      "angle": "Exploring the involuntary nervous system response that floods our face with blood when we feel social embarrassment or exposure, and why humans evolved this visible signal.",
+      "pillar": "Human body and mind"
+    },
+    {
+      "title": "Why do fluorescent lights hum?",
+      "angle": "Exploring how alternating electrical current makes gas-discharge tubes and their magnetic ballasts vibrate at specific audio frequencies.",
+      "pillar": "Light, sound and vision"
+    },
+    {
+      "title": "Why do rings form around planets?",
+      "angle": "Explore the gravitational tipping points and cosmic collisions that turn orbiting debris into stunning planetary rings.",
+      "pillar": "Space and astronomy"
+    },
+    {
+      "title": "Why does copper turn green?",
+      "angle": "We explore the chemical reaction between copper, oxygen, water, and atmospheric pollutants that builds a protective patina over time.",
+      "pillar": "Chemistry and materials around us"
+    },
+    {
+      "title": "Why are sunsets on Mars blue?",
+      "angle": "Exploring how the unique scattering of light by fine Martian dust particles flips our familiar warm sunset colors into an eerie, pale blue glow.",
+      "pillar": "Space and astronomy"
+    },
+    {
+      "title": "Why do cats purr?",
+      "angle": "Explore the surprising evolutionary mechanics behind feline purring, examining how this rhythmic low-frequency vocalization goes far beyond simple contentment to act as a physical self-healing mechanism and a tool for social bonding.",
+      "pillar": "Animals and animal behaviour"
+    },
+    {
+      "title": "How do snakes 'see' heat?",
+      "angle": "An exploration of specialized pit organs that allow pit vipers to visualize infrared radiation and strike prey in total darkness.",
+      "pillar": "Animal senses and abilities"
+    },
+    {
+      "title": "Why do joints crack?",
+      "angle": "An exploration of the physical pressure changes and nitrogen gas bubbles inside our synovial fluid that create the familiar popping sound.",
+      "pillar": "Human body everyday mysteries"
+    },
+    {
+      "title": "Why do we get brain freeze?",
+      "angle": "Explores the rapid blood vessel constriction and nerve signaling in the mouth that tricks the brain into feeling sudden, intense pain from cold food.",
+      "pillar": "Human body and mind"
+    },
+    {
+      "title": "Why do we experience the past differently than the future?",
+      "angle": "Exploring the psychological and thermodynamic asymmetry of memory and anticipation that defines the unidirectional flow of human experience.",
+      "pillar": "Science of time and space"
+    },
+    {
+      "title": "Why does oil look like a rainbow?",
+      "angle": "We explore how thin films of oil split ordinary white light into vibrant rainbow patterns through the physics of wave interference.",
+      "pillar": "Light, sound and vision"
+    },
+    {
+      "title": "How do touchscreens know where your finger is?",
+      "angle": "Exploring the invisible electrostatic fields and microscopic grids that instantly translate a subtle touch into digital commands.",
+      "pillar": "Technology and engineering"
+    },
+    {
+      "title": "Why do caves echo?",
+      "angle": "An exploration of how complex underground chamber geometries, rough stone surfaces, and air density interact to bend, trap, and reflect sound waves.",
+      "pillar": "Earth's geology and natural processes"
+    },
+    {
+      "title": "Why do we get dizzy when we spin?",
+      "angle": "Exploring the fluid dynamics and nerve signals in the inner ear that trick our brain into thinking we are still moving after we stop.",
+      "pillar": "Human body everyday mysteries"
+    },
+    {
+      "title": "Why do hot pavement surfaces look wet?",
+      "angle": "Exploring the physics of mirages by showing how light bends as it passes through layers of air at different temperatures, creating the optical illusion of a shimmering pool of water on a dry road.",
+      "pillar": "Light, sound and vision"
+    },
+    {
+      "title": "Why do raindrops fall as teardrops instead of spheres?",
+      "angle": "Explore how surface tension, air resistance, and aerodynamic pressure constantly reshape falling water droplets into tiny parachute-like shapes.",
+      "pillar": "Weather, clouds and the water cycle"
+    },
+    {
+      "title": "How do amber fossils preserve tiny insects in 3D?",
+      "angle": "We explore how sticky tree resin transforms into clear amber over millions of years, perfectly locking away microscopic details of ancient organisms like insects and feathers in three dimensions.",
+      "pillar": "Dinosaurs, fossils and ancient Earth"
+    },
+    {
+      "title": "Why does popcorn pop?",
+      "angle": "An exploration of how trapped water turns superheated steam inside a hard starch kernel, creating the sudden pressure release that flips the seed inside out.",
+      "pillar": "Food and everyday chemistry"
+    },
+    {
+      "title": "Why do our stomachs rumble when we are hungry?",
+      "angle": "We will explore the physiological process of the migrating motor complex, showing how the digestive tract sweeps itself clean with pockets of air and liquid that produce those surprisingly loud sounds.",
+      "pillar": "Human body everyday mysteries"
+    },
+    {
+      "title": "How do fiber optic cables bend light around corners?",
+      "angle": "Exploring the physics of total internal reflection and how microscopic glass strands carry high-speed data across oceans.",
+      "pillar": "Technology and engineering"
+    },
+    {
+      "title": "Why do gas giant planets have stripes?",
+      "angle": "Explores how the colorful bands and swirling storms on planets like Jupiter and Saturn are formed by deep internal heat and opposing jet streams.",
+      "pillar": "Space and astronomy"
+    },
+    {
+      "title": "Why do we feel phantom vibrations in our phones?",
+      "angle": "We explore the neurological glitch where our brains misinterpret everyday friction and muscle twitches as incoming text messages.",
+      "pillar": "Human body and mind"
+    },
+    {
+      "title": "How do noise-canceling headphones silence sound?",
+      "angle": "An explanation of how destructive interference uses sound waves to actively erase unwanted ambient noise in real time.",
+      "pillar": "Technology and engineering"
+    },
+    {
+      "title": "How do compasses find true north?",
+      "angle": "Explore how compass needles interact with Earth's shifting magnetic field and how navigation systems account for magnetic declination.",
+      "pillar": "Technology and engineering"
+    },
+    {
+      "title": "Why do geysers erupt?",
+      "angle": "Explore the plumbing system deep underground where superheated water and extreme pressure combine to drive periodic natural fountains.",
+      "pillar": "Earth's geology and natural processes"
+    },
+    {
+      "title": "Why do gas giant planets have strong magnetic fields?",
+      "angle": "Explore how swirling liquid metal deep inside planets like Jupiter and Saturn acts as a planetary dynamo to generate invisible magnetic shields far stronger than Earth's.",
+      "pillar": "Moon, planets and the solar system"
+    },
+    {
+      "title": "How do owls pinpoint sounds in total darkness?",
+      "angle": "Explore the asymmetrical ear placement and facial disc anatomy that allow owls to calculate the exact horizontal and vertical coordinates of prey using only sound waves.",
+      "pillar": "Animal senses and abilities"
+    },
+    {
+      "title": "Why are auroras different colors?",
+      "angle": "Explaining how solar particles crashing into different gases at various altitudes paint the night sky in green, pink, and purple.",
+      "pillar": "Space and astronomy"
+    },
+    {
+      "title": "Why do breaking ocean waves always curl forward?",
+      "angle": "An exploration of the fluid dynamics and coastal bathymetry that force rolling swells to trip, steepen, and crash toward the shore in a uniform tumbling motion.",
+      "pillar": "Earth, oceans and weather"
+    }
+  ]
+}
