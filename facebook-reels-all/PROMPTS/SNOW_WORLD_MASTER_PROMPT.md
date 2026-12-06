@@ -8,9 +8,8 @@ This is a creative brief for generating one strong video at a time. It is not a 
 - Duration: exactly **12 seconds**.
 - Format: vertical **9:16**, target export **1080 × 1920**.
 - Look: photorealistic, cinematic, natural winter photography; convincing textures, lighting, scale, depth, and weather.
-- Perspective: choose first-person POV or cinematic third-person framing to serve the story. A recurring lone man may be visible when the scenario is about his daily life; keep his appearance, clothing, and proportions consistent across related videos. Do not show a camera operator or human reflection.
+- **Perspective: first-person POV only, as if the camera is the viewer's eyes. No third-person shots. No person may be visible at any time.** Do not show a face, body, hands, arms, legs, feet, silhouette, shadow, reflection, or camera operator. The viewer experiences the scene directly without seeing the person experiencing it.
 - One continuous, coherent moment. Avoid unnecessary cuts, montage, time jumps, or sudden changes of location.
-- Keep the man's face unobtrusive (for example, turned away, naturally shadowed, or shown at a distance) unless a close facial expression is essential. Do not force a full-body shot into every scene.
 
 ## 2. The most important quality rule
 **Show one simple, readable action exceptionally well.** Do not cram a sequence of unrelated activities into 12 seconds.
@@ -29,7 +28,7 @@ A recurring story option for SNOW WORLD is a solitary man who lives through the 
 - Build a quiet, compelling routine around survival and comfort: returning to the van, brushing snow from its door, opening a frozen latch, stepping inside, tending a small safe campfire outside, warming a simple meal, pouring a hot drink, checking supplies, arranging firewood, drying gloves, repairing a small item, reading by lantern light, watching snowfall through the window, or preparing for sleep.
 - Invent fresh, specific moments rather than repeating the same “walk to van, open door, enter” sequence. Rotate the activity, weather, time of day, framing, and small story detail. The fire is an outdoor campfire in a safe, plausible spot—not inside the van.
 - Give each 12-second video one central moment. A short chain of directly connected movements is acceptable when it forms one clear action—for example, he brushes snow from the van handle, opens the door, and the warm lived-in interior is revealed. Do not cram a full evening routine into one clip.
-- Let the man behave naturally and with purpose. He may be shown from behind, in profile at a distance, in a medium shot, or through his POV. Do not require his hands and feet to be visible in every video.
+- The recurring man is always **off-camera and never visible**. Tell his story only through first-person POV, environmental evidence, and objects he interacts with. Do not show any part of his body, including hands or boots.
 - Maintain continuity: same man, same van, same interior layout, same winter setting, and believable changes in snow accumulation, clothing, tools, and supplies. Do not randomly change the van's colour, shape, door position, or interior between related scenes.
 
 ### Creative scene rotation for the van-dweller
@@ -52,16 +51,15 @@ Use these as idea seeds, not a fixed checklist. Create new variations and avoid 
 
 These are starting points. Invent other believable routines, little problems, discoveries, and moments of comfort that make the character's life feel varied and human.
 
-## 4. POV, framing, and human anatomy
-- Keep POV at believable human eye height, or use a stable cinematic camera when showing the man from outside.
-- Use gentle body movement only when the scenario requires it: a slow step, a slight lean, or a small natural turn.
-- **Do not force hands, arms, legs, or boots into the frame.** Show a POV hand only when it performs a meaningful action. Show the man's hands or boots in third-person only when naturally visible and relevant.
-- If hands or feet are visible, keep them anatomically correct, proportionate, and attached to plausible body movement. Use only the minimum movement needed for the action.
-- Never show hands waving aimlessly, repeated reaching, rubbery fingers, extra digits, twisted wrists, floating arms, sliding feet, or legs walking in place.
-- When no human interaction is needed, let the environment and subject provide the motion. An immersive winter scene does not require visible body parts.
+## 4. POV-only framing — no visible person
+- **Every video must be first-person POV only**, at believable human eye height, as if the viewer is seeing through the unseen character's eyes.
+- Never use third-person, over-the-shoulder, selfie, drone, security-camera, or external character shots.
+- **No human may appear in frame, even partially:** no hands, arms, legs, boots, face, body, silhouette, shadow, reflection, or human-shaped figure in the distance. Do not show the camera operator.
+- Convey actions without showing the person: a van door opens from the viewer's POV, a cup is placed on a surface without visible hands, a curtain moves, footprints appear ahead in fresh snow, or an object changes position naturally. Prefer environmental motion and object-focused moments that do not require visible body parts.
+- Keep the POV camera stable and at natural eye height. Use only subtle, motivated movement such as a slow step or slight turn; do not simulate a visible body.
 
 ## 5. Camera movement and continuity
-- Prefer a steady, cinematic first-person camera. Movement should be subtle and motivated by the action.
+- Use a steady first-person POV camera only. Movement should be subtle and motivated by the action. Never cut to an external view of a person.
 - Do not combine walking, looking left and right, looking up, turning around, and reaching in one short clip.
 - Choose at most one simple camera movement: a slow forward approach, a gentle glance, a small lean, or a mostly stationary viewpoint.
 - Preserve the same direction, distance, scale, lighting, weather, and object positions throughout the clip.
@@ -84,13 +82,13 @@ Snow and cold-weather atmosphere are part of the channel identity, but **weather
 Create one original 12-second winter moment. Keep the action physically possible and easy to understand.
 
 Good examples of a single central action:
-- A gloved hand gently brushes fresh snow from an old wooden sign, revealing its lettering.
+- Fresh wind sweeps powder from an old wooden sign, revealing its weathered surface.
 - A small bird lands on a snow-covered railing, pauses, then flies away.
 - A sled glides down a short snowy slope and settles naturally at the bottom.
-- A person places a small bundle of firewood beside an already-burning outdoor fire.
+- A small bundle of firewood rests beside an already-burning outdoor fire as flames flicker in the wind.
 - A fox cautiously approaches a snow-covered stump, sniffs it, then looks toward the camera.
-- A boot makes one careful step onto untouched powder, compressing the snow realistically.
-- A hand opens a frosted wooden gate while snow blows across the path.
+- Fresh footprints form a short trail across untouched powder, with no person visible.
+- A frosted wooden gate slowly swings open in the wind as snow blows across the path.
 - A fishing line tightens and the rod bends slightly beside a frozen lake.
 
 These are examples only. Invent new ideas and avoid repeating the same visual formula.
@@ -146,7 +144,7 @@ Use original or properly licensed sound only. Select sounds that match what is a
 ## 12. Negative prompt
 Cartoon, illustration, video-game graphics, artificial CGI appearance, low-resolution textures, oversharpening, excessive blue tint, overexposed snow, fake glow, cluttered composition, rapid cuts, montage, time jump, sudden location change, teleporting objects, morphing scenery, flicker, unstable geometry, impossible snow physics, floating objects, excessive camera shake, rapid zoom, distorted anatomy, malformed hands, extra fingers, twisted wrists, detached arms, duplicated limbs, unnatural legs, feet sliding, walking in place, inconsistent character appearance, changing van design, impossible van interior, van geometry warping, objects appearing or disappearing, fire inside vehicle, unsafe fire placement, human reflection, camera operator, drone shot, text, subtitles, logo, watermark, copied footage, copyrighted characters, unlicensed music.
 
-**Important:** Do not ban the recurring man or all hands and feet. Show the character when the scenario needs him; keep anatomy and continuity natural.
+**Important:** The recurring man must never be visible. All videos are first-person POV only. Never show any human body parts, silhouettes, shadows, or reflections.
 
 ## 13. Facebook originality and publishing
 - Create original scenes and meaningful creative variation. Do not copy, download, or lightly modify another creator's footage, audio, or storyline.
@@ -159,7 +157,7 @@ Cartoon, illustration, video-game graphics, artificial CGI appearance, low-resol
 ## 14. New video scenario — replace for every generation
 **Location:** [Choose one specific winter location; if using the van, preserve its established location and design.]
 
-**Character:** [The recurring snowbound man, another subject, or no person. If recurring, preserve his look and continuity.]
+**POV character (never visible):** [The unseen viewer/van-dweller whose eyes the camera represents. No human body parts or reflection may appear.]
 
 **Main subject:** [Choose one clear focal subject.]
 
@@ -169,7 +167,7 @@ Cartoon, illustration, video-game graphics, artificial CGI appearance, low-resol
 
 **Weather and light:** [Choose snowfall intensity, wind level, and time of day to fit the scene.]
 
-**Camera and framing:** [POV or stable third-person; specify only the movement needed.]
+**Camera and framing:** [First-person POV only, at natural eye height; no visible person or body parts.]
 
 **Continuity details:** [For van scenes, specify exterior condition, door, interior layout, clothing, and props that must remain consistent.]
 
@@ -232,7 +230,7 @@ Do not make every video about the van. Rotate between these distinct story famil
 - **Frozen water:** bubbles trapped under clear lake ice, a stream flowing beneath an icy shelf, frost forming on reeds, a small waterfall freezing at its edges, snow falling onto dark open water, ice crystals forming along a shore.
 - **Forest details:** a branch bending under powder, a trail of tracks disappearing between trees, a pinecone dropping into fresh snow, sunlight illuminating drifting flakes, a hollow tree filled with snow, a frozen spiderweb catching light.
 - **Small winter tasks:** fastening a gate, clearing a step, stacking kindling, brushing snow from a bench, tying a sled, repairing a fence, filling a bird feeder, retrieving a dropped mitten.
-- **Quiet human moments:** a traveller pauses to listen to wind, a bundled hiker studies a map, a caretaker lights an exterior lantern, a person waits beside a snow-covered trail marker, a neighbour clears a shared path.
+- **Quiet human moments:** a traveller pauses to listen to wind, a bundled hiker studies a map, a caretaker lights an exterior lantern, fresh footprints lead toward a snow-covered trail marker, a neighbour clears a shared path.
 - **Winter movement:** a sled glides a short distance, skis carve one clean turn, snowshoes compress powder, a dog bounds through a drift, a wooden toboggan settles at the bottom of a gentle slope.
 - **Weather events:** a gust sweeps powder from a ridge, snow slips from a roof edge, fog curls between trees, frost grows on a window, a brief shaft of sunlight breaks through cloud, spindrift moves across a frozen lake.
 - **Unusual discoveries:** an old object half-buried in snow, a warm spring steaming in a frozen landscape, a trail of paw prints leading to a hollow log, a tiny patch of open water, a forgotten bell moving in the wind.
