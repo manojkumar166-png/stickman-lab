@@ -62,7 +62,8 @@
     "Why do gas giant planets have strong magnetic fields?",
     "How do owls pinpoint sounds in total darkness?",
     "Why are auroras different colors?",
-    "Why do breaking ocean waves always curl forward?"
+    "Why do breaking ocean waves always curl forward?",
+    "Why do certain smells trigger vivid memories?"
   ],
   "topic_details": [
     {
@@ -364,6 +365,11 @@
       "title": "Why do breaking ocean waves always curl forward?",
       "angle": "An exploration of the fluid dynamics and coastal bathymetry that force rolling swells to trip, steepen, and crash toward the shore in a uniform tumbling motion.",
       "pillar": "Earth, oceans and weather"
+    },
+    {
+      "title": "Why do certain smells trigger vivid memories?",
+      "angle": "Explore the unique neurological wiring that connects our olfactory system directly to the brain's emotional and memory centers, explaining why scent evokes the past more powerfully than sight or sound.",
+      "pillar": "Brain, memory and senses"
     }
   ]
 }
