@@ -263,23 +263,6 @@ Use these as inspiration and invent many more. Keep every scene first-person POV
 - Climb aboard a chairlift and look out over snow-covered slopes from the rider's POV.
 - Walk along a frozen lakeshore, staying on safe ground, and inspect bubbles trapped beneath clear ice.
 
-**Taking animals for a winter walk**
-- Walk a friendly dog along a quiet snowy forest trail; show the POV person's gloved hand holding the leash and the dog trotting ahead.
-- Take a husky for a calm walk across a snowy clearing, with pawprints forming behind it.
-- Let a dog pause to sniff fresh animal tracks beside the path, then continue walking.
-- Walk two dogs together on separate leads along a safe, quiet path, keeping their movement natural and controlled.
-- Guide a dog through shallow powder while its tail moves and snow lightly brushes its paws.
-- Pause beside a frozen pond while the dog watches ducks from a safe distance.
-- Walk a small dog along a cleared village lane, with its little boots or paws stepping carefully through thin snow.
-- Stop to adjust the dog's lead or winter coat, showing only the POV person's hands and the animal.
-- Let a dog explore a snow-covered log, sniff it, then look back toward the camera.
-- Walk a calm horse along a snowy paddock path, holding the lead from a first-person viewpoint and keeping a safe distance.
-- Lead a pony beside a frosted fence while its breath forms a soft cloud in the cold air.
-- Take a dog out at blue hour beneath softly glowing village lamps.
-- Walk a dog through fresh morning snow as gentle flakes settle on its fur.
-- Pause while the dog shakes loose snow from its coat, then continue along the trail.
-- Walk home with the dog toward a warmly lit doorway, keeping the camera at natural eye height.
-
 **Other varied POV adventures**
 - Carry a small sled uphill, then set it down at the top of a gentle, safe slope.
 - Put on snowshoes and take a few deliberate steps through untouched powder.
@@ -290,14 +273,10 @@ Use these as inspiration and invent many more. Keep every scene first-person POV
 - Use binoculars to observe deer across a snowy meadow.
 - Carry a bundle of kindling from a woodshed to a sheltered outdoor fire area.
 - Open a snow-covered gate and walk through into a quiet winter field.
-- Take a short walk with a dog through a pine forest after fresh snowfall.
 
 **Variety and realism rules for these scenes**
-- Active winter adventures (such as snowshoeing, sledding, skiing, snowboarding, skating, winter hiking, and exploring frozen waterfalls), animal walks, van life, wildlife observation, and outdoor tasks are different story categories. Rotate between them; do not make every prompt a van scene. In this prompt, adventure means doing outdoor winter activities—not driving a car.
-- - In animal-walking scenes, the animal is the visible companion ahead or beside the camera. The POV person's hand/leash may appear naturally; never show the walker externally. Keep leash tension, animal gait, pawprints, and spacing realistic.
-- Respect animal welfare: calm handling, suitable winter conditions, no forcing animals onto unsafe ice, into deep hazardous snow, or near dangerous traffic.
-- Choose one main activity and one clear payoff for each 12-second clip. Do not combine driving, parking, walking the dog, and returning home into one rushed video.
-- Do not repeat the same dog, road, vehicle, or action in consecutive ideas. Vary animal species, breed, setting, route, weather, time of day, and purpose when appropriate.
+- Active winter adventures (such as snowshoeing, sledding, skiing, snowboarding, skating, winter hiking, and exploring frozen waterfalls), van life, wildlife observation, and outdoor tasks are different story categories. Rotate between them; do not make every prompt a van scene. In this prompt, adventure means doing outdoor winter activities—not driving a car.
+- Choose one main activity and one clear payoff for each 12-second clip. Do not combine unrelated activities into one rushed video.
 
 ### Randomisation rules
 - Do not always choose the van-dweller. Use him as a recurring series character, but alternate with wildlife, landscape, winter tasks, journeys, and other original winter stories.
