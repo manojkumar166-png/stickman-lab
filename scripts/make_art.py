@@ -5,7 +5,7 @@ STYLE = ("high-quality Pixar-inspired 3D animated feature-film style, polished s
          "appealing expressive 3D characters when relevant, detailed dimensional environments, "
          "rich colors, carefully crafted materials and textures, cinematic composition, "
          "soft global illumination, natural depth, beautiful movie-quality lighting and shadows, "
-         "immersive family-friendly animated world, 16:9 landscape composition; "
+         "immersive family-friendly animated world, 9:16 portrait composition; "
          "clearly three-dimensional, not flat 2D vector art, not a 2D cartoon illustration, "
          "no bold 2D outlines, no flat color fills, no simplistic vector shapes, "
          "no text, captions, logos, watermarks, title bars, blue strips, black bars, subtitle panels, borders or graphic overlays, not photorealistic live-action")
@@ -45,7 +45,7 @@ def cf_image_cheap(prompt):
     if not CF_ACCOUNT_ID or not CF_API_TOKEN:
         raise CloudflareUnavailable("Cloudflare credentials are missing.")
 
-    form_data = {"prompt": (None, prompt), "width": (None, "1024"), "height": (None, "576")}
+    form_data = {"prompt": (None, prompt), "width": (None, "576"), "height": (None, "1024")}
     headers = {"Authorization": f"Bearer {CF_API_TOKEN}"}
     last_error = None
 
