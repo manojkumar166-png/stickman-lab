@@ -1,0 +1,106 @@
+name: Telegram ZIP Import
+on:
+  workflow_dispatch:
+    inputs:
+      episode_path:
+        description: "Exact episode folder path selected in Telegram"
+        required: true
+        type: string
+      zip_path:
+        description: "Repository path of the staged Telegram ZIP"
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: stickman-lab-main-writer
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+          fetch-depth: 0
+          token: ${{ secrets.GH_PAT }}
+      - name: Validate publishing token
+        shell: bash
+        env:
+          GH_PAT: ${{ secrets.GH_PAT }}
+        run: |
+          set -euo pipefail
+          if [[ -z "${GH_PAT:-}" ]]; then
+            echo "::error::GH_PAT is required to publish imported images to main."
+            exit 1
+          fi
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.11"
+      - name: Validate and extract staged Telegram ZIP
+        id: import
+        env:
+          ZIP_PATH: ${{ inputs.zip_path }}
+          EPISODE_PATH: ${{ inputs.episode_path }}
+        run: python science-channel/scripts/import_telegram_zip.py
+      - name: Commit extracted scene images and remove staged ZIP
+        env:
+          EPISODE_PATH: ${{ steps.import.outputs.episode_path }}
+          ZIP_PATH: ${{ steps.import.outputs.zip_path }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Preserve the source archive beside the extracted images. The render
+          # workflow removes it only after Telegram confirms successful delivery.
+          cp "$ZIP_PATH" "$EPISODE_PATH/images/incoming/source-upload.zip"
+          git add "$EPISODE_PATH/images/incoming" "$EPISODE_PATH/READY.txt"
+          git rm "$ZIP_PATH"
+          git commit -m "Import images and retain source ZIP for $(basename "$EPISODE_PATH")"
+          for attempt in 1 2 3 4 5; do
+            if ! git fetch origin main; then
+              echo "Fetch attempt $attempt failed; retrying."
+              if [ "$attempt" -lt 5 ]; then sleep $((attempt * 3)); fi
+              continue
+            fi
+            if ! git rebase origin/main; then
+              git rebase --abort || true
+              echo "Rebase conflict; refusing to overwrite concurrent main-branch changes."
+              exit 1
+            fi
+            if git push origin HEAD:refs/heads/main; then
+              echo "Imported images published to main."
+              exit 0
+            fi
+            echo "Push attempt $attempt failed; retrying."
+            if [ "$attempt" -lt 5 ]; then sleep $((attempt * 3)); fi
+          done
+          echo "Could not publish imported images after 5 attempts."
+          exit 1
+      - name: Alert Telegram when workflow fails
+        if: failure()
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          WORKFLOW_NAME: ${{ github.workflow }}
+          JOB_NAME: ${{ github.job }}
+          RUN_NUMBER: ${{ github.run_number }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          BRANCH_NAME: ${{ github.ref_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "${TELEGRAM_BOT_TOKEN:-}" || -z "${TELEGRAM_CHAT_ID:-}" ]]; then
+            echo "Telegram alert skipped: TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID is not configured."
+            exit 0
+          fi
+          MESSAGE="$(printf '%s\n' '🚨 GitHub Actions workflow failed' "Workflow: $WORKFLOW_NAME" "Job: $JOB_NAME" "Branch: $BRANCH_NAME" "Run: #$RUN_NUMBER" "$RUN_URL")"
+          curl --fail --silent --show-error \
+            --connect-timeout 15 --max-time 30 \
+            --retry 3 --retry-all-errors --retry-delay 2 \
+            -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text=${MESSAGE}"

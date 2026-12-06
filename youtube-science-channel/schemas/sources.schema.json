@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Retrieved research sources",
+  "type": "array",
+  "minItems": 3,
+  "items": {
+    "type": "object",
+    "required": [
+      "source_id",
+      "title",
+      "url",
+      "domain",
+      "retrieved_utc",
+      "http_status"
+    ],
+    "properties": {
+      "source_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1
+      },
+      "url": {
+        "type": "string",
+        "format": "uri",
+        "pattern": "^https://"
+      },
+      "domain": {
+        "type": "string",
+        "minLength": 1
+      },
+      "retrieved_utc": {
+        "type": "string",
+        "minLength": 1
+      },
+      "http_status": {
+        "type": "integer",
+        "minimum": 200,
+        "maximum": 399
+      }
+    },
+    "additionalProperties": true
+  }
+}

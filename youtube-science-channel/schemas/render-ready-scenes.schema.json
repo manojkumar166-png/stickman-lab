@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Renderer-ready science episode scenes",
+  "description": "Stable hand-off contract emitted by youtube-science-channel. This validates the export shape only; it does not assert compatibility with a renderer that has not been integration-tested.",
+  "type": "array",
+  "minItems": 6,
+  "maxItems": 60,
+  "items": {
+    "type": "object",
+    "required": ["title", "narration", "background", "action", "visual", "duration_seconds", "source_claim_ids"],
+    "properties": {
+      "title": {"type": "string"},
+      "narration": {"type": "string", "minLength": 1},
+      "background": {"type": "string", "minLength": 1},
+      "action": {"type": "string", "minLength": 1},
+      "visual": {"type": "string", "minLength": 1},
+      "duration_seconds": {"type": "number", "exclusiveMinimum": 0},
+      "source_claim_ids": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1}
+    },
+    "additionalProperties": false
+  }
+}

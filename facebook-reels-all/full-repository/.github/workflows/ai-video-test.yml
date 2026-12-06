@@ -1,0 +1,552 @@
+name: AI Video Experiment
+
+on:
+  workflow_dispatch:
+    inputs:
+      category:
+        description: "Choose the story type for this video"
+        required: true
+        default: random
+        type: choice
+        options:
+          - random
+          - family
+          - funny
+          - motivate
+          - happy
+          - friendship
+          - self-care
+  schedule:
+    - cron: "30 5 * * *" # Once daily at 11:00 AM IST
+
+permissions:
+  contents: write
+concurrency:
+  group: stickman-lab-main-writer
+  cancel-in-progress: false
+
+jobs:
+  generate-ai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Validate required secrets; Gemini is optional
+        shell: bash
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          set -euo pipefail
+          for name in GEMINI_API_KEY CF_ACCOUNT_ID CF_API_TOKEN TELEGRAM_BOT_TOKEN TELEGRAM_CHAT_ID; do
+            if [[ -z "${!name:-}" ]]; then
+              echo "::error::Required repository secret $name is missing. Configure it before running AI Video Experiment."
+              exit 1
+            fi
+          done
+          echo "Gemini plans the original story. Cloudflare generates opening-frame images and FLUX 3 Video animates each scene into real video clips. FFmpeg only assembles the clips; the draft is delivered to Telegram."
+      - name: Restore Cloudflare generation progress
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p output
+          REMOTE_PROGRESS="$(git ls-remote --heads origin refs/heads/ai-image-progress)"
+          if [[ -n "$REMOTE_PROGRESS" ]]; then
+            git fetch origin +refs/heads/ai-image-progress:refs/remotes/origin/ai-image-progress
+            git archive origin/ai-image-progress progress | tar -x -C .
+            if [[ -d progress ]]; then cp -a progress/. output/; fi
+            rm -rf progress
+            echo "Restored the saved Cloudflare image checkpoint."
+          else
+            echo "No saved image progress branch yet."
+          fi
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Cache Whisper model
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ${{ runner.temp }}/huggingface
+          key: whisperx-large-v3-turbo-${{ runner.os }}-v1
+      - name: Install FFmpeg and subtitle fonts
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3; do
+            if sudo apt-get update; then break; fi
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            sleep $((attempt * 10))
+          done
+          for attempt in 1 2 3; do
+            if sudo apt-get install -y ffmpeg fonts-dejavu-core; then break; fi
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            sleep $((attempt * 10))
+          done
+      - name: Install Python dependencies
+        run: |
+          set -euo pipefail
+          python -m pip install --retries 5 --timeout 60 --upgrade pip
+          python -m pip install --retries 5 --timeout 60 -r requirements.txt
+          python -m pip install --retries 5 --timeout 60 whisperx faster-whisper
+      - name: Install Playwright Chromium for anonymous story fallback
+        run: python -m playwright install --with-deps chromium
+      - name: Validate video-generation Python scripts
+        run: python -m py_compile main_ai.py scripts/generate_story.py scripts/make_art.py scripts/generate_video.py scripts/render_video.py
+      - name: Generate AI Video
+        env:
+          AI_VIDEO_RENDERER: ffmpeg
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          STORY_CATEGORY: ${{ github.event.inputs.category || 'random' }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.8-flash' }}
+          GEMINI_FALLBACK_MODELS: ${{ vars.GEMINI_FALLBACK_MODELS || 'gemini-3.8-flash,gemini-3.5-flash-lite' }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Retry in-place so scene/story checkpoints from earlier attempts are reused.
+          for attempt in 1 2 3; do
+            echo "AI video generation attempt ${attempt}/3"
+            set +e
+            python main_ai.py
+            status=$?
+            set -e
+            if [[ "$status" -eq 0 ]]; then
+              echo "AI video generation completed."
+              exit 0
+            fi
+            if [[ "$attempt" -eq 3 ]]; then
+              echo "::error::AI video generation failed after three in-job attempts."
+              exit "$status"
+            fi
+            wait_seconds=$((attempt * 15))
+            echo "Generation failed; preserving checkpoints and retrying in ${wait_seconds}s."
+            sleep "$wait_seconds"
+          done
+
+      - name: Generate and burn karaoke subtitles
+        if: vars.ENABLE_KARAOKE_SUBTITLES == 'true'
+        env:
+          HF_HOME: ${{ runner.temp }}/huggingface
+          KARAOKE_WHISPER_BACKEND: faster-whisper
+        shell: bash
+        run: |
+          set -euo pipefail
+          RUN_KEY="$(python - <<'PY'
+          import glob
+          from pathlib import Path
+          stories = [Path(p) for p in glob.glob("output/story-*.json") if Path(p).is_file()]
+          if not stories:
+              raise SystemExit("No saved story checkpoint was found.")
+          latest = max(stories, key=lambda p: p.stat().st_mtime_ns)
+          print(latest.stem.removeprefix("story-"))
+          PY
+          )"
+          if [[ -f "output/subtitles-$RUN_KEY.done" ]]; then
+            echo "Subtitle stage already completed for $RUN_KEY; skipping."
+            exit 0
+          fi
+          if [[ -s "output/subtitled-$RUN_KEY.mp4" ]] && ffprobe -v error "output/subtitled-$RUN_KEY.mp4" >/dev/null 2>&1; then
+            touch "output/subtitles-$RUN_KEY.done"
+            echo "A valid subtitled video already exists; preserving it."
+            exit 0
+          fi
+          AUDIO="output/narration-$RUN_KEY.mp3"
+          VIDEO="$(python - "$RUN_KEY" <<'PY'
+          import sys
+          from pathlib import Path
+          run_key = sys.argv[1]
+          files = [p for p in Path("output").glob(f"*-{run_key}.mp4") if p.is_file()]
+          print(max(files, key=lambda p: p.stat().st_mtime_ns) if files else "")
+          PY
+          )"
+          test -f "$AUDIO" || { echo "Narration checkpoint not found: $AUDIO"; exit 1; }
+          test -n "$VIDEO" && test -f "$VIDEO" || { echo "Rendered video checkpoint for $RUN_KEY was not found."; exit 1; }
+          CAPTIONS="output/karaoke-captions-$RUN_KEY.ass"
+          SUBTITLED="output/subtitled-$RUN_KEY.mp4"
+          python - "$AUDIO" "$CAPTIONS" <<'PY'
+          import sys
+          from pathlib import Path
+          sys.path.insert(0, str(Path("science-channel/scripts").resolve()))
+          from karaoke_subtitles import generate_karaoke_ass
+          import json
+          config = json.loads(Path("config.json").read_text(encoding="utf-8"))
+          count = generate_karaoke_ass(sys.argv[1], sys.argv[2], int(config["width"]), int(config["height"]))
+          print(f"Generated karaoke captions for {count} timed words.")
+          PY
+          run_ffmpeg_with_fallback() {
+            local attempt
+            for attempt in 1 2 3; do
+              if ffmpeg "$@"; then return 0; fi
+              echo "Subtitle FFmpeg attempt $attempt/3 failed."
+              if [ "$attempt" -lt 3 ]; then sleep $((attempt * 5)); fi
+            done
+            local -a fallback=()
+            local skip_next=0
+            for arg in "$@"; do
+              if [ "$skip_next" -eq 1 ]; then skip_next=0; continue; fi
+              case "$arg" in
+                -preset|-crf) skip_next=1 ;;
+                libx264) fallback+=(mpeg4 -q:v 5) ;;
+                *) fallback+=("$arg") ;;
+              esac
+            done
+            echo "H.264 subtitle encoding failed; trying FFmpeg MPEG-4 fallback."
+            ffmpeg "${fallback[@]}"
+          }
+          run_ffmpeg_with_fallback -y -hide_banner -loglevel error -i "$VIDEO" \
+            -vf "subtitles=$CAPTIONS:fontsdir=/usr/share/fonts/truetype/dejavu" \
+            -map 0:v:0 -map 0:a:0 -c:v libx264 -preset veryfast -crf 21 \
+            -c:a copy -shortest -movflags +faststart "$SUBTITLED"
+          test -s "$SUBTITLED" || { echo "Subtitle render did not produce an MP4."; exit 1; }
+          rm -f "$CAPTIONS"
+          touch "output/subtitles-$RUN_KEY.done"
+          echo "Karaoke subtitles saved as $SUBTITLED; original render checkpoint preserved."
+
+      - name: Run monetisation-risk preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          RUN_KEY="$(python - <<'PY'
+          import glob
+          from pathlib import Path
+          files = [Path(p) for p in glob.glob("output/story-*.json") if Path(p).is_file()]
+          if not files:
+              raise SystemExit("No story checkpoint available for preflight.")
+          print(max(files, key=lambda p: p.stat().st_mtime_ns).stem.removeprefix("story-"))
+          PY
+          )"
+          VIDEO="$(python - "$RUN_KEY" <<'PY'
+          import sys
+          from pathlib import Path
+          run_key = sys.argv[1]
+          subtitled = Path("output") / f"subtitled-{run_key}.mp4"
+          candidates = [p for p in Path("output").glob(f"*-{run_key}.mp4") if p.is_file() and not p.name.startswith("telegram-")]
+          if subtitled.is_file() and subtitled.stat().st_size > 100000:
+              print(subtitled.name)
+          elif candidates:
+              print(max(candidates, key=lambda p: p.stat().st_mtime_ns).name)
+          else:
+              raise SystemExit(f"No rendered MP4 found for {run_key}.")
+          PY
+          )"
+          python scripts/monetization_preflight.py --run-key "$RUN_KEY" --video "$VIDEO"
+          echo "Preflight report and rights manifest created for $RUN_KEY."
+
+      - name: Run Facebook, Instagram and X content-safety gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          RUN_KEY="${{ steps.get_topic.outputs.run_key }}"
+          VIDEO="output/${{ steps.get_topic.outputs.filename }}"
+          python scripts/content_safety_gate.py --run-key "$RUN_KEY" --video "$VIDEO"
+          echo "Content-safety report created. REVIEW_REQUIRED means the video is a draft and is not cleared for public posting."
+
+      - name: Record topic after successful video generation
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import glob, json
+          from pathlib import Path
+          from scripts.generate_story import _is_repeat
+
+          files = [Path(p) for p in glob.glob("output/story-*.json") if Path(p).is_file()]
+          if not files:
+              raise SystemExit("Cannot record topic: no story JSON found.")
+          latest = max(files, key=lambda p: p.stat().st_mtime_ns)
+          story = json.loads(latest.read_text(encoding="utf-8"))
+          topic = str(story.get("topic", "")).strip()
+          if not topic:
+              raise SystemExit("Cannot record topic: story has no topic.")
+          history_path = Path("topic_history.json")
+          history = json.loads(history_path.read_text(encoding="utf-8")) if history_path.exists() else []
+          if not isinstance(history, list):
+              raise SystemExit("Topic history must be a JSON list; refusing to overwrite it.")
+          if _is_repeat(topic, history):
+              print(f"Topic already present in history: {topic}")
+          else:
+              history.append(topic)
+              temporary = history_path.with_suffix(".json.tmp")
+              temporary.write_text(json.dumps(history[-200:], ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+              temporary.replace(history_path)
+              print(f"Recorded successfully generated video topic: {topic}")
+          PY
+
+      - name: Get Video Topic
+        id: get_topic
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import glob, json, os
+          from pathlib import Path
+          stories = [Path(p) for p in glob.glob("output/story-*.json") if Path(p).is_file()]
+          if not stories:
+              raise SystemExit("No generated story JSON was found.")
+          latest = max(stories, key=lambda p: p.stat().st_mtime_ns)
+          story = json.loads(latest.read_text(encoding="utf-8"))
+          topic = " ".join(str(story.get("topic", "")).split())
+          if not topic:
+              raise SystemExit("Generated story has no topic.")
+          run_key = latest.stem.removeprefix("story-")
+          subtitled = Path("output") / f"subtitled-{run_key}.mp4"
+          candidates = [p for p in Path("output").glob(f"*-{run_key}.mp4") if p.is_file()]
+          if subtitled.is_file() and subtitled.stat().st_size > 100000:
+              video = subtitled
+          elif candidates:
+              video = max(candidates, key=lambda p: p.stat().st_mtime_ns)
+          else:
+              raise SystemExit(f"No rendered video checkpoint was found for {run_key}.")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"topic={topic}\n")
+              output.write(f"filename={video.name}\n")
+              output.write(f"run_key={run_key}\n")
+          PY
+      - name: Check Telegram delivery checkpoint
+        id: telegram_check
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -f "output/telegram-${{ steps.get_topic.outputs.run_key }}.done" ]]; then
+            echo "sent=true" >> "$GITHUB_OUTPUT"
+            echo "Telegram delivery already succeeded; skipping duplicate upload."
+          else
+            echo "sent=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Prepare Telegram-sized video
+        if: steps.telegram_check.outputs.sent != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          INPUT_VIDEO="output/${{ steps.get_topic.outputs.filename }}"
+          RUN_KEY="${{ steps.get_topic.outputs.run_key }}"
+          TELEGRAM_VIDEO="output/telegram-${RUN_KEY}.mp4"
+          test -s "$INPUT_VIDEO" || { echo "::error::Video for Telegram compression is missing: $INPUT_VIDEO"; exit 1; }
+          ORIGINAL_SIZE="$(stat -c%s "$INPUT_VIDEO")"
+          TELEGRAM_LIMIT=50000000
+          echo "Original rendered video size: $ORIGINAL_SIZE bytes"
+          if [[ "$ORIGINAL_SIZE" -le "$TELEGRAM_LIMIT" ]]; then
+            echo "Original is within Telegram's safe upload limit; sending it unchanged."
+            cp -- "$INPUT_VIDEO" "$TELEGRAM_VIDEO"
+          else
+            echo "Original exceeds Telegram's safe upload limit; creating a compressed delivery copy. The original remains unchanged for the full-quality artifact."
+            DURATION="$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "$INPUT_VIDEO")"
+            VIDEO_BITRATE="$(awk -v duration="$DURATION" 'BEGIN {
+              if (duration <= 0) exit 1;
+              total_kbps = (35000000 * 8 / duration) / 1000;
+              video_kbps = total_kbps - 112;
+              if (video_kbps < 300) video_kbps = 300;
+              printf "%.0fk", video_kbps;
+            }')"
+            PASSLOG="$RUNNER_TEMP/telegram-encode"
+            ffmpeg -y -hide_banner -loglevel error -i "$INPUT_VIDEO" \
+              -vf "scale='min(1280,iw)':-2" -c:v libx264 -preset veryfast \
+              -b:v "$VIDEO_BITRATE" -maxrate "$VIDEO_BITRATE" -bufsize "$VIDEO_BITRATE" \
+              -pass 1 -passlogfile "$PASSLOG" -an -f mp4 /dev/null
+            ffmpeg -y -hide_banner -loglevel error -i "$INPUT_VIDEO" \
+              -vf "scale='min(1280,iw)':-2" -c:v libx264 -preset veryfast \
+              -b:v "$VIDEO_BITRATE" -maxrate "$VIDEO_BITRATE" -bufsize "$VIDEO_BITRATE" \
+              -pass 2 -passlogfile "$PASSLOG" -c:a aac -b:a 96k \
+              -movflags +faststart "$TELEGRAM_VIDEO"
+          fi
+          SIZE="$(stat -c%s "$TELEGRAM_VIDEO")"
+          echo "Telegram upload copy size: $SIZE bytes"
+          if [[ "$SIZE" -gt "$TELEGRAM_LIMIT" ]]; then
+            echo "::error::Telegram upload copy is still larger than 50 MB; refusing a likely HTTP 413 upload."
+            exit 1
+          fi
+      - name: Upload AI Video
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: ai-topic-video-and-preflight
+          path: |
+            output/${{ steps.get_topic.outputs.filename }}
+            output/video-scenes-${{ steps.get_topic.outputs.run_key }}/
+            output/monetization-preflight-${{ steps.get_topic.outputs.run_key }}.json
+            output/rights-manifest-${{ steps.get_topic.outputs.run_key }}.json
+            output/content-safety-review-${{ steps.get_topic.outputs.run_key }}.json
+            output/sfx-${{ steps.get_topic.outputs.run_key }}/
+            rights/asset-register.json
+            SOCIAL_CONTENT_SAFETY.md
+          if-no-files-found: error
+          retention-days: 7
+      - name: Commit topic history safely to main
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add topic_history.json
+          if [[ -f script_history.json ]]; then git add script_history.json; fi
+          if git diff --cached --quiet; then
+            echo "No topic history changes to commit."
+            exit 0
+          fi
+          git commit -m "Update AI topic history [skip ci]"
+          for attempt in 1 2 3 4 5; do
+            if ! git fetch origin main; then
+              echo "Fetch attempt $attempt failed; retrying."
+              if [ "$attempt" -lt 5 ]; then sleep $((attempt * 3)); fi
+              continue
+            fi
+            if ! git rebase origin/main; then
+              git rebase --abort || true
+              echo "Rebase conflict; refusing to overwrite concurrent main-branch changes."
+              exit 1
+            fi
+            if git push origin HEAD:refs/heads/main; then
+              echo "Topic history published."
+              exit 0
+            fi
+            echo "Push attempt $attempt failed."
+            if [ "$attempt" -lt 5 ]; then sleep $((attempt * 3)); fi
+          done
+          echo "Could not publish topic history after 5 attempts."
+          exit 1
+      - name: Send Video to Telegram
+        id: telegram
+        if: steps.telegram_check.outputs.sent != 'true'
+        continue-on-error: true
+        uses: PonomarevDA/telegram-upload@b6a8f85231f9a39d652fa1cc64f8557e0a6519ea # v1
+        with:
+          bot_token: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          chat_id: ${{ secrets.TELEGRAM_CHAT_ID }}
+          files: output/telegram-${{ steps.get_topic.outputs.run_key }}.mp4
+          message: "DRAFT — NOT CLEARED FOR PUBLICATION. Complete the content-safety and licence review before posting to Facebook, Instagram or X.\nTopic: ${{ steps.get_topic.outputs.topic }}"
+
+      - name: Mark Telegram delivery checkpoint
+        if: steps.telegram_check.outputs.sent != 'true' && steps.telegram.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          touch "output/telegram-${{ steps.get_topic.outputs.run_key }}.done"
+      - name: Require successful Telegram delivery
+        if: steps.telegram_check.outputs.sent != 'true' && steps.telegram.outcome != 'success'
+        shell: bash
+        run: |
+          echo "::error::The video artifact was created, but Telegram delivery failed. Existing scene/story progress will be preserved for a safe retry."
+          exit 1
+      - name: Mark AI story completed after delivery and history commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import glob, json, os
+          from pathlib import Path
+          files = [Path(p) for p in glob.glob("output/story-*.json") if Path(p).is_file()]
+          if not files:
+              raise SystemExit("Cannot mark story complete: no story JSON found.")
+          story_path = max(files, key=lambda p: p.stat().st_mtime_ns)
+          story = json.loads(story_path.read_text(encoding="utf-8"))
+          story["completed"] = True
+          temporary = story_path.with_name(story_path.name + ".tmp")
+          temporary.write_text(json.dumps(story, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          os.replace(temporary, story_path)
+          print(f"Marked delivered story complete: {story_path}")
+          PY
+
+      - name: Clear saved progress after successful run
+        if: success()
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          REMOTE_PROGRESS="$(git ls-remote --heads origin refs/heads/ai-image-progress)"
+          if [[ -z "$REMOTE_PROGRESS" ]]; then
+            echo "No saved checkpoint to clear."
+            exit 0
+          fi
+          for attempt in 1 2 3; do
+            if git push origin --delete ai-image-progress; then
+              echo "Cleared completed-run checkpoint."
+              exit 0
+            fi
+            echo "Checkpoint cleanup attempt $attempt failed."
+            sleep $((attempt * 3))
+          done
+          echo "::error::Could not clear the completed checkpoint after three attempts; saving the completed state before retrying."
+          exit 1
+
+      - name: Save failed-run progress to ai-image-progress
+        if: failure()
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          CHECKPOINT_DIR="$RUNNER_TEMP/ai-image-progress"
+          rm -rf "$CHECKPOINT_DIR"
+          mkdir -p "$CHECKPOINT_DIR"
+          if [[ -d output ]]; then cp -a output/. "$CHECKPOINT_DIR"/; fi
+          git checkout --orphan ai-image-progress
+          git rm -rf . >/dev/null 2>&1 || true
+          mkdir -p progress
+          cp -a "$CHECKPOINT_DIR"/. progress/
+          git add progress
+          if git diff --cached --quiet; then
+            echo "No progress files to save."
+            exit 0
+          fi
+          git commit -m "Save AI video experiment progress"
+          for attempt in 1 2 3 4 5; do
+            if git push --force origin HEAD:refs/heads/ai-image-progress; then
+              echo "Cloudflare video-generation progress checkpoint saved."
+              exit 0
+            fi
+            echo "Checkpoint push attempt $attempt failed."
+            if [ "$attempt" -lt 5 ]; then sleep $((attempt * 3)); fi
+          done
+          echo "Could not save Cloudflare image checkpoint after five attempts."
+          exit 1
+
+      - name: Preserve generated media for failed runs
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: ai-video-scene-images-failed-run
+          path: |
+            output/*-gemini/images/
+            output/video-scenes-*/
+          if-no-files-found: ignore
+          retention-days: 2
+          compression-level: 0
+
+      # Do not call "gh run rerun" from inside this run: GitHub rejects reruns
+      # while the original run is still in progress. The generation step retries
+      # in-place and reuses the saved scene checkpoints.
+      - name: Alert Telegram when workflow fails
+        if: failure()
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          WORKFLOW_NAME: ${{ github.workflow }}
+          JOB_NAME: ${{ github.job }}
+          RUN_NUMBER: ${{ github.run_number }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          BRANCH_NAME: ${{ github.ref_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "${TELEGRAM_BOT_TOKEN:-}" || -z "${TELEGRAM_CHAT_ID:-}" ]]; then
+            echo "Telegram alert skipped: TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID is not configured."
+            exit 0
+          fi
+          MESSAGE="$(printf '%s\n' '🚨 GitHub Actions workflow failed' "Workflow: $WORKFLOW_NAME" "Job: $JOB_NAME" "Branch: $BRANCH_NAME" "Run: #$RUN_NUMBER" "$RUN_URL")"
+          curl --fail --silent --show-error \
+            --connect-timeout 15 --max-time 30 \
+            --retry 3 --retry-all-errors --retry-delay 2 \
+            -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text=${MESSAGE}"
