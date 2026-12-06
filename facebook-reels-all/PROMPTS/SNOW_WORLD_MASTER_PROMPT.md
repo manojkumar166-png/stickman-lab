@@ -11,8 +11,12 @@ This is a creative brief for generating one strong video at a time. It is not a 
 - **Perspective: first-person POV only**, as if the camera is the viewer's eyes. Never use third-person shots or show the person's face or full body. Because this is POV, the person's own hands, forearms, legs, and boots may naturally enter the lower or side edges of the frame when relevant to the action. Show them only when they would realistically be visible from that viewpoint; do not force them into every scene. No external human figure, silhouette, or reflection.
 - One continuous, coherent moment. Avoid unnecessary cuts, montage, time jumps, or sudden changes of location.
 
-## 2. The most important quality rule
-**Show one simple, readable action exceptionally well.** Do not cram a sequence of unrelated activities into 12 seconds.
+## 2. The most important quality rule — audience hook comes first
+**Every scene must earn attention immediately. Do not output weak, ordinary, slow, predictable, or merely pretty scenes.** Choose a visually striking situation with instant curiosity, a clear action, rising anticipation, and a satisfying payoff. A beautiful landscape alone is not a hook.
+
+Within the first 0–1.5 seconds, show an arresting visual that makes viewers wonder what will happen next: an unexpected movement, a near discovery, a dramatic scale contrast, a sudden environmental change, an unusual point of view, or an intriguing object/event already in progress. Do not waste the opening on an empty establishing shot, slow fade, walking toward the subject, or generic scenery.
+
+Build a simple mini-story across the 12 seconds: **instant hook → clear development / anticipation → payoff or reveal**. The payoff must be visible before the clip ends. Keep the action coherent and physically believable; do not add random danger, fake peril, or unrelated action just to force excitement. Prioritise strong visual storytelling, not frantic editing.
 
 For each video, choose:
 1. One distinctive winter location.
@@ -96,12 +100,15 @@ These are examples only. Invent new ideas and avoid repeating the same visual fo
 
 Avoid actions that are too complex for 12 seconds: building an entire snowman, constructing an igloo, chopping several logs, preparing a full meal, travelling a long distance, or performing multiple sports moves. If an activity takes time, show one believable moment from it rather than pretending the whole task happens instantly.
 
-## 8. Suggested 12-second structure
-Use this as a loose guide, not a rigid four-scene storyboard:
+## 8. High-retention 12-second structure
+Use this as a flexible story rhythm, not a rigid storyboard:
 
-- **0–2 seconds:** Begin with a visually strong, immediately understandable winter composition. No blank opening or slow fade-in.
-- **2–8 seconds:** Let the one main action unfold clearly, at a natural speed.
-- **8–12 seconds:** Show the result, reaction, or quiet visual payoff. End on a stable, satisfying image.
+- **0–1.5 seconds — HOOK:** Start inside the most intriguing moment. Make the viewer stop scrolling through a striking visual, surprising movement, unusual detail, or immediate question. No blank opening, slow fade, generic establishing shot, or delayed action.
+- **1.5–5 seconds — BUILD:** Reveal enough context to understand the situation. Introduce a clear goal, movement, mystery, or anticipation.
+- **5–9.5 seconds — ESCALATE:** Let the main action develop or intensify naturally. Add one meaningful visual change that increases curiosity; avoid repetitive movement.
+- **9.5–12 seconds — PAYOFF:** Deliver a clear reveal, satisfying action, surprising but believable moment, or strong final image. End decisively, not on an unfinished setup.
+
+The opening hook and ending payoff must both be strong. The clip should make sense without audio, while sound design adds impact.
 
 Do not force a reveal, close-up, camera turn, or second action if it makes the clip feel rushed.
 
@@ -133,14 +140,21 @@ If a proposed idea resembles one of these, reject it and choose a genuinely diff
 - Avoid excessive lens flare, fake bokeh, oversharpening, rapid zooms, shaky camera, flicker, morphing, melting geometry, duplicate objects, and unstable textures.
 - Do not add text, captions, signs with invented readable wording, logos, or watermarks unless explicitly requested.
 
-## 11. Sound
-Use original or properly licensed sound only. Select sounds that match what is actually visible:
+## 11. Sound design only — absolutely no voice
+**Audio must contain sound design and natural environmental / action sounds only. No voice of any kind.** This means:
+- No narration, voice-over, spoken words, dialogue, conversations, whispers, shouts, singing, vocal samples, or human vocalisations.
+- No background songs or music beds. Use sound effects and environmental audio only.
+- Build an intentional soundscape that supports the visual hook and action: close, crisp snow crunch, ski or sled movement, wind gusts, ice creaks, fabric movement, gear clicks, wood sounds, water, distant wildlife, and other scene-accurate details.
+- Use layered sound with clear perspective: a strong but natural opening sound cue, detailed action sounds, and a satisfying final sound accent. Keep levels balanced; do not drown the scene in constant wind or exaggerated effects.
+- Every sound must match something visible or plausible in the immediate environment. No random whooshes, impacts, or cinematic booms without a visible cause.
+
+Use original or properly licensed sound effects only. Select sounds that match what is actually visible:
 - Natural winter wind and snowfall at an appropriate level.
 - Footsteps only when steps are visible.
 - Animal calls only when appropriate to the animal and setting.
 - Realistic object sounds for a door, latch, wood, sled, or tool when used.
 - Fire crackle only when a fire is visible.
-- Keep sound restrained and believable. Do not add unrelated sound effects or copyrighted music.
+- Keep sound restrained but purposeful and engaging. Do not add unrelated sound effects, music, or any voice.
 
 ## 12. Negative prompt
 Cartoon, illustration, video-game graphics, artificial CGI appearance, low-resolution textures, oversharpening, excessive blue tint, overexposed snow, fake glow, cluttered composition, rapid cuts, montage, time jump, sudden location change, teleporting objects, morphing scenery, flicker, unstable geometry, impossible snow physics, floating objects, excessive camera shake, rapid zoom, distorted anatomy, malformed hands, extra fingers, twisted wrists, detached arms, duplicated limbs, unnatural legs, feet sliding, walking in place, inconsistent character appearance, changing van design, impossible van interior, van geometry warping, objects appearing or disappearing, fire inside vehicle, unsafe fire placement, human reflection, camera operator, drone shot, text, subtitles, logo, watermark, copied footage, copyrighted characters, unlicensed music.
@@ -303,14 +317,14 @@ For each new video request, first invent and originality-check a distinct scenar
 
 The final generation prompt must:
 - State exactly 12 seconds and vertical 9:16.
-- Describe one location, one focal subject, and one main action.
+- Describe one location, one focal subject, and one main action with an immediate visual hook, rising anticipation, and a clear payoff.
 - Specify a stable, believable POV and only the camera movement needed.
 - Describe weather and lighting without obscuring the subject.
-- Explain the natural motion and the final visual payoff.
+- Explain the first-second hook, natural motion, escalation, final visual payoff, and scene-specific sound design only (no voice or music).
 - Include only the details that matter to this specific scene. Do not paste every example or every rule into the scene description.
 - Avoid contradictory instructions and avoid asking the model to animate several body parts continuously.
 - Include a short negative prompt focused on likely failure modes for that particular scene.
 
-**Generation priority:** coherent action and physical realism first; clear composition and cinematic quality second; weather atmosphere third; decorative effects last. If two instructions conflict, follow this priority order.
+**Generation priority:** immediate audience hook and satisfying payoff first; coherent action and physical realism second; clear composition and cinematic quality third; weather atmosphere fourth; decorative effects last. Never sacrifice believability for cheap shock. If two instructions conflict, follow this priority order.
 
-Write one original, polished 12-second winter-video prompt. Describe a moment that feels like a real camera could capture it in a believable snowy world—not like a checklist of effects. Output prompt text only; do not generate the video.
+Write one original, high-retention 12-second winter-video prompt that hooks viewers in the first 1–1.5 seconds, builds anticipation, and delivers a clear visual payoff. Reject weak or low-curiosity concepts and invent a stronger one instead. Audio is sound design and natural environmental/action effects only: absolutely no voice, narration, dialogue, vocals, or music. Describe a moment that feels like a real camera could capture it in a believable snowy world—not like a checklist of effects. Output prompt text only; do not generate the video.
