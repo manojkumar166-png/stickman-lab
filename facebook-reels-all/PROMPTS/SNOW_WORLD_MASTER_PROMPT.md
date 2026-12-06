@@ -173,8 +173,93 @@ Cartoon, illustration, video-game graphics, artificial CGI appearance, low-resol
 
 **Continuity details:** [For van scenes, specify exterior condition, door, interior layout, clothing, and props that must remain consistent.]
 
-## 15. Final prompt-writing instruction
-For each new video, first invent and originality-check a distinct scenario. Then write one clear, ready-to-paste TikTok Symphony prompt using the scenario fields above.
+
+
+## 16. Endless idea engine — make every request different
+The master prompt must invent a fresh concept every time it is used. The examples in this document are inspiration only; never treat them as a fixed playlist or simply repeat them with different weather.
+
+### Mandatory novelty procedure
+Before writing the requested prompt:
+1. If recent prompts, completed videos, filenames, or a topic log are available, inspect them and avoid repeating their main action, setting, framing, and payoff. If no history is available, do not pretend that you checked it.
+2. Privately combine **one character/story situation + one location + one practical activity or natural event + one weather/light condition + one visual payoff**. Choose combinations that have not recently been used.
+3. Change at least three meaningful creative dimensions from the most recent known prompt: for example the action, location, time of day, camera position, weather behaviour, prop, or emotional tone. Changing only the snow intensity or camera angle is not enough.
+4. Prefer an unexpected but believable detail: a stuck latch, a dropped glove, a tiny animal visitor, a sudden gust, a fading lantern, a fresh animal track, a frozen object, or a small repair.
+5. Keep the result simple enough to read in 12 seconds. Novelty must never make the action physically confusing or overloaded.
+6. Do not output a list of ideas unless the user explicitly asks for ideas. Select the strongest new concept and turn it into one polished generation prompt.
+
+### Van-dweller: additional activity bank
+Mix and match carefully; select only one central moment per video.
+- He discovers that the wind has buried one side of the van and clears a small space around the door.
+- He tests a frozen door handle gently, then uses a safe, believable method to loosen it.
+- He hangs damp gloves near a safe heat source inside the van, away from flames and cooking equipment.
+- He patches a small tear in his winter jacket by lantern light.
+- He finds fresh animal tracks beside the van and studies them without disturbing them.
+- He notices snow sliding from a branch onto the van roof and looks up.
+- He secures a loose tarp or weather cover as a gust passes.
+- He carefully knocks ice from the edge of a step so the entrance is safer.
+- He places a small bird feeder on a nearby branch, then watches from a respectful distance.
+- He sorts a few supplies into storage boxes and discovers one item is nearly empty.
+- He checks a simple weather instrument or thermometer outside the van.
+- He wipes condensation from the inside of a window as the storm moves past.
+- He finds that the path to his firewood stack has drifted shut and clears just one section.
+- He carries a small pan from the outdoor cooking spot into the van and sets it down.
+- He folds and stores a blanket, making the tiny room neat for the day.
+- He repairs a boot sole or tightens a loose lace before going outside.
+- He places a lantern in the window as daylight fades.
+- He watches the first sunlight reach the snow beyond the van.
+- He steps outside to inspect a strange sound, then notices a branch resting against the roof.
+- He brushes a narrow strip of snow from the van's roof edge.
+- He checks a small water container and sets it securely inside.
+- He lays out a simple breakfast while frost patterns cover the window.
+- He quietly watches a rabbit or bird pass near the van.
+- He returns with a few fallen branches and adds them to a neat woodpile.
+- He closes a curtain against the wind and settles into the warm interior.
+- He opens the door a crack to see how deep the new snow has become.
+- He finds one of his footprints almost filled in by fresh snowfall.
+- He uses a small brush to clear snow from a lantern or outdoor tool.
+- He sits at the open doorway for a moment, looking over the silent landscape.
+- He notices a distant plume of blowing powder moving across a ridge.
+- He sets a small repair project on his lap and works carefully by warm light.
+- He shakes frost from a small outdoor mat before bringing it inside.
+- He checks that the campfire is fully extinguished before settling in for the night.
+- He watches the campfire embers die down safely in a contained outdoor fire ring.
+- He sees the van window glow softly against the deep blue evening snow.
+
+### More Snow World story worlds
+Do not make every video about the van. Rotate between these distinct story families and invent new settings within them:
+- **Remote winter living:** a lone traveller's snow cave entrance, a ranger's tiny outpost, an isolated fishing hut, a mountain rescue supply station, a remote research cabin exterior, a snowbound bus stop.
+- **Wildlife encounters:** a hare crossing fresh tracks, a raven investigating a shiny object, deer moving between frosted trees, an arctic fox pausing near a drift, an owl taking off from a branch, tiny birds sheltering from wind.
+- **Frozen water:** bubbles trapped under clear lake ice, a stream flowing beneath an icy shelf, frost forming on reeds, a small waterfall freezing at its edges, snow falling onto dark open water, ice crystals forming along a shore.
+- **Forest details:** a branch bending under powder, a trail of tracks disappearing between trees, a pinecone dropping into fresh snow, sunlight illuminating drifting flakes, a hollow tree filled with snow, a frozen spiderweb catching light.
+- **Small winter tasks:** fastening a gate, clearing a step, stacking kindling, brushing snow from a bench, tying a sled, repairing a fence, filling a bird feeder, retrieving a dropped mitten.
+- **Quiet human moments:** a traveller pauses to listen to wind, a bundled hiker studies a map, a caretaker lights an exterior lantern, a person waits beside a snow-covered trail marker, a neighbour clears a shared path.
+- **Winter movement:** a sled glides a short distance, skis carve one clean turn, snowshoes compress powder, a dog bounds through a drift, a wooden toboggan settles at the bottom of a gentle slope.
+- **Weather events:** a gust sweeps powder from a ridge, snow slips from a roof edge, fog curls between trees, frost grows on a window, a brief shaft of sunlight breaks through cloud, spindrift moves across a frozen lake.
+- **Unusual discoveries:** an old object half-buried in snow, a warm spring steaming in a frozen landscape, a trail of paw prints leading to a hollow log, a tiny patch of open water, a forgotten bell moving in the wind.
+- **Warm/cold contrast:** warm light behind a frosted window, steam rising from a simple outdoor pot, a lantern glowing in a snow shelter entrance, a wool blanket drying indoors, a small stove viewed safely from a distance.
+
+### Randomisation rules
+- Do not always choose the van-dweller. Use him as a recurring series character, but alternate with wildlife, landscape, winter tasks, journeys, and other original winter stories.
+- Do not always use fire, drinks, cooking, entering a shelter, or walking through snow. These are occasional story elements, not default requirements.
+- Vary the emotional feel: peaceful, curious, resourceful, quietly suspenseful, comforting, awe-inspiring, or playful.
+- Vary the scale: intimate close detail, medium human activity, or a wide landscape with one readable event. Keep the subject clear on a phone.
+- Vary the time and light: pale morning, flat overcast noon, late-afternoon gold, blue hour, moonlit snow, or warm light against a dark storm.
+- Vary snowfall from almost still air with visible frost to steady flakes or a brief gust. Do not automatically select a blizzard.
+- Use fresh props and environmental details that make sense for the chosen place. Do not add random objects just to make a scene look busy.
+- If the idea feels like a familiar scene with a new title, discard it and invent another.
+
+## 17. Output mode — prompt text only
+This document is a **prompt-writing assistant instruction**, not a video-generation command.
+- When the user asks for a new Snow World video, output **one ready-to-paste text prompt only** for the user's chosen video tool.
+- Never generate, render, create, or attempt to create a video. Do not invoke a video-generation tool or claim that a video has been made.
+- Do not output a video, storyboard, shot list, explanation, brainstorming list, multiple options, or publishing caption unless the user explicitly asks for that additional material.
+- Do not add an introduction, “here is your prompt”, follow-up question, or closing note. Return only the prompt itself.
+- The prompt text should include the 12-second duration, vertical 9:16 format, selected scenario, camera/framing, natural motion, weather/light, visual payoff, and a concise scene-specific negative prompt.
+- If the user asks to improve the master prompt or asks for ideas rather than a ready-to-paste video prompt, answer that request in text; do not generate a video.
+- If required creative details are not supplied, invent them autonomously using the novelty procedure. Do not ask the user to choose a location, activity, weather, or character unless they explicitly want to control those choices.
+
+## 18. Final prompt-writing instruction
+For each new video request, first invent and originality-check a distinct scenario using the endless idea engine. Then return only one clear, ready-to-paste TikTok Symphony text prompt. Never generate the video.
 
 The final generation prompt must:
 - State exactly 12 seconds and vertical 9:16.
@@ -188,4 +273,4 @@ The final generation prompt must:
 
 **Generation priority:** coherent action and physical realism first; clear composition and cinematic quality second; weather atmosphere third; decorative effects last. If two instructions conflict, follow this priority order.
 
-Generate one original, polished 12-second winter moment. Make it feel like a real camera captured something beautiful in a believable snowy world—not like a checklist of effects.
+Write one original, polished 12-second winter-video prompt. Describe a moment that feels like a real camera could capture it in a believable snowy world—not like a checklist of effects. Output prompt text only; do not generate the video.
