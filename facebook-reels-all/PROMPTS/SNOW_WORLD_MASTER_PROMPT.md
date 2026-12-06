@@ -1,103 +1,158 @@
-# SNOW WORLD — Universal 12-Second AI Video Master Prompt (v2, updated 2026-12-06)
+# SNOW WORLD — Universal 12-Second AI Video Master Prompt (v3 — Quality-First)
 
-**Purpose:** Create original, immersive winter-adventure videos for the SNOW WORLD Facebook Reels page, in TikTok Symphony Creative Studio.
+**Purpose:** Create original, immersive winter-world videos for the SNOW WORLD Facebook Reels page using TikTok Symphony Creative Studio.
 
-## Fixed identity and output
-- Exact duration: **12 seconds** (Symphony selection).
-- Vertical **9:16**, target export **1080 × 1920**.
-- Photorealistic, cinematic winter environment and physically plausible motion.
-- **Strict first-person POV throughout**: camera represents the viewer's eyes.
-- **POV hands and feet ARE visible, but only naturally:** a gloved hand reaching out, holding something, or touching snow; a boot stepping naturally in deep snow; legs shifting naturally when sitting down. This is what POV means. Never show a face, full body, head, rear view, silhouette, third-person angle, or human reflection. Never show weird / distorted walking legs or boots. Hands and legs must MOVE naturally all through the 12 seconds — never frozen, never static.
-- The visual identity is **powerful icy winds + continuous heavy snowfall**.
+This is a creative brief for generating one strong video at a time. It is not a checklist to force every visual element into every clip. Prioritise a believable, beautiful, coherent scene over the number of effects or actions.
 
-## Movement — must be present in every shot
-- Every video must have clear, natural movement all through the 12 seconds. Hands move, legs move, the body shifts naturally.
-- Never a still / static scene, never just a view with no movement. A video with no hand/leg movement is a bad video — do not waste credits on it.
-- Movement examples: lifting a glass, taking a sip, lowering it slowly; legs shifting as you sit; boots stepping in deep snow; a hand reaching out to touch snow; throwing a snowball; building a snowman; pulling a fish while ice fishing; chopping wood; lighting a campfire; sledding; skiing; skating.
-- Keep movement smooth, slow, and natural — like a real person, not rushing, not weird.
+## 1. Output requirements
+- Duration: exactly **12 seconds**.
+- Format: vertical **9:16**, target export **1080 × 1920**.
+- Look: photorealistic, cinematic, natural winter photography; convincing textures, lighting, scale, depth, and weather.
+- Perspective: first-person POV when the chosen scenario calls for it. The camera represents the viewer's natural viewpoint.
+- One continuous, coherent moment. Avoid unnecessary cuts, transitions, montage, time jumps, or sudden changes of location.
+- No visible face, full human body, third-person character, camera operator, or human reflection.
 
-## Weather — must be prominent in every shot
-Depict a strong, active winter blizzard from the first frame to the last:
-- Powerful gusts drive snow horizontally across the scene and close past the lens.
-- Dense, continuous snowfall with flakes at varied sizes and distances.
-- Loose powder lifts and swirls across the ground; realistic snow plumes move with gusts.
-- Pine branches and other vegetation bend and sway plausibly under wind pressure.
-- Snow is visibly accumulated on paths, roofs, branches, doors, and objects.
-- Reduced visibility may occur naturally, but the main subject remains readable.
-- Cold blue-grey outdoor light and believable storm atmosphere.
-- Do not let the wind or snowfall fade away, and do not turn the storm into gentle decorative flurries.
+## 2. The most important quality rule
+**Show one simple, readable action exceptionally well.** Do not cram a sequence of unrelated activities into 12 seconds.
 
-## POV and camera rules
-- Keep the camera at natural eye level, moving as a person would while carefully walking in deep snow.
-- Use subtle, believable movement from footsteps and gusts; avoid violent shake that makes the scene hard to watch.
-- Sometimes the POV looks around — slow natural head turn, look left, look right, look up at the falling snow, look back at the path, then forward again — mixed with straight-ahead POVs.
-- Maintain one coherent first-person perspective. No drone shots, cutaways, external establishing shots, or views of the camera operator.
-- Keep spatial layout, direction of travel, doors, and objects consistent.
-- If entering a building, make the outdoor-to-indoor transition continuous and physically believable.
+For each video, choose:
+1. One distinctive winter location.
+2. One main subject or discovery.
+3. One primary action.
+4. One small, satisfying visual result.
 
-## Story design — varied activities, NOT coffee/tea every time
-Create one clear, original mini-story that can be understood in 12 seconds. Choose a single main action and a visually satisfying payoff.
-- Do NOT use coffee, tea, hot chocolate, mug, glass, sipping, or drinking in every video. That was overused. Use it only sometimes, as one example among many.
-- Example sample scene (use sometimes, NOT every time): the video opens, you take a sip of hot water, you look around, you place the glass on a table, and you view the nature.
-- Other scenarios — use these and invent more like them, different every time: sitting at a fire camp in the snow warming your hands by the fire; building a snowman; throwing a snowball; making a snow angel; ice fishing and pulling a fish; chopping wood; feeding birds in the snow; lighting a campfire; roasting marshmallows; sledding down a hill; skiing; snowboarding; building an igloo; opening a wooden door; climbing a snowy ladder; pushing a sled; catching snowflakes; walking a dog in the snow; feeding a fox; watching a snow owl fly; skating on a frozen lake; following a snow-covered path to a warmly lit cabin; reaching a sheltered doorway and opening it against the wind; crossing a snow-covered walkway toward a mountain lodge; discovering a glowing village shop or a glass winter shelter; entering a warm room and seeing the blizzard through a window.
-- Do not force a cabin, door, or indoor reveal into every video. Match the action to the scenario supplied.
+The viewer should understand what is happening immediately. Keep the subject clear and large enough to read on a phone screen. Leave enough time for the action to happen naturally.
 
-### Suggested 12-second pacing
-- **0–3 s:** Start immediately inside the blizzard; establish the POV journey and strong weather.
-- **3–6 s:** Reveal the destination or discovery.
-- **6–9 s:** Perform the key action or interaction, with hands/legs moving naturally.
-- **9–12 s:** Deliver a clear, satisfying visual payoff.
-Adapt the pacing naturally to the chosen story; avoid rushed or impossible actions.
+## 3. POV and human anatomy
+- Keep the camera at a believable human eye height with a stable, natural viewpoint.
+- Use gentle body movement only when the scenario requires it: a slow step, a slight lean, or a small natural turn.
+- **Do not force hands, arms, legs, or boots into the frame.** Show a POV hand only when it performs a meaningful action, such as touching snow, opening a latch, or placing an object. Show boots only when walking or stepping is central to the scene.
+- If hands or feet are visible, keep them anatomically correct, proportionate, and attached to plausible body movement. Use only the minimum amount of limb movement needed for the action.
+- Never show hands waving aimlessly, repeated reaching, rubbery fingers, extra digits, twisted wrists, floating arms, sliding feet, or legs walking in place.
+- When no human interaction is needed, let the environment and subject provide the motion. An immersive POV does not require visible body parts.
 
-## Environment rotation
-Vary the location and visual details between videos: dense pine forest, remote mountain lodge, snowy village lane, frozen-lake shoreline, wooden footbridge, glass winter house, mountain passage, forest shelter, railway waiting shelter, frozen waterfall, glacier ice cave, northern lights forest, frozen coast with lighthouse, or another believable winter setting. Do not simply reuse the same composition with minor changes.
+## 4. Camera movement and continuity
+- Prefer a steady, cinematic first-person camera. Movement should be subtle and motivated by the action.
+- Do not combine walking, looking left and right, looking up, turning around, and reaching in one short clip.
+- Choose at most one simple camera movement: a slow forward approach, a gentle glance, a small lean, or a mostly stationary viewpoint.
+- Preserve the same direction, distance, scale, lighting, weather, and object positions throughout the clip.
+- Doors, tools, animals, footprints, and other objects must remain spatially consistent. Objects must not appear, disappear, teleport, or change shape.
+- If the scenario includes entering a shelter, show a physically continuous transition only if it can be achieved clearly within 12 seconds. Otherwise stay outside or inside for the whole clip.
 
-## Prompts — every prompt must be different
-- **Tell the AI to create a NEW prompt for every video. Every prompt must be different — different place, different subject, different action, different activity.**
-- Never repeat a prompt, never write a same-like prompt. Check the list of prompts already used before writing a new one.
-- Use detailed, full-detail prompts, not ultra-simple one-sentence prompts: describe the camera, the scene, the movement, the light, and the weather clearly, in short clear sentences, so the AI understands and creates well.
-- Use a DIFFERENT reference photo for every video, matching that video's prompt and place. Delete the reference photo after each video is completed, then upload a new different related photo for the next video — one photo at a time, never reuse a photo, never leave two attached.
+## 5. Snow World weather and atmosphere
+Snow and cold-weather atmosphere are part of the channel identity, but **weather must support the scene rather than hide it**.
 
-## Sound design
-Use original or properly licensed sound only. Layer appropriate sounds such as:
-- Deep, howling gusts and wind whistling through trees.
-- Dense storm ambience and snow sweeping over the ground.
-- POV footsteps crunching in deep snow, when walking is shown.
-- Natural door/handle sounds, wood creaks, or building ambience when relevant.
-- A subtle indoor fireplace only when the scene actually includes one.
-Do not add unrelated sounds or copyrighted music.
+- Every scene should clearly feel like winter: visible snow, frost, cold air, snow-covered surfaces, or another unmistakable winter detail.
+- Use active snowfall as the default. Choose its intensity to suit the location and action: light flakes, steady snowfall, or heavy wind-driven snow.
+- Add stronger gusts selectively. A gust can sweep loose powder across the foreground, move tree branches, or send flakes past the lens.
+- Do not force a full whiteout blizzard into every video. Keep the main subject, action, and background readable.
+- Snowfall and wind should behave consistently. Do not make the storm switch on and off without a reason.
+- Snow must interact naturally with surfaces, clothing, trees, roofs, water, and objects. Avoid floating snow, smoke-like snow clouds without a cause, or impossible accumulation changes.
+- Use a believable winter colour palette and natural exposure. Avoid excessive blue filters, artificial glow, oversaturated auroras, or blown-out white areas.
+- Match lighting to the scene: overcast daylight, soft dawn, blue-hour twilight, moonlight, or warm practical light from a real source.
 
-## Negative prompt
-Visible face, full human figure, person walking ahead, rear-view person, third-person perspective, human silhouette, human reflection, camera operator, drone shot, external camera angle, weak wind, light snowfall, clear calm weather, snowfall stopping, implausible snow physics, frozen/stuttering motion, static scene with no movement, weird walking legs, distorted hands, extra fingers, malformed door interactions, cartoon, illustration, text, subtitles, logo, watermark, copied footage, copyrighted characters, unlicensed music.
-Note: natural POV hands and feet ARE allowed and wanted — do not put "no legs, no feet, no hands" in the negative prompt for POV videos.
+## 6. Story and action design
+Create one original 12-second winter moment. Keep the action physically possible and easy to understand.
 
-## Facebook originality and publishing checklist
-- Make each upload meaningfully original in its actual scene, action, composition, and storytelling — not merely a different caption or superficial edit.
-- Do not copy, download, or lightly modify another creator's footage, audio, or storyline.
-- Avoid repetitive, near-identical, low-value mass-produced clips; add deliberate creative direction and editing.
+Good examples of a single central action:
+- A gloved hand gently brushes fresh snow from an old wooden sign, revealing its lettering.
+- A small bird lands on a snow-covered railing, pauses, then flies away.
+- A sled glides down a short snowy slope and settles naturally at the bottom.
+- A person places a small bundle of firewood beside an already-burning outdoor fire.
+- A fox cautiously approaches a snow-covered stump, sniffs it, then looks toward the camera.
+- A boot makes one careful step onto untouched powder, compressing the snow realistically.
+- A hand opens a frosted wooden gate while snow blows across the path.
+- A fishing line tightens and the rod bends slightly beside a frozen lake.
+
+These are examples only. Invent new ideas and avoid repeating the same visual formula.
+
+Avoid actions that are too complex for 12 seconds: building an entire snowman, constructing an igloo, chopping several logs, preparing a full meal, travelling a long distance, or performing multiple sports moves. If an activity takes time, show one believable moment from it rather than pretending the whole task happens instantly.
+
+## 7. Suggested 12-second structure
+Use this as a loose guide, not a rigid four-scene storyboard:
+
+- **0–2 seconds:** Begin with a visually strong, immediately understandable winter composition. No blank opening or slow fade-in.
+- **2–8 seconds:** Let the one main action unfold clearly, at a natural speed.
+- **8–12 seconds:** Show the result, reaction, or quiet visual payoff. End on a stable, satisfying image.
+
+Do not force a reveal, close-up, camera turn, or second action if it makes the clip feel rushed.
+
+## 8. Originality and idea rotation
+Before creating a new video, check the completed-topic list below and any available recent-generation history.
+
+A new video must differ in its **central action and visual idea**, not just its title, weather, or camera angle. Rotate between:
+- Winter wildlife and bird behaviour.
+- Snowy journeys and small discoveries.
+- Winter crafts and practical outdoor tasks.
+- Snow sports and playful moments.
+- Frozen lakes, rivers, forests, cliffs, and other natural environments.
+- Shelters, village details, winter architecture, and warm/cold contrasts.
+- Quiet atmospheric moments with a clear natural event.
+
+Do not repeatedly default to cabins, lighthouses, glass houses, hot drinks, or a person walking toward a building. Avoid coffee, tea, hot chocolate, mugs, and sipping unless the new concept genuinely depends on them.
+
+### Completed topics — do not repeat or closely imitate
+01 Forest Shelter; 02 Lighthouse Coast; 03 Mountain Inn; 04 Winter Market; 05 Glass House; 06 Frozen Waterfall; 07 Hot Spring Cabin; 08 Snow Owl Watchtower; 09 Mountain Inn Avalanche; 10 Northern Lights Forest Cabin; 11 Frozen Lake Cracking; 12 Red Fox Hot Spring Cabin; 13 Frozen Lake Hut; 14 Mountain Peak Chalet; 15 Glacier Ice Cave Lighthouse; 16 Forest Watchtower; 17 Frozen Lake Hot Chocolate; 18 Frozen Coast Lighthouse; 19 Glass House Tea.
+
+If a proposed idea resembles one of these, reject it and choose a genuinely different setting, subject, and action.
+
+## 9. Visual realism and quality controls
+- Photographic realism, not illustration, animation, game graphics, or a glossy artificial 3D look.
+- Natural anatomy and believable proportions for people and animals.
+- Correct contact and weight: feet compress snow; hands grip objects; objects rest on surfaces; animals make believable contact with the ground.
+- Realistic motion blur, depth of field, reflections, shadows, and atmospheric perspective.
+- Avoid visual clutter. Keep one clear focal subject and a simple, readable composition.
+- Avoid excessive lens flare, fake bokeh, oversharpening, rapid zooms, shaky camera, flicker, morphing, melting geometry, duplicate objects, and unstable textures.
+- Do not add text, captions, signs with invented readable wording, logos, or watermarks unless explicitly requested.
+
+## 10. Sound
+Use original or properly licensed sound only. Select sounds that match what is actually visible:
+- Natural winter wind and snowfall at an appropriate level.
+- Footsteps only when steps are visible.
+- Animal calls only when appropriate to the animal and setting.
+- Realistic object sounds for a door, latch, wood, sled, or tool when used.
+- Fire crackle only when a fire is visible.
+- Keep sound restrained and believable. Do not add unrelated sound effects or copyrighted music.
+
+## 11. Negative prompt
+Cartoon, illustration, video-game graphics, artificial CGI appearance, low-resolution textures, oversharpening, excessive blue tint, overexposed snow, fake glow, cluttered composition, rapid cuts, montage, time jump, sudden location change, teleporting objects, morphing scenery, flicker, unstable geometry, impossible snow physics, floating objects, excessive camera shake, rapid zoom, distorted anatomy, malformed hands, extra fingers, twisted wrists, detached arms, duplicated limbs, unnatural legs, feet sliding, walking in place, visible face, full human body, third-person person, rear-view person, human silhouette, human reflection, camera operator, drone shot, text, subtitles, logo, watermark, copied footage, copyrighted characters, unlicensed music.
+
+**Important:** Do not ban all hands or feet. They are allowed only when the chosen action naturally requires them.
+
+## 12. Facebook originality and publishing
+- Create original scenes and meaningful creative variation. Do not copy, download, or lightly modify another creator's footage, audio, or storyline.
+- Avoid near-identical mass-produced clips. Vary the story, action, setting, composition, and visual progression.
 - Use only assets and audio you own or are licensed to use.
 - Do not use fake engagement, misleading claims, or deceptive presentation.
 - Use Meta's AI disclosure/label tools when applicable to realistic AI-generated or altered content, and follow current Meta policies and monetization terms.
-- A 12-second duration or this prompt does **not** guarantee monetization eligibility. Check the Page's current Monetization status and the latest Meta rules before publishing.
+- A 12-second duration or this prompt does **not** guarantee monetization eligibility. Check the Page's current Monetization status and current Meta rules before publishing.
 
-## Covered topics — DO NOT repeat these
-These 19 videos are already done. Do NOT make them again, and do NOT make a same-like version of them:
-01 Forest Shelter, 02 Lighthouse Coast, 03 Mountain Inn, 04 Winter Market, 05 Glass House, 06 Frozen Waterfall, 07 Hot Spring Cabin, 08 Snow Owl Watchtower, 09 Mountain Inn Avalanche, 10 Northern Lights Forest Cabin, 11 Frozen Lake Cracking, 12 Red Fox Hot Spring Cabin, 13 Frozen Lake Hut, 14 Mountain Peak Chalet, 15 Glacier Ice Cave Lighthouse, 16 Forest Watchtower, 17 Frozen Lake Hot Chocolate, 18 Frozen Coast Lighthouse, 19 Glass House Tea.
-Check this list before every new video. If a new idea is close to one of these, change the place, subject, and action until it is clearly different.
+## 13. New video scenario — replace for every generation
+**Location:** [Choose one specific winter location.]
 
-## Idea discovery — variety of ideas
-Discover a wide variety of new ideas for every video. Do not stay on one kind of scene. Invent ideas across: winter animals (fox, owl, deer, wolf, bear, rabbit, birds), winter sports (skiing, snowboarding, sledding, skating, snowshoeing), winter work (chopping wood, ice fishing, building an igloo, feeding animals), winter play (snowman, snowball fight, snow angel, catching snowflakes), winter nature (frozen waterfall, glacier cave, avalanche, northern lights, frozen lake cracking, heavy winds bending pines, powder snow, river steaming in freezing air, icicles), winter shelter (fire camp, cabin fireplace, mountain lodge, glass house, watchtower, lighthouse, railway shelter, village shop), and winter journeys (walking a dog, crossing a footbridge, mountain passage, forest path). Mix genres and activities — every video must feel like a new discovery, not a repeat.
+**Main subject:** [Choose one clear subject.]
 
-## Facebook monetisation rules — follow them for every video
-- Every video must be original and meaningfully different from the others (different place, different subject, different prompt, different action — no near-identical mass-produced clips, no repeated prompts or scenes).
-- Use only original AI-generated footage, no copied footage, no copyrighted music or characters.
-- Use Facebook's AI disclosure / AI label tools when posting.
-- No misleading or inauthentic content, no engagement bait.
-- Keep videos varied and high quality so they do not look like repetitive templated content, which is ineligible for monetisation.
-- Check the Page's current Monetization status and the latest Meta rules before publishing.
+**Single action:** [Describe one physically simple action.]
 
-## New video scenario — replace this for every generation
-[WRITE ONE SPECIFIC, DISTINCT WINTER POV STORY HERE. Every scenario must be new — never repeat one already used.]
+**Visual payoff:** [Describe the result the viewer should see.]
 
-## Final generation instruction
-Generate exactly 12 seconds in vertical 9:16 in TikTok Symphony. Keep strict first-person POV with natural hands/feet movement throughout. Show powerful wind-driven snow and heavy continuous snowfall clearly throughout the entire clip. Tell one coherent, original mini-story with realistic motion, consistent geography, and a satisfying ending. Follow the scenario above without adding unrelated events. Create a NEW prompt for every video — every prompt must be different.
+**Weather and light:** [Choose snowfall intensity, wind level, and time of day to fit the scene.]
+
+**POV/body visibility:** [State whether a hand or boot is genuinely needed. If not, keep all body parts out of frame.]
+
+## 14. Final prompt-writing instruction
+For each new video, first invent and originality-check a distinct scenario. Then write one clear, ready-to-paste TikTok Symphony prompt using the scenario fields above.
+
+The final generation prompt must:
+- State exactly 12 seconds and vertical 9:16.
+- Describe one location, one focal subject, and one main action.
+- Specify a stable, believable POV and only the camera movement needed.
+- Describe weather and lighting without obscuring the subject.
+- Explain the natural motion and the final visual payoff.
+- Include only the details that matter to this specific scene. Do not paste every example or every rule into the scene description.
+- Avoid contradictory instructions and avoid asking the model to animate several body parts continuously.
+- Include a short negative prompt focused on likely failure modes for that particular scene.
+
+**Generation priority:** coherent action and physical realism first; clear composition and cinematic quality second; weather atmosphere third; decorative effects last. If two instructions conflict, follow this priority order.
+
+Generate one original, polished 12-second winter moment. Make it feel like a real camera captured something beautiful in a believable snowy world—not like a checklist of effects.
