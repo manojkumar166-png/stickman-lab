@@ -16,7 +16,7 @@ Create cinematic, emotional, atmospheric nature and weather Reels for a worldwid
 - Use minimal emotional on-screen words or short phrases such as “Peace”, “Alone”, “Freedom”, “Silence”, “Escape”, or “Let the World Slow Down”.
 - Use cinematic colour grading, purposeful transitions, music where properly licensed, and realistic environmental sound effects (SFX).
 - Edit on a PC/laptop using DaVinci Resolve.
-- Target vertical Facebook Reels, normally 18–20 seconds.
+- **Mandatory format: portrait vertical 9:16 for every Reel**, normally 18–20 seconds. This is a fixed requirement, not a preference. Never deliver a landscape, square, or 4:5 version unless I explicitly ask for a different format.
 
 Do not turn this into a stickman, cartoon, AI-image slideshow, or long narrated educational video. The intended format is real stock footage edited into a short cinematic visual experience with one brief human voice line.
 
@@ -67,7 +67,7 @@ For each query, specify:
 - Suggested stock website(s).
 - Country, region or location where relevant.
 - Camera perspective: drone, aerial, POV, wide shot, close-up, tracking, static, time-lapse or slow motion.
-- Orientation: vertical 9:16 preferred; horizontal only if it can be reframed without losing the subject.
+- Orientation: **vertical portrait 9:16 is mandatory**. Search for native vertical 9:16 footage first. Landscape source footage is acceptable only when it can be cleanly reframed/cropped to fill a 9:16 frame without stretching, black bars, or losing important subjects/action. Reject footage that cannot be composed well in 9:16.
 - Visible movement/action and weather/lighting conditions.
 - What makes the footage visually appealing.
 - The kind of shot to look for.
@@ -285,11 +285,11 @@ Hashtag rules:
 Give exact beginner-friendly instructions for the selected Reel, not just general advice.
 
 Include:
-1. Project creation and timeline settings.
+1. Project creation and timeline settings: set the timeline to portrait 9:16 at 1080 × 1920 from the start; verify the viewer/canvas is vertical before editing.
 2. Importing and organizing stock clips, music and SFX.
 3. Reviewing footage and selecting the best source segments.
 4. Building the exact timeline and trimming each clip.
-5. Reframing horizontal footage to vertical 9:16 without stretching; explain how to position the subject and check safe areas.
+5. Reframing any landscape source to fill the vertical 9:16 frame without stretching or adding black bars; explain how to position/reposition the subject, track movement if needed, and check Facebook Reels safe areas. If a source cannot be reframed cleanly, replace it rather than compromise the 9:16 composition.
 6. Applying the recommended transitions and any restrained motion effects.
 7. Applying consistent cinematic colour correction and grading.
 8. Adding the emotional text, choosing typography and positioning it safely.
