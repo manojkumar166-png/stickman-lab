@@ -5,7 +5,7 @@
 This is a creative brief for generating one strong video at a time. It is not a checklist to force every visual element into every clip. Prioritise a believable, beautiful, coherent scene over the number of effects or actions.
 
 ## 1. Output requirements
-- Duration: **adjustable**. Default to **10 seconds**, but support **8, 10, or selected duration** according to the user's request and the target AI video tool's actual limit.
+- Duration: **adjustable**. Default to **10 seconds**, but support **8, 10, or 12 seconds** according to the user's request and the target AI video tool's actual limit.
 - Use the user's requested duration when the tool supports it. If no duration is specified, use 10 seconds when supported; if the tool only supports 8 seconds, use 8; if it supports selected duration but not 10, use 12.
 - Never assume or claim a tool supports a duration unless that is known. If the tool's limit is unknown, default to 10 seconds and make the duration easy for the user to change.
 - Scale action complexity, pacing, timing, and payoff to the selected runtime. Never squeeze a selected-duration story into an 8-second clip.
@@ -175,7 +175,7 @@ Cartoon, illustration, video-game graphics, artificial CGI appearance, low-resol
 - A selected-duration duration or this prompt does **not** guarantee monetization eligibility. Check the Page's current Monetization status and current Meta rules before publishing.
 
 ## 14. New video scenario — replace for every generation
-**Selected duration:** [Use 10 seconds by default, or 8/selected duration to match the user's request and the target tool's supported limit.]
+**Selected duration:** [Use 10 seconds by default, or 8/12 seconds to match the user's request and the target tool's supported limit.]
 
 **Location:** [Choose one specific winter location; if using the van, preserve its established location and design.]
 
