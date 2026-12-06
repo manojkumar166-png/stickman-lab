@@ -28,7 +28,7 @@ A recurring story option for SNOW WORLD is a solitary man who lives through the 
 - Build a quiet, compelling routine around survival and comfort: returning to the van, brushing snow from its door, opening a frozen latch, stepping inside, tending a small safe campfire outside, warming a simple meal, pouring a hot drink, checking supplies, arranging firewood, drying gloves, repairing a small item, reading by lantern light, watching snowfall through the window, or preparing for sleep.
 - Invent fresh, specific moments rather than repeating the same “walk to van, open door, enter” sequence. Rotate the activity, weather, time of day, framing, and small story detail. The fire is an outdoor campfire in a safe, plausible spot—not inside the van.
 - Give each 12-second video one central moment. A short chain of directly connected movements is acceptable when it forms one clear action—for example, he brushes snow from the van handle, opens the door, and the warm lived-in interior is revealed. Do not cram a full evening routine into one clip.
-- The recurring man is always **off-camera and never visible**. Tell his story only through first-person POV, environmental evidence, and objects he interacts with. Do not show any part of his body, including hands or boots.
+- The recurring man is never shown externally and his face/body must never be seen from a third-person angle. Tell his story through first-person POV. His own hands, forearms, legs, and boots may appear naturally from the camera's viewpoint when relevant—for example, opening the van door, handling supplies, or stepping through snow.
 - Maintain continuity: same man, same van, same interior layout, same winter setting, and believable changes in snow accumulation, clothing, tools, and supplies. Do not randomly change the van's colour, shape, door position, or interior between related scenes.
 
 ### Creative scene rotation for the van-dweller
@@ -53,7 +53,7 @@ These are starting points. Invent other believable routines, little problems, di
 
 ## 4. POV framing — natural hands, legs, and feet when relevant
 - **Every video must be first-person POV only**, at believable human eye height, as if the viewer is seeing through the character's eyes.
-- Never use third-person, over-the-shoulder, selfie, drone, security-camera, or external character shots. Never show the person's face or full body.
+- Never use third-person, over-the-shoulder, selfie, drone, security-camera, or external character shots. Never show the person's face or full body. Natural first-person views of the POV character's own hands, arms, legs, and boots are allowed when relevant.
 - The person's own hands, forearms, legs, and boots **may and should appear when the action naturally calls for them**: hands opening the van door, holding a cup, arranging firewood, adjusting a lantern; boots stepping through snow; or legs visible naturally when seated.
 - Keep body parts in the correct first-person position, usually near the bottom or edges of the frame. Show only the body parts needed for the action, with realistic anatomy, proportions, clothing, contact, and movement.
 - Do not force hands, legs, or feet into scenes where they serve no purpose. Do not show a separate person, the POV character's face, or an external view of their body.
@@ -158,7 +158,7 @@ Cartoon, illustration, video-game graphics, artificial CGI appearance, low-resol
 ## 14. New video scenario — replace for every generation
 **Location:** [Choose one specific winter location; if using the van, preserve its established location and design.]
 
-**POV character:** [The unseen viewer/van-dweller whose eyes the camera represents. Their own hands, arms, legs, or boots may appear naturally when relevant; never show their face or an external view of them.]
+**POV character:** [The viewer/van-dweller whose eyes the camera represents. Their own hands, arms, legs, or boots may appear naturally when relevant; never show their face or an external view of their body.]
 
 **Main subject:** [Choose one clear focal subject.]
 
@@ -236,6 +236,64 @@ Do not make every video about the van. Rotate between these distinct story famil
 - **Weather events:** a gust sweeps powder from a ridge, snow slips from a roof edge, fog curls between trees, frost grows on a window, a brief shaft of sunlight breaks through cloud, spindrift moves across a frozen lake.
 - **Unusual discoveries:** an old object half-buried in snow, a warm spring steaming in a frozen landscape, a trail of paw prints leading to a hollow log, a tiny patch of open water, a forgotten bell moving in the wind.
 - **Warm/cold contrast:** warm light behind a frosted window, steam rising from a simple outdoor pot, a lantern glowing in a snow shelter entrance, a wool blanket drying indoors, a small stove viewed safely from a distance.
+
+
+### Driving, travelling, and animal adventures — expand the idea range
+Use these as inspiration and invent many more. Keep every scene first-person POV; show the driver's own hands on the steering wheel, dashboard-side view, or boots only when naturally visible. Never show the driver from outside the vehicle. Driving scenes must be slow, controlled, and safe for snowy conditions; no reckless speeding, dangerous stunts, or collisions.
+
+**Snowy driving ideas**
+- Slowly drive a 4x4 along a quiet snow-covered forest road, with gloved hands visible on the steering wheel and snow-laden trees passing naturally.
+- Follow a winding mountain road at dawn, with the headlights illuminating gentle snowfall.
+- Carefully reverse a van into a snow-cleared parking space beside a remote cabin, using mirrors naturally without cuts.
+- Stop at a scenic overlook and watch snow drift across a frozen valley through the windshield.
+- Drive slowly past a frozen lake, with winter trees reflected faintly in patches of open water.
+- Follow fresh tire tracks through a snowy pine forest as light flakes collect on the windshield.
+- Gently clear a small patch of frost from the windshield before setting off.
+- Pull over safely to let a herd of deer cross far ahead on the road.
+- Park beside a quiet trailhead, switch off the engine, and listen to the winter wind.
+- Drive through a village at blue hour, passing warm window lights and snow-covered rooftops.
+- Carefully cross a maintained snowy bridge, with the frozen river visible below.
+- Watch the first sunlight appear over the dashboard while parked in a snowy clearing.
+- Navigate a gentle bend on a ploughed country road, keeping speed slow and steering smooth.
+- Park near a forest edge and notice animal tracks crossing the fresh snow.
+- Sit inside the parked van as snow gathers on the windshield and the wipers clear one gentle sweep.
+
+**Taking animals for a winter walk**
+- Walk a friendly dog along a quiet snowy forest trail; show the POV person's gloved hand holding the leash and the dog trotting ahead.
+- Take a husky for a calm walk across a snowy clearing, with pawprints forming behind it.
+- Let a dog pause to sniff fresh animal tracks beside the path, then continue walking.
+- Walk two dogs together on separate leads along a safe, quiet path, keeping their movement natural and controlled.
+- Guide a dog through shallow powder while its tail moves and snow lightly brushes its paws.
+- Pause beside a frozen pond while the dog watches ducks from a safe distance.
+- Walk a small dog along a cleared village lane, with its little boots or paws stepping carefully through thin snow.
+- Stop to adjust the dog's lead or winter coat, showing only the POV person's hands and the animal.
+- Let a dog explore a snow-covered log, sniff it, then look back toward the camera.
+- Walk a calm horse along a snowy paddock path, holding the lead from a first-person viewpoint and keeping a safe distance.
+- Lead a pony beside a frosted fence while its breath forms a soft cloud in the cold air.
+- Take a dog out at blue hour beneath softly glowing village lamps.
+- Walk a dog through fresh morning snow as gentle flakes settle on its fur.
+- Pause while the dog shakes loose snow from its coat, then continue along the trail.
+- Walk home with the dog toward a warmly lit doorway, keeping the camera at natural eye height.
+
+**Other varied POV adventures**
+- Carry a small sled uphill, then set it down at the top of a gentle, safe slope.
+- Put on snowshoes and take a few deliberate steps through untouched powder.
+- Ski slowly along a beginner-friendly trail, showing ski tips and controlled movement.
+- Hold a thermos while watching wildlife from a respectful distance.
+- Feed birds at a winter feeder, showing hands placing seed while small birds approach.
+- Walk with a small pack to a frozen waterfall and pause to admire it.
+- Use binoculars to observe deer across a snowy meadow.
+- Carry a bundle of kindling from a woodshed to a sheltered outdoor fire area.
+- Open a snow-covered gate and walk through into a quiet winter field.
+- Take a short walk with a dog through a pine forest after fresh snowfall.
+
+**Variety and realism rules for these scenes**
+- Driving, animal walks, van life, wildlife observation, outdoor tasks, and winter sports are different story categories. Rotate between them; do not make every prompt a van scene.
+- In driving scenes, the vehicle remains on a believable road, steering and speed are controlled, and the POV remains inside the vehicle. No exterior tracking shot.
+- In animal-walking scenes, the animal is the visible companion ahead or beside the camera. The POV person's hand/leash may appear naturally; never show the walker externally. Keep leash tension, animal gait, pawprints, and spacing realistic.
+- Respect animal welfare: calm handling, suitable winter conditions, no forcing animals onto unsafe ice, into deep hazardous snow, or near dangerous traffic.
+- Choose one main activity and one clear payoff for each 12-second clip. Do not combine driving, parking, walking the dog, and returning home into one rushed video.
+- Do not repeat the same dog, road, vehicle, or action in consecutive ideas. Vary animal species, breed, setting, route, weather, time of day, and purpose when appropriate.
 
 ### Randomisation rules
 - Do not always choose the van-dweller. Use him as a recurring series character, but alternate with wildlife, landscape, winter tasks, journeys, and other original winter stories.
