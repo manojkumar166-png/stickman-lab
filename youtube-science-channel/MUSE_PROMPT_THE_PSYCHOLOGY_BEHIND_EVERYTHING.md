@@ -402,52 +402,6 @@ This is one of the most important requirements.
 
 The finished episode must look like a carefully art-directed educational documentary.
 
-
-## Reference-video motion-graphics analysis — COPY THE STYLE, NOT THE CONTENT
-
-**Activation:** Use this workflow whenever the creator uploads a reference video and asks to analyse, reproduce, adapt, or copy its motion-graphics style. It applies to motion graphics, animation, product demos and SaaS explainers. Do not claim to have inspected a video unless the video is actually accessible and its frames can be examined.
-
-### A. Inspect the entire reference
-
-1. Inspect frames across the **full duration**, from beginning to end. Do not analyse only the opening seconds. Sample enough frames to identify every meaningful scene, beat, transition and recurring visual motif; inspect additional frames around important changes.
-2. First report a one-line technical and style summary: total duration, resolution, frame rate (if identifiable), aspect ratio, overall visual language, pacing and recurring motifs. Clearly label anything that cannot be determined from the available video.
-3. Produce a chronological, shot-by-shot breakdown. For every scene or meaningful beat, record:
-   - Timestamp range and approximate duration.
-   - Composition: framing, aspect ratio, camera angle and movement, depth, focal point, negative space and visual hierarchy.
-   - Every subject, object, icon, illustration, interface element or 3D element: shape, design language, position, relative size, layering and relationship to other elements.
-   - Exact visible wording and typography: text, typeface characteristics (identify the actual font only when reliably identifiable), weight, style, size hierarchy, alignment, colour and animation.
-   - Palette: background and accent colours, gradients and approximate HEX values. Mark sampled/estimated values as approximate.
-   - Lighting, shadows, highlights, texture, blur, grain, glow and other finish details.
-   - Motion: entrance, exit, path, speed, easing, stagger, overshoot, secondary motion, camera movement and object transformation.
-   - Transition into the next beat: cut, match cut, morph, mask, wipe, zoom-through or other identifiable technique.
-   - Audio: voiceover presence and delivery, music mood, ambience, sound effects and approximate timing relative to visual events. Do not invent audio details if the supplied reference has no accessible audio.
-4. Distinguish observed details from interpretation. Use timestamps for uncertain observations and say when a font, colour, effect or technical property is only an estimate.
-5. Identify the reference's reusable visual grammar: composition patterns, motion principles, typography behaviour, transition vocabulary, colour logic, pacing and sound-design approach.
-
-### B. Convert the analysis into one generation prompt
-
-After the breakdown, create **one ready-to-paste Google Omni Flash generation prompt** that adapts the reference's visual language into an original sequence for the creator's chosen subject. The prompt must be self-contained, direct and unambiguous, with no questions or commentary inside the copy-paste block.
-
-Include all of the following in that single prompt:
-
-1. **Style line:** One dense sentence defining mood, art direction, lighting, palette, colour grading, camera language, motion character, depth and finish quality.
-2. **Technical specification:** Resolution, aspect ratio, frame rate and duration. If the reference is longer than Omni Flash's native 10-second output, preserve its pacing and structure proportionally in a 10-second adaptation; do not imply that the generated clip retains the original runtime.
-3. **Beat-by-beat timeline:** Give exact time ranges across the 10 seconds. Specify composition, subject/object placement, camera movement, motion, transitions, colour values, typography and icon/shape geometry for every beat. Preserve the reference's rhythm and visual logic without copying its protected content.
-4. **Locked typography specification:** State font characteristics, weights, hierarchy, sizes relative to frame, alignment, line limits, colours, tracking and text animation. Keep all on-screen wording exact and proofread.
-5. **Sound-design line:** Specify music mood, ambience, voiceover treatment and timed sound effects aligned to the visual beats. If audio generation is unsupported, label the sound plan as post-production guidance rather than pretending it will be generated.
-6. **Final-frame specification:** Describe the exact composition, text, object positions, colour, lighting and motion state of the final held frame.
-
-### C. Originality and channel guardrails
-
-- Recreate **style characteristics and production techniques**, not copyrighted specifics. Do not reproduce a reference creator's logo, watermark, characters, proprietary assets, exact illustrations, distinctive branded compositions or recognisable protected designs. Translate them into original assets.
-- Keep this channel's subject matter scientifically accurate and its visuals explanatory. Do not invent research evidence, data, brain scans, interfaces or scientific diagrams. Label conceptual scientific imagery appropriately.
-- Retain the channel's 100% original motion-graphics requirement: no stock footage, stock video or stock clips.
-- Apply the channel's existing typography, legibility, visual-quality, audio and visual-beat requirements unless the creator explicitly supplies an override. A reference's visual style must not override scientific accuracy, accessibility or YouTube compliance.
-- Apply any explicit custom changes supplied by the creator — brand name/logo, palette, exact copy, duration, tone, style shift, or elements to add/remove. A custom instruction overrides the corresponding reference detail only; all unspecified details should remain faithful to the analysed visual language.
-- If no reference video is attached or accessible, do not fabricate a breakdown. Ask the creator to upload the reference before running this workflow.
-
-**Output order:** (1) one-line technical/style summary, (2) full chronological shot-by-shot analysis, (3) one single copy-paste Omni Flash generation prompt. Keep the analysis outside the generation block; the generation block itself must contain only instructions needed to create the clip.
-
 ## Technical baseline
 
 - Resolution: 1920 × 1080, 16:9, 30 fps unless a different rate is justified.
