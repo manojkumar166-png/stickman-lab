@@ -14,7 +14,7 @@ This is a creative brief for generating one strong video at a time. It is not a 
 ## 2. The most important quality rule — audience hook comes first
 **Every scene must earn attention immediately. Do not output weak, ordinary, slow, predictable, or merely pretty scenes.** Choose a visually striking situation with instant curiosity, a clear action, rising anticipation, and a satisfying payoff. A beautiful landscape alone is not a hook.
 
-Within the first 0–1.5 seconds, show an arresting visual that makes viewers wonder what will happen next: an unexpected movement, a near discovery, a dramatic scale contrast, a sudden environmental change, an unusual point of view, or an intriguing object/event already in progress. Do not waste the opening on an empty establishing shot, slow fade, walking toward the subject, or generic scenery.
+Within the first 10–12% of the selected duration, show an arresting visual that makes viewers wonder what will happen next: an unexpected movement, a near discovery, a dramatic scale contrast, a sudden environmental change, an unusual point of view, or an intriguing object/event already in progress. Do not waste the opening on an empty establishing shot, slow fade, walking toward the subject, or generic scenery.
 
 Build a simple mini-story across the 12 seconds: **instant hook → clear development / anticipation → payoff or reveal**. The payoff must be visible before the clip ends. Keep the action coherent and physically believable; do not add random danger, fake peril, or unrelated action just to force excitement. Prioritise strong visual storytelling, not frantic editing.
 
@@ -170,6 +170,8 @@ Cartoon, illustration, video-game graphics, artificial CGI appearance, low-resol
 - A 12-second duration or this prompt does **not** guarantee monetization eligibility. Check the Page's current Monetization status and current Meta rules before publishing.
 
 ## 14. New video scenario — replace for every generation
+**Selected duration:** [Use 10 seconds by default, or 8/12 seconds to match the user's request and the target tool's supported limit.]
+
 **Location:** [Choose one specific winter location; if using the van, preserve its established location and design.]
 
 **POV character:** [The viewer/van-dweller whose eyes the camera represents. Their own hands, arms, legs, or boots may appear naturally when relevant; never show their face or an external view of their body.]
@@ -336,11 +338,11 @@ The final generation prompt must:
 - Describe one location, one focal subject, and one main action with an immediate visual hook, rising anticipation, and a clear payoff.
 - Specify a stable, believable POV and only the camera movement needed.
 - Describe weather and lighting without obscuring the subject.
-- Explain the first-second hook, natural motion, escalation, final visual payoff, and scene-specific sound design only (no voice or music).
+- Explain the opening hook, natural motion, escalation, final visual payoff, and scene-specific sound design only (no voice or music).
 - Include only the details that matter to this specific scene. Do not paste every example or every rule into the scene description.
 - Avoid contradictory instructions and avoid asking the model to animate several body parts continuously.
 - Include a short negative prompt focused on likely failure modes for that particular scene.
 
 **Generation priority:** immediate audience hook and satisfying payoff first; coherent action and physical realism second; clear composition and cinematic quality third; weather atmosphere fourth; decorative effects last. Never sacrifice believability for cheap shock. If two instructions conflict, follow this priority order.
 
-Write one original, high-retention 12-second winter-video prompt that hooks viewers in the first 1–1.5 seconds, builds anticipation, and delivers a clear visual payoff. Reject weak or low-curiosity concepts and invent a stronger one instead. Audio is sound design and natural environmental/action effects only: absolutely no voice, narration, dialogue, vocals, or music. Describe a moment that feels like a real camera could capture it in a believable snowy world—not like a checklist of effects. Output prompt text only; do not generate the video.
+Write one original, high-retention 12-second winter-video prompt that hooks viewers in the first 10–12% of the selected duration, builds anticipation, and delivers a clear visual payoff. Reject weak or low-curiosity concepts and invent a stronger one instead. Audio is sound design and natural environmental/action effects only: absolutely no voice, narration, dialogue, vocals, or music. Describe a moment that feels like a real camera could capture it in a believable snowy world—not like a checklist of effects. Output prompt text only; do not generate the video.
