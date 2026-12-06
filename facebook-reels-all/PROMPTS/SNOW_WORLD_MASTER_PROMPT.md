@@ -8,7 +8,7 @@ This is a creative brief for generating one strong video at a time. It is not a 
 - Duration: exactly **12 seconds**.
 - Format: vertical **9:16**, target export **1080 × 1920**.
 - Look: photorealistic, cinematic, natural winter photography; convincing textures, lighting, scale, depth, and weather.
-- **Perspective: first-person POV only, as if the camera is the viewer's eyes. No third-person shots. No person may be visible at any time.** Do not show a face, body, hands, arms, legs, feet, silhouette, shadow, reflection, or camera operator. The viewer experiences the scene directly without seeing the person experiencing it.
+- **Perspective: first-person POV only**, as if the camera is the viewer's eyes. Never use third-person shots or show the person's face or full body. Because this is POV, the person's own hands, forearms, legs, and boots may naturally enter the lower or side edges of the frame when relevant to the action. Show them only when they would realistically be visible from that viewpoint; do not force them into every scene. No external human figure, silhouette, or reflection.
 - One continuous, coherent moment. Avoid unnecessary cuts, montage, time jumps, or sudden changes of location.
 
 ## 2. The most important quality rule
@@ -51,12 +51,13 @@ Use these as idea seeds, not a fixed checklist. Create new variations and avoid 
 
 These are starting points. Invent other believable routines, little problems, discoveries, and moments of comfort that make the character's life feel varied and human.
 
-## 4. POV-only framing — no visible person
-- **Every video must be first-person POV only**, at believable human eye height, as if the viewer is seeing through the unseen character's eyes.
-- Never use third-person, over-the-shoulder, selfie, drone, security-camera, or external character shots.
-- **No human may appear in frame, even partially:** no hands, arms, legs, boots, face, body, silhouette, shadow, reflection, or human-shaped figure in the distance. Do not show the camera operator.
-- Convey actions without showing the person: a van door opens from the viewer's POV, a cup is placed on a surface without visible hands, a curtain moves, footprints appear ahead in fresh snow, or an object changes position naturally. Prefer environmental motion and object-focused moments that do not require visible body parts.
-- Keep the POV camera stable and at natural eye height. Use only subtle, motivated movement such as a slow step or slight turn; do not simulate a visible body.
+## 4. POV framing — natural hands, legs, and feet when relevant
+- **Every video must be first-person POV only**, at believable human eye height, as if the viewer is seeing through the character's eyes.
+- Never use third-person, over-the-shoulder, selfie, drone, security-camera, or external character shots. Never show the person's face or full body.
+- The person's own hands, forearms, legs, and boots **may and should appear when the action naturally calls for them**: hands opening the van door, holding a cup, arranging firewood, adjusting a lantern; boots stepping through snow; or legs visible naturally when seated.
+- Keep body parts in the correct first-person position, usually near the bottom or edges of the frame. Show only the body parts needed for the action, with realistic anatomy, proportions, clothing, contact, and movement.
+- Do not force hands, legs, or feet into scenes where they serve no purpose. Do not show a separate person, the POV character's face, or an external view of their body.
+- When no body part is needed, let the environment, weather, wildlife, and objects provide the motion. Keep the POV camera stable and at natural eye height, with only subtle, motivated movement.
 
 ## 5. Camera movement and continuity
 - Use a steady first-person POV camera only. Movement should be subtle and motivated by the action. Never cut to an external view of a person.
@@ -144,7 +145,7 @@ Use original or properly licensed sound only. Select sounds that match what is a
 ## 12. Negative prompt
 Cartoon, illustration, video-game graphics, artificial CGI appearance, low-resolution textures, oversharpening, excessive blue tint, overexposed snow, fake glow, cluttered composition, rapid cuts, montage, time jump, sudden location change, teleporting objects, morphing scenery, flicker, unstable geometry, impossible snow physics, floating objects, excessive camera shake, rapid zoom, distorted anatomy, malformed hands, extra fingers, twisted wrists, detached arms, duplicated limbs, unnatural legs, feet sliding, walking in place, inconsistent character appearance, changing van design, impossible van interior, van geometry warping, objects appearing or disappearing, fire inside vehicle, unsafe fire placement, human reflection, camera operator, drone shot, text, subtitles, logo, watermark, copied footage, copyrighted characters, unlicensed music.
 
-**Important:** The recurring man must never be visible. All videos are first-person POV only. Never show any human body parts, silhouettes, shadows, or reflections.
+**Important:** All videos are first-person POV only. Never show the person's face or an external view of their body. Show the POV character's own hands, arms, legs, or boots naturally when relevant to the action.
 
 ## 13. Facebook originality and publishing
 - Create original scenes and meaningful creative variation. Do not copy, download, or lightly modify another creator's footage, audio, or storyline.
@@ -157,7 +158,7 @@ Cartoon, illustration, video-game graphics, artificial CGI appearance, low-resol
 ## 14. New video scenario — replace for every generation
 **Location:** [Choose one specific winter location; if using the van, preserve its established location and design.]
 
-**POV character (never visible):** [The unseen viewer/van-dweller whose eyes the camera represents. No human body parts or reflection may appear.]
+**POV character:** [The unseen viewer/van-dweller whose eyes the camera represents. Their own hands, arms, legs, or boots may appear naturally when relevant; never show their face or an external view of them.]
 
 **Main subject:** [Choose one clear focal subject.]
 
@@ -167,7 +168,7 @@ Cartoon, illustration, video-game graphics, artificial CGI appearance, low-resol
 
 **Weather and light:** [Choose snowfall intensity, wind level, and time of day to fit the scene.]
 
-**Camera and framing:** [First-person POV only, at natural eye height; no visible person or body parts.]
+**Camera and framing:** [First-person POV only, at natural eye height; include the POV character's hands, arms, legs, or boots only when naturally relevant to the action; never show face or external body view.]
 
 **Continuity details:** [For van scenes, specify exterior condition, door, interior layout, clothing, and props that must remain consistent.]
 
