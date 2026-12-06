@@ -241,22 +241,27 @@ Do not make every video about the van. Rotate between these distinct story famil
 ### Driving, travelling, and animal adventures — expand the idea range
 Use these as inspiration and invent many more. Keep every scene first-person POV; show the driver's own hands on the steering wheel, dashboard-side view, or boots only when naturally visible. Never show the driver from outside the vehicle. Driving scenes must be slow, controlled, and safe for snowy conditions; no reckless speeding, dangerous stunts, or collisions.
 
-**Snowy driving ideas**
-- Slowly drive a 4x4 along a quiet snow-covered forest road, with gloved hands visible on the steering wheel and snow-laden trees passing naturally.
-- Follow a winding mountain road at dawn, with the headlights illuminating gentle snowfall.
-- Carefully reverse a van into a snow-cleared parking space beside a remote cabin, using mirrors naturally without cuts.
-- Stop at a scenic overlook and watch snow drift across a frozen valley through the windshield.
-- Drive slowly past a frozen lake, with winter trees reflected faintly in patches of open water.
-- Follow fresh tire tracks through a snowy pine forest as light flakes collect on the windshield.
-- Gently clear a small patch of frost from the windshield before setting off.
-- Pull over safely to let a herd of deer cross far ahead on the road.
-- Park beside a quiet trailhead, switch off the engine, and listen to the winter wind.
-- Drive through a village at blue hour, passing warm window lights and snow-covered rooftops.
-- Carefully cross a maintained snowy bridge, with the frozen river visible below.
-- Watch the first sunlight appear over the dashboard while parked in a snowy clearing.
-- Navigate a gentle bend on a ploughed country road, keeping speed slow and steering smooth.
-- Park near a forest edge and notice animal tracks crossing the fresh snow.
-- Sit inside the parked van as snow gathers on the windshield and the wipers clear one gentle sweep.
+**Active winter adventures (not car driving)**
+- Strap on snowshoes and walk through deep, untouched powder in a quiet pine forest.
+- Pull a small sled uphill, sit down, and glide safely down a gentle snowy slope.
+- Ski along a peaceful beginner-friendly trail, showing ski tips and smooth controlled turns.
+- Explore a frozen waterfall on foot, carefully approaching a safe viewing area and noticing ice formations.
+- Walk across a snowy ridge on a marked, safe trail as wind moves loose powder.
+- Try cross-country skiing through a forest track, with rhythmic ski movement visible at the bottom of the POV frame.
+- Ride a dog sled along a wide, established snowy trail, with the dogs and trail visible ahead.
+- Go ice skating at a maintained outdoor rink, showing skates and smooth gliding movement.
+- Climb a short, safe snowy hill and look out over a wide winter valley.
+- Walk with trekking poles through fresh snow, leaving a clear trail of footprints.
+- Toboggan down a gentle hill, with the sled's front edge and boots occasionally visible.
+- Follow a marked winter hiking trail past frozen streams and snow-covered branches.
+- Try a short snowboarding run on a gentle slope, showing the board and controlled turns.
+- Cross a snowy meadow on snowshoes and pause to watch a distant herd of deer.
+- Explore the edge of an icy gorge from a safe marked viewpoint, admiring frozen cascades.
+- Build a small snow shelter or snow fort, showing one simple step such as shaping a wall.
+- Throw a snowball at a tree trunk and watch powder fall from its branches.
+- Make a short snow angel, with gloved hands and boots naturally entering the POV frame.
+- Climb aboard a chairlift and look out over snow-covered slopes from the rider's POV.
+- Walk along a frozen lakeshore, staying on safe ground, and inspect bubbles trapped beneath clear ice.
 
 **Taking animals for a winter walk**
 - Walk a friendly dog along a quiet snowy forest trail; show the POV person's gloved hand holding the leash and the dog trotting ahead.
@@ -288,9 +293,8 @@ Use these as inspiration and invent many more. Keep every scene first-person POV
 - Take a short walk with a dog through a pine forest after fresh snowfall.
 
 **Variety and realism rules for these scenes**
-- Driving, animal walks, van life, wildlife observation, outdoor tasks, and winter sports are different story categories. Rotate between them; do not make every prompt a van scene.
-- In driving scenes, the vehicle remains on a believable road, steering and speed are controlled, and the POV remains inside the vehicle. No exterior tracking shot.
-- In animal-walking scenes, the animal is the visible companion ahead or beside the camera. The POV person's hand/leash may appear naturally; never show the walker externally. Keep leash tension, animal gait, pawprints, and spacing realistic.
+- Active winter adventures (such as snowshoeing, sledding, skiing, snowboarding, skating, winter hiking, and exploring frozen waterfalls), animal walks, van life, wildlife observation, and outdoor tasks are different story categories. Rotate between them; do not make every prompt a van scene. In this prompt, adventure means doing outdoor winter activities—not driving a car.
+- - In animal-walking scenes, the animal is the visible companion ahead or beside the camera. The POV person's hand/leash may appear naturally; never show the walker externally. Keep leash tension, animal gait, pawprints, and spacing realistic.
 - Respect animal welfare: calm handling, suitable winter conditions, no forcing animals onto unsafe ice, into deep hazardous snow, or near dangerous traffic.
 - Choose one main activity and one clear payoff for each 12-second clip. Do not combine driving, parking, walking the dog, and returning home into one rushed video.
 - Do not repeat the same dog, road, vehicle, or action in consecutive ideas. Vary animal species, breed, setting, route, weather, time of day, and purpose when appropriate.
