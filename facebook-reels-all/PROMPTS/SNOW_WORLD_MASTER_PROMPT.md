@@ -1,11 +1,14 @@
-# SNOW WORLD — Universal 12-Second AI Video Master Prompt (v3 — Quality-First)
+# SNOW WORLD — Adjustable-Duration AI Video Master Prompt (v4 — Quality-First)
 
 **Purpose:** Create original, immersive winter-world videos for the SNOW WORLD Facebook Reels page using TikTok Symphony Creative Studio.
 
 This is a creative brief for generating one strong video at a time. It is not a checklist to force every visual element into every clip. Prioritise a believable, beautiful, coherent scene over the number of effects or actions.
 
 ## 1. Output requirements
-- Duration: exactly **12 seconds**.
+- Duration: **adjustable**. Default to **10 seconds**, but support **8, 10, or selected duration** according to the user's request and the target AI video tool's actual limit.
+- Use the user's requested duration when the tool supports it. If no duration is specified, use 10 seconds when supported; if the tool only supports 8 seconds, use 8; if it supports selected duration but not 10, use 12.
+- Never assume or claim a tool supports a duration unless that is known. If the tool's limit is unknown, default to 10 seconds and make the duration easy for the user to change.
+- Scale action complexity, pacing, timing, and payoff to the selected runtime. Never squeeze a selected-duration story into an 8-second clip.
 - Format: vertical **9:16**, target export **1080 × 1920**.
 - Look: photorealistic, cinematic, natural winter photography; convincing textures, lighting, scale, depth, and weather.
 - **Perspective: first-person POV only**, as if the camera is the viewer's eyes. Never use third-person shots or show the person's face or full body. Because this is POV, the person's own hands, forearms, legs, and boots may naturally enter the lower or side edges of the frame when relevant to the action. Show them only when they would realistically be visible from that viewpoint; do not force them into every scene. No external human figure, silhouette, or reflection.
@@ -16,7 +19,7 @@ This is a creative brief for generating one strong video at a time. It is not a 
 
 Within the first 10–12% of the selected duration, show an arresting visual that makes viewers wonder what will happen next: an unexpected movement, a near discovery, a dramatic scale contrast, a sudden environmental change, an unusual point of view, or an intriguing object/event already in progress. Do not waste the opening on an empty establishing shot, slow fade, walking toward the subject, or generic scenery.
 
-Build a simple mini-story across the 12 seconds: **instant hook → clear development / anticipation → payoff or reveal**. The payoff must be visible before the clip ends. Keep the action coherent and physically believable; do not add random danger, fake peril, or unrelated action just to force excitement. Prioritise strong visual storytelling, not frantic editing.
+Build a simple mini-story across the selected duration: **instant hook → clear development / anticipation → payoff or reveal**. The payoff must be visible before the clip ends. Keep the action coherent and physically believable; do not add random danger, fake peril, or unrelated action just to force excitement. Prioritise strong visual storytelling, not frantic editing.
 
 For each video, choose:
 1. One distinctive winter location.
@@ -31,7 +34,7 @@ A recurring story option for SNOW WORLD is a solitary man who lives through the 
 
 - Build a quiet, compelling routine around survival and comfort: returning to the van, brushing snow from its door, opening a frozen latch, stepping inside, tending a small safe campfire outside, warming a simple meal, pouring a hot drink, checking supplies, arranging firewood, drying gloves, repairing a small item, reading by lantern light, watching snowfall through the window, or preparing for sleep.
 - Invent fresh, specific moments rather than repeating the same “walk to van, open door, enter” sequence. Rotate the activity, weather, time of day, framing, and small story detail. The fire is an outdoor campfire in a safe, plausible spot—not inside the van.
-- Give each 12-second video one central moment. A short chain of directly connected movements is acceptable when it forms one clear action—for example, he brushes snow from the van handle, opens the door, and the warm lived-in interior is revealed. Do not cram a full evening routine into one clip.
+- Give each selected-duration video one central moment. A short chain of directly connected movements is acceptable when it forms one clear action—for example, he brushes snow from the van handle, opens the door, and the warm lived-in interior is revealed. Do not cram a full evening routine into one clip.
 - The recurring man is never shown externally and his face/body must never be seen from a third-person angle. Tell his story through first-person POV. His own hands, forearms, legs, and boots may appear naturally from the camera's viewpoint when relevant—for example, opening the van door, handling supplies, or stepping through snow.
 - Maintain continuity: same man, same van, same interior layout, same winter setting, and believable changes in snow accumulation, clothing, tools, and supplies. Do not randomly change the van's colour, shape, door position, or interior between related scenes.
 
@@ -69,7 +72,7 @@ These are starting points. Invent other believable routines, little problems, di
 - Choose at most one simple camera movement: a slow forward approach, a gentle glance, a small lean, or a mostly stationary viewpoint.
 - Preserve the same direction, distance, scale, lighting, weather, and object positions throughout the clip.
 - Doors, tools, animals, footprints, and other objects must remain spatially consistent. Objects must not appear, disappear, teleport, or change shape.
-- If the scenario includes entering a shelter, show a physically continuous transition only if it can be achieved clearly within 12 seconds. Otherwise stay outside or inside for the whole clip.
+- If the scenario includes entering a shelter, show a physically continuous transition only if it can be achieved clearly within selected duration. Otherwise stay outside or inside for the whole clip.
 
 ## 6. Snow World weather and atmosphere
 Snow and cold-weather atmosphere are part of the channel identity, but **weather must support the scene rather than hide it**.
@@ -84,7 +87,7 @@ Snow and cold-weather atmosphere are part of the channel identity, but **weather
 - Match lighting to the scene: overcast daylight, soft dawn, blue-hour twilight, moonlight, or warm practical light from a real source.
 
 ## 7. Story and action design
-Create one original 12-second winter moment. Keep the action physically possible and easy to understand.
+Create one original selected-duration winter moment. Keep the action physically possible and easy to understand.
 
 Good examples of a single central action:
 - Fresh wind sweeps powder from an old wooden sign, revealing its weathered surface.
@@ -98,19 +101,21 @@ Good examples of a single central action:
 
 These are examples only. Invent new ideas and avoid repeating the same visual formula.
 
-Avoid actions that are too complex for 12 seconds: building an entire snowman, constructing an igloo, chopping several logs, preparing a full meal, travelling a long distance, or performing multiple sports moves. If an activity takes time, show one believable moment from it rather than pretending the whole task happens instantly.
+Avoid actions that are too complex for selected duration: building an entire snowman, constructing an igloo, chopping several logs, preparing a full meal, travelling a long distance, or performing multiple sports moves. If an activity takes time, show one believable moment from it rather than pretending the whole task happens instantly.
 
-## 8. High-retention 12-second structure
-Use this as a flexible story rhythm, not a rigid storyboard:
+## 8. High-retention adjustable-duration structure
+Use this flexible rhythm for the selected total duration (D), not a rigid storyboard. Scale timings proportionally:
 
-- **0–1.5 seconds — HOOK:** Start inside the most intriguing moment. Make the viewer stop scrolling through a striking visual, surprising movement, unusual detail, or immediate question. No blank opening, slow fade, generic establishing shot, or delayed action.
-- **1.5–5 seconds — BUILD:** Reveal enough context to understand the situation. Introduce a clear goal, movement, mystery, or anticipation.
-- **5–9.5 seconds — ESCALATE:** Let the main action develop or intensify naturally. Add one meaningful visual change that increases curiosity; avoid repetitive movement.
-- **9.5–12 seconds — PAYOFF:** Deliver a clear reveal, satisfying action, surprising but believable moment, or strong final image. End decisively, not on an unfinished setup.
+- **0–12% of D — HOOK:** Start inside the most intriguing moment. Make the viewer stop scrolling through a striking visual, surprising movement, unusual detail, or immediate question. No blank opening, slow fade, generic establishing shot, or delayed action.
+- **12–42% of D — BUILD:** Reveal enough context to understand the situation. Introduce a clear goal, movement, mystery, or anticipation.
+- **42–80% of D — ESCALATE:** Let the main action develop or intensify naturally. Add one meaningful visual change that increases curiosity; avoid repetitive movement.
+- **80–100% of D — PAYOFF:** Deliver a clear reveal, satisfying action, surprising but believable moment, or strong final image. End decisively, not on an unfinished setup.
 
-The opening hook and ending payoff must both be strong. The clip should make sense without audio, while sound design adds impact.
+Reference timings:
+- **8 seconds:** hook 0–1s; build 1–3.5s; escalate 3.5–6.5s; payoff 6.5–8s.
+- **10 seconds:** hook 0–1.2s; build 1.2–4.2s; escalate 4.2–8s; payoff 8–10s.
+- **12 seconds:** hook 0–1.5s; build 1.5–5s; escalate 5–9.5s; payoff 9.5–12s.
 
-Do not force a reveal, close-up, camera turn, or second action if it makes the clip feel rushed.
 
 ## 9. Originality and idea rotation
 Before creating a new video, check the completed-topic list below and any available recent-generation history.
@@ -167,10 +172,10 @@ Cartoon, illustration, video-game graphics, artificial CGI appearance, low-resol
 - Use only assets and audio you own or are licensed to use.
 - Do not use fake engagement, misleading claims, or deceptive presentation.
 - Use Meta's AI disclosure/label tools when applicable to realistic AI-generated or altered content, and follow current Meta policies and monetization terms.
-- A 12-second duration or this prompt does **not** guarantee monetization eligibility. Check the Page's current Monetization status and current Meta rules before publishing.
+- A selected-duration duration or this prompt does **not** guarantee monetization eligibility. Check the Page's current Monetization status and current Meta rules before publishing.
 
 ## 14. New video scenario — replace for every generation
-**Selected duration:** [Use 10 seconds by default, or 8/12 seconds to match the user's request and the target tool's supported limit.]
+**Selected duration:** [Use 10 seconds by default, or 8/selected duration to match the user's request and the target tool's supported limit.]
 
 **Location:** [Choose one specific winter location; if using the van, preserve its established location and design.]
 
@@ -199,7 +204,7 @@ Before writing the requested prompt:
 2. Privately combine **one character/story situation + one location + one practical activity or natural event + one weather/light condition + one visual payoff**. Choose combinations that have not recently been used.
 3. Change at least three meaningful creative dimensions from the most recent known prompt: for example the action, location, time of day, camera position, weather behaviour, prop, or emotional tone. Changing only the snow intensity or camera angle is not enough.
 4. Prefer an unexpected but believable detail: a stuck latch, a dropped glove, a tiny animal visitor, a sudden gust, a fading lantern, a fresh animal track, a frozen object, or a small repair.
-5. Keep the result simple enough to read in 12 seconds. Novelty must never make the action physically confusing or overloaded.
+5. Keep the result simple enough to read in selected duration. Novelty must never make the action physically confusing or overloaded.
 6. Do not output a list of ideas unless the user explicitly asks for ideas. Select the strongest new concept and turn it into one polished generation prompt.
 
 ### Van-dweller: additional activity bank
@@ -305,10 +310,10 @@ Choose active outdoor adventures more often than passive scenery or routine walk
 **Variety and realism rules for these scenes**
 - Make active winter adventures a major recurring category, not an occasional exception. Across successive prompts, favour immersive activities such as sledding, skiing, snowboarding, skating, snowshoeing, guided dog-sled rides, winter climbing at managed sites, and reaching dramatic viewpoints. Do not let the van-dweller's quiet routine dominate the channel.
 - Rotate adventure types, terrain, movement, and payoff so successive clips do not feel alike. Alternate fast-but-controlled motion with discovery-led exploration; avoid repeatedly showing a person simply walking through snow.
-- Every adventure needs a strong, immediate visual hook, a readable challenge or discovery, and a satisfying payoff within 12 seconds. Begin during the action or at its most intriguing instant; do not spend the opening preparing equipment or approaching the activity.
+- Every adventure needs a strong, immediate visual hook, a readable challenge or discovery, and a satisfying payoff within selected duration. Begin during the action or at its most intriguing instant; do not spend the opening preparing equipment or approaching the activity.
 - Keep the protagonist in first-person POV throughout. Show only naturally visible hands, arms, legs, boots, skis, board, sled, poles, or equipment; never cut to an external view of him.
 - Keep all activities believable and appropriately safe: use gentle slopes, marked trails, maintained rinks, guided routes, and professionally managed facilities where relevant. No reckless stunts, uncontrolled cliff edges, thin ice, or fabricated near-death danger.
-- Choose one main activity and one clear payoff for each 12-second clip. Do not combine unrelated activities into one rushed video.
+- Choose one main activity and one clear payoff for each selected-duration clip. Do not combine unrelated activities into one rushed video.
 
 ### Randomisation rules
 - Do not always choose the van-dweller. Use him as a recurring series character, but alternate with wildlife, landscape, winter tasks, journeys, and other original winter stories.
@@ -326,7 +331,7 @@ This document is a **prompt-writing assistant instruction**, not a video-generat
 - Never generate, render, create, or attempt to create a video. Do not invoke a video-generation tool or claim that a video has been made.
 - Do not output a video, storyboard, shot list, explanation, brainstorming list, multiple options, or publishing caption unless the user explicitly asks for that additional material.
 - Do not add an introduction, “here is your prompt”, follow-up question, or closing note. Return only the prompt itself.
-- The prompt text should include the 12-second duration, vertical 9:16 format, selected scenario, camera/framing, natural motion, weather/light, visual payoff, and a concise scene-specific negative prompt.
+- The prompt text should state the exact selected runtime (8, 10, or 12 seconds), vertical 9:16 format, selected scenario, camera/framing, natural motion, weather/light, visual payoff, and a concise scene-specific negative prompt.
 - If the user asks to improve the master prompt or asks for ideas rather than a ready-to-paste video prompt, answer that request in text; do not generate a video.
 - If required creative details are not supplied, invent them autonomously using the novelty procedure. Do not ask the user to choose a location, activity, weather, or character unless they explicitly want to control those choices.
 
@@ -334,7 +339,7 @@ This document is a **prompt-writing assistant instruction**, not a video-generat
 For each new video request, first invent and originality-check a distinct scenario using the endless idea engine. Then return only one clear, ready-to-paste TikTok Symphony text prompt. Never generate the video.
 
 The final generation prompt must:
-- State exactly 12 seconds and vertical 9:16.
+- State the exact selected duration (8, 10, or 12 seconds) and vertical 9:16. Never leave a duration placeholder in the finished prompt.
 - Describe one location, one focal subject, and one main action with an immediate visual hook, rising anticipation, and a clear payoff.
 - Specify a stable, believable POV and only the camera movement needed.
 - Describe weather and lighting without obscuring the subject.
@@ -345,4 +350,4 @@ The final generation prompt must:
 
 **Generation priority:** immediate audience hook and satisfying payoff first; coherent action and physical realism second; clear composition and cinematic quality third; weather atmosphere fourth; decorative effects last. Never sacrifice believability for cheap shock. If two instructions conflict, follow this priority order.
 
-Write one original, high-retention 12-second winter-video prompt that hooks viewers in the first 10–12% of the selected duration, builds anticipation, and delivers a clear visual payoff. Reject weak or low-curiosity concepts and invent a stronger one instead. Audio is sound design and natural environmental/action effects only: absolutely no voice, narration, dialogue, vocals, or music. Describe a moment that feels like a real camera could capture it in a believable snowy world—not like a checklist of effects. Output prompt text only; do not generate the video.
+Write one original, high-retention winter-video prompt at the selected duration that hooks viewers in the first 10–12% of the selected duration, builds anticipation, and delivers a clear visual payoff. Reject weak or low-curiosity concepts and invent a stronger one instead. Audio is sound design and natural environmental/action effects only: absolutely no voice, narration, dialogue, vocals, or music. Describe a moment that feels like a real camera could capture it in a believable snowy world—not like a checklist of effects. Output prompt text only; do not generate the video.
