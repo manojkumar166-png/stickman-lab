@@ -255,27 +255,39 @@ Do not make every video about the van. Rotate between these distinct story famil
 ### Driving, travelling, and animal adventures — expand the idea range
 Use these as inspiration and invent many more. Keep every scene first-person POV; show the driver's own hands on the steering wheel, dashboard-side view, or boots only when naturally visible. Never show the driver from outside the vehicle. Driving scenes must be slow, controlled, and safe for snowy conditions; no reckless speeding, dangerous stunts, or collisions.
 
-**Active winter adventures (not car driving)**
-- Strap on snowshoes and walk through deep, untouched powder in a quiet pine forest.
-- Pull a small sled uphill, sit down, and glide safely down a gentle snowy slope.
-- Ski along a peaceful beginner-friendly trail, showing ski tips and smooth controlled turns.
-- Explore a frozen waterfall on foot, carefully approaching a safe viewing area and noticing ice formations.
-- Walk across a snowy ridge on a marked, safe trail as wind moves loose powder.
-- Try cross-country skiing through a forest track, with rhythmic ski movement visible at the bottom of the POV frame.
-- Ride a dog sled along a wide, established snowy trail, with the dogs and trail visible ahead.
-- Go ice skating at a maintained outdoor rink, showing skates and smooth gliding movement.
-- Climb a short, safe snowy hill and look out over a wide winter valley.
-- Walk with trekking poles through fresh snow, leaving a clear trail of footprints.
-- Toboggan down a gentle hill, with the sled's front edge and boots occasionally visible.
-- Follow a marked winter hiking trail past frozen streams and snow-covered branches.
-- Try a short snowboarding run on a gentle slope, showing the board and controlled turns.
-- Cross a snowy meadow on snowshoes and pause to watch a distant herd of deer.
-- Explore the edge of an icy gorge from a safe marked viewpoint, admiring frozen cascades.
-- Build a small snow shelter or snow fort, showing one simple step such as shaping a wall.
-- Throw a snowball at a tree trunk and watch powder fall from its branches.
-- Make a short snow angel, with gloved hands and boots naturally entering the POV frame.
-- Climb aboard a chairlift and look out over snow-covered slopes from the rider's POV.
-- Walk along a frozen lakeshore, staying on safe ground, and inspect bubbles trapped beneath clear ice.
+**High-hook active winter adventures (not car driving)**
+Choose active outdoor adventures more often than passive scenery or routine walking. The viewer should feel they are experiencing the action through the protagonist's eyes. Start with the most exciting readable moment already happening, then build to a clear, satisfying result. Keep every activity controlled, plausible, and appropriate to a safe route or managed area.
+
+- Launch a sled down a winding but gentle forest run; snow sprays past the POV and the sled settles at a beautiful open clearing.
+- Make one clean ski turn through fresh powder, with the ski tips cutting a crisp arc and a plume of snow briefly filling the lower frame.
+- Snowboard over a small, shaped terrain-park roller and land smoothly, then reveal the slope ahead.
+- Follow a marked snowshoe trail when a sudden gust uncovers a line of fresh animal tracks crossing the path.
+- Cross-country ski over a gentle rise; crest it to reveal a vast snow-covered valley.
+- Skate across a maintained frozen pond and perform one controlled turn that sends a fine fan of ice crystals outward.
+- Ride a chairlift through falling snow as it emerges above the treetops to reveal a dramatic mountain panorama.
+- Ride a dog sled along a wide established trail; the team accelerates naturally around a gentle bend and powder streams beneath the runners.
+- Trek with poles up a safe marked ridge as wind lifts a veil of powder and reveals a striking mountain view.
+- Follow a winter hiking trail to a frozen waterfall; round a tree and reveal the immense ice curtain.
+- Explore a maintained ice-cave visitor route as light passes through translucent blue ice; reveal trapped bubbles and sculpted formations.
+- Try ice climbing only at a professionally managed climbing area, showing one controlled placement and a secure upward movement from the climber's POV.
+- Cross a snow bridge on a maintained trail, with the stream visible safely below through a natural opening.
+- Pull a sled to the top of a small hill, sit, push off, and glide through a line of soft powder.
+- Snowshoe through a forest as a heavy branch releases a dramatic curtain of powder just ahead on the trail.
+- Step onto a maintained outdoor rink and glide past frosted trees, finishing with one clean, controlled spin.
+- Take a guided snowmobile tour only on a designated trail, showing a controlled turn and the snowy route opening ahead; no speed stunts.
+- Climb a short snowy ascent using trekking poles; at the crest, reveal a frozen lake far below from a safe viewpoint.
+- Follow a marked trail beside a frozen river as a brief gust sweeps spindrift across the ice.
+- Try a beginner-friendly ski jump at a managed terrain park, making a small controlled hop and smooth landing.
+- Toboggan through a gentle banked curve, with the front of the sled visible and snow rushing by at ground level.
+- Cross a snowy meadow on snowshoes; a nearby flock of birds lifts from the snow in a sudden coordinated burst.
+- Join a guided winter wildlife-tracking excursion and discover fresh tracks leading to a distant animal visible between trees.
+- Use a safe designated snow-tubing lane; the tube spins gently once and comes to rest facing a surprising mountain view.
+- Build one section of a snow fort, then test its shape with a soft snowball that breaks cleanly against the wall.
+- Throw a snowball upward beneath a snow-loaded branch and capture the powder shower falling through the POV frame.
+- Climb aboard a mountain gondola and pass through a cloud of fine snow before the summit station appears.
+- Walk a marked route to a frozen coastal viewpoint as waves move beneath a fringe of shoreline ice.
+- Cross a groomed snowfield on skis and stop beside a trail marker half-buried in fresh powder.
+- Take a guided snow-bike ride on a designated beginner trail, showing one smooth turn and the track left behind.
 
 **Other varied POV adventures**
 - Carry a small sled uphill, then set it down at the top of a gentle, safe slope.
@@ -289,7 +301,11 @@ Use these as inspiration and invent many more. Keep every scene first-person POV
 - Open a snow-covered gate and walk through into a quiet winter field.
 
 **Variety and realism rules for these scenes**
-- Active winter adventures (such as snowshoeing, sledding, skiing, snowboarding, skating, winter hiking, and exploring frozen waterfalls), van life, wildlife observation, and outdoor tasks are different story categories. Rotate between them; do not make every prompt a van scene. In this prompt, adventure means doing outdoor winter activities—not driving a car.
+- Make active winter adventures a major recurring category, not an occasional exception. Across successive prompts, favour immersive activities such as sledding, skiing, snowboarding, skating, snowshoeing, guided dog-sled rides, winter climbing at managed sites, and reaching dramatic viewpoints. Do not let the van-dweller's quiet routine dominate the channel.
+- Rotate adventure types, terrain, movement, and payoff so successive clips do not feel alike. Alternate fast-but-controlled motion with discovery-led exploration; avoid repeatedly showing a person simply walking through snow.
+- Every adventure needs a strong, immediate visual hook, a readable challenge or discovery, and a satisfying payoff within 12 seconds. Begin during the action or at its most intriguing instant; do not spend the opening preparing equipment or approaching the activity.
+- Keep the protagonist in first-person POV throughout. Show only naturally visible hands, arms, legs, boots, skis, board, sled, poles, or equipment; never cut to an external view of him.
+- Keep all activities believable and appropriately safe: use gentle slopes, marked trails, maintained rinks, guided routes, and professionally managed facilities where relevant. No reckless stunts, uncontrolled cliff edges, thin ice, or fabricated near-death danger.
 - Choose one main activity and one clear payoff for each 12-second clip. Do not combine unrelated activities into one rushed video.
 
 ### Randomisation rules
