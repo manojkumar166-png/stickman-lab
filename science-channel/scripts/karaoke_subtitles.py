@@ -234,11 +234,23 @@ def transcribe_and_align(audio_path, device="cpu", model_name="large-v3-turbo"):
 def generate_karaoke_ass(audio_path, output_path, width=1920, height=1080):
     words = transcribe_and_align(audio_path)
     anchor_x = width // 2
-    # Keep captions close to the bottom edge, matching the faster-whisper layout.
-    # This renderer is shared by both faster-whisper and WhisperX backends.
-    anchor_y = round(height * 0.94)
+    portrait = height > width
+    # Portrait captions use a smaller width-aware font and a higher safe-area
+    # anchor so two-line karaoke text stays readable without touching the bottom.
+    if portrait:
+        font_size = round(min(height * 0.038, width * 0.075))
+        anchor_y = round(height * 0.90)
+        max_group_words, max_group_chars, max_line_chars = 8, 42, max(18, min(26, round(width / 32)))
+        side_margin = round(width * 0.07)
+        outline = max(2, round(width * 0.004))
+    else:
+        font_size = round(height * 0.052)
+        anchor_y = round(height * 0.94)
+        max_group_words, max_group_chars, max_line_chars = 14, 84, 42
+        side_margin = 100
+        outline = 4
     header = f"""[Script Info]
-Title: WhisperX Word Karaoke Captions
+Title: Word Karaoke Captions
 ScriptType: v4.00+
 PlayResX: {width}
 PlayResY: {height}
@@ -247,16 +259,16 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Karaoke,DejaVu Sans,{int(height * 0.052)},&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,4,1,2,100,100,0,1
+Style: Karaoke,DejaVu Sans,{font_size},&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,{outline},1,2,{side_margin},{side_margin},0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     events = []
-    groups = make_groups(words)
+    groups = make_groups(words, max_words=max_group_words, max_chars=max_group_chars)
     for group in groups:
         phrase = [item["word"] for item in group]
-        line_breaks = wrap_phrase(phrase)
+        line_breaks = wrap_phrase(phrase, max_line_chars=max_line_chars)
         for index, word in enumerate(group):
             start = word["start"]
             end = group[index + 1]["start"] if index + 1 < len(group) else word["end"]
