@@ -357,7 +357,8 @@ Finish each Reel plan with a checklist:
 - [ ] Every asset's individual licence and restrictions have been checked.
 - [ ] Source URLs and licence evidence have been recorded.
 - [ ] Timeline is 18–20 seconds unless I requested otherwise.
-- [ ] Vertical framing is correct and subjects are not awkwardly cropped.
+- [ ] Final frame is portrait 9:16 (1080 × 1920); no landscape, square, or 4:5 output.
+- [ ] Every shot fills the 9:16 frame without stretching, black bars, or awkwardly cropped subjects.
 - [ ] Colour grade is consistent and natural.
 - [ ] Transitions are purposeful rather than excessive.
 - [ ] Emotional text is readable and not obstructive.
