@@ -252,93 +252,90 @@ Do this instead:
 5. Never redraw the face. Never generate a new face. If the mouth looks like a moustache, the mouth is drawn too high / too wide — move it inside the smile and shrink it, do not redraw Sam.
 
 
-## 4b. How we created the Sam videos — step by step, so you know exactly how
+## 4b. How we drew the VIDEO — not Sam, the video itself
 
-This is how Sam Reels were actually made — Reel 55 "Car lease vs buy" is the
-proof, 57.7s, -18.2 LUFS. Follow these steps in order. Do not invent a different way.
+Sam is NOT drawn. Sam is a pose IMAGE placed on the frame. What is DRAWN
+in code, frame by frame, is the VIDEO around him: the background, the charts,
+the bars, the numbers counting up, the pills, the captions. That is what
+this section tells you. Do not draw Sam. Draw the video.
 
-### What we used to DRAW Sam
-1. **The pose images themselves** — Sam is NOT drawn in code. He is an image.
-   One fixed reference image (Option 3, teal hoodie), and 5-7 pose images
-   generated from that ONE reference, only the pose/expression/prop changes.
-   Never redraw Sam, never generate a new Sam, never use the old stickman.
-2. **stickman-skill** — https://github.com/krishnagoswami52/stickman-skill
-   The engine that animates Sam. A JS film rendered in headless Chromium via
-   Playwright → ffmpeg, MP4 entirely from code. Skill at `~/.claude/skills/stickman/`,
-   Playwright 1.65.3 + Chromium 159. It draws the pose image on a JS Canvas,
-   moves it (breathing, blink, head turn, camera push-in), and records frames.
-3. **Sam v3 rig** — `finance-channel/reel-01-pro-sam-teal-v3/`
-   The rig to copy: `sam.js`, `film.js`, `chars.js`, `core.js`, `motion.js`,
-   `props.js`, `audio_mix.py`, `film.json`, `index.html`. This is the exact-image
-   puppet — Sam cut out from the reference photo, split into layers, animated
-   as a puppet. Do not start from scratch, copy this rig.
-4. **Python + PIL** — the cut-out and the charts.
-   Cut-out: chroma-key the uniform navy background (distance > 28), fill holes,
-   feather alpha 1 px. Feet plant at the same y in every shot (Reel 55: Sam
-   height 770, feet y=1620, head top ~y=850). Charts: make-the-film / Motion
-   Canvas / animate, live computed numbers, bars grow, numbers count up.
-   Graph top half (y~170-800), Sam bottom half, never overlapping.
-5. **Muse TTS + faster-whisper + SFX Kit + ffmpeg** — same as the no-Sam videos.
-   Narration one file per segment, word-by-word captions (tiny model, merge
-   comma tokens), SFX only, loudnorm to -18 LUFS, 1080x1920, 30fps, h264 + AAC.
+### What we used to draw the video
+1. **make-the-film** — https://github.com/JamesDimachkie/make-the-film
+   The main drawing tool. A custom Python + PIL 2D vector renderer: Python
+   code draws every frame (background, bars, lines, numbers, pills) with PIL,
+   frames are piped raw into ffmpeg. No browser, no GPU, CPU-only.
+   Copy `finance-channel/fast52_54/render_fast.py` for the chart parts and
+   `finance-channel/reel-55-car-lease-vs-buy/render55.py` for the Sam layout —
+   do not write a new renderer from scratch.
+2. **Python + PIL** — the actual drawing engine.
+   Canvas 1080x1920, 30fps, one `draw_frame(reel, i)` function, PIL ImageDraw.
+   Palette: NAVY (10,22,40), NAVY2 (16,34,62), GOLD (245,185,66),
+   GREEN (46,204,113), CORAL (228,87,46), WHITE, GREY (140,160,190).
+   Fonts: DejaVuSans-Bold / DejaVuSans at `/usr/share/fonts/truetype/dejavu/`.
+   Easing: `ease_out(t) = 1-(1-t)^3`, `ease_out_back`, `ease_in_out(t) = t²(3−2t)`.
+   Bars grow with `ease_out`, chips pop with `ease_out_back`, line charts with
+   `ease_in_out`. Text safety: a `text_fit` helper that shrinks the font until
+   the text fits (never below 18 pt) — long lines must never overflow the frame.
+3. **Motion Canvas** — https://motioncanvas.io
+   Chart-led shots and count-ups. Code-driven animation in TypeScript, renders
+   1080x1920 @ 30fps (set this explicitly — it defaults to 1920x1080 @ 60fps).
+   ~0.17s/frame on CPU.
+4. **animate** (Claude Code repo, math style)
+   Number-led explainers. Live tracker dot, live balance readout, math-style
+   charts. Renders at 24 fps — when compositing into a 30 fps Reel, map film
+   time to piece frame by `* 24`, clamp to the last frame.
+5. **Manim** Community v0.22.1 — backup for charts. Python, venv
+   `~/workspace/motion-graphics/venv-manim`, LaTeX required. Must set
+   `config.frame_width = 4.5` and `config.frame_height = 8` explicitly, or the
+   scene letterboxes.
+6. **Three.js** — `motion-graphics/web/` — 3D-ish shots only, spinning coin,
+   3D jar. Renders in the browser, fast, no GPU needed.
+7. **stickman-skill** — https://github.com/krishnagoswami52/stickman-skill
+   The RENDERER for Sam Reels, not a drawing tool. A JS film rendered in
+   headless Chromium via Playwright → ffmpeg. It takes the pose IMAGE, places
+   it on the frame, moves it (breathing, blink, head turn, camera push-in),
+   and records the frames. The charts inside those frames are still drawn
+   by the tools above.
+8. **ffmpeg** — the encoder, not a drawing tool. Raw RGB frames piped in, out
+   comes `libx264 -pix_fmt yuv420p -preset veryfast -crf 18 -movflags +faststart`,
+   1080x1920, 30fps, h264 + AAC.
 
-### The steps, in order
-**Step 1 — Topic + fact-check.** Pick from the Wave 2 bank, check it is not
-done, fact-check every number first (KBB/Cox for car prices, Experian for loan
-rates, Freddie Mac for mortgage rates, IRS for limits, CFPB for rules).
-Reel 55: KBB/Cox Oct 2026 avg new-car $51,109; Experian avg loan $43,582 /
-$767/mo 6.37%. Illustrative $40k car, assumptions labelled on screen.
+How to choose, per shot: number race / count-up → make-the-film; big chart →
+Motion Canvas, Manim as backup; live tracker / math curve → animate; 3D object
+→ Three.js. If one tool's shot looks flat, try another tool for that shot and
+pick the best-looking one.
 
-**Step 2 — Script.** Hook ≤8 words with big number at 0.0s, open loop, one
-idea, payoff every ~10s, end on payoff then CTA last 3s only.
-Reel 55 script: "Leasing costs you $36,000 more." — 7 shots, 7 poses.
+### How the video was drawn, step by step (Reel 55 proof, 57.7s, -18.2 LUFS)
+**Step 1 — Background.** Navy `#0A1628` filled on every frame. Nothing else
+is the background. Sam's pose image is cut out (chroma-key navy, distance > 28,
+fill holes, feather 1px) and pasted on top of it. Sam height 770, feet y=1620,
+head top ~y=850.
 
-**Step 3 — Pick ONLY the 5-7 poses that match the script, in story order.**
-Reel 55: worried-bill (hook) → car-keys → explaining → thinking-loan →
-counting-cash → happy-payoff → thumbs-up-closing (CTA). Write the pose list
-in the script file. Generate ONLY those, from the ONE reference image.
+**Step 2 — Charts drawn in code, top half only.** Bars y=480-570 and 700-790,
+numbers y~170-800, live computed from the same functions as the script.
+Graph top half, Sam bottom half, never overlapping. Never hard-code a number
+on screen that the script computes differently.
 
-**Step 4 — Cut out each pose.** Chroma-key navy (distance > 28), fill holes,
-feather 1px. Keep the full body in frame — never crop the head, never crop
-the feet. Feet plant on the floor at the same y in every shot. Check each
-pose against the reference: same teal, same hair, same freckles.
+**Step 3 — Numbers count up live.** The payoff number ($36,041) counts up on
+screen, the balance line falls over time with threshold lines drawn across it,
+the bars grow with `ease_out`. Nothing is a still image of a chart — it is
+drawn fresh on every frame, so it moves.
 
-**Step 5 — Animate each pose in place (do NOT bend one picture).**
-- One breathing transform for the whole puppet (head + torso + legs together,
-  ~0.8% scale at the feet) — this stops the head floating off the neck.
-- Head turns rotate about the NECK pivot only, ±4 px, small horizontal squash.
-  Never translate the head away from the neck. Reel 55 v2: 3° turn toward the
-  chart in the explaining shot + gentle 5px nod on the $36,041 payoff.
-- Blink every 3-5s, ~150-170ms, 5 frames at 30fps. Measure eye positions PER
-  POSE (they differ — thinking-loan's are tilted, counting-cash's are downcast).
-  Skin lid RGB 252,192,152 + thin lash line. No blink on happy-payoff.
-- Walk (side-walk pose only): feet plant and lift, legs pivot at hips, torso
-  sways, foot skate = 0. Do not glide him.
-- Camera: slow push-in per shot, ~4-6% over the shot, plus small sine drift.
-  Never zoom so far the head is cropped.
-- Mouth stays closed — NO lip-sync. (Manoj: "remove lips movement its weird".)
+**Step 4 — Captions drawn on every frame, word by word.** From `words.json`
+(faster-whisper tiny, merge comma tokens). Current word gold if it is a number,
+else bold white; spoken words white; unspoken light grey. Pill rounded
+rectangle `[40, 1620, 1040, 1620+total_h]`, radius 28, fill (8,18,34),
+outline (50,75,110), 44 pt bold, line height 62 px. Caption pill at y=1635
+(y=1500 was tried and rejected — it covered Sam's shins).
 
-**Step 6 — Charts in code, Sam stays visible.** Draw charts with make-the-film /
-Motion Canvas / animate, live computed numbers. Sam points at the chart; the
-chart itself is code-drawn. Graph top half, Sam bottom half, no overlap.
-Manoj: "ok dont remove" — do NOT remove Sam for chart clarity.
+**Step 5 — CTA + disclaimer drawn on the frame.** Disclaimer on every scene:
+"Educational only, not financial advice." centred at y=1875, 28 pt, grey.
+CTA pill last ~3s only: rounded rectangle `[190, 980, 890, 1110]`, radius 65,
+gold fill, navy text "Follow the channel for more money tips." at 36 pt.
 
-**Step 7 — Narration + captions + sound.** Muse TTS, one file per segment,
-measure durations, trim silence, 8ms/25ms fades, -18 LUFS. faster-whisper
-tiny, word-by-word, merge comma tokens. SFX Kit only, no music: pop on hook,
-whoosh on scene change, coin sounds on payoffs, riser before the big number.
-
-**Step 8 — Mix & verify.** 1080x1920, 30fps, h264 + AAC, -18 LUFS, true peak
-≤ -1.5 dBFS, full decode clean, check frames at 1s / 25% / 50% / 75% / last
-frame, no clipped text, no floating head, no foot skate. Transcribe last 11s
-and grep for the channel name — zero hits. Disclaimer on screen:
-"Educational only, not financial advice." Caption pill at y=1635 (Reel 55 v2:
-y=1500 was tried and rejected — it covered Sam's shins).
-
-**Step 9 — Deliver mp4 + script, then stop.** One topic, one video.
-Reel 55 proof files: `reel-55-car-lease-vs-buy-blink-v2.mp4` (57.7s, -18.2 LUFS),
-renderer `reel-55-car-lease-vs-buy/render55.py` + `render55_blink.py` +
-`render55_v2.py`, script `reel-55-car-lease-vs-buy-script.md`.
+**Step 6 — Frames streamed to ffmpeg, never saved to disk.** Pipe raw RGB
+frames into ffmpeg, out comes the mp4. Checks mode first: render 5 stills
+(1s, 25%, 50%, 75%, dur-1s) and LOOK at them. Fix clipping before the full render.
 
 ## 5. How to build one Sam pose Reel — step by step
 
