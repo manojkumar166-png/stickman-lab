@@ -1,0 +1,127 @@
+# How to Make Sam Pose Videos — Clear Instructions for Claude
+
+Paste this whole file into Claude. It tells Claude exactly how to make the Wealth Visualized finance Reels that use Sam — the same character, in different poses — without AI video, without changing his face, and without the weird teeth lip-sync.
+
+This file is the companion to `HOW_WE_CREATED_THESE_VIDEOS_FOR_CLAUDE.md`. That file is the full pipeline (tools, commands, loudness, verification). This file is the Sam-pose part only. Where they disagree, the full pipeline file wins on commands and paths.
+
+## 1. The one idea — pose swap, not bending one picture
+
+Do NOT take one picture of Sam and try to bend it into walking, pointing, or talking. That is why v1/v2 looked wrong: the head floated, the legs glided, the mouth opened like a moustache, and the teeth looked weird.
+
+Instead:
+1. Pick the pose that already matches the shot.
+2. Cut that pose out (same navy background, chroma-key distance > 28, holes filled, alpha feathered 1 px).
+3. Animate ONLY that pose — breathing, blink, small head turn, camera push-in.
+4. When the shot changes, SWAP to a different pose image. Do not morph one pose into another.
+
+Example, 30-second Reel:
+- Shot 1, hook, worried: `worried-bill`
+- Shot 2, walk in: `side-walk`
+- Shot 3, explain the chart: `pointing-chart` (show the chart, do not lip-sync on this one)
+- Shot 4, talk to camera: `explaining` (mouth closed — use this for lip-sync)
+- Shot 5, save: `dropping-coins-jar`
+- Shot 6, payoff: `happy-payoff`
+- Shot 7, close: `thumbs-up-closing` + CTA
+
+## 2. Sam — locked, never changes
+
+- Sam is the fixed Option 3 full cartoon. Teal hoodie, messy brown hair, freckles, light blue jeans, white shoes. Late 20s / early 30s, everyday American learner, not a guru.
+- Reference image (source of truth): `media-generation-sam-option-3-fixed-0-27c53376-3943-47b1-b429-bcfb2c3cbf04.webp`, SHA256 `42ebbd3c4f456434af7ba3060b44258c79fa2540ef5cf46e11872c7e5b05633d`
+- HARD RULE: Sam must stay identical in every video. Same face, same height, same hoodie colour, same hair. Only expression, pose, and props change.
+- The 25 pose images are concept/reference art made from that reference image. They are NOT AI video. Check every pose against the reference before using it: same teal, same hair shape, same freckles, same jeans. If a pose looks like a different person, do not use it — regenerate it from the reference image.
+- Background in every pose: plain navy. In the video the background is navy `#0A1628` (RGB 10, 22, 40).
+- Never mention the channel name in any video. CTA, word-for-word, last 3 seconds only: "Follow the channel for more money tips."
+
+## 3. The 25 poses — what each one is for
+
+All 25 files are in `finance-channel/sam-poses/` locally, and listed in `sam-character/poses/README.md` on GitHub (stickman-lab). The webp image files themselves are NOT in GitHub via the connector — the connector cannot push binary files. Upload the webp files by hand in the GitHub website into `sam-character/poses/images/`. The README lists every file name and its SHA256, so you can verify the upload.
+
+| # | Pose file (short name) | Use it for | Mouth |
+|---|---|---|---|
+| 1 | side-walk | Walking in, journey, going to the bank / home | closed, teeth showing in profile — do not lip-sync on it |
+| 2 | pointing-chart | Explaining a chart, pointing at a number | open, teeth — show the chart, do not lip-sync on it |
+| 3 | explaining | Talking to camera, explaining the idea | closed, no teeth — USE THIS for lip-sync |
+| 4 | happy-payoff | Payoff, win, debt-free, money grew | closed, eyes closed — no lip-sync |
+| 5 | worried-bill | Hook, debt, empty wallet, shocking bill | closed — worried, no lip-sync |
+| 6 | dropping-coins-jar | Saving, $100/month, putting money away | open smile, teeth — no lip-sync |
+| 7 | counting-cash | Budgeting, counting money, paycheck | closed — use for talking |
+| 8 | thinking-loan | Loan, mortgage, confused, deciding | closed — use for talking |
+| 9 | piggy-bank | Saving, emergency fund, kids / college saving | closed — use for talking |
+| 10 | phone-bank-app | Checking balance, bank app, credit score app | closed — use for talking |
+| 11 | house-keys | Mortgage, buying a home, rent vs buy | closed — use for talking |
+| 12 | budget-laptop | Budget, 401(k), retirement planning at a desk | closed — use for talking |
+| 13 | credit-card | Credit card debt, APR, minimum payment | closed — use for talking |
+| 14 | investing-chart | Investing, compound growth, rising chart | closed — use for talking |
+| 15 | shopping-spending | Impulse spending, shopping mistake | open, worried — no lip-sync |
+| 16 | tax-papers | Tax, deductions, IRS, filing | closed — use for talking |
+| 17 | car-keys | Car lease vs buy, 84-month car loan trap | closed — use for talking |
+| 18 | insurance-shield | Insurance, term vs whole life, renters, umbrella | closed — use for talking |
+| 19 | graduation-student-loan | Student loans, IDR / PSLF, 529 college plan | closed — use for talking |
+| 20 | signing-loan | Co-signing, signing a loan, refinance papers | closed — use for talking |
+| 21 | emergency-fund-umbrella | Emergency fund, rainy-day money, protection | closed — use for talking |
+| 22 | cutting-credit-card | Debt-free, cutting the card, payoff | closed — use for talking |
+| 23 | paycheck | Paycheck, raise, $5,000 raise compounded | closed — use for talking |
+| 24 | retirement-nest-egg | Retirement, nest egg, RMDs, Rule of 55 | closed — use for talking |
+| 25 | thumbs-up-closing | Closing shot, every Reel, with the CTA | closed — use for talking / CTA |
+
+Full file names and SHA256 hashes are in `sam-character/poses/README.md`. Verify a file by its SHA256 before you cut it out.
+
+Topic mapping (Wave 2, `WAVE2_TOPIC_BANK_DRAFT.md`):
+- Mortgages W2-01–W2-06: house-keys, thinking-loan, signing-loan, budget-laptop
+- Car W2-07–W2-08: car-keys, worried-bill
+- Credit / debt W2-09–W2-15: credit-card, worried-bill, phone-bank-app, cutting-credit-card
+- Insurance W2-16–W2-20: insurance-shield, emergency-fund-umbrella
+- Retirement W2-21–W2-32: retirement-nest-egg, investing-chart, budget-laptop, happy-payoff
+- Tax / income W2-33–W2-40: tax-papers, counting-cash, paycheck, piggy-bank, graduation-student-loan
+
+## 4. Lip-sync — the rule that fixes the teeth problem
+
+The teeth looked weird because the mouth was opened wide on a smiling face, in the wrong colours, outside the smile.
+
+Do this instead:
+1. Use a MOUTH-CLOSED pose for every talking shot: `explaining`, `counting-cash`, `thinking-loan`, `piggy-bank`, `phone-bank-app`, `house-keys`, `budget-laptop`, `credit-card`, `investing-chart`, `tax-papers`, `car-keys`, `insurance-shield`, `graduation-student-loan`, `signing-loan`, `emergency-fund-umbrella`, `cutting-credit-card`, `paycheck`, `retirement-nest-egg`, `thumbs-up-closing`.
+2. Do NOT lip-sync on: `pointing-chart`, `dropping-coins-jar`, `side-walk`, `shopping-spending`, `happy-payoff`. Use those for silent / chart / payoff shots only.
+3. Draw the mouth INSIDE the exact smile, in his own lip colours only: outer `#964638`, inner `#6E2D23`. No white teeth unless the mouth is more than 0.35 open, and then only a thin strip.
+4. Mouth opening comes from the narration: faster-whisper word timings + RMS envelope per frame (see the full pipeline file, §4.5 and §6.4). Open only while a word is being spoken (`open > 0.08` to draw at all). At rest, the exact smile is untouched.
+5. Never redraw the face. Never generate a new face. If the mouth looks like a moustache, the mouth is drawn too high / too wide — move it inside the smile and shrink it, do not redraw Sam.
+
+## 5. How to build one Sam pose Reel — step by step
+
+Follow the full pipeline file for facts, script, TTS, captions, sound, and verification. This is the Sam-pose part:
+
+1. **Pick a topic** from `WAVE2_TOPIC_BANK_DRAFT.md`, random, never repeat a done topic. Fact-check every number first (Freddie Mac PMMS for mortgage rates, IRS for 401(k)/IRA/HSA, CFPB for PMI/credit, SSA.gov for Social Security). List sources in the script.
+2. **Write the script** — hook in 0–2 s (big number, ≤8 words), stakes, 2–3 beats, payoff, CTA last 3 s. ~80 words per 30 s. One idea only.
+3. **Pick 5–7 poses from §3** that match the beats, in story order: worried → walk / think → explain → act (save / pay / sign) → payoff → thumbs-up close. Write the pose list in the script file.
+4. **Cut out each pose**: chroma-key the uniform navy background (distance > 28), fill holes, feather alpha 1 px. Keep the full body in frame — never crop the head, never crop the feet. Feet plant on the floor at the same y in every shot.
+5. **Animate each pose in place** (JS Canvas / stickman engine, Playwright → ffmpeg, as in `reel-01-pro-sam-teal-v3/`):
+   - One breathing transform for the whole puppet (head + torso + legs together, ~0.8% scale at the feet) — this is what stops the head floating off the neck.
+   - Head turns rotate about the NECK pivot, ±4 px translation only, with a small horizontal squash. Never translate the head away from the neck.
+   - Blink: skin-coloured ellipse over the exact eyes, 0.16 s, 8 blinks per 30 s is normal.
+   - Walk (side-walk pose only): feet plant and lift, legs pivot at the hips, torso sways, foot skate = 0. Do not glide him.
+   - Pointing (pointing-chart only): arm is already extended in the image — move the whole pose, do not bend the arm in code.
+   - Camera: slow push-in per shot, ~6% over the shot, plus a small sine drift. Never zoom so far that the head is cropped.
+6. **Charts and numbers**: draw charts in code (make-the-film / animate / Motion Canvas, per the full pipeline file). Sam points at the chart; the chart itself is code-drawn, with live computed numbers. Never put a fake number on screen.
+7. **Narration**: Muse TTS, one file per segment, measure durations with ffprobe, trim silence, 8 ms fade-in / 25 ms fade-out, loudness-match to −18 LUFS.
+8. **Captions**: faster-whisper tiny model, word timestamps, merge comma tokens (`"$122" + ",000"` → `"$122,000"`). Word-by-word, current word gold if it is a number, else bold white. Reinstall faster-whisper first if it is not installed — it was NOT installed on this machine on 2026-12-07.
+9. **Sound**: SFX Kit only, no music, no copyrighted audio. Pop on the hook, whoosh on a scene change, coin sounds on payoffs, riser before the payoff.
+10. **Mix and verify** (full pipeline file §4.6–§4.7): 1080x1920, 30 fps, exact duration, h264 + AAC, −18 LUFS, true peak ≤ −1.5 dBFS, full decode clean, check frames at 1 s / 25% / 50% / 75% / last frame, no clipped text, no floating head, no foot skate, no frozen frames. Transcribe the last 11 s and grep for the channel name — zero hits allowed. Disclaimer on screen: "Educational only, not financial advice." Assumption shown next to every projection.
+
+## 6. What NOT to do
+
+- Do not use AI video, AI images in the video, or an AI voice clone. These videos are code-rendered motion graphics + exact pose images, human-directed. That is why they are not labelled AI.
+- Do not redraw Sam, do not generate a new Sam, do not use a stickman Sam. The old coral-hoodie stickman rig is retired.
+- Do not use Blender for finance Reels. Do not use a slideshow of still images — this is pro animation: moving character, drawing charts, camera moves, transitions, count-ups, captions, sound design.
+- Do not mention the channel name anywhere in the video. Do not use the old brand "MONEY IN MOTION".
+- Do not publish, post, or upload a video anywhere unless Manoj explicitly says so. Deliver the mp4 file + script + storyboard, and stop.
+
+## 7. Files Claude needs
+
+- This file: `finance-channel/HOW_TO_MAKE_SAM_POSE_VIDEOS_FOR_CLAUDE.md`
+- Full pipeline: `finance-channel/HOW_WE_CREATED_THESE_VIDEOS_FOR_CLAUDE.md`
+- Pose images: `finance-channel/sam-poses/` (25 webp files, SHA256 in `sam-character/poses/README.md`)
+- Locked reference: `finance-channel/media-generation-sam-option-3-fixed-0-27c53376-3943-47b1-b429-bcfb2c3cbf04.webp`
+- Sam v3 rig to copy: `finance-channel/reel-01-pro-sam-teal-v3/` (`sam.js`, `film.js`, `chars.js`, `core.js`, `motion.js`, `props.js`, `audio_mix.py`)
+- Character bible: `finance-channel/STICKMAN_CHARACTER.md`
+- Topic bank: `finance-channel/WAVE2_TOPIC_BANK_DRAFT.md`
+- Channel plan / done topics: `finance-channel/CHANNEL_PLAN.md`
+- GitHub (text files only via the connector): `manojkumar166-png/stickman-lab`, branch `main`, folder `sam-character/` — rig files there, poses README at `sam-character/poses/README.md`, this guide at `sam-character/HOW_TO_MAKE_SAM_POSE_VIDEOS_FOR_CLAUDE.md`. The 25 webp pose images are in `sam-character/poses/images/` on GitHub only after a manual web upload — verify them by SHA256 against the README.
