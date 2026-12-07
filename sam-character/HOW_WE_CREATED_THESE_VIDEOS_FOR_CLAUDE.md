@@ -529,3 +529,10 @@ Do not ask Claude to generate the video itself — Claude cannot render 1080x192
 
 ---
 *Written 2026-12-07 from the actual files, scripts, and measured renders on this machine. Every number above was read from a file or a tool result, not estimated. If a path or a number disagrees with what is on disk, the disk wins — fix this guide to match.*
+
+
+## Hook, retention & monetization — read these first (added 2026-12-07)
+
+- **Script hook & retention:** `sam-character/SCRIPT_HOOK_RETENTION_PLAYBOOK.md` — 7 rules for every script: hook ≤8 words with big number at 0.0s, open loop (never give the payoff number in the hook), a payoff every 10s, one idea / one enemy / one decision, short sentences (one number per sentence, none over 15 words), pattern interrupt every 3-5s, end on the payoff then CTA last 3s only. Reel 55 rewritten there as a worked example (script only, not re-rendered).
+- **Monetization rules — Facebook + YouTube, EVERY video:** `sam-character/MONETIZATION_RULES.md` — Facebook Content Monetization is invite-only, Page/professional mode, 30+ days, 18+, Reels ≥10s, original only (stricter since July 2025, 90-day Page penalty for unoriginal). YouTube YPP Shorts: 1,000 subs + 10M Shorts views/90 days, 45% pool, Shorts pay $0.01-$0.07/1k vs $1-$5 long-form; from 1 Feb 2027 new applicants need 20M views/90 days and all partners need 10M/90 days to earn that month. Both platforms: original only, no reused/mass-produced content, no fake numbers or guaranteed returns, disclaimer "Educational only, not financial advice." on screen, no copyrighted music, no engagement bait, CTA last 3s only, no channel name in the video. Same mp4 works for both (9:16, 1080x1920). Tick the checklist in that file before EVERY upload.
+- **Sam blink rule:** `sam-character/HOW_TO_MAKE_SAM_POSE_VIDEOS_FOR_CLAUDE.md` §4 — blink every 3-5s, ~150-170ms, measure eyes per pose. Mouth stays closed, NO lip-sync unless Manoj explicitly asks again (Reel 55, 2026-12-07).
