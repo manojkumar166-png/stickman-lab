@@ -1,3 +1,19 @@
+
+## HARD GATE — never repeat a topic, never fake a topic change
+
+- **NEVER repeat a topic already done** — Wave 1 (Reels 01-47), Reels 48-55,
+  the 3-minute Roth vs 401(k), or any other Reel in the same batch. Check the
+  done list in CHANNEL_PLAN.md before starting. If it is done, pick another one.
+- **NEVER fake a topic change.** Do not take the same content, same numbers,
+  same script and just change the title / hook / topic name while the content
+  remains the same. That is a repeat, and it will be flagged.
+- Each Reel must be a genuinely different topic with genuinely different
+  content, numbers, script, poses, charts and payoff. If two Reels share the
+  same content under a different name, rebuild the second one with a truly
+  different topic.
+- This is a HARD GATE — no exceptions, every video, every time.
+
+
 # How to Make Fast Reels Like These — Clear Instructions for Claude
 
 Paste this whole file into Claude. It tells Claude exactly how to make the fast, no-character finance Reels — like Reel 53 "Cancel PMI" — the same type as Reels 48, 49, 52, 53, and 54.

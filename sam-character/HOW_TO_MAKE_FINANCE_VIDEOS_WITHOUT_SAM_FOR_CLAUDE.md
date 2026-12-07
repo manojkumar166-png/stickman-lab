@@ -1,5 +1,20 @@
 
 
+
+## HARD GATE — never repeat a topic, never fake a topic change
+
+- **NEVER repeat a topic already done** — Wave 1 (Reels 01-47), Reels 48-55,
+  the 3-minute Roth vs 401(k), or any other Reel in the same batch. Check the
+  done list in CHANNEL_PLAN.md before starting. If it is done, pick another one.
+- **NEVER fake a topic change.** Do not take the same content, same numbers,
+  same script and just change the title / hook / topic name while the content
+  remains the same. That is a repeat, and it will be flagged.
+- Each Reel must be a genuinely different topic with genuinely different
+  content, numbers, script, poses, charts and payoff. If two Reels share the
+  same content under a different name, rebuild the second one with a truly
+  different topic.
+- This is a HARD GATE — no exceptions, every video, every time.
+
 ## 0e. Avoid the mass-produced / inauthentic flag — every video must look different
 
 YouTube (July 2025 reused/inauthentic policy, Oct 2026 originality) and Facebook
