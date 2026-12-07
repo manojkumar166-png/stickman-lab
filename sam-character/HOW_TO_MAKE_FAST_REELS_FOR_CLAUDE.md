@@ -192,7 +192,56 @@ segments, _ = model.transcribe("r53_seg1.mp3", word_timestamps=True, language="e
 - Merge comma tokens: Whisper splits thousands — `"$122" + ",000"` must become `"$122,000"`. Merge any word that is only punctuation into the previous word.
 - Save as `words.json` with `{"w", "s", "e"}` per word, absolute film times. The words must exist BEFORE the render if captions are baked in.
 
-### Step 6. Draw the video — copy render_fast.py, do not start from scratch
+#
+## What we used to DRAW the videos — read this before Step 6
+
+These are the exact tools we used to draw every frame. Use these, nothing else.
+No AI video, no AI images, no Blender, no slideshow.
+
+1. **make-the-film** — https://github.com/JamesDimachkie/make-the-film
+   The main drawing tool for Reels 48, 52-54. A custom Python + PIL 2D vector
+   renderer: Python code draws every frame (bars, lines, numbers, pills) with
+   PIL, frames are piped raw into ffmpeg. No browser, no GPU, CPU-only.
+   Copy `finance-channel/fast52_54/render_fast.py` and edit it — do not write
+   a new renderer from scratch. Frames stream to ffmpeg, never saved to disk.
+
+2. **Motion Canvas** — https://motioncanvas.io
+   Chart-led Reels and count-ups. Code-driven animation in TypeScript, renders
+   1080x1920 @ 30fps (set this explicitly — it defaults to 1920x1080 @ 60fps).
+   ~0.17s/frame on CPU. Used for chart-led Reels and the 3-minute Roth vs 401(k).
+
+3. **Manim** Community v0.22.1
+   Chart explainers, backup to Motion Canvas. Used for Reels 01-47.
+   Python, venv `~/workspace/motion-graphics/venv-manim`, LaTeX required.
+   Must set `config.frame_width = 4.5` and `config.frame_height = 8` explicitly,
+   or the scene letterboxes.
+
+4. **animate** (Claude Code repo, math style)
+   Number-led explainers. Live tracker dot, live balance readout, math-style
+   charts. Renders at 24 fps — when compositing into a 30 fps Reel, map film
+   time to piece frame by `* 24`, clamp to the last frame.
+
+5. **Three.js** — `motion-graphics/web/`
+   3D-ish shots only — spinning coin, 3D jar. Renders in the browser, fast,
+   no GPU needed. Use it only for a shot that needs a 3D object.
+
+6. **Python + PIL** — the actual drawing engine under make-the-film.
+   Canvas 1080x1920, 30fps, one `draw_frame(reel, i)` function, PIL ImageDraw.
+   Palette: NAVY (10,22,40), NAVY2 (16,34,62), GOLD (245,185,66),
+   GREEN (46,204,113), CORAL (228,87,46), WHITE, GREY (140,160,190).
+   Fonts: DejaVuSans-Bold / DejaVuSans at `/usr/share/fonts/truetype/dejavu/`.
+   Easing: `ease_out(t) = 1-(1-t)^3`, `ease_out_back`, `ease_in_out(t) = t²(3−2t)`.
+
+7. **ffmpeg** — the encoder, not a drawing tool.
+   Raw RGB frames piped in, out comes `libx264 -pix_fmt yuv420p -preset veryfast
+   -crf 18 -movflags +faststart`, 1080x1920, 30fps, h264 + AAC.
+
+How to choose: number race / count-up → make-the-film; big chart → Motion
+Canvas, Manim as backup; live tracker / math curve → animate; 3D object →
+Three.js. If one tool's shot looks flat, try another tool for that shot and
+pick the best-looking one.
+
+## Step 6. Draw the video — copy render_fast.py, do not start from scratch
 Reference implementation: `~/workspace/finance-channel/fast52_54/render_fast.py` (Reels 52–54) and `~/workspace/finance-channel/render_reel48_mtf.py` (Reel 48).
 - Canvas: Python + PIL. `W, H = 1080, 1920`, `FPS = 30`. One `draw_frame(reel, i)` function returns a PIL image for frame `i` at time `t = i / FPS`. Scenes are functions taking the draw context and time, dispatched by a `STARTS` list of segment start times.
 - Palette, exact RGB — use these, do not improvise: NAVY (10, 22, 40), NAVY2 (16, 34, 62), GOLD (245, 185, 66), GREEN (46, 204, 113), CORAL (228, 87, 46), WHITE (255, 255, 255), GREY (140, 160, 190).
