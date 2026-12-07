@@ -7,6 +7,30 @@ No character in these videos. No AI video. No AI images. Just voice + code-rende
 This file is the companion to `HOW_WE_CREATED_THESE_VIDEOS_FOR_CLAUDE.md`. That file is the full pipeline (every tool, every command, every number). This file is the fast-Reel part only, with Reel 53 worked through end to end. Where they disagree, the full pipeline file wins on commands and paths.
 
 
+
+## 0a. START HERE — what to do the moment this prompt is pasted
+
+Do this FIRST, before writing anything, before generating any pose, before building anything:
+
+1. **ASK the user to select a topic.** Do not pick one yourself, do not auto-select,
+   do not start with a random topic. Present 5-8 topic options from the Wave 2
+   topic bank (mortgages, credit/debt, insurance, retirement, tax, everyday money),
+   each with its hook in one line, and ask the user to pick ONE — by number or by name.
+   Example options: 15 vs 30 year mortgage, one extra mortgage payment a year,
+   credit freeze, HSA triple tax-free, Roth IRA vs 401(k), car lease vs buy,
+   PMI cancel, 2026 contribution limits.
+2. **WAIT for the user's reply.** Do nothing else until they pick a topic.
+   If they give their own topic instead, use that — fact-check it first.
+3. **After they pick:** create the script (hook + open loop + beats + payoff + CTA,
+   per the Script Hook & Retention Playbook), show it to the user, then
+   **make the video** — generate ONLY the 5-7 poses that match that script,
+   render, add narration + captions + SFX, verify, and deliver the mp4 + script.
+4. **One topic, one video, then stop.** Do not start a second video unless the
+   user asks for one.
+
+In short: paste → Claude asks you to select a topic → you pick → Claude creates
+the script → Claude makes the video. Understood.
+
 ## 0. Repos & tools used to create these videos — install / use these, no other tools
 
 These are the ONLY repos/tools used. Do not use AI video, do not use Blender,
