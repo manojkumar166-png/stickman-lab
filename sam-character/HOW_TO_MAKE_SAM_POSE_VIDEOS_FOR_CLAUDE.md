@@ -251,6 +251,95 @@ Do this instead:
 4. Mouth opening comes from the narration: faster-whisper word timings + RMS envelope per frame (see the full pipeline file, §4.5 and §6.4). Open only while a word is being spoken (`open > 0.08` to draw at all). At rest, the exact smile is untouched.
 5. Never redraw the face. Never generate a new face. If the mouth looks like a moustache, the mouth is drawn too high / too wide — move it inside the smile and shrink it, do not redraw Sam.
 
+
+## 4b. How we created the Sam videos — step by step, so you know exactly how
+
+This is how Sam Reels were actually made — Reel 55 "Car lease vs buy" is the
+proof, 57.7s, -18.2 LUFS. Follow these steps in order. Do not invent a different way.
+
+### What we used to DRAW Sam
+1. **The pose images themselves** — Sam is NOT drawn in code. He is an image.
+   One fixed reference image (Option 3, teal hoodie), and 5-7 pose images
+   generated from that ONE reference, only the pose/expression/prop changes.
+   Never redraw Sam, never generate a new Sam, never use the old stickman.
+2. **stickman-skill** — https://github.com/krishnagoswami52/stickman-skill
+   The engine that animates Sam. A JS film rendered in headless Chromium via
+   Playwright → ffmpeg, MP4 entirely from code. Skill at `~/.claude/skills/stickman/`,
+   Playwright 1.65.3 + Chromium 159. It draws the pose image on a JS Canvas,
+   moves it (breathing, blink, head turn, camera push-in), and records frames.
+3. **Sam v3 rig** — `finance-channel/reel-01-pro-sam-teal-v3/`
+   The rig to copy: `sam.js`, `film.js`, `chars.js`, `core.js`, `motion.js`,
+   `props.js`, `audio_mix.py`, `film.json`, `index.html`. This is the exact-image
+   puppet — Sam cut out from the reference photo, split into layers, animated
+   as a puppet. Do not start from scratch, copy this rig.
+4. **Python + PIL** — the cut-out and the charts.
+   Cut-out: chroma-key the uniform navy background (distance > 28), fill holes,
+   feather alpha 1 px. Feet plant at the same y in every shot (Reel 55: Sam
+   height 770, feet y=1620, head top ~y=850). Charts: make-the-film / Motion
+   Canvas / animate, live computed numbers, bars grow, numbers count up.
+   Graph top half (y~170-800), Sam bottom half, never overlapping.
+5. **Muse TTS + faster-whisper + SFX Kit + ffmpeg** — same as the no-Sam videos.
+   Narration one file per segment, word-by-word captions (tiny model, merge
+   comma tokens), SFX only, loudnorm to -18 LUFS, 1080x1920, 30fps, h264 + AAC.
+
+### The steps, in order
+**Step 1 — Topic + fact-check.** Pick from the Wave 2 bank, check it is not
+done, fact-check every number first (KBB/Cox for car prices, Experian for loan
+rates, Freddie Mac for mortgage rates, IRS for limits, CFPB for rules).
+Reel 55: KBB/Cox Oct 2026 avg new-car $51,109; Experian avg loan $43,582 /
+$767/mo 6.37%. Illustrative $40k car, assumptions labelled on screen.
+
+**Step 2 — Script.** Hook ≤8 words with big number at 0.0s, open loop, one
+idea, payoff every ~10s, end on payoff then CTA last 3s only.
+Reel 55 script: "Leasing costs you $36,000 more." — 7 shots, 7 poses.
+
+**Step 3 — Pick ONLY the 5-7 poses that match the script, in story order.**
+Reel 55: worried-bill (hook) → car-keys → explaining → thinking-loan →
+counting-cash → happy-payoff → thumbs-up-closing (CTA). Write the pose list
+in the script file. Generate ONLY those, from the ONE reference image.
+
+**Step 4 — Cut out each pose.** Chroma-key navy (distance > 28), fill holes,
+feather 1px. Keep the full body in frame — never crop the head, never crop
+the feet. Feet plant on the floor at the same y in every shot. Check each
+pose against the reference: same teal, same hair, same freckles.
+
+**Step 5 — Animate each pose in place (do NOT bend one picture).**
+- One breathing transform for the whole puppet (head + torso + legs together,
+  ~0.8% scale at the feet) — this stops the head floating off the neck.
+- Head turns rotate about the NECK pivot only, ±4 px, small horizontal squash.
+  Never translate the head away from the neck. Reel 55 v2: 3° turn toward the
+  chart in the explaining shot + gentle 5px nod on the $36,041 payoff.
+- Blink every 3-5s, ~150-170ms, 5 frames at 30fps. Measure eye positions PER
+  POSE (they differ — thinking-loan's are tilted, counting-cash's are downcast).
+  Skin lid RGB 252,192,152 + thin lash line. No blink on happy-payoff.
+- Walk (side-walk pose only): feet plant and lift, legs pivot at hips, torso
+  sways, foot skate = 0. Do not glide him.
+- Camera: slow push-in per shot, ~4-6% over the shot, plus small sine drift.
+  Never zoom so far the head is cropped.
+- Mouth stays closed — NO lip-sync. (Manoj: "remove lips movement its weird".)
+
+**Step 6 — Charts in code, Sam stays visible.** Draw charts with make-the-film /
+Motion Canvas / animate, live computed numbers. Sam points at the chart; the
+chart itself is code-drawn. Graph top half, Sam bottom half, no overlap.
+Manoj: "ok dont remove" — do NOT remove Sam for chart clarity.
+
+**Step 7 — Narration + captions + sound.** Muse TTS, one file per segment,
+measure durations, trim silence, 8ms/25ms fades, -18 LUFS. faster-whisper
+tiny, word-by-word, merge comma tokens. SFX Kit only, no music: pop on hook,
+whoosh on scene change, coin sounds on payoffs, riser before the big number.
+
+**Step 8 — Mix & verify.** 1080x1920, 30fps, h264 + AAC, -18 LUFS, true peak
+≤ -1.5 dBFS, full decode clean, check frames at 1s / 25% / 50% / 75% / last
+frame, no clipped text, no floating head, no foot skate. Transcribe last 11s
+and grep for the channel name — zero hits. Disclaimer on screen:
+"Educational only, not financial advice." Caption pill at y=1635 (Reel 55 v2:
+y=1500 was tried and rejected — it covered Sam's shins).
+
+**Step 9 — Deliver mp4 + script, then stop.** One topic, one video.
+Reel 55 proof files: `reel-55-car-lease-vs-buy-blink-v2.mp4` (57.7s, -18.2 LUFS),
+renderer `reel-55-car-lease-vs-buy/render55.py` + `render55_blink.py` +
+`render55_v2.py`, script `reel-55-car-lease-vs-buy-script.md`.
+
 ## 5. How to build one Sam pose Reel — step by step
 
 Follow the full pipeline file for facts, script, TTS, captions, sound, and verification. This is the Sam-pose part:
