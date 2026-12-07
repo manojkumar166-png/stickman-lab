@@ -65,7 +65,7 @@ Our videos already pass most of this — keep it that way, every Reel:
    "Educational only, not financial advice."
 3. **No engagement bait.** Never "like, share, follow or I'll…",
    never "comment YES". CTA is one line only, last 3s:
-   "Follow the channel for more money tips." No channel name in the video.
+   "Follow WealthCraft for more money tips." The channel name appears only in that CTA line.
 4. **Length:** every Reel at least 10s (Facebook minimum) — ours are
    20-90s, fine. Shorts: up to 3 minutes counts as a Short.
 5. **No claimed content:** no copyrighted music, images, or clips.
@@ -85,7 +85,7 @@ Our videos already pass most of this — keep it that way, every Reel:
 - [ ] Disclaimer on screen: "Educational only, not financial advice."
 - [ ] No guaranteed returns, no "get rich quick", no misleading claim
 - [ ] No copyrighted music / images / clips, SFX Kit only
-- [ ] No engagement bait, CTA last 3s only, no channel name in video
+- [ ] No engagement bait, CTA last 3s only, channel name only in the CTA
 - [ ] At least 10s long, 1080x1920, 30fps, -18 LUFS
 - [ ] Not a near-copy of a previous Reel (different story/hook/poses/chart)
 - [ ] Captions correct, CTA transcribed correctly, no banned words

@@ -39,7 +39,7 @@ hit the whole channel/Page. This is a hard rule, every video, every time.
   - Different script, hook, story, payoff, charts, layouts and SFX cues every time.
 - **Test before delivery:** if two Reels look like the same video with numbers
   swapped, rebuild the second one differently. Do not deliver it.
-- Keep all other rules: no channel name, no lip-sync, blink, -18 LUFS,
+- Keep all other rules: channel name only in the CTA, no lip-sync, blink, -18 LUFS,
   fact-checked, disclaimer on screen, CTA last 3s only.
 
 
@@ -131,9 +131,9 @@ Rules from the Script Hook & Retention Playbook:
   no sentence over 15 words. One number per sentence.
 - Something changes on screen every 3–5 seconds.
 - End on the payoff, then CTA. CTA, word-for-word, always:
-  "Follow the channel for more money tips."
-- Never mention the channel name in any video. No on-screen brand,
-  no narration mention, no caption mention.
+  "Follow WealthCraft for more money tips."
+- Channel name only in the CTA (spoken + on-screen, last 3s). No on-screen brand,
+  no narration mention, no caption mention outside the CTA.
 
 Write the narration as numbered segments with start times. Segments are
 recorded separately (one TTS file per segment) so the film clock is built
@@ -265,7 +265,7 @@ renderer from scratch.
 - Disclaimer on every scene: "Educational only, not financial advice."
   centred at y=1875, 28 pt, grey. Assumption / source line at y=1820.
 - CTA pill (last ~3 s only): rounded rectangle `[190, 980, 890, 1110]`,
-  radius 65, gold fill, navy text "Follow the channel for more money tips."
+  radius 65, gold fill, navy text "Follow WealthCraft for more money tips."
   at 36 pt.
 - Captions, word-by-word from `words.json`: current word gold if it is a
   number, else bold white; spoken words white; unspoken words light grey.
@@ -339,12 +339,12 @@ ffmpeg -y -v error -i reel-XX-topic.mp4 -ss 1 -frames:v 1 /tmp/check_1s.png
 ```
 
 - **Channel-name check (mandatory):** transcribe the final audio tail
-  (last 11 s) with faster-whisper and grep for `wealth / visualized / visualised`
-  — zero hits allowed — and confirm the CTA sentence is present.
+  (last 11 s) with faster-whisper and confirm the CTA sentence is present
+  (`"follow wealthcraft for more money tips" in text.lower()`) and that
+  `wealthcraft` appears nowhere else outside the CTA.
   Pattern: `fast52_54/verify_cta.py`.
 - **Checklist:** duration exact · 1080x1920 · 30 fps · h264 + AAC ·
-  loudness −18 LUFS · no clipped text · no channel name in audio / captions /
-  on-screen text · disclaimer on screen · illustrative assumption shown ·
+  loudness −18 LUFS · no clipped text · channel name only in the CTA · disclaimer on screen · illustrative assumption shown ·
   sources listed in the script file.
 - **Deliverables:** the −18 LUFS mp4 in `~/workspace/finance-channel/`
   named `reel-XX-<topic-slug>.mp4`, plus the script md. Record it in
@@ -373,7 +373,7 @@ Copy this Reel's structure for a new fast Reel. Do not start from scratch.
   3. Race / clock — balance line falling over time, with 80% and 78% threshold
      lines drawn across it. Live balance counter.
   4. Payoff — $17,700 counter, coin-stack sound.
-  5. Close — gold CTA pill, "Follow the channel for more money tips."
+  5. Close — gold CTA pill, "Follow WealthCraft for more money tips."
 - Segment starts (film clock): `[0.5, 6.3, 18.94, 31.38, 38.08]` — 5 narration segments.
 - SFX cues: pop at 3.0 s, whoosh at 19.5 s, coin-stack at 33.0 s, pop at 44.5 s.
 - Tool: make-the-film (custom Python + PIL 2D vector renderer, frames piped raw to ffmpeg).

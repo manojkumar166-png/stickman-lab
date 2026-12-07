@@ -1,6 +1,6 @@
 # How to Make Sam Pose Videos — Clear Instructions for Claude
 
-Paste this whole file into Claude. It tells Claude exactly how to make the Wealth Visualized finance Reels that use Sam — the same character, in different poses — without AI video, without changing his face, and without the weird teeth lip-sync.
+Paste this whole file into Claude. It tells Claude exactly how to make the WealthCraft finance Reels that use Sam — the same character, in different poses — without AI video, without changing his face, and without the weird teeth lip-sync.
 
 This file is the companion to `HOW_WE_CREATED_THESE_VIDEOS_FOR_CLAUDE.md`. That file is the full pipeline (tools, commands, loudness, verification). This file is the Sam-pose part only. Where they disagree, the full pipeline file wins on commands and paths.
 
@@ -52,7 +52,7 @@ verification — follows our exact method below, step by step.
 10. **Mix & verify** — 1080x1920, 30fps, h264 + AAC, -18 LUFS, true peak ≤ -1.5 dBFS,
     full decode clean, check frames at 1s / 25% / 50% / 75% / last frame,
     no clipped text, no floating head, no foot skate. Transcribe last 11s and
-    grep for the channel name — zero hits allowed. Disclaimer on screen:
+    confirm the CTA is present and the channel name appears nowhere else outside the CTA. Disclaimer on screen:
     "Educational only, not financial advice."
 11. **Deliver mp4 + script, then stop.** One topic, one video. Do not publish
     anywhere unless the user explicitly says so.
@@ -208,7 +208,7 @@ hit the whole channel/Page. This is a hard rule, every video, every time.
   - Different script, hook, story, payoff, charts, layouts and SFX cues every time.
 - **Test before delivery:** if two Reels look like the same video with numbers
   swapped, rebuild the second one differently. Do not deliver it.
-- Keep all other rules: no channel name, no lip-sync, blink, -18 LUFS,
+- Keep all other rules: channel name only in the CTA, no lip-sync, blink, -18 LUFS,
   fact-checked, disclaimer on screen, CTA last 3s only.
 
 
@@ -315,7 +315,7 @@ Example, 30-second Reel:
 - HARD RULE: Sam must stay identical in every video. Same face, same height, same hoodie colour, same hair. Only expression, pose, and props change.
 - The 25 pose images are concept/reference art made from that reference image. They are NOT AI video. Check every pose against the reference before using it: same teal, same hair shape, same freckles, same jeans. If a pose looks like a different person, do not use it — regenerate it from the reference image.
 - Background in every pose: plain navy. In the video the background is navy `#0A1628` (RGB 10, 22, 40).
-- Never mention the channel name in any video. CTA, word-for-word, last 3 seconds only: "Follow the channel for more money tips."
+- Channel name only in the CTA (spoken + on-screen, last 3s). CTA, word-for-word, last 3 seconds only: "Follow WealthCraft for more money tips."
 
 ## 3. The 29 poses — pose IDEAS only, never images to reuse
 
@@ -478,7 +478,7 @@ outline (50,75,110), 44 pt bold, line height 62 px. Caption pill at y=1635
 **Step 5 — CTA + disclaimer drawn on the frame.** Disclaimer on every scene:
 "Educational only, not financial advice." centred at y=1875, 28 pt, grey.
 CTA pill last ~3s only: rounded rectangle `[190, 980, 890, 1110]`, radius 65,
-gold fill, navy text "Follow the channel for more money tips." at 36 pt.
+gold fill, navy text "Follow WealthCraft for more money tips." at 36 pt.
 
 **Step 6 — Frames streamed to ffmpeg, never saved to disk.** Pipe raw RGB
 frames into ffmpeg, out comes the mp4. Checks mode first: render 5 stills
@@ -503,14 +503,14 @@ Follow the full pipeline file for facts, script, TTS, captions, sound, and verif
 7. **Narration**: Muse TTS, one file per segment, measure durations with ffprobe, trim silence, 8 ms fade-in / 25 ms fade-out, loudness-match to −18 LUFS.
 8. **Captions**: faster-whisper tiny model, word timestamps, merge comma tokens (`"$122" + ",000"` → `"$122,000"`). Word-by-word, current word gold if it is a number, else bold white. Reinstall faster-whisper first if it is not installed — it was NOT installed on this machine on 2026-12-07.
 9. **Sound**: SFX Kit only, no music, no copyrighted audio. Pop on the hook, whoosh on a scene change, coin sounds on payoffs, riser before the payoff.
-10. **Mix and verify** (full pipeline file §4.6–§4.7): 1080x1920, 30 fps, exact duration, h264 + AAC, −18 LUFS, true peak ≤ −1.5 dBFS, full decode clean, check frames at 1 s / 25% / 50% / 75% / last frame, no clipped text, no floating head, no foot skate, no frozen frames. Transcribe the last 11 s and grep for the channel name — zero hits allowed. Disclaimer on screen: "Educational only, not financial advice." Assumption shown next to every projection.
+10. **Mix and verify** (full pipeline file §4.6–§4.7): 1080x1920, 30 fps, exact duration, h264 + AAC, −18 LUFS, true peak ≤ −1.5 dBFS, full decode clean, check frames at 1 s / 25% / 50% / 75% / last frame, no clipped text, no floating head, no foot skate, no frozen frames. Transcribe the last 11 s and confirm the CTA is present and the channel name appears nowhere else outside the CTA. Disclaimer on screen: "Educational only, not financial advice." Assumption shown next to every projection.
 
 ## 6. What NOT to do
 
 - Do not use AI video, AI images in the video, or an AI voice clone. These videos are code-rendered motion graphics + exact pose images, human-directed. That is why they are not labelled AI.
 - Do not redraw Sam, do not generate a new Sam, do not use a stickman Sam. The old coral-hoodie stickman rig is retired.
 - Do not use Blender for finance Reels. Do not use a slideshow of still images — this is pro animation: moving character, drawing charts, camera moves, transitions, count-ups, captions, sound design.
-- Do not mention the channel name anywhere in the video. Do not use the old brand "MONEY IN MOTION".
+- Do not mention the channel name anywhere in the video except the CTA. Do not use the old brand "MONEY IN MOTION".
 - Do not publish, post, or upload a video anywhere unless Manoj explicitly says so. Deliver the mp4 file + script + storyboard, and stop.
 
 ## 7. Files Claude needs

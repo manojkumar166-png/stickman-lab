@@ -1,7 +1,7 @@
-# Script Hook & Retention Playbook — Wealth Visualized
+# Script Hook & Retention Playbook — WealthCraft
 Written 2026-12-07. Use for EVERY Sam Reel and fast Reel from now on.
 Based on our YouTube research (YT_TITLE_HOOK_STRATEGY.md) + what worked in Reels 48-55.
-No channel name anywhere. CTA last 3s only: "Follow the channel for more money tips."
+Channel name only in the CTA. CTA last 3s only: "Follow WealthCraft for more money tips."
 
 ## The problem with our old scripts
 Reel 55's old script was clear and correct — but it was a lecture.
@@ -68,7 +68,7 @@ Hook formulas that work for us:
 ### 7. End on the payoff, then CTA — never the other way round
 - Last line before the CTA is the answer / twist, so the Reel loops cleanly.
 - CTA is one line, last 3 seconds only, on screen + spoken once:
-  "Follow the channel for more money tips."
+  "Follow WealthCraft for more money tips."
 - Never ask to follow in the first 10 seconds. Never stack follow +
   comment + watch-next.
 
@@ -105,7 +105,7 @@ New narration (same $40,000 car, same computed numbers, ~55s):
 | 4 | 27-37s | thinking-loan | Buying costs more in payments. But you still own a car worth twenty-two thousand. So after three years — almost a tie. Just a hundred forty-five dollars apart. |
 | 5 | 37-48s | counting-cash | Now stretch it to ten years. Leasing, again and again — eighty thousand dollars. And you own nothing. Buy once, keep it — about forty-four thousand. |
 | 6 | 48-55s | happy-payoff | That's the gap. Thirty-six thousand dollars. Lease for a new car every three years. Buy to keep the money. |
-| 7 | 55-58s | thumbs-up-closing | Follow the channel for more money tips. |
+| 7 | 55-58s | thumbs-up-closing | Follow WealthCraft for more money tips. |
 
 What changed vs the old script:
 - Hook no longer gives the payoff away — it *promises* it ("But not in the first three years").
@@ -126,4 +126,4 @@ narration + captions + re-render from render55_v2.py.
 - [ ] One number per sentence, no sentence over 15 words
 - [ ] One idea, one enemy, one decision
 - [ ] Every number source-checked, assumptions labelled illustrative
-- [ ] CTA last 3s only, word-for-word, no channel name anywhere
+- [ ] CTA last 3s only, word-for-word, channel name only in the CTA
