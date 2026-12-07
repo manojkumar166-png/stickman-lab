@@ -90,6 +90,46 @@ and pick the best tool for EACH shot — the way Manoj told us:
   with no Sam, so the proof gets the full screen and the poses do not repeat
   and tire the viewer. That also helps the anti-mass-produced rule.
 
+
+## When Sam is NOT on screen (long videos, ~60%) — fill it with animation, invent
+
+When Sam steps out, the screen must NEVER go empty, static, or boring. The
+chart is the star now — invent something moving for every second he is gone.
+Use the best repo per shot, creatively.
+
+Ideas to use — pick the ones that fit the topic, invent more if a better one fits:
+- **Full-screen race bars** — two bars racing (e.g. 15-yr vs 30-yr interest),
+  live counters running beside them, the losing bar falling behind.
+- **Count-up numbers** — the big number counts up live, digit by digit, with
+  a tick sound on each jump, then a pop + coin sound when it lands.
+- **Balance line falling/rising** — a live line chart drawing itself across
+  the screen, with a moving tracker dot and a live balance readout following it.
+- **Money jar / coin animations** — coins dropping into a jar, jar filling up,
+  coins pouring, a piggy bank filling — Three.js for 3D coins, make-the-film
+  for 2D.
+- **Split-screen comparison** — left vs right, two options side by side,
+  the winner's side growing gold, the loser's side shrinking grey.
+- **Timeline / calendar animation** — months ticking past, a calendar flipping,
+  a clock spinning, years passing with the balance changing each year.
+- **Animated icons** — house, car, card, shield, lock, umbrella drawn in code
+  (PIL / Motion Canvas shapes), popping in, bouncing, with a whoosh.
+- **Zooming numbers** — the key number zooms in big, then the breakdown
+  (principal vs interest vs fees) splits out of it into three bars.
+- **Progress ring / gauge** — a ring filling to 80% / 78% (PMI), or to the
+  goal amount, with the percentage counting up inside it.
+- **Before/after morph** — the "before" number shrinks and fades, the "after"
+  number grows gold in its place.
+- **Camera moves on the chart itself** — slow push-in on the payoff number,
+  pan across a long timeline, zoom out to reveal the full gap.
+
+Rules for these shots:
+- Something changes on screen every 3-5 seconds, even with no Sam.
+- Every number is computed live from the script — never a still image of a chart.
+- SFX on every change: tick on count-ups, whoosh on scene changes, coin on payoffs,
+  riser before the big number. Many SFX, pro style.
+- Sam returns for the decision and the payoff — cut back to him, don't fade
+  him in slowly. A clean cut + whoosh is better.
+
 ## 0e. Avoid the mass-produced / inauthentic flag — every video must look different
 
 YouTube (July 2025 reused/inauthentic policy, Oct 2026 originality) and Facebook
