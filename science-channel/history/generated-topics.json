@@ -57,7 +57,8 @@
     "Why do gas giant planets have stripes?",
     "Why do we feel phantom vibrations in our phones?",
     "How do noise-canceling headphones silence sound?",
-    "How do compasses find true north?"
+    "How do compasses find true north?",
+    "Why are some planets tilted on their sides?"
   ],
   "topic_details": [
     {
@@ -334,6 +335,11 @@
       "title": "How do compasses find true north?",
       "angle": "Explore how compass needles interact with Earth's shifting magnetic field and how navigation systems account for magnetic declination.",
       "pillar": "Technology and engineering"
+    },
+    {
+      "title": "Why are some planets tilted on their sides?",
+      "angle": "Explore how cosmic collisions and gravitational tugs in the early solar system knocked worlds like Uranus completely sideways, creating extreme, decades-long seasons.",
+      "pillar": "Space and astronomy"
     }
   ]
 }
