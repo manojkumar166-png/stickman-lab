@@ -8,6 +8,28 @@ Companion file: `HOW_WE_CREATED_THESE_VIDEOS_FOR_CHATGPT.md` (same method, writt
 
 ---
 
+
+## 0. Repos & tools used to create these videos — install / use these, no other tools
+
+These are the ONLY repos/tools used. Do not use AI video, do not use Blender,
+do not use a different video generator unless this file says so.
+
+| Repo / tool | What it is for | Where to get it |
+|---|---|---|
+| **make-the-film** — https://github.com/JamesDimachkie/make-the-film | Code-rendered motion graphics, number-led explainers, races, count-ups. Use for fast Reels 48, 52-54. | GitHub repo above, or the skill copy in `custom-skills/make-the-film/` |
+| **stickman-skill** — https://github.com/krishnagoswami52/stickman-skill | Renders a JS film in headless Chromium via Playwright → ffmpeg, MP4 entirely from code. Use for Sam character Reels. | GitHub repo above, skill at `~/.claude/skills/stickman/` |
+| **animate** (Claude Code repo, math style) | Live tracker dot, live balance readout, math-style charts. Use for number-led explainers. | `motion-graphics/claude-code-repos/animate/` |
+| **Motion Canvas** — https://motioncanvas.io | Chart-led Reels, count-ups, race scenes. ~0.17s/frame on CPU. | npm install, see full pipeline file |
+| **Manim** Community v0.22.1 | Chart explainers, backup to Motion Canvas. | pip, venv-manim, LaTeX required |
+| **Three.js** | 3D-ish shots (spinning coin, 3D jar) in the browser, no GPU needed. | `motion-graphics/web/` — already installed |
+| **faster-whisper** (tiny model) | Word-by-word captions from narration. Reinstall first if not installed: `pip install faster-whisper` in a venv. Merge comma tokens like "$122" + ",000". | pip |
+| **SFX Kit** (320 CC0 WAVs) | Sound design only — whooshes, pops, coin sounds. No music, ever. | `motion-graphics/sfx/sfx-kit/` |
+| **Muse TTS** (`/opt/hatch/bin/tts`) | Narration, one file per segment, trim silence, 8ms/25ms fades, -18 LUFS. | local tool |
+| **ffmpeg / ffprobe** | Rendering, mixing (loudnorm I=-18, TP=-1.5), verification. | system |
+
+Pick the best repo per shot — do not force one tool. Sam for story-led Reels,
+fast no-character (make-the-film / Motion Canvas / animate) for number-led explainers.
+
 ## 1. The Channel — Locked Facts
 
 - **Channel name: Wealth Visualized.** But NEVER say or show the channel name in any video. No on-screen brand text, no narration mention, no caption mention. This is the single most important rule and it is checked mechanically before delivery (see §9).

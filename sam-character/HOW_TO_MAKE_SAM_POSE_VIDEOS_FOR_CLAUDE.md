@@ -4,6 +4,51 @@ Paste this whole file into Claude. It tells Claude exactly how to make the Wealt
 
 This file is the companion to `HOW_WE_CREATED_THESE_VIDEOS_FOR_CLAUDE.md`. That file is the full pipeline (tools, commands, loudness, verification). This file is the Sam-pose part only. Where they disagree, the full pipeline file wins on commands and paths.
 
+
+## 0. Repos & tools used to create these videos — install / use these, no other tools
+
+These are the ONLY repos/tools used. Do not use AI video, do not use Blender,
+do not use a different video generator unless this file says so.
+
+| Repo / tool | What it is for | Where to get it |
+|---|---|---|
+| **make-the-film** — https://github.com/JamesDimachkie/make-the-film | Code-rendered motion graphics, number-led explainers, races, count-ups. Use for fast Reels 48, 52-54. | GitHub repo above, or the skill copy in `custom-skills/make-the-film/` |
+| **stickman-skill** — https://github.com/krishnagoswami52/stickman-skill | Renders a JS film in headless Chromium via Playwright → ffmpeg, MP4 entirely from code. Use for Sam character Reels. | GitHub repo above, skill at `~/.claude/skills/stickman/` |
+| **animate** (Claude Code repo, math style) | Live tracker dot, live balance readout, math-style charts. Use for number-led explainers. | `motion-graphics/claude-code-repos/animate/` |
+| **Motion Canvas** — https://motioncanvas.io | Chart-led Reels, count-ups, race scenes. ~0.17s/frame on CPU. | npm install, see full pipeline file |
+| **Manim** Community v0.22.1 | Chart explainers, backup to Motion Canvas. | pip, venv-manim, LaTeX required |
+| **Three.js** | 3D-ish shots (spinning coin, 3D jar) in the browser, no GPU needed. | `motion-graphics/web/` — already installed |
+| **faster-whisper** (tiny model) | Word-by-word captions from narration. Reinstall first if not installed: `pip install faster-whisper` in a venv. Merge comma tokens like "$122" + ",000". | pip |
+| **SFX Kit** (320 CC0 WAVs) | Sound design only — whooshes, pops, coin sounds. No music, ever. | `motion-graphics/sfx/sfx-kit/` |
+| **Muse TTS** (`/opt/hatch/bin/tts`) | Narration, one file per segment, trim silence, 8ms/25ms fades, -18 LUFS. | local tool |
+| **ffmpeg / ffprobe** | Rendering, mixing (loudnorm I=-18, TP=-1.5), verification. | system |
+
+Pick the best repo per shot — do not force one tool. Sam for story-led Reels,
+fast no-character (make-the-film / Motion Canvas / animate) for number-led explainers.
+
+
+## 0b. Character reference — YOU ONLY NEED ONE IMAGE (no GitHub needed)
+
+**You do NOT need to connect Claude to GitHub. Do NOT fetch anything from GitHub.**
+Everything Claude needs is in THIS prompt + the one image you upload.
+
+How it works:
+1. The user uploads ONE image: Sam, the fixed Option 3 full cartoon — teal hoodie,
+   messy brown hair, freckles, light blue jeans, white shoes, plain navy background.
+   That ONE image is the source of truth for Sam's face, hair, hoodie, jeans and shoes.
+2. Claude generates the REMAINING poses from that one image. For each pose in §3,
+   generate a new image using the uploaded image as the identity reference:
+   same face, same hair shape, same freckles, same teal hoodie, same jeans,
+   same shoes — only the pose / expression / prop changes.
+3. After generating each pose, CHECK it against the uploaded reference before
+   using it: same teal, same hair, same freckles. If a pose looks like a
+   different person, regenerate it from the reference image. Do not use it.
+4. The 29 poses are listed in §3. Generate them one by one, in story order,
+   and keep them in a folder called `sam-poses/` next to this prompt.
+5. If Claude cannot generate images in this chat, say so plainly and give the
+   user the exact prompt for each pose (copy the pose table in §3) so they can
+   generate them in an image tool — do not invent a different character.
+
 ## 1. The one idea — pose swap, not bending one picture
 
 Do NOT take one picture of Sam and try to bend it into walking, pointing, or talking. That is why v1/v2 looked wrong: the head floated, the legs glided, the mouth opened like a moustache, and the teeth looked weird.
@@ -34,7 +79,7 @@ Example, 30-second Reel:
 
 ## 3. The 29 poses — what each one is for
 
-All 29 files are in `finance-channel/sam-poses/` locally, and listed in `sam-character/poses/README.md` on GitHub (stickman-lab). The webp image files themselves are NOT in GitHub via the connector — the connector cannot push binary files. Upload the webp files by hand in the GitHub website into `sam-character/poses/images/`. The README lists every file name and its SHA256, so you can verify the upload.
+All 29 poses are listed in §3 below. You do NOT need GitHub to get them — generate them from the ONE reference image the user uploads (see §0b above), and save them in `sam-poses/`. The file names and SHA256 hashes in `sam-character/poses/README.md` on GitHub are only a verification list if you already have the files — they are NOT required, and Claude must not try to fetch them from GitHub.
 
 Updates 2026-12-07: car pose fixed — the first car pose showed only half a car, replaced by the full-car version (whole car, all four wheels). Added home-house, bank-building, credit-freeze-lock, calendar-planning. Total 25 → 29.
 
