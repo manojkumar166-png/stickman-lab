@@ -134,6 +134,33 @@ Rules for these shots:
 - Sam returns for the decision and the payoff — cut back to him, don't fade
   him in slowly. A clean cut + whoosh is better.
 
+
+## Layout — Reels vs long videos (adjust automatically)
+
+**Reels — this is what we follow, confirm it:**
+- Charts: TOP half of the frame (y~170-800).
+- Sam: BOTTOM half, feet y=1620, head top ~y=850, height ~770.
+- Captions: DOWN, word-by-word pill at y=1635, below Sam's feet with a 15px gap.
+- Never overlap: chart never covers Sam, Sam never covers the chart, captions
+  never cover Sam's feet or shins.
+- CTA pill last 3s only, disclaimer at y=1875, assumption/source line at y=1820.
+
+**Long videos — adjust AUTOMATICALLY, shot by shot, no manual layout per shot:**
+- **When Sam IS on screen (about 40%):** use the Reel layout above — charts top,
+  Sam bottom, captions down at y=1635.
+- **When Sam is NOT on screen (about 60%):** the chart EXPANDS to fill the
+  full frame (y~170-1500), numbers get bigger, and the captions move DOWN to
+  the bottom (y=1635, same pill) — nothing else changes. The caption position
+  stays the same, so the viewer never has to hunt for the words.
+- **When a full-screen number / payoff lands:** the number takes the centre
+  (y~700-1100), captions stay down at y=1635, no Sam, no chart behind it.
+- **When Sam returns:** cut back to the Reel layout instantly (charts shrink
+  back to the top half, Sam back in the bottom half) with a whoosh — do not
+  fade or slide him in slowly.
+- The renderer must decide this per shot from one flag: `sam_on_screen: true/false`.
+  If true, Reel layout. If false, full-screen chart layout. No shot is ever
+  laid out by hand.
+
 ## 0e. Avoid the mass-produced / inauthentic flag — every video must look different
 
 YouTube (July 2025 reused/inauthentic policy, Oct 2026 originality) and Facebook
