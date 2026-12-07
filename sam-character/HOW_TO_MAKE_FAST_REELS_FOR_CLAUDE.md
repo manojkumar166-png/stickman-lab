@@ -13,7 +13,15 @@ This file is the companion to `HOW_WE_CREATED_THESE_VIDEOS_FOR_CLAUDE.md`. That 
 
 Do NOT invent your own method. Do NOT use a different tool, a different order,
 or a shortcut. Create the video EXACTLY the way we created Reels 48-55, step
-by step, in this order:
+by step, in this order — **EXCEPT the image poses** (see below).
+
+**EXCEPTION — image poses only:** Do NOT copy our 29 pose files, do NOT fetch
+poses from GitHub, do NOT reuse our pose library. The poses are the ONE thing
+that is done differently: generate them fresh, ONLY the 5-7 poses that match
+THIS script, from the ONE reference image the user uploads (see §0b).
+Same Sam, same face/hair/hoodie — only the pose changes to match the script.
+Everything else — facts, script, charts, narration, captions, sound, mix,
+verification — follows our exact method below, step by step.
 
 1. **Fact-check first** — every number, rate and claim from its primary source
    (Freddie Mac PMMS, IRS, CFPB, Experian, KBB/Cox, SSA.gov). List sources in
