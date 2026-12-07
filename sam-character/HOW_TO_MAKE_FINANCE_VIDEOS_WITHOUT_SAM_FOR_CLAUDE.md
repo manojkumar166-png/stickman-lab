@@ -1,3 +1,32 @@
+
+## 0e. Avoid the mass-produced / inauthentic flag — every video must look different
+
+YouTube (July 2025 reused/inauthentic policy, Oct 2026 originality) and Facebook
+(July 2025, stricter originality) judge the CHANNEL as a whole. Template-only,
+repetitive videos get flagged as inauthentic / mass-produced, and a penalty can
+hit the whole channel/Page. This is a hard rule, every video, every time.
+
+- **Same CHARACTER is fine.** Sam must stay identical in every video — same
+  face, hair, hoodie. Animated series do this. That is NOT mass-produced.
+- **Same TEMPLATE is not fine.** If every video is the same poses in the same
+  order, same chart layout, same shots, only the numbers swapped — that IS
+  mass-produced, and it will get flagged.
+- **Vary every Reel:**
+  - Never reuse the exact same pose in the same shot position two videos in a row.
+  - Vary which poses each Reel uses and in what order — pick only the 5-7 that
+    match THAT script, never the same set twice.
+  - Vary the framing, chart style and layout per Reel: bars vs line vs race vs
+    count-up, where the big number sits, background details, camera push-in
+    direction and speed. Not one fixed layout for all videos.
+  - Generate a fresh pose or two per Reel where the script needs it, instead of
+    always pulling from the same 29.
+  - Different script, hook, story, payoff, charts, layouts and SFX cues every time.
+- **Test before delivery:** if two Reels look like the same video with numbers
+  swapped, rebuild the second one differently. Do not deliver it.
+- Keep all other rules: no channel name, no lip-sync, blink, -18 LUFS,
+  fact-checked, disclaimer on screen, CTA last 3s only.
+
+
 # How to Make Finance Videos WITHOUT Sam — Step by Step, Exactly How We Created Them
 
 Paste this whole file into Claude. Follow it step by step, in order, from
