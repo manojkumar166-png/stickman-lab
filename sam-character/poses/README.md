@@ -1,23 +1,28 @@
-# Sam — 25 Pose References
+# Sam — 29 Pose References
 
 Same character in every pose: Sam, fixed Option 3 full cartoon — teal hoodie, messy brown hair, freckles, light blue jeans, white shoes. Late 20s / early 30s everyday American learner. Plain navy background in every image.
 
 Locked reference image: `media-generation-sam-option-3-fixed-0-27c53376-3943-47b1-b429-bcfb2c3cbf04.webp`, SHA256 `42ebbd3c4f456434af7ba3060b44258c79fa2540ef5cf46e11872c7e5b05633d`
 
+## Updates 2026-12-07
+
+- Car pose FIXED: the first car pose showed only half a car. It is replaced by `sam-pose-car-keys-full-car` — the whole car, all four wheels, fully in frame. Do not use the old half-car file.
+- Added 4 poses: home-house, bank-building, credit-freeze-lock, calendar-planning. Total is now 29 poses (was 25).
+
 ## How to use these
 
 - Pose swap, do not bend one picture. Pick the pose that matches the shot, cut it out (chroma-key navy, distance > 28, holes filled, alpha feathered 1 px), animate only that pose — breathing, blink, small head turn, camera push-in. Swap poses when the shot changes.
-- Lip-sync ONLY on mouth-closed poses. Do not lip-sync on pointing-chart, dropping-coins-jar, side-walk, shopping-spending, or happy-payoff (teeth / eyes closed).
+- Lip-sync ONLY on mouth-closed poses. Do not lip-sync on pointing-chart, dropping-coins-jar, side-walk, shopping-spending, or happy-payoff (teeth / eyes closed). NOTE: Reel 55 was re-rendered with NO lip movement at all — Manoj said lip-sync looked weird. For now, keep Sam's mouth closed in every shot unless Manoj explicitly asks for lip-sync again.
 - Mouth, when drawn, goes INSIDE the exact smile, lip colours only: outer `#964638`, inner `#6E2D23`. No white teeth unless open > 0.35, then only a thin strip.
 - Never mention the channel name in a video. CTA, last 3 seconds only: "Follow the channel for more money tips."
 - Full instructions for Claude: `sam-character/HOW_TO_MAKE_SAM_POSE_VIDEOS_FOR_CLAUDE.md`
 
-## The 25 poses
+## The 29 poses
 
 | # | File | Use | Mouth | Topics |
 |---|---|---|---|---|
 | 1 | `media-generation-sam-pose-budget-laptop-0-7fcb69cc-2c1c-4b6f-8ddd-245c7f042791.webp` | Budget, 401(k), retirement planning at a desk | closed — use for talking | budget, retirement |
-| 2 | `media-generation-sam-pose-car-keys-0-326e7b5d-57d6-4022-a6ce-af772779a1f3.webp` | Car lease vs buy, 84-month car loan trap | closed — use for talking | car, W2-07/08 |
+| 2 | `media-generation-sam-pose-car-keys-full-car-0-d446a76e-e775-4ad7-8257-6aa160ae615a.webp` | Car lease vs buy, 84-month car loan trap — FULL car, not half | closed — use for talking | car, W2-07/08 |
 | 3 | `media-generation-sam-pose-counting-cash-0-d56c9057-521f-498f-8a4b-534bbcec30ac.webp` | Budgeting, counting money, paycheck | closed — use for talking | budgeting |
 | 4 | `media-generation-sam-pose-credit-card-0-862c41fd-7c18-4f75-b791-ee2fbfc80503.webp` | Credit card debt, APR, minimum payment | closed — use for talking | credit |
 | 5 | `media-generation-sam-pose-cutting-credit-card-0-7fab6992-e64e-4fb3-bd44-9feb6e9112f5.webp` | Debt-free, cutting the card, payoff | closed — use for talking | debt payoff |
@@ -41,12 +46,16 @@ Locked reference image: `media-generation-sam-option-3-fixed-0-27c53376-3943-47b
 | 23 | `media-generation-sam-pose-thinking-loan-0-0b4cdb49-88d1-4bd2-8b64-d1abb50232c2.webp` | Loan, mortgage, confused, deciding | closed — use for talking | mortgage, loans |
 | 24 | `media-generation-sam-pose-thumbs-up-closing-0-5ccf6141-91ec-4c75-9e2d-46fc42431510.webp` | Closing shot, every Reel, with the CTA | closed — use for talking / CTA | closing |
 | 25 | `media-generation-sam-pose-worried-bill-0-ff1227b0-e426-4772-a69d-d9091c61b9a9.webp` | Hook, debt, empty wallet, shocking bill | closed — no lip-sync | debt, bills |
+| 26 | `media-generation-sam-pose-home-house-0-2c8507fc-21a2-43fd-9a41-3a251574acf8.webp` | Home, buying a house, mortgage — full house behind him | closed — use for talking | mortgage, housing |
+| 27 | `media-generation-sam-pose-bank-building-0-cead90e3-2e58-41a4-9fc5-df14d060d7f6.webp` | Bank, savings account, bank card — full bank behind him | closed — use for talking | banking, savings |
+| 28 | `media-generation-sam-pose-credit-freeze-lock-0-80d9460a-ecc2-43e4-ac7e-516dac4ece73.webp` | Credit freeze, identity protection — padlock | closed — use for talking | credit freeze, W2-12 |
+| 29 | `media-generation-sam-pose-calendar-planning-0-c9dd704b-ff79-4198-a2c7-c2dca6eee7c0.webp` | Planning, retirement dates, tax dates, RMDs — calendar | closed — use for talking | retirement, tax, planning |
 
 ## SHA256 — verify every image after upload
 
 ```
 0f0826f462cd9ec063bac33dfe242592a43e7f6253e514d4c7ff59cf1fc30c83  media-generation-sam-pose-budget-laptop-0-7fcb69cc-2c1c-4b6f-8ddd-245c7f042791.webp
-f06c4eedc830d460631f883e2ba23a193c6242a7489a15af4dcaaeb2531dccdc  media-generation-sam-pose-car-keys-0-326e7b5d-57d6-4022-a6ce-af772779a1f3.webp
+15197ba1342d06bf87428f57ca811ee0a09e5a86f860229a1be2c0c8566f8d63  media-generation-sam-pose-car-keys-full-car-0-d446a76e-e775-4ad7-8257-6aa160ae615a.webp
 babf97659aed08d4a35f8e5fee7f3c96a97addeea7d0a8687bc8446d9fcf3387  media-generation-sam-pose-counting-cash-0-d56c9057-521f-498f-8a4b-534bbcec30ac.webp
 c04a2c99880b1844cf722ae2cca0a60c0ea55e71bc5fb8a54b9ac7d02c48ee65  media-generation-sam-pose-credit-card-0-862c41fd-7c18-4f75-b791-ee2fbfc80503.webp
 e24c98c6d67c7dcb81812b39b80c9491b4c89067741a46ce0bc4cc85dd03d7e4  media-generation-sam-pose-cutting-credit-card-0-7fab6992-e64e-4fb3-bd44-9feb6e9112f5.webp
@@ -70,11 +79,15 @@ f6771aa21cff0d6da1d13da5eb49b4e4d54fb8bc5a65165a217e88d9a03bab19  media-generati
 5cfaea881d2be639bb9cdeb897f7d8950cdf79a4e15123daa10c5e3f906d6e24  media-generation-sam-pose-thinking-loan-0-0b4cdb49-88d1-4bd2-8b64-d1abb50232c2.webp
 dda55750db4536c694cc5f661213da97015c5e3b0a96712b8114346b03c1c239  media-generation-sam-pose-thumbs-up-closing-0-5ccf6141-91ec-4c75-9e2d-46fc42431510.webp
 3880c7fa8609da6fb08b4d9c7a90cfd07dcc764199b2b7cb24f942b053501412  media-generation-sam-pose-worried-bill-0-ff1227b0-e426-4772-a69d-d9091c61b9a9.webp
+a25f63335ab385d249af5f7b6fd78e985691b46dbce3008aa7aa39956014222b  media-generation-sam-pose-home-house-0-2c8507fc-21a2-43fd-9a41-3a251574acf8.webp
+6e4aa3cb0e11d9b9c389081c64ecb2c4729ef48fc35b2633998728c44040f93c  media-generation-sam-pose-bank-building-0-cead90e3-2e58-41a4-9fc5-df14d060d7f6.webp
+2b4507af53807bb56a4d1f6b44be00ddd9f506a90a715bbcdb4b3fa4270131a8  media-generation-sam-pose-credit-freeze-lock-0-80d9460a-ecc2-43e4-ac7e-516dac4ece73.webp
+f7995b4835b4b6ca4e441272cb0b8d6faa5988d4fc2ff8306f3538dbc5dce73e  media-generation-sam-pose-calendar-planning-0-c9dd704b-ff79-4198-a2c7-c2dca6eee7c0.webp
 ```
 
 ## Binary images — how they get here
 
-The GitHub connector cannot push binary files, so the 25 `.webp` pose images are NOT in this commit. Upload them by hand in the GitHub website into `sam-character/poses/images/` — one file per pose, same file names as above — then verify each one by SHA256 against the list above.
+The GitHub connector cannot push binary files, so the 29 `.webp` pose images are NOT in this commit. Upload them by hand in the GitHub website into `sam-character/poses/images/` — one file per pose, same file names as above — then verify each one by SHA256 against the list above.
 
-Local source: `finance-channel/sam-poses/` (25 webp files, 2026-12-07).
+Local source: `finance-channel/sam-poses/` (2026-12-07). Old half-car file is superseded — do not upload it.
 Guide for Claude: `sam-character/HOW_TO_MAKE_SAM_POSE_VIDEOS_FOR_CLAUDE.md` — pose-swap method, lip-sync rule, step-by-step build, what NOT to do.

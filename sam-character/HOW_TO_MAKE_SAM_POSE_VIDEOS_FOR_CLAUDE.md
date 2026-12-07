@@ -32,9 +32,11 @@ Example, 30-second Reel:
 - Background in every pose: plain navy. In the video the background is navy `#0A1628` (RGB 10, 22, 40).
 - Never mention the channel name in any video. CTA, word-for-word, last 3 seconds only: "Follow the channel for more money tips."
 
-## 3. The 25 poses — what each one is for
+## 3. The 29 poses — what each one is for
 
-All 25 files are in `finance-channel/sam-poses/` locally, and listed in `sam-character/poses/README.md` on GitHub (stickman-lab). The webp image files themselves are NOT in GitHub via the connector — the connector cannot push binary files. Upload the webp files by hand in the GitHub website into `sam-character/poses/images/`. The README lists every file name and its SHA256, so you can verify the upload.
+All 29 files are in `finance-channel/sam-poses/` locally, and listed in `sam-character/poses/README.md` on GitHub (stickman-lab). The webp image files themselves are NOT in GitHub via the connector — the connector cannot push binary files. Upload the webp files by hand in the GitHub website into `sam-character/poses/images/`. The README lists every file name and its SHA256, so you can verify the upload.
+
+Updates 2026-12-07: car pose fixed — the first car pose showed only half a car, replaced by the full-car version (whole car, all four wheels). Added home-house, bank-building, credit-freeze-lock, calendar-planning. Total 25 → 29.
 
 | # | Pose file (short name) | Use it for | Mouth |
 |---|---|---|---|
@@ -63,6 +65,10 @@ All 25 files are in `finance-channel/sam-poses/` locally, and listed in `sam-cha
 | 23 | paycheck | Paycheck, raise, $5,000 raise compounded | closed — use for talking |
 | 24 | retirement-nest-egg | Retirement, nest egg, RMDs, Rule of 55 | closed — use for talking |
 | 25 | thumbs-up-closing | Closing shot, every Reel, with the CTA | closed — use for talking / CTA |
+| 26 | home-house | Home, buying a house, mortgage — full house behind him | closed — use for talking |
+| 27 | bank-building | Bank, savings account, bank card — full bank behind him | closed — use for talking |
+| 28 | credit-freeze-lock | Credit freeze, identity protection — padlock | closed — use for talking |
+| 29 | calendar-planning | Planning, retirement dates, tax dates, RMDs — calendar | closed — use for talking |
 
 Full file names and SHA256 hashes are in `sam-character/poses/README.md`. Verify a file by its SHA256 before you cut it out.
 
@@ -74,7 +80,11 @@ Topic mapping (Wave 2, `WAVE2_TOPIC_BANK_DRAFT.md`):
 - Retirement W2-21–W2-32: retirement-nest-egg, investing-chart, budget-laptop, happy-payoff
 - Tax / income W2-33–W2-40: tax-papers, counting-cash, paycheck, piggy-bank, graduation-student-loan
 
-## 4. Lip-sync — the rule that fixes the teeth problem
+## 4. Lip-sync — REMOVED, do not use unless Manoj explicitly asks again
+
+Manoj, 2026-12-07: "remove lips movement its weird" — Reel 55 was re-rendered with NO lip movement at all. Sam's mouth stays exactly as in the pose image, closed smile, untouched in every shot. Do NOT add lip-sync to a new Reel unless Manoj explicitly asks for it again. The rules below are kept only for that case, if he ever asks.
+
+### If lip-sync is ever asked for again — the rule that fixes the teeth problem
 
 The teeth looked weird because the mouth was opened wide on a smiling face, in the wrong colours, outside the smile.
 
@@ -118,7 +128,7 @@ Follow the full pipeline file for facts, script, TTS, captions, sound, and verif
 
 - This file: `finance-channel/HOW_TO_MAKE_SAM_POSE_VIDEOS_FOR_CLAUDE.md`
 - Full pipeline: `finance-channel/HOW_WE_CREATED_THESE_VIDEOS_FOR_CLAUDE.md`
-- Pose images: `finance-channel/sam-poses/` (25 webp files, SHA256 in `sam-character/poses/README.md`)
+- Pose images: `finance-channel/sam-poses/` (29 webp files, SHA256 in `sam-character/poses/README.md`)
 - Locked reference: `finance-channel/media-generation-sam-option-3-fixed-0-27c53376-3943-47b1-b429-bcfb2c3cbf04.webp`
 - Sam v3 rig to copy: `finance-channel/reel-01-pro-sam-teal-v3/` (`sam.js`, `film.js`, `chars.js`, `core.js`, `motion.js`, `props.js`, `audio_mix.py`)
 - Character bible: `finance-channel/STICKMAN_CHARACTER.md`
