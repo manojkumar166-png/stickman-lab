@@ -6,6 +6,46 @@ This file is the companion to `HOW_WE_CREATED_THESE_VIDEOS_FOR_CLAUDE.md`. That 
 
 
 
+
+## 0c. Follow OUR exact method — create it the same way we created it
+
+Do NOT invent your own method. Do NOT use a different tool, a different order,
+or a shortcut. Create the video EXACTLY the way we created Reels 48-55, step
+by step, in this order:
+
+1. **Fact-check first** — every number, rate and claim from its primary source
+   (Freddie Mac PMMS, IRS, CFPB, Experian, KBB/Cox, SSA.gov). List sources in
+   the script. Never fake a number. Assumptions labelled "illustrative" on screen.
+2. **Script** — hook ≤8 words with big number at 0.0s, open loop, one idea,
+   payoff every ~10s, end on payoff then CTA last 3s only
+   (per SCRIPT_HOOK_RETENTION_PLAYBOOK.md).
+3. **Pick poses** — ONLY the 5-7 poses that match this script, from the pose menu.
+   Generate them from the ONE reference image the user uploads.
+4. **Cut out each pose** — chroma-key navy (distance > 28), fill holes, feather 1px.
+   Feet plant at the same y in every shot.
+5. **Animate in place** — breathing (~0.8% scale), blink every 3-5s (~150-170ms,
+   eyes measured per pose), small head turn about the NECK pivot only, camera
+   push-in ~4-6% per shot. Mouth stays closed — NO lip-sync.
+6. **Charts in code** — make-the-film / Motion Canvas / animate, live computed
+   numbers, bars grow, numbers count up. Graph top half, Sam bottom half,
+   never overlapping. Never put a fake number on screen.
+7. **Narration** — Muse TTS, one file per segment, measure durations, trim
+   silence, 8ms fade-in / 25ms fade-out, loudness-match to -18 LUFS.
+8. **Captions** — faster-whisper tiny, word-by-word, merge comma tokens,
+   current word gold if it is a number, else bold white.
+9. **Sound** — SFX Kit only, no music. Pop on hook, whoosh on scene change,
+   coin sounds on payoffs, riser before the big number.
+10. **Mix & verify** — 1080x1920, 30fps, h264 + AAC, -18 LUFS, true peak ≤ -1.5 dBFS,
+    full decode clean, check frames at 1s / 25% / 50% / 75% / last frame,
+    no clipped text, no floating head, no foot skate. Transcribe last 11s and
+    grep for the channel name — zero hits allowed. Disclaimer on screen:
+    "Educational only, not financial advice."
+11. **Deliver mp4 + script, then stop.** One topic, one video. Do not publish
+    anywhere unless the user explicitly says so.
+
+If any step cannot be done the same way we did it, say so plainly and stop —
+do not silently do it a different way.
+
 ## 0a. START HERE — what to do the moment this prompt is pasted
 
 Do this FIRST, before writing anything, before generating any pose, before building anything:
