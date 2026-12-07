@@ -58,6 +58,29 @@ verification — follows our exact method below, step by step.
 If any step cannot be done the same way we did it, say so plainly and stop —
 do not silently do it a different way.
 
+
+## 0d. Creatively use the BEST repo for each shot — get the best video
+
+Do not force one repo for the whole video. Use your judgment, creatively,
+and pick the best tool for EACH shot — the way Manoj told us:
+"intelligently use the repos u installed to get the perfect video".
+
+- **Sam story shots** (character, emotion, decision): stickman-skill / Sam pose rig.
+- **Number-led explainers** (count-ups, races, live balances): make-the-film,
+  animate math style, Motion Canvas — pick whichever looks best for that number.
+- **Chart-led shots** (big chart, line moving, bars growing): Motion Canvas
+  first, Manim as backup, animate for the live tracker dot.
+- **3D-ish shots** (spinning coin, 3D jar, 3D object): Three.js — fast, no GPU.
+- **Mix them in one video if it makes it better.** A Reel can open with Sam,
+  cut to a make-the-film race for the numbers, and close with Sam again.
+  That mix is what makes our videos good — Sam for story, fast motion
+  graphics for proof.
+- If one repo's shot looks flat, try another repo for that shot before
+  settling. Compare, pick the best-looking one, and say in the script
+  which repo you used for each shot and why.
+- Never use a repo just because it is new. Use the one that makes THAT
+  shot look best. Quality first, always.
+
 ## 0a. START HERE — what to do the moment this prompt is pasted
 
 Do this FIRST, before writing anything, before generating any pose, before building anything:
