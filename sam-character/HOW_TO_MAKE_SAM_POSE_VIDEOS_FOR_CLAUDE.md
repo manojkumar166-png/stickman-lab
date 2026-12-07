@@ -13,10 +13,13 @@ Do NOT invent your own method. Do NOT use a different tool, a different order,
 or a shortcut. Create the video EXACTLY the way we created Reels 48-55, step
 by step, in this order — **EXCEPT the image poses** (see below).
 
-**EXCEPTION — image poses only:** Do NOT copy our 29 pose files, do NOT fetch
-poses from GitHub, do NOT reuse our pose library. The poses are the ONE thing
-that is done differently: generate them fresh, ONLY the 5-7 poses that match
-THIS script, from the ONE reference image the user uploads (see §0b).
+**EXCEPTION — image poses only:** Do NOT use the 29 pose images at all — not
+from our files, not from GitHub, not from any pose library. For Reels too:
+CREATE the pose images fresh for THIS script, ONLY the 5-7 poses that match
+it, generated from the ONE reference image the user uploads (see §0b).
+This is safer — fresh images per Reel, no reused image files across videos.
+The 29 poses in §3 are ONLY a menu of pose IDEAS (what pose to create for
+which beat) — never image files to reuse.
 Same Sam, same face/hair/hoodie — only the pose changes to match the script.
 Everything else — facts, script, charts, narration, captions, sound, mix,
 verification — follows our exact method below, step by step.
@@ -27,8 +30,9 @@ verification — follows our exact method below, step by step.
 2. **Script** — hook ≤8 words with big number at 0.0s, open loop, one idea,
    payoff every ~10s, end on payoff then CTA last 3s only
    (per SCRIPT_HOOK_RETENTION_PLAYBOOK.md).
-3. **Pick poses** — ONLY the 5-7 poses that match this script, from the pose menu.
-   Generate them from the ONE reference image the user uploads.
+3. **Pick poses, then CREATE them fresh** — ONLY the 5-7 poses that match this
+   script, from the pose menu in §3. Do NOT use any of the 29 library images.
+   Generate each pose image fresh from the ONE reference image the user uploads.
 4. **Cut out each pose** — chroma-key navy (distance > 28), fill holes, feather 1px.
    Feet plant at the same y in every shot.
 5. **Animate in place** — breathing (~0.8% scale), blink every 3-5s (~150-170ms,
@@ -273,12 +277,14 @@ How it works:
 3. After generating each pose, CHECK it against the uploaded reference before
    using it: same teal, same hair, same freckles. If a pose looks like a
    different person, regenerate it from the reference image. Do not use it.
-4. **DO NOT generate all 29 poses. Generate ONLY the poses this script needs.**
-   First write the script, pick the 5-7 poses that match its beats (see §3),
-   then generate ONLY those 5-7, in story order, and save them in `sam-poses/`.
-   The 29 poses in §3 are a MENU to pick from — not a list to generate in full.
-   Generating all 29 wastes time and risks character drift. If a later script
-   needs a different pose, generate just that one then.
+4. **DO NOT generate all 29 poses, and DO NOT reuse the 29 library images.
+   Generate ONLY the poses this script needs, fresh.** First write the script,
+   pick the 5-7 poses that match its beats (see §3 — the 29 are a menu of pose
+   IDEAS only, never files to reuse), then generate ONLY those 5-7 fresh from
+   the reference image, in story order, and save them in `sam-poses/`.
+   If a later script needs a different pose, generate just that one fresh then.
+   Reusing the same pose image files across Reels is NOT allowed — that is
+   what makes videos look mass-produced and reused.
 5. If Claude cannot generate images in this chat, say so plainly and give the
    user the exact prompt for each pose (copy the pose table in §3) so they can
    generate them in an image tool — do not invent a different character.
@@ -311,9 +317,15 @@ Example, 30-second Reel:
 - Background in every pose: plain navy. In the video the background is navy `#0A1628` (RGB 10, 22, 40).
 - Never mention the channel name in any video. CTA, word-for-word, last 3 seconds only: "Follow the channel for more money tips."
 
-## 3. The 29 poses — what each one is for
+## 3. The 29 poses — pose IDEAS only, never images to reuse
 
-All 29 poses are listed in §3 below. You do NOT need GitHub to get them — generate them from the ONE reference image the user uploads (see §0b above), and save them in `sam-poses/`. The file names and SHA256 hashes in `sam-character/poses/README.md` on GitHub are only a verification list if you already have the files — they are NOT required, and Claude must not try to fetch them from GitHub.
+All 29 poses are listed in §3 below as IDEAS for what pose to create for each
+beat. You do NOT need GitHub to get them — generate them fresh from the ONE
+reference image the user uploads (see §0b above), and save them in `sam-poses/`.
+Do NOT reuse the 29 library image files for any Reel, ever. The file names and
+SHA256 hashes in `sam-character/poses/README.md` on GitHub are only a
+verification list if you already have the files — they are NOT required, and
+Claude must not try to fetch them from GitHub.
 
 Updates 2026-12-07: car pose fixed — the first car pose showed only half a car, replaced by the full-car version (whole car, all four wheels). Added home-house, bank-building, credit-freeze-lock, calendar-planning. Total 25 → 29.
 
