@@ -78,6 +78,18 @@ and pick the best tool for EACH shot — the way Manoj told us:
   shot look best. Quality first, always.
 
 
+
+## Sam screen time — Reels vs long videos
+
+- **Reels (20-90s): Sam is there FULLY.** Sam stays on screen the whole Reel,
+  bottom half, charts top half, no overlap. He opens, explains, reacts and
+  closes. Do not remove him for chart clarity.
+- **Long videos (2-3 min and longer): Sam appears about 40%.** Sam opens the
+  video (stakes), returns for the decision and the payoff/close — about 40%
+  of the runtime. The remaining ~60% is full-screen charts, numbers and races
+  with no Sam, so the proof gets the full screen and the poses do not repeat
+  and tire the viewer. That also helps the anti-mass-produced rule.
+
 ## 0e. Avoid the mass-produced / inauthentic flag — every video must look different
 
 YouTube (July 2025 reused/inauthentic policy, Oct 2026 originality) and Facebook
