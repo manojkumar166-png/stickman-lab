@@ -37,7 +37,9 @@ verification — follows our exact method below, step by step.
 6. **Charts in code** — make-the-film / Motion Canvas / animate, live computed
    numbers, bars grow, numbers count up. Graph top half, Sam bottom half,
    never overlapping. Never put a fake number on screen.
-7. **Narration** — Muse TTS, one file per segment, measure durations, trim
+7. **Narration** — Muse TTS
+**Same voice, every video:** Use the SAME Muse TTS voice for every video — the same voice as Reel 55 and all previous Reels. Do not change the voice, pitch, speed or accent between Reels. If a Reel was recorded with a different voice, re-record it with the standard voice.
+, one file per segment, measure durations, trim
    silence, 8ms fade-in / 25ms fade-out, loudness-match to -18 LUFS.
 8. **Captions** — faster-whisper tiny, word-by-word, merge comma tokens,
    current word gold if it is a number, else bold white.

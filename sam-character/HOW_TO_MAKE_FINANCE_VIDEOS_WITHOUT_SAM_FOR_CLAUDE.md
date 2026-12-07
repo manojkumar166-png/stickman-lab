@@ -134,6 +134,9 @@ tutorials 2–3 min.
 
 ---
 
+
+**Same voice, every video:** Use the SAME Muse TTS voice for every video — the same voice as Reel 55 and all previous Reels. Do not change the voice, pitch, speed or accent between Reels. If a Reel was recorded with a different voice, re-record it with the standard voice.
+
 ## Step 4 — Narration: Muse TTS, then clean it
 
 One file per script segment. Keep the raw files — never regenerate a saved
