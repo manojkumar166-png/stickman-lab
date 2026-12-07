@@ -105,6 +105,27 @@ hit the whole channel/Page. This is a hard rule, every video, every time.
 - Keep all other rules: no channel name, no lip-sync, blink, -18 LUFS,
   fact-checked, disclaimer on screen, CTA last 3s only.
 
+
+## 0e. ANTI-MASS-PRODUCED — every Reel must look different (YouTube + Facebook, July 2025)
+
+YouTube's July 2025 reused/inauthentic-content policy and Facebook's July 2025
+originality rules judge the CHANNEL as a whole. A batch of template-identical
+videos can get the whole Page/channel penalised. Same CHARACTER is fine — Sam
+must stay identical. Same TEMPLATE is not.
+
+- Never reuse the exact same pose in the same shot position two videos in a row.
+  Vary which poses each Reel uses and in what order.
+- Vary the framing, chart style, and layout per Reel — not one fixed layout.
+  Change chart type (bars vs line vs race vs count-up), change where the big
+  number sits, change background details, change camera push-in direction/speed.
+- Generate a fresh pose or two per Reel where the script needs it, instead of
+  always pulling from the same 29 poses.
+- Every Reel must be substantially different: different script, hook, story,
+  poses, charts, layouts, SFX cues. If two Reels look like the same video with
+  numbers swapped, rebuild the second one differently.
+- Keep all other rules: no channel name, no lip-sync, blink, -18 LUFS,
+  fact-checked, disclaimer, CTA last 3s.
+
 ## 0a. START HERE — what to do the moment this prompt is pasted
 
 Do this FIRST, before writing anything, before generating any pose, before building anything:
