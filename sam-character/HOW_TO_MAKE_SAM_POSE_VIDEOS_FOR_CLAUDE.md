@@ -110,6 +110,9 @@ hit the whole channel/Page. This is a hard rule, every video, every time.
 
 
 
+
+**PERMANENT RULE — every Reel, always, different poses:** This is NOT just for one batch. EVERY Reel, past and future, uses a different pose set, picked to match that script only — never the same set or order as any other Reel. Sam stays identical; poses, layouts, and charts change every time. Before delivering a Reel, check its pose set/order against Reel 55 and every other Reel — if it matches one, change it.
+
 ## 0a. START HERE — what to do the moment this prompt is pasted
 
 Do this FIRST, before writing anything, before generating any pose, before building anything:
