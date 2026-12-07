@@ -80,7 +80,19 @@ Topic mapping (Wave 2, `WAVE2_TOPIC_BANK_DRAFT.md`):
 - Retirement W2-21–W2-32: retirement-nest-egg, investing-chart, budget-laptop, happy-payoff
 - Tax / income W2-33–W2-40: tax-papers, counting-cash, paycheck, piggy-bank, graduation-student-loan
 
-## 4. Lip-sync — REMOVED, do not use unless Manoj explicitly asks again
+## 4. Eye blinking — ADD THIS TO EVERY SAM REEL (2026-12-07)
+
+Manoj loved this on Reel 55. Sam blinks, mouth stays closed.
+
+- Blink every 3-5 seconds (Reel 55: 10 blinks in 57.7s, about every 4.4s, never within 0.4s of a pose swap).
+- Each blink ~150-170ms: about 5 frames at 30fps — half-closed, fully closed, fully closed, half-closed, open.
+- Measure the eye positions PER POSE first (white-sclera detection on each original pose image, check by reading face crops). Eyes differ per pose — thinking-loan's are tilted, counting-cash's are downcast — so each pose needs its own eye boxes in the code. Do not guess one position for all poses.
+- Draw a skin-coloured lid over each eye (Sam's cheek colour, Reel 55 used RGB 252,192,152, sampled from the cheek) with a thin dark lash line. No other face change.
+- No blink in the happy-payoff shot — its eyes are already closed arcs.
+- Verify on the final mp4: eyes closed in at least 2 blink frames, eyes open in most frames, mouth closed in every frame.
+- Reel 55 proof: `reel-55-car-lease-vs-buy-blink.mp4` (57.7s, -18.2 LUFS), renderer `render55_blink.py` — copy of render55.py + blink only, audio copied verbatim.
+
+## 5. Lip-sync — REMOVED, do not use unless Manoj explicitly asks again
 
 Manoj, 2026-12-07: "remove lips movement its weird" — Reel 55 was re-rendered with NO lip movement at all. Sam's mouth stays exactly as in the pose image, closed smile, untouched in every shot. Do NOT add lip-sync to a new Reel unless Manoj explicitly asks for it again. The rules below are kept only for that case, if he ever asks.
 
