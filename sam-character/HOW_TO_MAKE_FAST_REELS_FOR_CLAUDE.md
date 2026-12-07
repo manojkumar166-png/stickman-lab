@@ -15,13 +15,10 @@ Do NOT invent your own method. Do NOT use a different tool, a different order,
 or a shortcut. Create the video EXACTLY the way we created Reels 48-55, step
 by step, in this order — **EXCEPT the image poses** (see below).
 
-**EXCEPTION — image poses only:** Do NOT copy our 29 pose files, do NOT fetch
-poses from GitHub, do NOT reuse our pose library. The poses are the ONE thing
-that is done differently: generate them fresh, ONLY the 5-7 poses that match
-THIS script, from the ONE reference image the user uploads (see §0b).
-Same Sam, same face/hair/hoodie — only the pose changes to match the script.
-Everything else — facts, script, charts, narration, captions, sound, mix,
-verification — follows our exact method below, step by step.
+**NO character in this format:** No Sam, no poses, no character at all.
+Do NOT generate poses, do NOT fetch pose files, do NOT use a character rig.
+The chart is the star. Everything else — facts, script, charts, narration,
+captions, sound, mix, verification — follows our exact method below, step by step.
 
 1. **Fact-check first** — every number, rate and claim from its primary source
    (Freddie Mac PMMS, IRS, CFPB, Experian, KBB/Cox, SSA.gov). List sources in
@@ -29,16 +26,9 @@ verification — follows our exact method below, step by step.
 2. **Script** — hook ≤8 words with big number at 0.0s, open loop, one idea,
    payoff every ~10s, end on payoff then CTA last 3s only
    (per SCRIPT_HOOK_RETENTION_PLAYBOOK.md).
-3. **Pick poses** — ONLY the 5-7 poses that match this script, from the pose menu.
-   Generate them from the ONE reference image the user uploads.
-4. **Cut out each pose** — chroma-key navy (distance > 28), fill holes, feather 1px.
-   Feet plant at the same y in every shot.
-5. **Animate in place** — breathing (~0.8% scale), blink every 3-5s (~150-170ms,
-   eyes measured per pose), small head turn about the NECK pivot only, camera
-   push-in ~4-6% per shot. Mouth stays closed — NO lip-sync.
-6. **Charts in code** — make-the-film / Motion Canvas / animate, live computed
-   numbers, bars grow, numbers count up. Graph top half, Sam bottom half,
-   never overlapping. Never put a fake number on screen.
+3. **Charts in code** — make-the-film / Motion Canvas / animate, live computed
+   numbers, bars grow, numbers count up. The chart fills the frame — no character
+   to work around. Never put a fake number on screen.
 7. **Narration** — Muse TTS, one file per segment, measure durations, trim
    silence, 8ms fade-in / 25ms fade-out, loudness-match to -18 LUFS.
 8. **Captions** — faster-whisper tiny, word-by-word, merge comma tokens,
@@ -47,7 +37,7 @@ verification — follows our exact method below, step by step.
    coin sounds on payoffs, riser before the big number.
 10. **Mix & verify** — 1080x1920, 30fps, h264 + AAC, -18 LUFS, true peak ≤ -1.5 dBFS,
     full decode clean, check frames at 1s / 25% / 50% / 75% / last frame,
-    no clipped text, no floating head, no foot skate. Transcribe last 11s and
+    no clipped text. Transcribe last 11s and
     grep for the channel name — zero hits allowed. Disclaimer on screen:
     "Educational only, not financial advice."
 11. **Deliver mp4 + script, then stop.** One topic, one video. Do not publish
@@ -94,8 +84,7 @@ Do this FIRST, before writing anything, before generating any pose, before build
    If they give their own topic instead, use that — fact-check it first.
 3. **After they pick:** create the script (hook + open loop + beats + payoff + CTA,
    per the Script Hook & Retention Playbook), show it to the user, then
-   **make the video** — generate ONLY the 5-7 poses that match that script,
-   render, add narration + captions + SFX, verify, and deliver the mp4 + script.
+   **make the video** — render the charts, add narration + captions + SFX, verify, and deliver the mp4 + script.
 4. **One topic, one video, then stop.** Do not start a second video unless the
    user asks for one.
 
