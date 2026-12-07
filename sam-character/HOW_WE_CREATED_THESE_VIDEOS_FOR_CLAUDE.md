@@ -553,6 +553,9 @@ Do not ask Claude to generate the video itself — Claude cannot render 1080x192
 *Written 2026-12-07 from the actual files, scripts, and measured renders on this machine. Every number above was read from a file or a tool result, not estimated. If a path or a number disagrees with what is on disk, the disk wins — fix this guide to match.*
 
 
+
+**Sam poses — generate ONLY what the script needs:** Do NOT generate all 29 poses. First write the script, pick the 5-7 poses that match its beats from the pose menu in `HOW_TO_MAKE_SAM_POSE_VIDEOS_FOR_CLAUDE.md` §3, then generate ONLY those 5-7 from the ONE reference image the user uploads. The 29 poses are a menu to pick from, not a list to generate in full.
+
 ## Hook, retention & monetization — read these first (added 2026-12-07)
 
 - **Script hook & retention:** `sam-character/SCRIPT_HOOK_RETENTION_PLAYBOOK.md` — 7 rules for every script: hook ≤8 words with big number at 0.0s, open loop (never give the payoff number in the hook), a payoff every 10s, one idea / one enemy / one decision, short sentences (one number per sentence, none over 15 words), pattern interrupt every 3-5s, end on the payoff then CTA last 3s only. Reel 55 rewritten there as a worked example (script only, not re-rendered).

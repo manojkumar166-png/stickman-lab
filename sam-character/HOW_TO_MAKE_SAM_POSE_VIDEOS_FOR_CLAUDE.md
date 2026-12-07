@@ -43,8 +43,12 @@ How it works:
 3. After generating each pose, CHECK it against the uploaded reference before
    using it: same teal, same hair, same freckles. If a pose looks like a
    different person, regenerate it from the reference image. Do not use it.
-4. The 29 poses are listed in §3. Generate them one by one, in story order,
-   and keep them in a folder called `sam-poses/` next to this prompt.
+4. **DO NOT generate all 29 poses. Generate ONLY the poses this script needs.**
+   First write the script, pick the 5-7 poses that match its beats (see §3),
+   then generate ONLY those 5-7, in story order, and save them in `sam-poses/`.
+   The 29 poses in §3 are a MENU to pick from — not a list to generate in full.
+   Generating all 29 wastes time and risks character drift. If a later script
+   needs a different pose, generate just that one then.
 5. If Claude cannot generate images in this chat, say so plainly and give the
    user the exact prompt for each pose (copy the pose table in §3) so they can
    generate them in an image tool — do not invent a different character.
