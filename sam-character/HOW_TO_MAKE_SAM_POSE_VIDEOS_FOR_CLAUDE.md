@@ -91,7 +91,10 @@ hit the whole channel/Page. This is a hard rule, every video, every time.
   order, same chart layout, same shots, only the numbers swapped — that IS
   mass-produced, and it will get flagged.
 - **Vary every Reel:**
-  - Never reuse the exact same pose in the same shot position two videos in a row.
+  - **EVERY Reel, always — not just these 10.** Every Reel uses a different pose
+    set, picked to match THAT script only, never the same set or order as any
+    other Reel, past or future. Never reuse the exact same pose in the same
+    shot position two videos in a row.
   - Vary which poses each Reel uses and in what order — pick only the 5-7 that
     match THAT script, never the same set twice.
   - Vary the framing, chart style and layout per Reel: bars vs line vs race vs
