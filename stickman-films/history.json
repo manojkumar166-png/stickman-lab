@@ -14,7 +14,8 @@
     "The Clock That Runs Backwards at Night",
     "The Plant That Listens",
     "The Empty Seat",
-    "The Paper Plane Message"
+    "The Paper Plane Message",
+    "The Umbrella That Remembers Rain"
   ],
   "used_premises": [
     "A door shows him one moment from tomorrow",
@@ -31,7 +32,8 @@
     "At 3 a.m. his clock runs backwards and reveals a moment he missed.",
     "His plant leans toward his voice, so he starts telling it the truth.",
     "He saves a seat at dinner for someone he misses, until a child asks him about it.",
-    "A paper plane lands on his balcony with a message telling him not to give up."
+    "A paper plane lands on his balcony with a message telling him not to give up.",
+    "A stickman finds an umbrella that opens only when someone nearby is sad."
   ],
   "films": [
     {
@@ -93,6 +95,10 @@
     {
       "date": "2026-12-07",
       "title": "The Paper Plane Message"
+    },
+    {
+      "date": "2026-12-08",
+      "title": "The Umbrella That Remembers Rain"
     }
   ]
 }
