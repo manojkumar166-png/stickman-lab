@@ -1,4 +1,18 @@
 
+> ## ⚠️ NEWEST HARD GATES — 2026-12-09 (supersede anything contradictory below)
+>
+> - **Follow Muse / Meta AI rules while creating EVERY video — HARD GATE.** Also follow YouTube + Facebook rules every time.
+> - **Never clear metadata or watermark.** Keep metadata/watermark intact. No false DaVinci Resolve tag (ffmpeg encoder metadata only when ffmpeg actually used).
+> - **Voice ONLY Kokoro-82M `am_michael`, American male.** Never use Muse TTS. If Kokoro/am_michael fails, wait and retry — never switch voice. **Never delete the Kokoro repo** (`~/workspace/finance-channel/kokoro-tts/`; run `.venv/bin/python tts.py --text '...' --voice am_michael --lang en-us --output ...`).
+> - Source-check every fact/rate/claim; original only; no copyrighted music/images/clips; never repeat a topic and never fake a topic change. Warn before upload/publishing if commercial/licensing rights are unverified.
+> - Sam exact Option 3 character, fresh poses every Reel (never the 29 library files), natural blink, NO lip-sync, head attached, no white/off-white background with Sam, eyes/mouth/face must clearly contrast the background, Sam natural — no box, no shine/glow, no white particles/marks, no text/chart/caption on Sam, headline centred fully inside frame, no black bars, blocks never touch headline.
+> - Premium rich motion graphics + rich backgrounds, full frame top-to-bottom, no wasted empty space, no flat/basic/muddy look. Different style AND genuinely different motion graphics in every video and every scene — layout/chart/type/camera/transition/shapes/physics must differ, not merely a colour change. Best repos per scene. No progress bar/track inside the video.
+> - Charts/numbers must move WHILE narration speaks, synced to spoken words (never complete-then-static); growth bars/lines increase bottom-to-top. SFX audible and matched to motion events AND narration/script.
+> - CTA spoken + on-screen in last 3s only: "Follow WealthCraft for more money tips." Channel name only there. Disclaimer on screen above platform UI: "Educational only, not financial advice."
+> - Telegram: only good/verified videos, original quality, clear title first line + full description/key numbers below.
+> - Check before answering/delivering; never pretend work is done. Verify frames (start/middle/end of each narration line), Sam close-ups, motion progression, overlaps/clipping, SFX timestamps before delivery.
+
+
 
 
 ## HARD GATE — never repeat a topic, never fake a topic change
@@ -150,15 +164,15 @@ tutorials 2–3 min.
 ---
 
 
-**Same voice, every video:** Use the SAME Muse TTS voice for every video — the same voice as Reel 55 and all previous Reels. Do not change the voice, pitch, speed or accent between Reels. If a Reel was recorded with a different voice, re-record it with the standard voice.
+**Voice (HARD GATE):** ONLY Kokoro-82M `am_michael` American male. Never Kokoro-82M am_michael. If it fails, wait and retry — never switch voice.
 
-## Step 4 — Narration: Muse TTS, then clean it
+## Step 4 — Narration: Kokoro-82M am_michael, then clean it
 
 One file per script segment. Keep the raw files — never regenerate a saved
 raw clip.
 
 ```bash
-/opt/hatch/bin/tts --text "<segment text>" --output r<NN>_seg<n>.mp3
+cd ~/workspace/finance-channel/kokoro-tts && .venv/bin/python tts.py --text "<segment text>" --voice am_michael --lang en-us --output r<NN>_seg<n>.wav
 # one file per segment
 ffprobe -v error -show_entries format=duration -of csv=p=0 r53_seg1.mp3
 # measure EVERY segment — the whole film clock depends on it
@@ -263,7 +277,7 @@ renderer from scratch.
   `ease_in_out(t) = t²(3−2t)`. Bars grow with `ease_out`, chips pop with
   `ease_out_back`, line charts with `ease_in_out`.
 - Disclaimer on every scene: "Educational only, not financial advice."
-  centred at y=1875, 28 pt, grey. Assumption / source line at y=1820.
+  centred at y=1455-1490 (above platform UI), 28 pt, grey. Assumption / source line at y=1820.
 - CTA pill (last ~3 s only): rounded rectangle `[190, 980, 890, 1110]`,
   radius 65, gold fill, navy text "Follow WealthCraft for more money tips."
   at 36 pt.

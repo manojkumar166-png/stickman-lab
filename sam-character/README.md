@@ -1,9 +1,22 @@
 # Sam — locked character rig (v3)
 
-Sam is the locked hero character for the Wealth Visualized finance Reels
-(Facebook Reels, US audience first). Internal name only — never spoken in
-narration, never shown as on-screen text, and the channel name is never
-mentioned in any video.
+> ## ⚠️ NEWEST HARD GATES — 2026-12-09 (supersede anything contradictory below)
+>
+> - **Follow Muse / Meta AI rules while creating EVERY video — HARD GATE.** Also follow YouTube + Facebook rules every time.
+> - **Never clear metadata or watermark.** Keep metadata/watermark intact. No false DaVinci Resolve tag (ffmpeg encoder metadata only when ffmpeg actually used).
+> - **Voice ONLY Kokoro-82M `am_michael`, American male.** Never use Muse TTS. If Kokoro/am_michael fails, wait and retry — never switch voice. **Never delete the Kokoro repo** (`~/workspace/finance-channel/kokoro-tts/`; run `.venv/bin/python tts.py --text '...' --voice am_michael --lang en-us --output ...`).
+> - Source-check every fact/rate/claim; original only; no copyrighted music/images/clips; never repeat a topic and never fake a topic change. Warn before upload/publishing if commercial/licensing rights are unverified.
+> - Sam exact Option 3 character, fresh poses every Reel (never the 29 library files), natural blink, NO lip-sync, head attached, no white/off-white background with Sam, eyes/mouth/face must clearly contrast the background, Sam natural — no box, no shine/glow, no white particles/marks, no text/chart/caption on Sam, headline centred fully inside frame, no black bars, blocks never touch headline.
+> - Premium rich motion graphics + rich backgrounds, full frame top-to-bottom, no wasted empty space, no flat/basic/muddy look. Different style AND genuinely different motion graphics in every video and every scene — layout/chart/type/camera/transition/shapes/physics must differ, not merely a colour change. Best repos per scene. No progress bar/track inside the video.
+> - Charts/numbers must move WHILE narration speaks, synced to spoken words (never complete-then-static); growth bars/lines increase bottom-to-top. SFX audible and matched to motion events AND narration/script.
+> - CTA spoken + on-screen in last 3s only: "Follow WealthCraft for more money tips." Channel name only there. Disclaimer on screen above platform UI: "Educational only, not financial advice."
+> - Telegram: only good/verified videos, original quality, clear title first line + full description/key numbers below.
+> - Check before answering/delivering; never pretend work is done. Verify frames (start/middle/end of each narration line), Sam close-ups, motion progression, overlaps/clipping, SFX timestamps before delivery.
+
+
+Sam is the locked hero character for the WealthCraft finance Reels
+(Facebook Reels, US audience first). Channel name appears only in the
+last-3s CTA: "Follow WealthCraft for more money tips."
 
 ## The look (locked — do not change)
 
@@ -60,8 +73,7 @@ does not look exactly like the reference, do not render.
 
 ## Hard gate (applies to every Sam video)
 
-1. NEVER mention the channel name — voice, captions, or on screen.
-   CTA is only "follow the channel for more money tips".
+1. Channel name only in last-3s CTA: "Follow WealthCraft for more money tips."
 2. Code-rendered motion graphics only, never AI video.
 3. Original only — no repetitive low-effort mass-produced content.
 4. Every fact source-checked; "Educational only, not financial advice."

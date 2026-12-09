@@ -1,4 +1,18 @@
 
+> ## ⚠️ NEWEST HARD GATES — 2026-12-09 (supersede anything contradictory below)
+>
+> - **Follow Muse / Meta AI rules while creating EVERY video — HARD GATE.** Also follow YouTube + Facebook rules every time.
+> - **Never clear metadata or watermark.** Keep metadata/watermark intact. No false DaVinci Resolve tag (ffmpeg encoder metadata only when ffmpeg actually used).
+> - **Voice ONLY Kokoro-82M `am_michael`, American male.** Never use Muse TTS. If Kokoro/am_michael fails, wait and retry — never switch voice. **Never delete the Kokoro repo** (`~/workspace/finance-channel/kokoro-tts/`; run `.venv/bin/python tts.py --text '...' --voice am_michael --lang en-us --output ...`).
+> - Source-check every fact/rate/claim; original only; no copyrighted music/images/clips; never repeat a topic and never fake a topic change. Warn before upload/publishing if commercial/licensing rights are unverified.
+> - Sam exact Option 3 character, fresh poses every Reel (never the 29 library files), natural blink, NO lip-sync, head attached, no white/off-white background with Sam, eyes/mouth/face must clearly contrast the background, Sam natural — no box, no shine/glow, no white particles/marks, no text/chart/caption on Sam, headline centred fully inside frame, no black bars, blocks never touch headline.
+> - Premium rich motion graphics + rich backgrounds, full frame top-to-bottom, no wasted empty space, no flat/basic/muddy look. Different style AND genuinely different motion graphics in every video and every scene — layout/chart/type/camera/transition/shapes/physics must differ, not merely a colour change. Best repos per scene. No progress bar/track inside the video.
+> - Charts/numbers must move WHILE narration speaks, synced to spoken words (never complete-then-static); growth bars/lines increase bottom-to-top. SFX audible and matched to motion events AND narration/script.
+> - CTA spoken + on-screen in last 3s only: "Follow WealthCraft for more money tips." Channel name only there. Disclaimer on screen above platform UI: "Educational only, not financial advice."
+> - Telegram: only good/verified videos, original quality, clear title first line + full description/key numbers below.
+> - Check before answering/delivering; never pretend work is done. Verify frames (start/middle/end of each narration line), Sam close-ups, motion progression, overlaps/clipping, SFX timestamps before delivery.
+
+
 ## HARD GATE — never repeat a topic, never fake a topic change
 
 - **NEVER repeat a topic already done** — Wave 1 (Reels 01-47), Reels 48-55,
@@ -45,7 +59,7 @@ captions, sound, mix, verification — follows our exact method below, step by s
 3. **Charts in code** — make-the-film / Motion Canvas / animate, live computed
    numbers, bars grow, numbers count up. The chart fills the frame — no character
    to work around. Never put a fake number on screen.
-7. **Narration** — Muse TTS, one file per segment, measure durations, trim
+7. **Narration** — Kokoro-82M am_michael, one file per segment, measure durations, trim
    silence, 8ms fade-in / 25ms fade-out, loudness-match to -18 LUFS.
 8. **Captions** — faster-whisper tiny, word-by-word, merge comma tokens,
    current word gold if it is a number, else bold white.
@@ -122,7 +136,7 @@ do not use a different video generator unless this file says so.
 | **Three.js** | 3D-ish shots (spinning coin, 3D jar) in the browser, no GPU needed. | `motion-graphics/web/` — already installed |
 | **faster-whisper** (tiny model) | Word-by-word captions from narration. Reinstall first if not installed: `pip install faster-whisper` in a venv. Merge comma tokens like "$122" + ",000". | pip |
 | **SFX Kit** (320 CC0 WAVs) | Sound design only — whooshes, pops, coin sounds. No music, ever. | `motion-graphics/sfx/sfx-kit/` |
-| **Muse TTS** (`/opt/hatch/bin/tts`) | Narration, one file per segment, trim silence, 8ms/25ms fades, -18 LUFS. | local tool |
+| **Kokoro-82M am_michael** (`~/workspace/finance-channel/kokoro-tts/tts.py --voice am_michael --lang en-us`) | Narration, one file per segment, trim silence, 8ms/25ms fades, -18 LUFS. | local tool |
 | **ffmpeg / ffprobe** | Rendering, mixing (loudnorm I=-18, TP=-1.5), verification. | system |
 
 Pick the best repo per shot — do not force one tool. Sam for story-led Reels,
@@ -188,9 +202,9 @@ Structure: Hook (0–2 s, big number, ≤8 words) → Stakes (what you lose) →
 - Write the narration as numbered segments with start times. Segments are recorded separately (one TTS file per segment) so the film clock is built from MEASURED durations, not estimates. Standard clock: 0.5 s lead, 0.4 s gaps between segments, ~1.1 s tail.
 - Write numbers in narration as words ("one hundred fifty dollars", "seven point two one percent") so TTS pronounces them naturally; on-screen text shows the digits ("$150", "7.21%"). Keep the exact CTA sentence identical in narration and on screen.
 
-### Step 4. Narration — Muse TTS, then clean it
+### Step 4. Narration — Kokoro-82M am_michael, then clean it
 ```bash
-/opt/hatch/bin/tts --text "<segment text>" --output r<NN>_seg<n>.mp3
+cd ~/workspace/finance-channel/kokoro-tts && .venv/bin/python tts.py --text "<segment text>" --voice am_michael --lang en-us --output r<NN>_seg<n>.wav
 # one file per script segment; keep the raw files — never regenerate a saved raw clip
 ffprobe -v error -show_entries format=duration -of csv=p=0 r53_seg1.mp3
 # measure every segment — the whole film clock depends on it
@@ -264,7 +278,7 @@ Reference implementation: `~/workspace/finance-channel/fast52_54/render_fast.py`
 - Fonts: DejaVuSans-Bold / DejaVuSans at `/usr/share/fonts/truetype/dejavu/`.
 - Text safety: a `text_fit` helper that shrinks the font until the text fits the max width (never below 18 pt). Long lines must never overflow the frame.
 - Easing, copy verbatim: `ease_out(t) = 1-(1-t)^3`, `ease_out_back`, `ease_in_out(t) = t²(3−2t)`. Bars grow with `ease_out`, chips pop with `ease_out_back`, line charts with `ease_in_out`.
-- Disclaimer on every scene: "Educational only, not financial advice." centred at y=1875, 28 pt, grey. Assumption / source line at y=1820.
+- Disclaimer on every scene: "Educational only, not financial advice." centred at y=1455-1490 (above platform UI), 28 pt, grey. Assumption / source line at y=1820.
 - CTA pill (last ~3 s only): rounded rectangle `[190, 980, 890, 1110]`, radius 65, gold fill, navy text "Follow WealthCraft for more money tips." at 36 pt.
 - Captions, word-by-word from `words.json`: current word gold if it is a number, else bold white; spoken words white; unspoken words light grey. Window: 3 words back, 6 forward; ≤5 words per line, max width 920 px, max 2 lines; pill rounded rectangle `[40, 1620, 1040, 1620+total_h]`, radius 28, fill (8, 18, 34), outline (50, 75, 110), 44 pt bold, line height 62 px.
 - Numbers on screen must be computed live from the same functions as the script. Never hard-code a number on screen that the script computes differently.

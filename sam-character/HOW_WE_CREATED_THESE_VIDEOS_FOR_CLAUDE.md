@@ -1,5 +1,19 @@
 # How We Created These Videos — Complete Guide for Claude
 
+> ## ⚠️ NEWEST HARD GATES — 2026-12-09 (supersede anything contradictory below)
+>
+> - **Follow Muse / Meta AI rules while creating EVERY video — HARD GATE.** Also follow YouTube + Facebook rules every time.
+> - **Never clear metadata or watermark.** Keep metadata/watermark intact. No false DaVinci Resolve tag (ffmpeg encoder metadata only when ffmpeg actually used).
+> - **Voice ONLY Kokoro-82M `am_michael`, American male.** Never use Muse TTS. If Kokoro/am_michael fails, wait and retry — never switch voice. **Never delete the Kokoro repo** (`~/workspace/finance-channel/kokoro-tts/`; run `.venv/bin/python tts.py --text '...' --voice am_michael --lang en-us --output ...`).
+> - Source-check every fact/rate/claim; original only; no copyrighted music/images/clips; never repeat a topic and never fake a topic change. Warn before upload/publishing if commercial/licensing rights are unverified.
+> - Sam exact Option 3 character, fresh poses every Reel (never the 29 library files), natural blink, NO lip-sync, head attached, no white/off-white background with Sam, eyes/mouth/face must clearly contrast the background, Sam natural — no box, no shine/glow, no white particles/marks, no text/chart/caption on Sam, headline centred fully inside frame, no black bars, blocks never touch headline.
+> - Premium rich motion graphics + rich backgrounds, full frame top-to-bottom, no wasted empty space, no flat/basic/muddy look. Different style AND genuinely different motion graphics in every video and every scene — layout/chart/type/camera/transition/shapes/physics must differ, not merely a colour change. Best repos per scene. No progress bar/track inside the video.
+> - Charts/numbers must move WHILE narration speaks, synced to spoken words (never complete-then-static); growth bars/lines increase bottom-to-top. SFX audible and matched to motion events AND narration/script.
+> - CTA spoken + on-screen in last 3s only: "Follow WealthCraft for more money tips." Channel name only there. Disclaimer on screen above platform UI: "Educational only, not financial advice."
+> - Telegram: only good/verified videos, original quality, clear title first line + full description/key numbers below.
+> - Check before answering/delivering; never pretend work is done. Verify frames (start/middle/end of each narration line), Sam close-ups, motion progression, overlaps/clipping, SFX timestamps before delivery.
+
+
 Paste this whole file into Claude as instructions. It describes exactly how the WealthCraft finance Reels were made, both types, with the exact commands, paths, numbers and mistakes — so Claude can replicate the method and build the next videos the same way.
 
 Claude is different from ChatGPT here: Claude runs commands directly in a Linux VM (this machine), so this guide gives the real pipeline — the actual scripts, repos, file paths and shell commands — not just a description. Do not ask Claude to "generate the video". Claude renders the video by running the code pipeline below.
@@ -41,8 +55,8 @@ verification — follows our exact method below, step by step.
 6. **Charts in code** — make-the-film / Motion Canvas / animate, live computed
    numbers, bars grow, numbers count up. Graph top half, Sam bottom half,
    never overlapping. Never put a fake number on screen.
-7. **Narration** — Muse TTS
-**Same voice, every video:** Use the SAME Muse TTS voice for every video — the same voice as Reel 55 and all previous Reels. Do not change the voice, pitch, speed or accent between Reels. If a Reel was recorded with a different voice, re-record it with the standard voice.
+7. **Narration** — Kokoro-82M am_michael
+**Voice (HARD GATE):** ONLY Kokoro-82M `am_michael` American male. Never Kokoro-82M am_michael. If it fails, wait and retry — never switch voice.
 , one file per segment, measure durations, trim
    silence, 8ms fade-in / 25ms fade-out, loudness-match to -18 LUFS.
 8. **Captions** — faster-whisper tiny, word-by-word, merge comma tokens,
@@ -145,7 +159,7 @@ Rules for these shots:
 - Captions: DOWN, word-by-word pill at y=1635, below Sam's feet with a 15px gap.
 - Never overlap: chart never covers Sam, Sam never covers the chart, captions
   never cover Sam's feet or shins.
-- CTA pill last 3s only, disclaimer at y=1875, assumption/source line at y=1820.
+- CTA pill last 3s only, disclaimer at y=1455-1490 (above platform UI), assumption/source line at y=1820.
 
 **Long videos (2-3 min+) — DIFFERENT layout, Sam LEFT, chart RIGHT:**
 - **Short videos / Reels follow the previous rules ONLY** (charts top, Sam
@@ -249,7 +263,7 @@ do not use a different video generator unless this file says so.
 | **Three.js** | 3D-ish shots (spinning coin, 3D jar) in the browser, no GPU needed. | `motion-graphics/web/` — already installed |
 | **faster-whisper** (tiny model) | Word-by-word captions from narration. Reinstall first if not installed: `pip install faster-whisper` in a venv. Merge comma tokens like "$122" + ",000". | pip |
 | **SFX Kit** (320 CC0 WAVs) | Sound design only — whooshes, pops, coin sounds. No music, ever. | `motion-graphics/sfx/sfx-kit/` |
-| **Muse TTS** (`/opt/hatch/bin/tts`) | Narration, one file per segment, trim silence, 8ms/25ms fades, -18 LUFS. | local tool |
+| **Kokoro-82M am_michael** (`~/workspace/finance-channel/kokoro-tts/tts.py --voice am_michael --lang en-us`) | Narration, one file per segment, trim silence, 8ms/25ms fades, -18 LUFS. | local tool |
 | **ffmpeg / ffprobe** | Rendering, mixing (loudnorm I=-18, TP=-1.5), verification. | system |
 
 Pick the best repo per shot — do not force one tool. Sam for story-led Reels,
@@ -299,7 +313,7 @@ Do not force one tool for everything. Pick intelligently, per shot. The table be
 | **stickman-skill engine** | Skill `~/.claude/skills/stickman/`; scripts `~/.claude/skills/stickman/scripts/` (`build.py`, `stills.py`, `storyboard.py`, `audit.py`, `audio_kit.py`, `tts.py`, `common.py`); repo `https://github.com/krishnagoswami52/stickman-skill` (MIT) | Character-led story Reels, Sam puppet, sets, cinematic camera work, storyboard previews, per-shot re-renders | 4m35s for 900 frames (30 s, 4 parallel jobs) |
 | **Manim Community v0.22.1** | venv `~/workspace/motion-graphics/venv-manim` (475 MB) + LaTeX (texlive — needed for axis numbers) | Charts, backup for explainers, maths-native work | Medium; ~4m41s for the 30 s Reel 01 |
 | **faster-whisper (tiny model)** | **NOT currently installed — reinstall before use** (see §4.4). Used as `WhisperModel("tiny", device="cpu", compute_type="int8")` | Word-by-word captions from narration; lip-sync timings (word intervals + RMS envelope) | Faster than realtime |
-| **Muse TTS** | `/opt/hatch/bin/tts` (default voice, `en`, mp3) | All narration, American English | Seconds per segment |
+| **Kokoro-82M am_michael** | `~/workspace/finance-channel/kokoro-tts/tts.py --voice am_michael --lang en-us` | All narration, American male | Seconds per segment |
 | **SFX Kit by Wyzowl** | `~/workspace/motion-graphics/sfx/sfx-kit/` — 320 CC0 WAVs, 65 MB, plain audio files, no install | Full sound design on every Reel: whooshes, pops, coin sounds, payoff sounds. Place by timestamp | — |
 | **Three.js 0.187.0** | `~/workspace/motion-graphics/web/` (`three`, `@react-three/fiber 9.8.2`, `@react-three/rapier 2.2.0`, `@react-three/postprocessing 3.2.2`) | 3D-ish shots: spinning coin, 3D jar. Renders in the browser, fast, no GPU needed | Fast |
 | **GSAP 3.15.1 + ECharts 6.1.0 + lottie-web** | (fast-repos test setup) | Chart polish, count-ups, flourishes | Slow capture ~1.2–1.6 s/frame — use only if needed |
@@ -312,7 +326,7 @@ Do not force one tool for everything. Pick intelligently, per shot. The table be
 
 **Blocked repos — do not work around, do not install without Manoj's explicit plain-words confirmation for that specific repo:** Soundbox/Mirli (blocked twice; Manoj chose to skip it), LTX-2 (blocked; also cannot generate video here — no GPU, 22B params, ~66 GiB weights, CUDA-only), plinkfx (blocked). The standing "always use permission" rule does NOT clear these blocks; each repo needs its own fresh confirmation. Reports: `~/workspace/motion-graphics/SOUNDBOX_REPORT.md`, `LTX2_REPORT.md`, `PLINKFX_REPORT.md`. Plain audio-file libraries (Pixabay Sound Effects, Freesound) are the reliable fallback for sound if SFX Kit ever falls short.
 
-**Do NOT adopt:** video 1's Nanobanana AI images (paid, breaks the code-only rule); video 2's Claude Code cloud dependency; FishAudio / ElevenLabs voices (Muse TTS is better and already here); Kokoro free voices (worse than Muse TTS); any AI video model; the two Google Drive links from the YouTube videos (not needed — the useful parts were retrieved in full).
+**Do NOT adopt:** video 1's Nanobanana AI images (paid, breaks the code-only rule); video 2's Claude Code cloud dependency; FishAudio / ElevenLabs / any other voice (only Kokoro-82M am_michael is allowed); any AI video model; the two Google Drive links from the YouTube videos (not needed — the useful parts were retrieved in full).
 
 ---
 
@@ -344,11 +358,11 @@ Structure: **Hook (0–2 s, big number, ≤8 words) → Stakes (what you lose) �
 - Write numbers in narration as words ("sixty-seven dollars", "seven point two one percent") so TTS pronounces them naturally; the on-screen text shows the digits ("$67", "7.21%"). But keep the exact CTA sentence identical in narration and on screen: "Follow WealthCraft for more money tips."
 - Save the segment texts in a `segs.txt` alongside the render folder (format used for 52–54: `52|1|<segment 1 text>` — see `~/workspace/finance-channel/fast52_54/segs.txt`).
 
-### 4.4 Narration — Muse TTS, then clean it
+### 4.4 Narration — Kokoro-82M am_michael, then clean it
 
 ```bash
-/opt/hatch/bin/tts --text "<segment text>" --output r<NN>_seg<n>.mp3
-# defaults: voice = default (Muse's speaking voice), language en, format mp3, speed 100
+cd ~/workspace/finance-channel/kokoro-tts && .venv/bin/python tts.py --text "<segment text>" --voice am_michael --lang en-us --output r<NN>_seg<n>.wav
+# HARD GATE: Kokoro am_michael only; never Muse TTS; fail = wait/retry, never switch
 # one file per script segment; keep the raw files — never regenerate a saved raw clip
 ```
 
@@ -476,7 +490,7 @@ The reference implementation is `~/workspace/finance-channel/fast52_54/render_fa
 - **Fonts:** `FONT_BIG = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"`, `FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"`, cached in a `_fcache` dict.
 - **Text safety:** a `text_fit(d, cx, y, s, size, max_w, fill, ...)` helper that shrinks the font by 2 pt until the text fits `max_w` (never below 18 pt). Long lines must never overflow the frame — this is the fix for the Reel 16 / Reel 42 label defects (clipped and overlapping bar labels). `text_left` / `text_right` use `anchor="lm"` / `"rm"`.
 - **Easing (copy verbatim):** `ease_out(t) = 1-(1-t)^3`, `ease_out_back` (c1=1.70158, c3=2.70158), `ease_in_out(t) = t²(3−2t)`, `clamp(x, 0, 1)`. Bars grow with `ease_out`, chips pop with `ease_out_back`, line charts with `ease_in_out`.
-- **Disclaimer and assumption on every scene:** `disclaimer(d)` draws "Educational only, not financial advice." centred at y=1875, 28 pt, grey. `assumption_line(d, s, y=1820)` draws the illustrative assumption (or source line) at y=1820 — Reel 52's is `"Illustrative: $400,000 loan, 1 point $4,000 buys 7.21% to 6.96% - P&I only"`, Reel 53's is `"Illustrative: $400,000 home, $360,000 loan, PMI 0.5%/yr - CFPB 80% / 78% rules"`, Reel 54's is `"Sources: IRS IR-2025-111 / Notice 2025-67; IRS Rev. Proc. 2025-19"`. The close scene replaces the assumption line with the gold CTA pill: rounded rectangle `[190, 980, 890, 1110]`, radius 65, gold fill, navy text "Follow WealthCraft for more money tips." at 36 pt — shown only in the last ~3 s (e.g. Reel 52's close shows the pill only when `lt > 6.5`, i.e. after the spoken CTA line ends).
+- **Disclaimer and assumption on every scene:** `disclaimer(d)` draws "Educational only, not financial advice." centred at y=1455-1490 (above platform UI), 28 pt, grey. `assumption_line(d, s, y=1820)` draws the illustrative assumption (or source line) at y=1820 — Reel 52's is `"Illustrative: $400,000 loan, 1 point $4,000 buys 7.21% to 6.96% - P&I only"`, Reel 53's is `"Illustrative: $400,000 home, $360,000 loan, PMI 0.5%/yr - CFPB 80% / 78% rules"`, Reel 54's is `"Sources: IRS IR-2025-111 / Notice 2025-67; IRS Rev. Proc. 2025-19"`. The close scene replaces the assumption line with the gold CTA pill: rounded rectangle `[190, 980, 890, 1110]`, radius 65, gold fill, navy text "Follow WealthCraft for more money tips." at 36 pt — shown only in the last ~3 s (e.g. Reel 52's close shows the pill only when `lt > 6.5`, i.e. after the spoken CTA line ends).
 - **Captions (Type A style, from `draw_captions` in `render_fast.py`):** word-by-word from `words.json` (absolute film times). Current word: gold if it is a number, else bold white; spoken words white; unspoken words light grey. Window: 3 words back, 6 forward; wrapped into lines of ≤5 words, max width 920 px, max 2 lines; pill: rounded rectangle `[40, 1620, 1040, 1620+total_h]`, radius 28, fill (8, 18, 34), outline (50, 75, 110), width 3; 44 pt bold; line height 62 px. A word counts as current while `w["s"] <= t < w["e"] + 0.08`; between words, hold the last word passed.
 - **Encoding (frames → video, from `render_fast.py` main):** pipe raw RGB frames into ffmpeg — `ffmpeg -y -v error -f rawvideo -pix_fmt rgb24 -s 1080x1920 -r 30 -i - -an -c:v libx264 -pix_fmt yuv420p -preset veryfast -crf 18 -movflags +faststart /tmp/fast<NN>/video_only.mp4`. Print progress every 300 frames. Never store all frames on disk — stream them.
 - **Checks mode:** run with mode `"checks"` first — it renders 5 stills (1 s, 25%, 50%, 75%, dur−1 s) into `/tmp/fast<NN>/checks/` so you can look before the full render. Look at them. Fix clipping before rendering 1,700+ frames.
@@ -516,7 +530,7 @@ The reference implementation is `~/workspace/finance-channel/fast52_54/render_fa
 ### 5.7 How to build a new Type A Reel — checklist
 
 1. Pick a random unused Wave 2 topic (§4.1). Fact-check and compute every number (§4.2). Write the script with sources and segment start times (§4.3).
-2. TTS each segment (`/opt/hatch/bin/tts`), measure durations with ffprobe, clean (silence trim, 8 ms / 25 ms fades) (§4.4).
+2. Kokoro am_michael each segment, measure durations with ffprobe, clean (silence trim, 8 ms / 25 ms fades) (§4.4).
 3. Copy `render_fast.py` (or `render_reel48_mtf.py` for a race Reel) to a new render script. Set `DUR`, `STARTS`, scenes, assumption line, SFX cue table. Choose the tool per shot: make-the-film for races, animate math for number ladders (24 fps frames composited in), Motion Canvas for charts.
 4. Run in `checks` mode first. Look at all 5 stills. Fix any clipping, overflow, or dead space before the full render.
 5. Full render (stream frames to ffmpeg, `libx264`, `veryfast`, `crf 18`, `yuv420p`, `+faststart`). Then faster-whisper word timings → `words.json` with comma-token merging (§4.5). (If captions are baked into the render, as in `render_fast.py`, the words must exist BEFORE the render — order: TTS → whisper → render → mix.)
@@ -608,7 +622,7 @@ STICKMAN_W=1080 STICKMAN_H=1920 \
 - **Stills / storyboard (approve BEFORE the full render):** `stills.py` and `storyboard.py` (same scripts dir, same env vars) render preview stills and a 9-shot contact sheet (`storyboard.jpg`). Check every still against the locked reference: same face, same hoodie, head attached to neck, feet on the floor, hands holding what the script says, jar/coin/eyeline lined up. If a still looks like a different person, stop and fix the rig — do not ship.
 - **Audit (`audit.py`, runs automatically at the end of build.py):** 900/900 frames; checks hand steps, foot skate, contacts (3 px), frozen frames, still windows. The Sam v2 audit passed 900/900 with 2 "still window" flags at 3.0 s (0.20) and 22.0 s (0.17) — calm holds, Sam breathing/blinking, not defects. The stickman test Reel's 22 "still window" flags were the intentional fade-in/out and the static 2 s end card. Read the flags; do not ignore them. `audit.py` exits non-zero on real failures.
 - **Loudnorm to −18 LUFS:** the build output is NOT yet −18 LUFS. Run the two-pass loudnorm with MEASURED values (see §4.6; v2's measured values were `I=-19.33, TP=-1.03, LRA=17.40, thresh=-30.82, offset=0.60`, with `-t 30 -shortest`), producing the `-18lufs.mp4` deliverable. Then verify with ffprobe + ebur128 (§4.7). Sam v3 final: 30.000 s, −18.0 LUFS, TP −1.5 dBFS.
-- **Other useful scripts (same dir):** `doctor.py` (installs/checks Playwright + Chromium), `new_film.py` (scaffold a new film), `bundle_player.py`, `align.py`, `tts.py` (the engine's own TTS helper — we use Muse TTS instead; see §4.4).
+- **Other useful scripts (same dir):** `doctor.py` (installs/checks Playwright + Chromium), `new_film.py` (scaffold a new film), `bundle_player.py`, `align.py`, `tts.py` (the engine's own TTS helper — we use Kokoro-82M am_michael instead; see §4.4).
 
 ### 6.5 The v3 fixes — all of them, do not repeat these mistakes
 
@@ -633,7 +647,7 @@ These are the corrections Manoj gave on v2 ("excellent" + corrections) and the v
 
 1. Copy `reel-01-pro-sam-teal-v3/` to a new film folder. Do NOT redraw Sam, do NOT generate a new image, do NOT touch `sam.js` rig constants unless a still proves a defect. Reuse the exact layers (`sam-head-v3.png`, `sam-torso-wallet.png`, `sam-torso-nowallet.png`, `sam-leg-L.png`, `sam-leg-R.png`, `sam-coins.png`).
 2. Write the script with Sam beats: worried opening → action (drop coins / check wallet) → chart proof → relieved payoff. Map each beat to a head turn, a prop state (wallet/coins), and a walk. Fact-check first (§4.2).
-3. Record narration (Muse TTS, §4.4), transcribe with faster-whisper (§4.5 — reinstall it first), build the `WORDS` array and the 900-frame `MOUTH` envelope (RMS per frame, gated by word intervals) and inject them into `film.js`. Set `cuts`, `cam` per shot, `DROPS`, `JAR`, `PALM` for the new staging. Set `film.json` events to match the new SFX cues.
+3. Record narration (Kokoro-82M am_michael, §4.4), transcribe with faster-whisper (§4.5 — reinstall it first), build the `WORDS` array and the 900-frame `MOUTH` envelope (RMS per frame, gated by word intervals) and inject them into `film.js`. Set `cuts`, `cam` per shot, `DROPS`, `JAR`, `PALM` for the new staging. Set `film.json` events to match the new SFX cues.
 4. Edit `audio_mix.py` only in the marked block (narration file, SFX mapping, voice gain). Keep the room bed, keep no music.
 5. Render stills + storyboard FIRST. Check every still against the locked reference and the §6.5 list (neck join zoomed in, feet on the floor, wallet matches script, jar/coin/eyeline lined up, text off the hair, eyes open when laughing). Fix the rig or the film, then re-render stills.
 6. Full render: `STICKMAN_W=1080 STICKMAN_H=1920 python3 build.py . --out <name>.mp4` (~4m35s per 30 s). If a shot is wrong, fix it and re-render only that shot (`--shots N`).
@@ -727,7 +741,7 @@ These figures were verified against primary sources on 2026-12-06/07 and are alr
 
 ## 11. Topics — Wave 1 Done, Wave 2 Draft
 
-- **Wave 1: DONE.** Reels 01–47 (48 mp4s with Reel 01's two cuts), all in `~/workspace/finance-channel/`, Manim + Muse narration + SFX Kit. Full list with durations in `CHANNEL_PLAN.md` Done topics. Never repeat any of them.
+- **Wave 1: DONE.** Reels 01–47 (48 mp4s with Reel 01's two cuts), all in `~/workspace/finance-channel/`, Manim + Kokoro am_michael narration + SFX Kit. Full list with durations in `CHANNEL_PLAN.md` Done topics. Never repeat any of them.
 - **Wave 2: DRAFT (40 topics, W2-01–W2-40) in `WAVE2_TOPIC_BANK_DRAFT.md`.** Mortgages & housing (W2-01–08), credit & debt (W2-09–15), insurance & protection (W2-16–20), retirement (W2-21–32), tax & everyday income (W2-33–40). Each entry has a hook and a "verify" note naming its primary source. Built so far from Wave 2: Reel 48 (W2-01), Reel 49 (W2-05), Reel 52 (W2-02), Reel 53 (W2-03), Reel 54 (W2-22). Reels 50 (W2-21 HSA) and 51 (W2-12 credit freeze) were dispatched; their mp4s were not finished at last check — verify before starting them.
 - **Manoj still needs to decide:** approve the Wave 2 bank as-is / with lines struck / swapped; same production rules; all 40 or a smaller first batch (e.g. first 10). Do not treat the draft as approved until he says so.
 - **The 3 sample scripts** (inflation, credit card minimums, 401(k) match) are all filmed (Reels 37, 06, 36). Nothing remains unfilmed from them.
@@ -761,7 +775,7 @@ Do not ask Claude to generate the video itself — Claude cannot render 1080x192
 - Stickman test Reel: `~/workspace/finance-channel/reel-test-stickman-engine.mp4`, film folder `~/workspace/finance-channel/stickman-test-film/`
 - Reports: `~/workspace/motion-graphics/MAKE_THE_FILM_REPORT.md`, `STICKMAN_SKILL_REPORT.md`, `MANIM_SFX_REPORT.md`, `YOUTUBE_CODE_VIDEOS_REPORT.md`, `CLAUDE_CODE_REPOS_REPORT.md`, `FAST_CREATIVE_REPOS_REPORT.md`, `BLENDER_REPORT.md`, `HIGGSFIELD_REPORT.md`, `SOUNDBOX_REPORT.md`, `LTX2_REPORT.md`, `PLINKFX_REPORT.md`, `~/workspace/motion-graphics/fast-repos/motion-canvas/MOTION_CANVAS_REPORT.md`
 - Playbooks: `~/workspace/finance-channel/YOUTUBE_FINANCE_ANIMATION_PLAYBOOK.md`, `YOUTUBE_PLAYBOOK.md`, `YT_TITLE_HOOK_STRATEGY.md`
-- Tools: make-the-film skill `~/workspace/custom-skills/make-the-film/`; stickman skill `~/.claude/skills/stickman/`; animate `~/workspace/motion-graphics/claude-code-repos/animate/`; Motion Canvas project `~/workspace/motion-graphics/fast-repos/motion-canvas-test/`; Manim venv `~/workspace/motion-graphics/venv-manim`; SFX Kit `~/workspace/motion-graphics/sfx/sfx-kit/`; TTS `/opt/hatch/bin/tts`
+- Tools: make-the-film skill `~/workspace/custom-skills/make-the-film/`; stickman skill `~/.claude/skills/stickman/`; animate `~/workspace/motion-graphics/claude-code-repos/animate/`; Motion Canvas project `~/workspace/motion-graphics/fast-repos/motion-canvas-test/`; Manim venv `~/workspace/motion-graphics/venv-manim`; SFX Kit `~/workspace/motion-graphics/sfx/sfx-kit/`; Kokoro `~/workspace/finance-channel/kokoro-tts/tts.py --voice am_michael`
 
 ## 14. Known Gaps — Re-verify Before a Run
 

@@ -1,5 +1,19 @@
 # How to Make Sam Pose Videos — Clear Instructions for Claude
 
+> ## ⚠️ NEWEST HARD GATES — 2026-12-09 (supersede anything contradictory below)
+>
+> - **Follow Muse / Meta AI rules while creating EVERY video — HARD GATE.** Also follow YouTube + Facebook rules every time.
+> - **Never clear metadata or watermark.** Keep metadata/watermark intact. No false DaVinci Resolve tag (ffmpeg encoder metadata only when ffmpeg actually used).
+> - **Voice ONLY Kokoro-82M `am_michael`, American male.** Never use Muse TTS. If Kokoro/am_michael fails, wait and retry — never switch voice. **Never delete the Kokoro repo** (`~/workspace/finance-channel/kokoro-tts/`; run `.venv/bin/python tts.py --text '...' --voice am_michael --lang en-us --output ...`).
+> - Source-check every fact/rate/claim; original only; no copyrighted music/images/clips; never repeat a topic and never fake a topic change. Warn before upload/publishing if commercial/licensing rights are unverified.
+> - Sam exact Option 3 character, fresh poses every Reel (never the 29 library files), natural blink, NO lip-sync, head attached, no white/off-white background with Sam, eyes/mouth/face must clearly contrast the background, Sam natural — no box, no shine/glow, no white particles/marks, no text/chart/caption on Sam, headline centred fully inside frame, no black bars, blocks never touch headline.
+> - Premium rich motion graphics + rich backgrounds, full frame top-to-bottom, no wasted empty space, no flat/basic/muddy look. Different style AND genuinely different motion graphics in every video and every scene — layout/chart/type/camera/transition/shapes/physics must differ, not merely a colour change. Best repos per scene. No progress bar/track inside the video.
+> - Charts/numbers must move WHILE narration speaks, synced to spoken words (never complete-then-static); growth bars/lines increase bottom-to-top. SFX audible and matched to motion events AND narration/script.
+> - CTA spoken + on-screen in last 3s only: "Follow WealthCraft for more money tips." Channel name only there. Disclaimer on screen above platform UI: "Educational only, not financial advice."
+> - Telegram: only good/verified videos, original quality, clear title first line + full description/key numbers below.
+> - Check before answering/delivering; never pretend work is done. Verify frames (start/middle/end of each narration line), Sam close-ups, motion progression, overlaps/clipping, SFX timestamps before delivery.
+
+
 Paste this whole file into Claude. It tells Claude exactly how to make the WealthCraft finance Reels that use Sam — the same character, in different poses — without AI video, without changing his face, and without the weird teeth lip-sync.
 
 This file is the companion to `HOW_WE_CREATED_THESE_VIDEOS_FOR_CLAUDE.md`. That file is the full pipeline (tools, commands, loudness, verification). This file is the Sam-pose part only. Where they disagree, the full pipeline file wins on commands and paths.
@@ -41,8 +55,8 @@ verification — follows our exact method below, step by step.
 6. **Charts in code** — make-the-film / Motion Canvas / animate, live computed
    numbers, bars grow, numbers count up. Graph top half, Sam bottom half,
    never overlapping. Never put a fake number on screen.
-7. **Narration** — Muse TTS
-**Same voice, every video:** Use the SAME Muse TTS voice for every video — the same voice as Reel 55 and all previous Reels. Do not change the voice, pitch, speed or accent between Reels. If a Reel was recorded with a different voice, re-record it with the standard voice.
+7. **Narration** — Kokoro-82M am_michael
+**Voice (HARD GATE):** ONLY Kokoro-82M `am_michael` American male. Never Kokoro-82M am_michael. If it fails, wait and retry — never switch voice.
 , one file per segment, measure durations, trim
    silence, 8ms fade-in / 25ms fade-out, loudness-match to -18 LUFS.
 8. **Captions** — faster-whisper tiny, word-by-word, merge comma tokens,
@@ -145,7 +159,7 @@ Rules for these shots:
 - Captions: DOWN, word-by-word pill at y=1635, below Sam's feet with a 15px gap.
 - Never overlap: chart never covers Sam, Sam never covers the chart, captions
   never cover Sam's feet or shins.
-- CTA pill last 3s only, disclaimer at y=1875, assumption/source line at y=1820.
+- CTA pill last 3s only, disclaimer at y=1455-1490 (above platform UI), assumption/source line at y=1820.
 
 **Long videos (2-3 min+) — DIFFERENT layout, Sam LEFT, chart RIGHT:**
 - **Short videos / Reels follow the previous rules ONLY** (charts top, Sam
@@ -254,7 +268,7 @@ do not use a different video generator unless this file says so.
 | **Three.js** | 3D-ish shots (spinning coin, 3D jar) in the browser, no GPU needed. | `motion-graphics/web/` — already installed |
 | **faster-whisper** (tiny model) | Word-by-word captions from narration. Reinstall first if not installed: `pip install faster-whisper` in a venv. Merge comma tokens like "$122" + ",000". | pip |
 | **SFX Kit** (320 CC0 WAVs) | Sound design only — whooshes, pops, coin sounds. No music, ever. | `motion-graphics/sfx/sfx-kit/` |
-| **Muse TTS** (`/opt/hatch/bin/tts`) | Narration, one file per segment, trim silence, 8ms/25ms fades, -18 LUFS. | local tool |
+| **Kokoro-82M am_michael** (`~/workspace/finance-channel/kokoro-tts/tts.py --voice am_michael --lang en-us`) | Narration, one file per segment, trim silence, 8ms/25ms fades, -18 LUFS. | local tool |
 | **ffmpeg / ffprobe** | Rendering, mixing (loudnorm I=-18, TP=-1.5), verification. | system |
 
 Pick the best repo per shot — do not force one tool. Sam for story-led Reels,
@@ -476,7 +490,7 @@ outline (50,75,110), 44 pt bold, line height 62 px. Caption pill at y=1635
 (y=1500 was tried and rejected — it covered Sam's shins).
 
 **Step 5 — CTA + disclaimer drawn on the frame.** Disclaimer on every scene:
-"Educational only, not financial advice." centred at y=1875, 28 pt, grey.
+"Educational only, not financial advice." centred at y=1455-1490 (above platform UI), 28 pt, grey.
 CTA pill last ~3s only: rounded rectangle `[190, 980, 890, 1110]`, radius 65,
 gold fill, navy text "Follow WealthCraft for more money tips." at 36 pt.
 
@@ -500,7 +514,7 @@ Follow the full pipeline file for facts, script, TTS, captions, sound, and verif
    - Pointing (pointing-chart only): arm is already extended in the image — move the whole pose, do not bend the arm in code.
    - Camera: slow push-in per shot, ~6% over the shot, plus a small sine drift. Never zoom so far that the head is cropped.
 6. **Charts and numbers**: draw charts in code (make-the-film / animate / Motion Canvas, per the full pipeline file). Sam points at the chart; the chart itself is code-drawn, with live computed numbers. Never put a fake number on screen.
-7. **Narration**: Muse TTS, one file per segment, measure durations with ffprobe, trim silence, 8 ms fade-in / 25 ms fade-out, loudness-match to −18 LUFS.
+7. **Narration**: Kokoro-82M am_michael, one file per segment, measure durations with ffprobe, trim silence, 8 ms fade-in / 25 ms fade-out, loudness-match to −18 LUFS.
 8. **Captions**: faster-whisper tiny model, word timestamps, merge comma tokens (`"$122" + ",000"` → `"$122,000"`). Word-by-word, current word gold if it is a number, else bold white. Reinstall faster-whisper first if it is not installed — it was NOT installed on this machine on 2026-12-07.
 9. **Sound**: SFX Kit only, no music, no copyrighted audio. Pop on the hook, whoosh on a scene change, coin sounds on payoffs, riser before the payoff.
 10. **Mix and verify** (full pipeline file §4.6–§4.7): 1080x1920, 30 fps, exact duration, h264 + AAC, −18 LUFS, true peak ≤ −1.5 dBFS, full decode clean, check frames at 1 s / 25% / 50% / 75% / last frame, no clipped text, no floating head, no foot skate, no frozen frames. Transcribe the last 11 s and confirm the CTA is present and the channel name appears nowhere else outside the CTA. Disclaimer on screen: "Educational only, not financial advice." Assumption shown next to every projection.
