@@ -1650,3 +1650,34 @@ Selection must score topic fit + mechanism/silhouette novelty against the histor
 ## 11. Final instruction to Muse
 
 When Manoj pastes/links this file with a topic: **create the video**. Follow every hard gate, implement selected library entries in CPU code, verify frames/audio/telemetry, auto-send the finished verified mp4 with Title + description and the live progress bar completed, and state honest caveats. If anything in this file conflicts with Manoj's newest explicit instruction in chat, Manoj's newest instruction wins — except Meta/platform rules, copyright/licensing, metadata truthfulness, and never-pretend verification, which never yield.
+
+## 12. Newest update 2026-12-09 — script system, SCRIPT_GATE, perfect smooth charts/diagrams (supersedes earlier sections where conflicting)
+
+### 12.1 ChatGPT script system — short 9:16 AND long 16:9
+Every script, short or long, must be meaningful: **hook → open loop → enemy → cause-effect → decision → payoff** (attention → tension → explanation → consequence → decision → resolution). No meaningless/filler scripts, no weak hooks.
+- Hook in first 2 seconds: specific money tension/loss/gain/mistake/question, curiosity/open loop, no clickbait, no guaranteed-return or get-rich claims, payoff must answer the hook.
+- Enemy is a real mistake/hidden cost/risk/trade-off; name the mechanism, do not invent a villain.
+- Short 45–60s: one idea, one worked example, beats hook/open loop/enemy/cause/consequence/decision/payoff, payoff before CTA.
+- Long 16:9: central question, chapters each with question + new information + consequence + visual change + transition to next question; a payoff/new value every ~60–120s; never stretch a short script with repetition.
+- Numbers sourced or clearly hypothetical/illustrative with assumptions; direction/meaning exact; Sam/motion sync to narration; voice dominant; exact CTA "Follow WealthCraft for more money tips." in last ~3s; disclaimer "Educational only, not financial advice." Original/source/rights/monetization gates apply.
+
+### 12.2 SCRIPT_GATE — mandatory, before motion/library selection
+Workflow order is fixed: topic + viewer problem → claim/source/number validation → hook/open loop/story beats → **SCRIPT_GATE scoring** → scene/Sam choreography → Kokoro `am_michael` narration/captions/SFX → render QC/release gate.
+- Score the script /100 before designing motion or selecting motion/transition/style libraries. **Score ≥80 required to proceed**; 70–79 revise, below 70 reject/rebuild.
+- Hard blockers override any score: fabricated/unsupported claim, unverified calculation, missing assumptions/source, wrong unit/direction, unresolved open loop, missing/altered CTA or disclaimer, unlicensed asset, misleading visual direction, unapproved Sam asset.
+- Weak or unsafe scripts are rejected before rendering; polished animation must never disguise weak writing. This applies to all videos, including already-rendered ones in a batch — redo weak ones.
+
+### 12.3 Perfect smooth charts AND diagrams (charts allowed)
+Manoj: motion diagrams/charts must be perfect and smooth; **charts are allowed** (any spec excluding charts is not adopted).
+- CPU 2D rendering: supersample **3x**, downsample **once with Lanczos**; float/subpixel coordinates; deterministic time-based animation from frame index, never accumulated frame steps.
+- Default easing **smootherstep** (bounded, monotonic); financial values never overshoot; direction comes from semantic data, never camera motion; falling values visibly fall/count down, rising values rise.
+- Explicit plot rectangle, axis bounds, unit, semantic role, claim type, assumptions/source for every number; no silent truncation/clipping, no NaN/inf, no fabricated interpolation.
+- Measured rendered text bounds (not character counts); centred headlines fully inside frame; safe areas; **Sam keep-out reserved before layout**; no overlap of text/chart/caption/particles on Sam; no clutter, jagged edges, or crowded axes; sparse deterministic ticks/labels.
+- Narration sync: chart/diagram moves while narration speaks, lands on the spoken word/number; node/arrow reveals only when the concept/causal relation is spoken; end state held long enough to read.
+- Independent 9:16 and 16:9 compositions (not crops). Repair by reflow/wrap/re-route/move Sam or diagram/split beats; never repair by reversing data, changing numbers, or hiding units. Inspect contact sheets including transition midpoints and final encoded file; rebuild weak scenes before delivery.
+
+### 12.4 WC_DIAGRAM_ENGINE — 10 diagram families
+Use/rotate genuinely different diagram families, not recolors: WC_DG001 Cause and Consequence; WC_DG002 Money Allocation Flow; WC_DG003 Debt Anatomy; WC_DG004 Loan and Fee Anatomy; WC_DG005 Financial Decision Tree; WC_DG006 Financial Timeline; WC_DG007 Risk and Protection; WC_DG008 Trade-off Comparison; WC_DG009 Tax Calculation Flow; WC_DG010 Retirement and Investment Flow. Geometry/Sam-clearance/connector-semantics/narration-sync/repair/release-gate validation required. Reference specification only — not a completed/benchmarked production renderer; do not claim otherwise.
+
+### 12.5 Illustrative/educational label cap
+**Illustrative/educational wording maximum 2 times total per video** — not in every scene. Count across the whole video; do not reset per scene. Preserve the required disclaimer and never suppress a disclosure needed to avoid misleading viewers; if more would be needed, restructure the video.
