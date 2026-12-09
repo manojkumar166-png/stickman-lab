@@ -1681,3 +1681,17 @@ Use/rotate genuinely different diagram families, not recolors: WC_DG001 Cause an
 
 ### 12.5 Illustrative/educational label cap
 **Illustrative/educational wording maximum 2 times total per video** — not in every scene. Count across the whole video; do not reset per scene. Preserve the required disclaimer and never suppress a disclosure needed to avoid misleading viewers; if more would be needed, restructure the video.
+
+## 13. Newest update 2026-12-09 — v9 hooked script, frame QA, motion matching script, retention/subscribers
+
+### 13.1 V9 hooked script standard (Manoj approved: "new one got me hooked", follow same from now)
+Hook must create a specific risk/question/curiosity gap in first 2s, e.g. pattern "Would you risk $500 to save $300 every year?" (adapt numbers/topic, never copy topic). Then enemy/mechanism → cause-effect → consequence → decision → payoff answering hook. SCRIPT_GATE score >=80 before motion, hard blockers override. No meaningless/plain instruction hook.
+
+### 13.2 Frame-by-frame QA hard gate
+After creation, inspect dense frames/contact sheets including transition midpoints and final encoded file frame-by-frame in practice (dense sampling + every scene/transition/keyframe). Correct ALL touching/overlap/clipping/text-on-Sam/empty/static/direction mistakes before delivery. Manoj cannot point out mistakes every time; do not deliver known defects.
+
+### 13.3 Different transitions + new motion matching script
+Every video different transitions and try new motion graphics that match script meaning/direction. No same template recolored; motion/diagram/transition must explain the spoken mechanism.
+
+### 13.4 Subscriber / retention / series / insights
+Objective: turn viewers into returning viewers/subscribers, not just views. Discovery → retention → trust → subscription. Recognizable series: Money Mechanics, Credit Clarity, Retirement Explained, The Real Cost. Retention: problem 0-1s, curiosity 1-2s, mechanism by 2-8s, new info/visual change every 3-5s, payoff before exact CTA. Experiments one variable at a time. Ask Manoj for YouTube insights every 2 days; monitor viewed vs swiped, retention 3/5/10/30s, average percentage viewed, subscribers/1k, returning viewers, CTR by traffic source/sample. Credit first experiment pillar, tax second, car retest; no exact topic repeats, check channel plan. No guarantees/clickbait.
