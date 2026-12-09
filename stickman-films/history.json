@@ -15,7 +15,8 @@
     "The Plant That Listens",
     "The Empty Seat",
     "The Paper Plane Message",
-    "The Umbrella That Remembers Rain"
+    "The Umbrella That Remembers Rain",
+    "The Invisible Friend's Chair"
   ],
   "used_premises": [
     "A door shows him one moment from tomorrow",
@@ -33,7 +34,8 @@
     "His plant leans toward his voice, so he starts telling it the truth.",
     "He saves a seat at dinner for someone he misses, until a child asks him about it.",
     "A paper plane lands on his balcony with a message telling him not to give up.",
-    "A stickman finds an umbrella that opens only when someone nearby is sad."
+    "A stickman finds an umbrella that opens only when someone nearby is sad.",
+    "A second chair moves by itself after he sets it out every morning."
   ],
   "films": [
     {
@@ -99,6 +101,10 @@
     {
       "date": "2026-12-08",
       "title": "The Umbrella That Remembers Rain"
+    },
+    {
+      "date": "2026-12-09",
+      "title": "The Invisible Friend's Chair"
     }
   ]
 }
