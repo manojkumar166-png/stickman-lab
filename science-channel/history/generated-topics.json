@@ -59,7 +59,8 @@
     "How do noise-canceling headphones silence sound?",
     "How do compasses find true north?",
     "Why are some planets tilted on their sides?",
-    "Why do geysers erupt?"
+    "Why do geysers erupt?",
+    "Why does cheese melt?"
   ],
   "topic_details": [
     {
@@ -346,6 +347,11 @@
       "title": "Why do geysers erupt?",
       "angle": "Explaining the intricate underground plumbing and thermodynamic tipping points that cause subterranean water chambers to violently boil over on a strict clockwork schedule.",
       "pillar": "Earth's geology and natural processes"
+    },
+    {
+      "title": "Why does cheese melt?",
+      "angle": "Explore the molecular structural changes of proteins and fats when heated, explaining why some cheeses melt into smooth sauces while others turn into rubbery lumps.",
+      "pillar": "Food and everyday chemistry"
     }
   ]
 }
