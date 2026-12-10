@@ -1,0 +1,349 @@
+{
+  "mode": "science",
+  "title": "Why Geysers Shoot Skyward: The Subterranean Thermodynamic Engine",
+  "topic": "The precise sub-surface thermodynamic mechanisms of superheated water, restricted conduit geometry, and rapid flash-boiling that power cyclic geyser eruptions.",
+  "description": "An in-depth scientific documentary exploring the violent, rhythmic physics behind natural geothermal geysers. We investigate how deep underground chambers collect, pressurize, and explosively boil water through narrow volcanic rock channels.",
+  "visual_style": "Polished cinematic 3D CGI with convincing depth, hyper-detailed mineral textures, subsurface scattering on superheated water, and dramatic natural lighting.",
+  "continuity_bible": "Consistent geological color palette featuring dark basalt rock, vibrant mineral-stained silica deposits in rusty orange and turquoise, and realistic steam fluid simulations.",
+  "scenes": [
+    {
+      "scene_number": 1,
+      "heading": "Introduction to the Wilderness",
+      "narration": "Deep within volatile volcanic landscapes, the Earth conceals one of its most mesmerizing thermodynamic spectacles. Long before any water bursts into the sky, a hidden underground engine begins its silent cycle.",
+      "visual_description": "Wide establishing shot of a misty geothermal basin at dawn, with distant mountains and wisps of steam rising from mossy earth.",
+      "image_prompt": "Cinematic 3D CGI wide shot of a misty geothermal basin at dawn, rugged volcanic mountains in the background, wisps of steam rising from damp earth, rich textures on dark basalt rocks, volumetric morning lighting, photorealistic depth of field, 16:9, no text, logo, or watermark."
+    },
+    {
+      "scene_number": 2,
+      "heading": "The Quiet Basin",
+      "narration": "At the surface, the pool appears calm and deceptively tranquil, mirroring the sky. Yet beneath this glassy crust lies a complex labyrinth of subterranean chambers.",
+      "visual_description": "A close-up of a crystal-clear geothermal pool reflecting the sky, with tiny bubbles occasionally rising near the edge.",
+      "image_prompt": "Polished 3D CGI close-up of a crystal-clear geothermal pool, perfect water surface reflection, delicate steam tendrils, mineral-crusted edges in amber and green, soft ambient daylight, highly detailed water shaders, cinematic 16:9, no text, logo, or watermark."
+    },
+    {
+      "scene_number": 3,
+      "heading": "Descending Beneath the Crust",
+      "narration": "To understand the eruption, we must journey deep beneath the Earth's crust. Here, intense geothermal heat from magma chambers warms the surrounding rock layers.",
+      "visual_description": "Camera moves downward through a transparent cross-section of rock strata, revealing glowing subterranean heat sources.",
+      "image_prompt": "3D CGI cutaway view descending through stratified volcanic rock layers, glowing amber magma pockets in the deep background, detailed crystalline textures on mineral walls, dramatic rim lighting, cinematic depth, 16:9, no text, logo, or watermark."
+    },
+    {
+      "scene_number": 4,
+      "heading": "The Deep Reservoir",
+      "narration": "Deep underground, porous rock formations act as vast reservoirs. Groundwater slowly filters down through these cracks and fissures over many years.",
+      "visual_description": "A dark subterranean cavern filled with groundwater, illuminated by the faint orange glow of distant thermal vents.",
+      "image_prompt": "Polished 3D CGI view of a dark underground cavern filled with clear blue water, rough basalt walls glistening with moisture, distant orange thermal glow from below, volumetric underwater light rays, cinematic 16:9, no text, logo, or watermark."
+    },
+    {
+      "scene_number": 5,
+      "heading": "Hydrostatic Pressure",
+      "narration": "As water accumulates in the deep chamber, it experiences immense hydrostatic pressure. The weight of the water column above forces the fluid molecules tightly together.",
+      "visual_description": "Graphic visualization of water molecules packed densely under pressure in a deep subterranean cavern, rendered with clear volumetric depth.",
+      "image_prompt": "Scientific 3D CGI visualization of dense water molecules in a deep cavern, glowing blue energy lines representing pressure, hyper-detailed rock walls, dramatic overhead lighting, cinematic depth of field, 16:9, no text, logo, or watermark."
+    },
+    {
+      "scene_number": 6,
+      "heading": "Geothermal Heating",
+      "narration": "Surrounding volcanic rocks continuously transfer thermal energy into the trapped water. The temperature climbs steadily, eventually exceeding the standard boiling point of one hundred degrees Celsius.",
+      "visual_description": "Glowing heat currents pulsing from hot rock faces into the deep water reservoir, creating shimmering thermal distortion waves.",
+      "image_prompt": "3D CGI scene of glowing volcanic rock faces transferring heat into clear water, shimmering thermal refraction waves, vibrant orange and red glow against dark basalt, hyper-realistic textures, cinematic lighting, 16:9, no text, logo, or watermark."
+    },
+    {
+      "scene_number": 7,
+      "heading": "The Boiling Paradox",
+      "narration": "Normally, water boils and turns to steam at one hundred degrees. But deep underground, the crushing weight of the water above prevents it from turning into gas, creating a high-temperature liquid state.",
+      "visual_description": "Close-up of water molecules vibrating intensely near a hot rock surface without escaping into steam, due to heavy pressure overhead.",
+      "image_prompt": "Macro 3D CGI visualization of hyper-vibrating water molecules near a glowing rock surface, trapped beneath heavy pressure layers, dynamic blue and orange color palette, crisp focus, cinematic lighting, 16:9, no text, logo, or watermark."
+    },
+    {
+      "scene_number": 8,
+      "heading": "The Narrow Conduit",
+      "narration": "Connecting the deep reservoir to the surface is a narrow vertical tube. This constricted channel acts as a bottleneck for the rising thermal energy and fluid.",
+      "visual_description": "A vertical vertical shaft carved through solid rock, lined with mineral deposits, connecting deep darkness to a faint surface light.",
+      "image_prompt": "Polished 3D CGI vertical cross-section of a narrow subterranean conduit, rough silica-lined walls in turquoise and brown, fading from bright surface opening down to deep darkness, cinematic perspective, 16:9, no text, logo, or watermark."
+    },
+    {
+      "scene_number": 9,
+      "heading": "Mineral Plating",
+      "narration": "Over centuries, dissolved silica and minerals coat the conduit walls, building a smooth, strong lining that can withstand extreme pressure and heat.",
+      "visual_description": "Macro view of glittering silica mineral crystals lining the rough volcanic rock conduit walls.",
+      "image_prompt": "Macro 3D CGI shot of intricate mineral crystals and silica geyserite lining a dark rock surface, glistening wet textures, vibrant turquoise and orange hues, dramatic side lighting, shallow depth of field, 16:9, no text, logo, or watermark."
+    },
+    {
+      "scene_number": 10,
+      "heading": "Convection Currents",
+      "narration": "Heat drives continuous convection currents within the system. Hot water rises up the narrow conduit, cools slightly at the top, and sinks back down, circulating the thermal energy.",
+      "visual_description": "Subterranean fluid dynamics simulation showing rising warm currents and descending cooler currents inside the narrow conduit.",
+      "image_prompt": "Scientific 3D CGI fluid dynamics simulation of convection currents inside a vertical rock tube, glowing warm orange upward streams mixing with cooler blue downward streams, translucent water, cinematic lighting, 16:9, no text, logo, or watermark."
+    },
+    {
+      "scene_number": 11,
+      "heading": "Temperature Stratification",
+      "narration": "This circulation creates a delicate thermal balance. The base remains superheated, while the upper column stays slightly cooler, held in check by the narrow neck of the channel.",
+      "visual_description": "Cutaway view highlighting the temperature gradient, with deep red at the bottom chamber transitioning to turquoise blue near the surface.",
+      "image_prompt": "3D CGI technical cutaway of a geyser plumbing system, distinct color-coded temperature gradient from deep red at the base to cool blue at the top, detailed rock textures, dramatic studio lighting, 16:9, no text, logo, or watermark."
+    },
+    {
+      "scene_number": 12,
+      "heading": "The Critical Threshold",
+      "narration": "As heat continues to pour in from below, the system approaches a critical tipping point. The superheated water at the bottom grows restless as energy accumulates.",
+      "visual_description": "Intense close-up of bubbling thermal activity deep in the lower reservoir, with glowing energy pulses radiating outward.",
+      "image_prompt": "3D CGI close-up of intense thermal activity in a deep rock cavity, glowing amber heat pulses, rising micro-bubbles, dramatic chiaroscuro lighting, highly detailed stone textures, cinematic 16:9, no text, logo, or watermark."
+    },
+    {
+      "scene_number": 13,
+      "heading": "Initial Bubble Formation",
+      "narration": "Microscopic bubbles of steam begin to form at the very base of the conduit. Because the water is already superheated, these bubbles cannot easily escape upward.",
+      "visual_description": "Macro shot of tiny glowing steam bubbles forming against a hot basalt wall deep underground.",
+      "image_prompt": "Macro 3D CGI shot of nascent steam bubbles forming on a dark, rough rock wall, glowing with inner white-hot light, surrounded by clear pressurized water, cinematic lighting, shallow depth of field, 16:9, no text, logo, or watermark."
+    },
+    {
+      "scene_number": 14,
+      "heading": "The Buoyant Push",
+      "narration": "As more steam bubbles accumulate, their combined buoyancy creates an upward surge. They push against the overlying column of water like an ascending piston.",
+      "visual_description": "A cluster of rising steam bubbles forcing water upward through the narrow conduit channel.",
+      "image_prompt": "3D CGI visualization of expanding steam bubbles surging upward through a narrow subterranean channel, displacing clear water, dramatic motion blur, glowing highlights, cinematic lighting, 16:9, no text, logo, or watermark."
+    },
+    {
+      "scene_number": 15,
+      "heading": "Surface Overflow",
+      "narration": "This sudden displacement forces water to spill over the surface crater rim. Observers on the ground might notice the pool suddenly swelling and overflowing its banks.",
+      "visual_description": "Surface view of the geothermal pool suddenly surging and spilling hot water over its colorful silica-rimmed edges.",
+      "image_prompt": "Polished 3D CGI exterior view of a geothermal pool overflowing its vibrant mineral rim, steaming water spilling across wet rock surfaces, bright daylight, realistic water splashes, cinematic depth, 16:9, no text, logo, or watermark."
+    },
+    {
+      "scene_number": 16,
+      "heading": "Pressure Drop",
+      "narration": "As the top water spills out, the overall weight of the column decreases instantly. This sudden drop in hydrostatic pressure changes everything in a fraction of a second.",
+      "visual_description": "Diagrammatic cutaway showing the water level dropping in the conduit, relieving downward pressure on the superheated reservoir below.",
+      "image_prompt": "3D CGI scientific diagrammatic cutaway of a geyser system, glowing arrows indicating dropping water weight and pressure release, sleek cinematic aesthetic, detailed rock strata, 16:9, no text, logo, or watermark."
+    },
+    {
+      "scene_number": 17,
+      "heading": "Flash-Boiling Ignition",
+      "narration": "With the heavy pressure abruptly relieved, the superheated water at the base instantly flashes into steam. The transition from liquid to gas is explosive and violent.",
+      "visual_description": "Explosive chain reaction of steam generation lighting up the deep subterranean chamber in a brilliant flash of white and blue.",
+      "image_prompt": "Dramatic 3D CGI simulation of flash-boiling water in a deep rock chamber, massive expansion of white steam bubbles bursting simultaneously, vibrant glowing light, intense dynamic action, cinematic 16:9, no text, logo, or watermark."
+    },
+    {
+      "scene_number": 18,
+      "heading": "The Chain Reaction",
+      "narration": "This flash-boiling creates a rapid chain reaction throughout the vertical channel. Millions of expanding bubbles coalesce into a massive, unstoppable driving force.",
+      "visual_description": "Fast-paced cutaway view of cascading steam bubbles surging rapidly up the entire length of the conduit.",
+      "image_prompt": "3D CGI fast-paced animation of expanding steam volume racing up a narrow rock conduit, swirling vortex of water and vapor, high-contrast cinematic lighting, motion blur, 16:9, no text, logo, or watermark."
+    },
+    {
+      "scene_number": 19,
+      "heading": "Subterranean Piston",
+      "narration": "Acting like a colossal steam piston, the expanding vapor drives the entire column of water above it straight toward the surface exit.",
+      "visual_description": "A massive slug of water being forcibly launched upward inside the rock tube by expanding steam pressure beneath it.",
+      "image_prompt": "3D CGI cinematic view of a heavy column of water being pushed upward by a roaring wall of white steam inside a volcanic shaft, realistic fluid dynamics, intense lighting, 16:9, no text, logo, or watermark."
+    },
+    {
+      "scene_number": 20,
+      "heading": "Approaching the Vent",
+      "narration": "The mixture of boiling water and high-pressure steam accelerates as it races up the constricted channel, building immense velocity.",
+      "visual_description": "Close-up of turbulent water and steam rushing past the glistening mineral walls near the top of the vent.",
+      "image_prompt": "Polished 3D CGI close-up of turbulent boiling water rushing past intricate mineral walls, motion streaks, glowing vapor pockets, dramatic low-angle perspective, cinematic lighting, 16:9, no text, logo, or watermark."
+    },
+    {
+      "scene_number": 21,
+      "heading": "The First Burst",
+      "narration": "At the surface vent, the calm pool vanishes in an instant. A sudden, violent thump shakes the ground as the first wave of water breaches the opening.",
+      "visual_description": "Surface view of the geothermal pool shattering as the initial explosive dome of water erupts upward.",
+      "image_prompt": "Cinematic 3D CGI exterior view of a geothermal pool shattering violently, a dome of crystal-clear water and white spray bursting upward from the vent, rocky ground shaking effect, bright daylight, 16:9, no text, logo, or watermark."
+    },
+    {
+      "scene_number": 22,
+      "heading": "Breaking the Surface",
+      "narration": "A towering column of boiling water and churning steam erupts into the open air, propelled by the relentless pressure released from below.",
+      "visual_description": "A majestic geyser jet shooting high into the sky, surrounded by billowing clouds of white steam against a dramatic sky.",
+      "image_prompt": "Spectacular 3D CGI shot of a powerful geyser erupting high into the sky, thousands of glittering water droplets, dense billowing steam clouds, rugged volcanic landscape, bright natural daylight, cinematic composition, 16:9, no text, logo, or watermark."
+    },
+    {
+      "scene_number": 23,
+      "heading": "Maximum Jet Height",
+      "narration": "The eruption reaches its zenith. Tons of water are hurled dozens of meters into the atmosphere in a breathtaking display of subterranean physics.",
+      "visual_description": "Wide-angle action shot of the fully developed geyser plume reaching its peak height, scattering mist across the surrounding basin.",
+      "image_prompt": "Cinematic 3D CGI wide shot of a massive geyser reaching maximum height, water plumes catching the sunlight, misty spray drifting across colorful mineral terraces, dramatic clouds, photorealistic detail, 16:9, no text, logo, or watermark."
+    },
+    {
+      "scene_number": 24,
+      "heading": "Droplet Atomization",
+      "narration": "As the high-velocity water jet meets the cool ambient air, it shatters into billions of tiny droplets and microscopic mist particles.",
+      "visual_description": "Macro-style cinematic view of water streams breaking apart into individual droplets and fine mist in mid-air.",
+      "image_prompt": "Macro 3D CGI shot of water streams fracturing into glistening individual droplets and fine mist in mid-air, bright sunlight refracting through water, high-speed shutter effect, cinematic depth of field, 16:9, no text, logo, or watermark."
+    },
+    {
+      "scene_number": 25,
+      "heading": "Steam Expansion in Air",
+      "narration": "The escaping steam expands rapidly upon exiting the confined vent, mixing with the atmosphere to create massive billowing clouds that tower over the landscape.",
+      "visual_description": "Billowing white steam clouds expanding outward from the base of the erupting geyser column.",
+      "image_prompt": "3D CGI close-up of dense steam clouds billowing outward from a geyser vent, soft volumetric lighting, intricate vapor textures mixing with clear air, cinematic composition, 16:9, no text, logo, or watermark."
+    },
+    {
+      "scene_number": 26,
+      "heading": "Sunlight and Rainbows",
+      "narration": "Bright sunlight piercing through the dense mist refracts millions of tiny prisms, creating fleeting, brilliant rainbows within the geyser spray.",
+      "visual_description": "Close-up of vibrant rainbow arcs shimmering across the cascading water droplets of the erupting geyser plume.",
+      "image_prompt": "Polished 3D CGI shot of brilliant rainbow arcs shimmering through the mist of an erupting geyser, sunbeams cutting through water droplets, vibrant color refraction, cinematic atmosphere, 16:9, no text, logo, or watermark."
+    },
+    {
+      "scene_number": 27,
+      "heading": "Energy Depletion",
+      "narration": "The violent energy release cannot last forever. As the superheated water and steam are expelled, the pressure within the subterranean chambers begins to plummet.",
+      "visual_description": "Medium shot of the geyser eruption starting to lose power, with the water column beginning to pulse and drop in height.",
+      "image_prompt": "Cinematic 3D CGI shot of a geyser eruption subsiding, water column pulsing and losing height, thinner spray, dense steam lingering over the vent, dramatic natural lighting, 16:9, no text, logo, or watermark."
+    },
+    {
+      "scene_number": 28,
+      "heading": "The Pumping Phase",
+      "narration": "Instead of a continuous jet, the eruption transitions into a series of powerful, rhythmic surges as residual steam pushes the remaining water upward in gasps.",
+      "visual_description": "A pulsing geyser output, throwing intermittent bursts of water and heavy steam into the air at regular intervals.",
+      "image_prompt": "3D CGI shot of a geyser pulsing with intermittent bursts of water and thick steam, rhythmic action, wet rocks reflecting the spray, cinematic lighting, 16:9, no text, logo, or watermark."
+    },
+    {
+      "scene_number": 29,
+      "heading": "Vent Collapse into Steam",
+      "narration": "Soon, the liquid water is completely gone from the upper channel, leaving only roaring, high-pressure steam escaping from the bare vent.",
+      "visual_description": "The geyser transitions into a roaring fumarole, with only dry, high-velocity steam jetting from the open vent.",
+      "image_prompt": "3D CGI cinematic shot of a geyser vent spitting pure, roaring white steam without liquid water, shimmering heat haze in the air, wet mineral-crusted ground, 16:9, no text, logo, or watermark."
+    },
+    {
+      "scene_number": 30,
+      "heading": "Exhaustion of Pressure",
+      "narration": "With the reservoir's thermal energy temporarily exhausted and internal pressure neutralized, the roaring steam jet weakens to a gentle hiss.",
+      "visual_description": "The fierce steam jet fading into light, intermittent wisps of vapor drifting lazily from the quiet rock vent.",
+      "image_prompt": "Polished 3D CGI shot of a geyser vent calming down, steam fading into light wisps, damp volcanic rocks glowing under soft daylight, cinematic stillness, 16:9, no text, logo, or watermark."
+    },
+    {
+      "scene_number": 31,
+      "heading": "The Post-Eruption Silence",
+      "narration": "Complete silence returns to the basin. The violent underground engine falls dormant, leaving behind smoking rocks and scattered puddles of warm water.",
+      "visual_description": "Wide shot of the geothermal basin settling into quiet stillness after the eruption, with lingering steam drifting across the ground.",
+      "image_prompt": "Cinematic 3D CGI wide shot of the quiet geothermal basin after an eruption, thin wisps of steam rising from cooling pools, damp dark rocks, serene atmosphere, soft natural lighting, 16:9, no text, logo, or watermark."
+    },
+    {
+      "scene_number": 32,
+      "heading": "Cooling and Condensation",
+      "narration": "Slowly, the remaining water in the crater and upper conduit begins to cool, condensing as heat radiates away into the surrounding earth and atmosphere.",
+      "visual_description": "Close-up of warm water ripples in the surface pool as the temperature gradually decreases, steam output slowing down.",
+      "image_prompt": "Polished 3D CGI close-up of gentle ripples in a geothermal pool, cooling water surface, soft steam tendrils, detailed mineral crusts on the pool edges, cinematic lighting, 16:9, no text, logo, or watermark."
+    },
+    {
+      "scene_number": 33,
+      "heading": "Refilling the Chamber",
+      "narration": "Gravitational pull and underground aquifers begin the slow process of refilling the subterranean plumbing system. Groundwater trickles back into the empty chambers.",
+      "visual_description": "Subterranean view of clear water droplets trickling down dark rock fissures to replenish the deep underground reservoir.",
+      "image_prompt": "3D CGI cutaway view of water trickling down dark rock fissures, refilling an empty underground cavern, droplets catching faint light, cinematic depth and detail, 16:9, no text, logo, or watermark."
+    },
+    {
+      "scene_number": 34,
+      "heading": "Restoring the Water Column",
+      "narration": "As water rises inside the narrow conduit once more, the hydrostatic pressure begins to rebuild, setting the stage for the next incredible cycle.",
+      "visual_description": "Cross-section view showing water steadily rising back up the vertical conduit toward the surface level.",
+      "image_prompt": "3D CGI scientific cutaway showing water levels rising inside a vertical rock conduit, glowing blue fluid simulation, detailed rock layers, cinematic studio lighting, 16:9, no text, logo, or watermark."
+    },
+    {
+      "scene_number": 35,
+      "heading": "Magma Heat Recharge",
+      "narration": "Deep below, the eternal magma heat source continues its relentless work, transferring thermal energy into the newly replenished water reservoir.",
+      "visual_description": "Subterranean shot of glowing magma chambers pulsing warmth upward into the newly filled water basin.",
+      "image_prompt": "3D CGI subterranean view of glowing magma veins transferring heat upward into a newly filled water reservoir, shimmering thermal waves, dark basalt rock, cinematic lighting, 16:9, no text, logo, or watermark."
+    },
+    {
+      "scene_number": 36,
+      "heading": "Mineral Deposition Patterns",
+      "narration": "Each eruption leaves behind microscopic layers of dissolved minerals, slowly sculpting the intricate, colorful terraces that surround the geyser vent over centuries.",
+      "visual_description": "Macro time-lapse style rendering of mineral crusts building up layer by layer on the sloping basin rock.",
+      "image_prompt": "Macro 3D CGI rendering of mineral-rich water flowing over terraced rock steps, crystalline silica deposits forming intricate patterns, vibrant orange and turquoise colors, cinematic side lighting, 16:9, no text, logo, or watermark."
+    },
+    {
+      "scene_number": 37,
+      "heading": "The Geyser's Signature",
+      "narration": "No two geysers are alike. Variations in conduit width, depth, and heat supply give each natural fountain its own unique rhythm and eruption interval.",
+      "visual_description": "Comparative 3D graphic view showing different subterranean plumbing structures side by side.",
+      "image_prompt": "Scientific 3D CGI comparative cutaway showing three distinct geyser plumbing architectures side by side, detailed rock cross-sections, glowing thermal cores, clean cinematic presentation, 16:9, no text, logo, or watermark."
+    },
+    {
+      "scene_number": 38,
+      "heading": "Microbial Life in Extremes",
+      "narration": "Astonishingly, these hostile, boiling waters are far from lifeless. Specialized thermophilic microorganisms thrive in the mineral-rich pools, painting the terraces in vibrant hues.",
+      "visual_description": "Macro close-up of colorful microbial mats living in the warm, mineral-rich runoff channels around the geyser.",
+      "image_prompt": "Macro 3D CGI shot of vibrant orange and green thermophilic microbial mats coating mineral-rich terraces, shimmering warm water flowing across them, shallow depth of field, cinematic lighting, 16:9, no text, logo, or watermark."
+    },
+    {
+      "scene_number": 39,
+      "heading": "The Chemistry of Eruptions",
+      "narration": "The dissolved silica in the water is kept in solution by high temperatures and pressure. When the water cools rapidly at the surface, it precipitates out as solid geyserite.",
+      "visual_description": "Molecular animation showing silica molecules bonding together into rigid solid structures as water temperature drops.",
+      "image_prompt": "Scientific 3D CGI molecular animation of silica molecules forming solid crystalline lattices, glowing energy bonds, transparent water background, cinematic studio lighting, 16:9, no text, logo, or watermark."
+    },
+    {
+      "scene_number": 40,
+      "heading": "Global Geothermal Distribution",
+      "narration": "Geysers are remarkably rare geological features worldwide, requiring a rare convergence of active volcanism, abundant groundwater, and specialized plumbing.",
+      "visual_description": "Stylized 3D CGI globe highlighting key geothermal hotspot regions across tectonic plate boundaries.",
+      "image_prompt": "Stylized 3D CGI globe of the Earth, glowing tectonic plate boundaries, highlighted geothermal hotspot zones in vibrant orange, dark space background, cinematic lighting, 16:9, no text, logo, or watermark."
+    },
+    {
+      "scene_number": 41,
+      "heading": "Pressure Chamber Mechanics",
+      "narration": "Physicists and geologists use seismic sensors and deep thermal probes to model these subterranean pressure chambers with incredible precision.",
+      "visual_description": "Cutaway view of scientific instruments and fiber-optic sensors inserted into a simulated geyser conduit.",
+      "image_prompt": "3D CGI technical cutaway of a geyser conduit with glowing scientific probes and sensor cables inserted into rock strata, futuristic monitoring aesthetic, cinematic lighting, 16:9, no text, logo, or watermark."
+    },
+    {
+      "scene_number": 42,
+      "heading": "The Delicate Balance",
+      "narration": "A minor shift in seismic activity or groundwater supply can alter a geyser's schedule, demonstrating the fragile equilibrium of this subterranean engine.",
+      "visual_description": "Subterranean fault line shifting slightly near a glowing thermal chamber, sending ripples through the water reservoir.",
+      "image_prompt": "3D CGI dramatic shot of a microscopic fault line shifting in dark volcanic rock, glowing magma cracks, ripples forming in an underground water reservoir, cinematic lighting, 16:9, no text, logo, or watermark."
+    },
+    {
+      "scene_number": 43,
+      "heading": "Preparation for the Next Cycle",
+      "narration": "Back in the depths, the water column is once again approaching its critical temperature and pressure threshold. The invisible clock ticks toward another violent release.",
+      "visual_description": "Close-up of thermal energy building up in the deep reservoir, with micro-bubbles beginning to form once more along hot rock walls.",
+      "image_prompt": "3D CGI close-up of a deep underground rock chamber, glowing heat ripples, nascent steam bubbles reappearing, intense cinematic lighting, high detail, 16:9, no text, logo, or watermark."
+    },
+    {
+      "scene_number": 44,
+      "heading": "The Rum rumble Below",
+      "narration": "A low-frequency subterranean rumble echoes through the basin—a signature acoustic warning that the pressure vessel is about to blow once more.",
+      "visual_description": "Surface view of the geothermal pool vibrating slightly, sending concentric ripples across its mineral-stained surface.",
+      "image_prompt": "Cinematic 3D CGI shot of concentric vibration ripples forming on a geothermal pool surface, misty air, rugged surrounding rocks, dramatic daylight, 16:9, no text, logo, or watermark."
+    },
+    {
+      "scene_number": 45,
+      "heading": "The Second Eruption Ignition",
+      "narration": "Once again, the hydrostatic pressure drops, flash-boiling races through the conduit, and the colossal steam piston launches into action.",
+      "visual_description": "Dynamic cutaway of a new flash-boiling explosion surging upward through the vertical rock shaft.",
+      "image_prompt": "3D CGI dynamic cutaway of a violent flash-boiling explosion racing up a rock conduit, glowing white steam and blue water, high-speed motion blur, cinematic lighting, 16:9, no text, logo, or watermark."
+    },
+    {
+      "scene_number": 46,
+      "heading": "Skyward Power",
+      "narration": "With earth-shaking force, the geyser bursts forth into the atmosphere, repeating a timeless thermodynamic cycle driven by heat, pressure, and water.",
+      "visual_description": "A magnificent geyser eruption bursting into the afternoon sky, water plumes sparkling in the sun.",
+      "image_prompt": "Spectacular 3D CGI wide shot of a powerful geyser erupting under a dramatic afternoon sky, cascading water, billowing steam clouds, photorealistic detail, cinematic composition, 16:9, no text, logo, or watermark."
+    },
+    {
+      "scene_number": 47,
+      "heading": "Nature's Thermodynamic Masterpiece",
+      "narration": "From a quiet underground puddle to a roaring pillar of steam, geysers stand as one of Earth's most breathtaking demonstrations of fundamental thermodynamic laws.",
+      "visual_description": "Cinematic low-angle hero shot of an erupting geyser against towering clouds and rugged volcanic terrain.",
+      "image_prompt": "Cinematic 3D CGI low-angle hero shot of a towering geyser plume against dramatic clouds, sunlight catching millions of water droplets, hyper-detailed textures, photorealistic rendering, 16:9, no text, logo, or watermark."
+    },
+    {
+      "scene_number": 48,
+      "heading": "Conclusion",
+      "narration": "As the eruption slowly subsides into mist and quiet steam, the subterranean engine resets, continuing a rhythm that has shaped our planet for millennia.",
+      "visual_description": "Sunset view over the steaming geothermal basin, with long shadows stretching across the mineral terraces as steam drifts into twilight.",
+      "image_prompt": "Cinematic 3D CGI sunset view over a steaming geothermal basin, long shadows on colorful mineral terraces, soft golden hour lighting, peaceful atmosphere, photorealistic depth, 16:9, no text, logo, or watermark."
+    }
+  ],
+  "scene_count": 48,
+  "voice": "en-US-AndrewMultilingualNeural",
+  "completed": false
+}
