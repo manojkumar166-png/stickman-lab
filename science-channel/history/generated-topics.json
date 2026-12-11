@@ -60,7 +60,8 @@
     "How do compasses find true north?",
     "Why are some planets tilted on their sides?",
     "Why do geysers erupt?",
-    "Why does cheese melt?"
+    "Why does cheese melt?",
+    "How do carnivorous plants snap shut so fast?"
   ],
   "topic_details": [
     {
@@ -352,6 +353,11 @@
       "title": "Why does cheese melt?",
       "angle": "Explore the molecular structural changes of proteins and fats when heated, explaining why some cheeses melt into smooth sauces while others turn into rubbery lumps.",
       "pillar": "Food and everyday chemistry"
+    },
+    {
+      "title": "How do carnivorous plants snap shut so fast?",
+      "angle": "An exploration of the rapid mechanical movement and hydraulic pressure changes that allow plants like the Venus flytrap to catch fast-moving prey without muscles or a nervous system.",
+      "pillar": "Plants and the natural world"
     }
   ]
 }
