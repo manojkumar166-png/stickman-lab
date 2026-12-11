@@ -17,7 +17,8 @@
     "The Paper Plane Message",
     "The Umbrella That Remembers Rain",
     "The Invisible Friend's Chair",
-    "The Tiny Door in the Wall"
+    "The Tiny Door in the Wall",
+    "The Elevator That Goes to Yesterday"
   ],
   "used_premises": [
     "A door shows him one moment from tomorrow",
@@ -37,7 +38,8 @@
     "A paper plane lands on his balcony with a message telling him not to give up.",
     "A stickman finds an umbrella that opens only when someone nearby is sad.",
     "A second chair moves by itself after he sets it out every morning.",
-    "A tiny door appears in his room and opens only when he helps someone."
+    "A tiny door appears in his room and opens only when he helps someone.",
+    "An elevator in his building has a button marked Yesterday."
   ],
   "films": [
     {
@@ -111,6 +113,10 @@
     {
       "date": "2026-12-10",
       "title": "The Tiny Door in the Wall"
+    },
+    {
+      "date": "2026-12-11",
+      "title": "The Elevator That Goes to Yesterday"
     }
   ]
 }
