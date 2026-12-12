@@ -18,7 +18,8 @@
     "The Umbrella That Remembers Rain",
     "The Invisible Friend's Chair",
     "The Tiny Door in the Wall",
-    "The Elevator That Goes to Yesterday"
+    "The Elevator That Goes to Yesterday",
+    "The Bench That Saves a Place"
   ],
   "used_premises": [
     "A door shows him one moment from tomorrow",
@@ -39,7 +40,8 @@
     "A stickman finds an umbrella that opens only when someone nearby is sad.",
     "A second chair moves by itself after he sets it out every morning.",
     "A tiny door appears in his room and opens only when he helps someone.",
-    "An elevator in his building has a button marked Yesterday."
+    "An elevator in his building has a button marked Yesterday.",
+    "A park bench is always warm on the coldest mornings."
   ],
   "films": [
     {
@@ -117,6 +119,10 @@
     {
       "date": "2026-12-11",
       "title": "The Elevator That Goes to Yesterday"
+    },
+    {
+      "date": "2026-12-12",
+      "title": "The Bench That Saves a Place"
     }
   ]
 }
