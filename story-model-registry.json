@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T19:37:39Z",
+  "updated_at": "2026-12-12T20:56:57Z",
   "providers": {
     "Gemini": [
       "gemini-flash-lite-latest",
@@ -20,11 +20,11 @@
       "meta/muse-ember-1.1:free",
       "recursive/flint-v1.1:free",
       "scaledown/toolcall:free",
-      "liquid/lfm-3-1.7b:free",
-      "particle-ai/particle-1:free",
       "nvidia/nemotron-3.5-super-vl:free",
       "nvidia/nemotron-3.5-lightning:free",
-      "nvidia/nemotron-3-ultra-550b-a55b:free"
+      "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "google/lyria-3-pro-preview"
     ],
     "OpenRouter": [
       "openrouter/free"
