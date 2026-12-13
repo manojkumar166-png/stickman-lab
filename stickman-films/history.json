@@ -19,7 +19,8 @@
     "The Invisible Friend's Chair",
     "The Tiny Door in the Wall",
     "The Elevator That Goes to Yesterday",
-    "The Bench That Saves a Place"
+    "The Bench That Saves a Place",
+    "The Stranger's Smile"
   ],
   "used_premises": [
     "A door shows him one moment from tomorrow",
@@ -41,7 +42,8 @@
     "A second chair moves by itself after he sets it out every morning.",
     "A tiny door appears in his room and opens only when he helps someone.",
     "An elevator in his building has a button marked Yesterday.",
-    "A park bench is always warm on the coldest mornings."
+    "A park bench is always warm on the coldest mornings.",
+    "A stranger smiles at him on a train, and he spends the day passing that kindness on."
   ],
   "films": [
     {
@@ -123,6 +125,10 @@
     {
       "date": "2026-12-12",
       "title": "The Bench That Saves a Place"
+    },
+    {
+      "date": "2026-12-13",
+      "title": "The Stranger's Smile"
     }
   ]
 }
