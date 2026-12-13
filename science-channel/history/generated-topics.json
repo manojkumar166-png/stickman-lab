@@ -62,7 +62,8 @@
     "Why do geysers erupt?",
     "Why does cheese melt?",
     "How do carnivorous plants snap shut so fast?",
-    "How do owls locate mice hidden beneath deep snow?"
+    "How do owls locate mice hidden beneath deep snow?",
+    "How do seeds know when it is safe to wake up?"
   ],
   "topic_details": [
     {
@@ -364,6 +365,11 @@
       "title": "How do owls locate mice hidden beneath deep snow?",
       "angle": "We explore how an owl's asymmetrical ears and facial disk create a three-dimensional acoustic map that lets them pinpoint prey entirely by sound.",
       "pillar": "Animal senses and abilities"
+    },
+    {
+      "title": "How do seeds know when it is safe to wake up?",
+      "angle": "Exploring the hidden physical triggers—like light sensing, temperature shifts, and moisture—that allow dormant seeds to wait underground for years until conditions are finally right to sprout.",
+      "pillar": "Plants and the natural world"
     }
   ]
 }
