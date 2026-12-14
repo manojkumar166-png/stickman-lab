@@ -63,7 +63,8 @@
     "Why does cheese melt?",
     "How do carnivorous plants snap shut so fast?",
     "How do owls locate mice hidden beneath deep snow?",
-    "How do seeds know when it is safe to wake up?"
+    "How do seeds know when it is safe to wake up?",
+    "How do elephants hear through their feet?"
   ],
   "topic_details": [
     {
@@ -370,6 +371,11 @@
       "title": "How do seeds know when it is safe to wake up?",
       "angle": "Exploring the hidden physical triggers—like light sensing, temperature shifts, and moisture—that allow dormant seeds to wait underground for years until conditions are finally right to sprout.",
       "pillar": "Plants and the natural world"
+    },
+    {
+      "title": "How do elephants hear through their feet?",
+      "angle": "Explore how low-frequency seismic vibrations travel through the ground and up through an elephant's specialized foot pads and skeletal structure to detect distant herds and storms.",
+      "pillar": "Animal senses and abilities"
     }
   ]
 }
