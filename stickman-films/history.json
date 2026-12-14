@@ -20,7 +20,8 @@
     "The Tiny Door in the Wall",
     "The Elevator That Goes to Yesterday",
     "The Bench That Saves a Place",
-    "The Stranger's Smile"
+    "The Stranger's Smile",
+    "The Distant Star"
   ],
   "used_premises": [
     "A door shows him one moment from tomorrow",
@@ -43,7 +44,8 @@
     "A tiny door appears in his room and opens only when he helps someone.",
     "An elevator in his building has a button marked Yesterday.",
     "A park bench is always warm on the coldest mornings.",
-    "A stranger smiles at him on a train, and he spends the day passing that kindness on."
+    "A stranger smiles at him on a train, and he spends the day passing that kindness on.",
+    "A stickman discovers the distant star, changing one ordinary day."
   ],
   "films": [
     {
@@ -129,6 +131,10 @@
     {
       "date": "2026-12-13",
       "title": "The Stranger's Smile"
+    },
+    {
+      "date": "2026-12-14",
+      "title": "The Distant Star"
     }
   ]
 }
