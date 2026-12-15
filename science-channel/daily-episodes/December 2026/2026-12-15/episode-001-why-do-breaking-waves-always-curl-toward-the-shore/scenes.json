@@ -1,0 +1,242 @@
+[
+  {
+    "scene_number": 1,
+    "narration": "Picture yourself standing on a sandy beach, watching powerful ocean swells approach from the vast expanse of the open sea.",
+    "visual_beat": "Wide shot of a person standing on a sandy beach looking out at rolling ocean waves."
+  },
+  {
+    "scene_number": 2,
+    "narration": "No matter where you are in the world, or what the weather looks like, every single breaking wave does the exact same thing.",
+    "visual_beat": "Fast-paced montage of different beaches showing waves consistently curling and breaking forward."
+  },
+  {
+    "scene_number": 3,
+    "narration": "They curl forward, spilling and crashing directly toward the shore. But have you ever wondered why this happens?",
+    "visual_beat": "A slow-motion close-up of a cresting wave curling over and crashing down."
+  },
+  {
+    "scene_number": 4,
+    "narration": "It feels like magic, or perhaps some hidden rule of nature dictating that the ocean must always greet the land head-on.",
+    "visual_beat": "Stylized graphic showing a wave hand reaching toward a shoreline."
+  },
+  {
+    "scene_number": 5,
+    "narration": "In reality, the answer lies in the fascinating physics of fluid dynamics, gravity, and the invisible geometry of the ocean floor.",
+    "visual_beat": "Animated cross-section showing underwater topography and wave motion vectors."
+  },
+  {
+    "scene_number": 6,
+    "narration": "Our story doesn't start at the beach. It actually begins hundreds or even thousands of miles out in the open ocean.",
+    "visual_beat": "Map graphic zooming out from a coastline to the middle of a massive ocean basin."
+  },
+  {
+    "scene_number": 7,
+    "narration": "Here, invisible forces are at work, transforming energy from the sun and sky into movement within the water itself.",
+    "visual_beat": "Sunbeams piercing through a dynamic, wind-swept ocean surface."
+  },
+  {
+    "scene_number": 8,
+    "narration": "That force is wind. As gentle breezes blow steadily across the water's surface, friction creates tiny ripples.",
+    "visual_beat": "Close-up macro shot of wind creating small ripples on a calm water surface."
+  },
+  {
+    "scene_number": 9,
+    "narration": "Over time, if the wind is strong enough and blows long enough over a large area, those tiny ripples grow.",
+    "visual_beat": "Animation showing small ripples growing into larger, choppy wind waves."
+  },
+  {
+    "scene_number": 10,
+    "narration": "They organize themselves into rolling swells, carrying tremendous amounts of energy across thousands of miles of deep water.",
+    "visual_beat": "Clean, orderly ocean swells marching across the deep blue sea."
+  },
+  {
+    "scene_number": 11,
+    "narration": "Crucially, in the deep ocean, these swells are not actually moving massive amounts of water forward across the basin.",
+    "visual_beat": "Cross-section animation highlighting water particle movement in deep water."
+  },
+  {
+    "scene_number": 12,
+    "narration": "Instead, the water particles are moving in circular orbits. The energy travels forward, but the water mostly stays in place.",
+    "visual_beat": "Animation of individual water molecules tracing circular paths as a wave passes by."
+  },
+  {
+    "scene_number": 13,
+    "narration": "Think of it like shaking a heavy blanket. The wave ripple travels to the end, but the fabric stays with you.",
+    "visual_beat": "A person shaking a long rug or blanket, sending a wave down its length."
+  },
+  {
+    "scene_number": 14,
+    "narration": "These deep-water swells can travel across entire ocean basins with very little energy loss, remaining smooth and unbroken.",
+    "visual_beat": "Satellite imagery showing wave trains crossing a vast ocean."
+  },
+  {
+    "scene_number": 15,
+    "narration": "They are long, low, and gentle, often barely noticeable to a large ship cruising through the open water.",
+    "visual_beat": "A large cargo ship gently rising and falling over a long, unbroken ocean swell."
+  },
+  {
+    "scene_number": 16,
+    "narration": "All that changes, however, when the swell finally encounters a continental shelf and approaches shallow coastal waters.",
+    "visual_beat": "Animation transitioning from deep blue ocean to a shallow sloping coastal shelf."
+  },
+  {
+    "scene_number": 17,
+    "narration": "As the water depth decreases, the ocean floor begins to rise up and interact with the passing energy of the wave.",
+    "visual_beat": "Close-up of the seafloor rising upward toward the surface near a coastline."
+  },
+  {
+    "scene_number": 18,
+    "narration": "This is where the physics shift dramatically. The circular orbits of the water particles can no longer remain symmetrical.",
+    "visual_beat": "Animation showing circular water particle orbits becoming compressed and elliptical."
+  },
+  {
+    "scene_number": 19,
+    "narration": "The bottom of the ocean floor exerts a frictional drag on the lowest part of the wave's orbital motion.",
+    "visual_beat": "Detailed graphic highlighting friction arrows slowing down the bottom of the wave."
+  },
+  {
+    "scene_number": 20,
+    "narration": "Because the sea floor rubs against the base of the wave, the bottom of the wave slows down significantly.",
+    "visual_beat": "Split-screen showing the top moving fast while the bottom drags against the sand."
+  },
+  {
+    "scene_number": 21,
+    "narration": "Meanwhile, the top of the wave—the crest—is still traveling at its original, unimpeded speed through the air.",
+    "visual_beat": "Animation emphasizing the fast-moving crest outpacing the slowed-down base."
+  },
+  {
+    "scene_number": 22,
+    "narration": "Imagine running down a beach while someone suddenly grabs your ankles. Your upper body wants to keep going forward.",
+    "visual_beat": "Humorous live-action or animated clip of someone tripping forward as their feet are held."
+  },
+  {
+    "scene_number": 23,
+    "narration": "That exact mechanical tipping action happens to the wave. The entire structure of the water column begins to lean.",
+    "visual_beat": "Side-profile animation of a wave tilting forward as it enters shallow water."
+  },
+  {
+    "scene_number": 24,
+    "narration": "As the wavelength compresses and the wave slows down, all that trapped energy has nowhere else to go.",
+    "visual_beat": "Graphic showing wave energy squeezing into a narrower horizontal space."
+  },
+  {
+    "scene_number": 25,
+    "narration": "The wave starts to grow vertically, piling water upward in a process oceanographers call shoaling.",
+    "visual_beat": "Time-lapse style animation of a wave rapidly increasing in height as depth decreases."
+  },
+  {
+    "scene_number": 26,
+    "narration": "The wave becomes taller, steeper, and more unstable, transforming from a gentle swell into a menacing wall of water.",
+    "visual_beat": "Dramatic shot of a steep, glassy wave rearing up against a bright sky."
+  },
+  {
+    "scene_number": 27,
+    "narration": "Now, let's look at the mathematical tipping point: the famous wave steepness ratio known as McCowan's criterion.",
+    "visual_beat": "Clean infograph overlay showing wave height versus wavelength formulas."
+  },
+  {
+    "scene_number": 28,
+    "narration": "Physics dictates that a wave can only maintain its stable form if the ratio of its height to its wavelength stays below a certain limit.",
+    "visual_beat": "Diagram illustrating wave geometry and structural limits."
+  },
+  {
+    "scene_number": 29,
+    "narration": "Specifically, when the wave height reaches about one-seventh of its wavelength, the structure of the wave breaks down completely.",
+    "visual_beat": "Mathematical breakdown appearing on screen highlighting the 1/7th ratio."
+  },
+  {
+    "scene_number": 30,
+    "narration": "At this critical depth, the orbital velocity of the water particles at the crest exceeds the speed of the wave itself.",
+    "visual_beat": "Vector arrows showing crest velocity outstripping phase velocity."
+  },
+  {
+    "scene_number": 31,
+    "narration": "This means the top of the wave is literally running faster than the wave itself, causing it to outrun its own foundation.",
+    "visual_beat": "Animation of the crest shooting out ahead of the rest of the wave body."
+  },
+  {
+    "scene_number": 32,
+    "narration": "Gravity immediately pulls down on this overextended mass of water, forcing it to plunge downward through the air.",
+    "visual_beat": "Slow-motion view of a heavy water lip falling over an air pocket."
+  },
+  {
+    "scene_number": 33,
+    "narration": "That dramatic, beautiful curling motion is the crest rotating forward and crashing into the trough ahead of it.",
+    "visual_beat": "Gorgeous cinematic shot of a barrel wave curling and collapsing."
+  },
+  {
+    "scene_number": 34,
+    "narration": "Why does this always happen toward the shore? Because the shallowing sea floor is always located in that specific direction.",
+    "visual_beat": "Map or 3D model panning from the ocean depths up onto the sloping beach."
+  },
+  {
+    "scene_number": 35,
+    "narration": "The contours of the underwater landscape dictate the friction, ensuring the braking action only happens on the landward side.",
+    "visual_beat": "Graphic showing contour lines of the sea floor parallel to the beach."
+  },
+  {
+    "scene_number": 36,
+    "narration": "Even if waves approach a coastline at an angle, wave refraction bends them so they tend to align parallel to the shore.",
+    "visual_beat": "Top-down animation showing wave wavefronts bending as they approach an angled coastline."
+  },
+  {
+    "scene_number": 37,
+    "narration": "As shallow water slows down one side of an angled wave first, the entire wave pivots to face the beach head-on.",
+    "visual_beat": "Animation zooming in on refraction mechanics over an underwater sandbar."
+  },
+  {
+    "scene_number": 38,
+    "narration": "Not all waves break in the exact same way, though. The specific type of curl depends heavily on the slope of the beach.",
+    "visual_beat": "Split screen comparing different coastal landscapes and wave types."
+  },
+  {
+    "scene_number": 39,
+    "narration": "On very steep beaches, you get 'plunging' waves—the classic heavy barrels that experienced surfers love to ride.",
+    "visual_beat": "Surfer dropping into a hollow, powerful plunging wave barrel."
+  },
+  {
+    "scene_number": 40,
+    "narration": "Plunging waves happen when the sea floor rises abruptly, causing the wave to dump its energy all at once in a violent crash.",
+    "visual_beat": "Animation of a wave hitting a steep reef shelf and instantly hollowing out."
+  },
+  {
+    "scene_number": 41,
+    "narration": "Conversely, on gently sloping beaches, you see 'spilling' waves, where the foam slides gradually down the face of the wave.",
+    "visual_beat": "Gentle, rolling whitecap waves slowly sliding onto a flat sandy beach."
+  },
+  {
+    "scene_number": 42,
+    "narration": "Spilling waves release their energy more slowly over a longer distance as the sea floor rises at a gradual slope.",
+    "visual_beat": "Cross-section showing a mild slope producing a wide, foamy surf zone."
+  },
+  {
+    "scene_number": 43,
+    "narration": "There are even 'surging' waves on extremely steep rocky shores, which don't really break at all, but slide up the rocks.",
+    "visual_beat": "Footage of water surging directly up a steep stone seawall without curling."
+  },
+  {
+    "scene_number": 44,
+    "narration": "Despite these variations, the fundamental principle remains universal: energy, friction, and gravity dictate the crash.",
+    "visual_beat": "Montage of plunging, spilling, and surging waves side by side."
+  },
+  {
+    "scene_number": 45,
+    "narration": "So the next time you watch the ocean roll in, remember the invisible physics happening beneath the glistening surface.",
+    "visual_beat": "Wide, peaceful shot of someone walking along the shoreline at sunset."
+  },
+  {
+    "scene_number": 46,
+    "narration": "Every curling wave is a visible manifestation of energy traveling thousands of miles, finally intercepted by the land.",
+    "visual_beat": "Close-up of foamy water washing gently over wet sand around footprints."
+  },
+  {
+    "scene_number": 47,
+    "narration": "It is a timeless dance between the fluid power of the sea and the unyielding resistance of the solid earth.",
+    "visual_beat": "Cinematic drone shot looking straight down at waves meeting the boundary of the land."
+  },
+  {
+    "scene_number": 48,
+    "narration": "A beautiful, predictable masterpiece of fluid dynamics playing out on shores all across our blue planet.",
+    "visual_beat": "Fading out to a serene sunset over the ocean horizon."
+  }
+]

@@ -64,7 +64,8 @@
     "How do carnivorous plants snap shut so fast?",
     "How do owls locate mice hidden beneath deep snow?",
     "How do seeds know when it is safe to wake up?",
-    "How do elephants hear through their feet?"
+    "How do elephants hear through their feet?",
+    "Why do breaking waves always curl toward the shore?"
   ],
   "topic_details": [
     {
@@ -376,6 +377,11 @@
       "title": "How do elephants hear through their feet?",
       "angle": "Explore how low-frequency seismic vibrations travel through the ground and up through an elephant's specialized foot pads and skeletal structure to detect distant herds and storms.",
       "pillar": "Animal senses and abilities"
+    },
+    {
+      "title": "Why do breaking waves always curl toward the shore?",
+      "angle": "An exploration of the fluid dynamics and ocean floor friction that causes traveling swells to pile up, steepen, and crash in a predictable direction.",
+      "pillar": "Earth, oceans and weather"
     }
   ]
 }
