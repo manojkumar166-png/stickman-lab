@@ -65,7 +65,8 @@
     "How do owls locate mice hidden beneath deep snow?",
     "How do seeds know when it is safe to wake up?",
     "How do elephants hear through their feet?",
-    "Why do breaking waves always curl toward the shore?"
+    "Why do breaking waves always curl toward the shore?",
+    "Why do glass windows shatter into tiny cubes instead of dangerous shards?"
   ],
   "topic_details": [
     {
@@ -382,6 +383,11 @@
       "title": "Why do breaking waves always curl toward the shore?",
       "angle": "An exploration of the fluid dynamics and ocean floor friction that causes traveling swells to pile up, steepen, and crash in a predictable direction.",
       "pillar": "Earth, oceans and weather"
+    },
+    {
+      "title": "Why do glass windows shatter into tiny cubes instead of dangerous shards?",
+      "angle": "Exploring the physics of internal mechanical stress, rapid thermal quenching, and how tempered glass stores potential energy to break safely.",
+      "pillar": "Everyday physics"
     }
   ]
 }
