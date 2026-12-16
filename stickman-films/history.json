@@ -22,7 +22,8 @@
     "The Bench That Saves a Place",
     "The Stranger's Smile",
     "The Distant Star",
-    "The Silver Letter"
+    "The Silver Letter",
+    "The Silver Key"
   ],
   "used_premises": [
     "A door shows him one moment from tomorrow",
@@ -47,7 +48,8 @@
     "A park bench is always warm on the coldest mornings.",
     "A stranger smiles at him on a train, and he spends the day passing that kindness on.",
     "A stickman discovers the distant star, changing one ordinary day.",
-    "A stickman discovers the silver letter, changing one ordinary day."
+    "A stickman discovers the silver letter, changing one ordinary day.",
+    "A stickman discovers the silver key, changing one ordinary day."
   ],
   "films": [
     {
@@ -141,6 +143,10 @@
     {
       "date": "2026-12-15",
       "title": "The Silver Letter"
+    },
+    {
+      "date": "2026-12-16",
+      "title": "The Silver Key"
     }
   ]
 }
