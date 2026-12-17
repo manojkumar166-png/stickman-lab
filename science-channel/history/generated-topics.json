@@ -66,7 +66,8 @@
     "How do seeds know when it is safe to wake up?",
     "How do elephants hear through their feet?",
     "Why do breaking waves always curl toward the shore?",
-    "Why do glass windows shatter into tiny cubes instead of dangerous shards?"
+    "Why do glass windows shatter into tiny cubes instead of dangerous shards?",
+    "Why do hailstones have layers like an onion?"
   ],
   "topic_details": [
     {
@@ -388,6 +389,11 @@
       "title": "Why do glass windows shatter into tiny cubes instead of dangerous shards?",
       "angle": "Exploring the physics of internal mechanical stress, rapid thermal quenching, and how tempered glass stores potential energy to break safely.",
       "pillar": "Everyday physics"
+    },
+    {
+      "title": "Why do hailstones have layers like an onion?",
+      "angle": "Explaining how the chaotic updrafts and downdrafts inside a massive thundercloud carry ice pellets up and down through different temperature zones, freezing successive coats of water before heavy gravity finally pulls them to the ground.",
+      "pillar": "Weather, clouds and the water cycle"
     }
   ]
 }
