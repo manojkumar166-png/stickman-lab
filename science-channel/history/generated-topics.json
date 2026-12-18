@@ -67,7 +67,8 @@
     "How do elephants hear through their feet?",
     "Why do breaking waves always curl toward the shore?",
     "Why do glass windows shatter into tiny cubes instead of dangerous shards?",
-    "Why do hailstones have layers like an onion?"
+    "Why do hailstones have layers like an onion?",
+    "Why do our voices sound so weird in recordings?"
   ],
   "topic_details": [
     {
@@ -394,6 +395,11 @@
       "title": "Why do hailstones have layers like an onion?",
       "angle": "Explaining how the chaotic updrafts and downdrafts inside a massive thundercloud carry ice pellets up and down through different temperature zones, freezing successive coats of water before heavy gravity finally pulls them to the ground.",
       "pillar": "Weather, clouds and the water cycle"
+    },
+    {
+      "title": "Why do our voices sound so weird in recordings?",
+      "angle": "Explore the acoustic physics of bone conduction versus air conduction to explain why we never hear our own voices the way everyone else does.",
+      "pillar": "Human body everyday mysteries"
     }
   ]
 }
