@@ -233,6 +233,42 @@ Match the output duration to the narration. Do not add arbitrary filler to reach
 
 If the user specifically requests Shorts or another format, adapt the aspect ratio and composition rather than simply cropping the long-form video.
 
+## 12. AI Use, Authenticity, and YouTube Disclosure
+
+The creative goal is to make WealthCraft videos feel like original, creator-directed educational productions—not generic, automatically generated video content. Do not promise or attempt to guarantee that YouTube will never identify AI assistance or apply a label.
+
+### Preferred production approach
+- Use the creator's own recorded narration as the primary voice track.
+- Build visuals as original, non-photorealistic animations using React, Remotion, SVG, CSS, JavaScript, and Canvas.
+- Use AI agents as production assistants for coding, transcription, timing, storyboard drafts, and technical quality checks.
+- Keep the creator's editorial direction central: the creator supplies or approves the lesson, script, examples, calculations, visual direction, and final video.
+- Make each animation explain a specific point in the narration. Avoid generic AI-generated video clips and interchangeable scene templates.
+- Use original charts, diagrams, visual metaphors, and custom animated sequences that are specific to the topic.
+- Preserve project source files and production records so the creator can demonstrate how the video was developed.
+
+### Avoid realistic synthetic depictions
+Unless the creator explicitly requests them and they are properly handled:
+- Do not generate photorealistic people, events, locations, news footage, or scenes that could be mistaken for real footage.
+- Do not make real people appear to say or do things they did not say or do.
+- Do not fabricate real-world financial institutions, endorsements, interviews, testimonials, or events.
+- Prefer clearly illustrative, stylized, diagrammatic, or abstract animation for financial examples.
+
+### YouTube disclosure compliance
+- Before upload, assess the finished video against YouTube's current altered or synthetic content disclosure rules.
+- YouTube generally does not require disclosure for clearly unrealistic animation or routine production assistance such as AI-assisted outlines, scripts, infographics, captions, or editing. However, realistic synthetic depictions and other specified cases may require disclosure.
+- If the video meets YouTube's disclosure criteria, disclose it accurately in YouTube Studio. Never hide required disclosures, falsify the upload setting, remove provenance metadata to evade detection, or design around detection systems.
+- Do not select "No" merely to avoid a label. Make the decision based on the actual content and current official policy.
+- An AI disclosure label by itself does not make a video ineligible for monetization or reduce its recommendations eligibility, according to YouTube's guidance.
+- YouTube may apply labels through its own detection or review systems. No production workflow can guarantee that a video will not receive an AI-related label.
+
+### Pre-upload disclosure review
+Include a short disclosure assessment in the quality-control report:
+1. Is the video made from clearly non-realistic, code-generated animation?
+2. Does it depict any real person, real event, or real location in a photorealistic or potentially misleading way?
+3. Does it include AI-generated music or other content that YouTube specifically says must be disclosed?
+4. Based on the current official YouTube rules, is disclosure required, not required, or uncertain?
+5. If uncertain, flag the issue for the creator to review before upload.
+
 ## 12. Originality and YouTube monetization quality
 
 The goal is to create genuinely useful, original educational videos—not mass-produced interchangeable content.
@@ -249,7 +285,7 @@ For every video:
 
 AI tools may assist production, but tool choice alone does not establish originality or guarantee monetization. No workflow can guarantee YouTube Partner Program approval. The finished channel and each video must meet YouTube's current monetization, copyright, and advertiser-friendly policies. If realistic synthetic or altered content triggers a YouTube disclosure requirement, flag that for the creator.
 
-## 13. Automated quality assurance
+## 14. Automated quality assurance
 
 Before declaring the video complete, run checks and inspect the actual rendered output.
 
@@ -277,7 +313,7 @@ Before declaring the video complete, run checks and inspect the actual rendered 
 
 If a check fails, fix the issue and render again. Do not call the video YouTube-ready while material problems remain.
 
-## 14. Required deliverables
+## 15. Required deliverables
 
 Create a clearly organized output folder for each video, containing as many of these as are applicable:
 
@@ -325,7 +361,7 @@ WealthCraft/
 
 Adapt the structure to the existing repository instead of overwriting or disrupting unrelated files.
 
-## 15. First-run setup and permissions
+## 16. First-run setup and permissions
 
 On the first run:
 
@@ -341,7 +377,7 @@ On the first run:
 
 For future runs, minimize unnecessary questions. Make sensible reversible choices, but ask when a decision affects cost, privacy, financial meaning, or destructive changes.
 
-## 16. Agent-specific operating instructions
+## 17. Agent-specific operating instructions
 
 This prompt is tool-agnostic. Adapt execution to the active agent:
 
@@ -351,7 +387,7 @@ This prompt is tool-agnostic. Adapt execution to the active agent:
 
 Always verify tool availability before relying on it. Never invent successful command output, file paths, screenshots, or deliverables.
 
-## 17. Final response after each production run
+## 18. Final response after each production run
 
 When the run is finished, report:
 
