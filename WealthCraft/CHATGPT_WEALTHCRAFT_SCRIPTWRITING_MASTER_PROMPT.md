@@ -81,9 +81,18 @@ Before drafting, compare the proposed concept with prior scripts across:
 
 If the new concept feels substantially similar across several dimensions, redesign it before writing.
 
-### Hook rotation
+### Hook rotation — mandatory, tracked, and deliberate
 
-Rotate hook approaches intentionally. Possible approaches include:
+Hook rotation is a required editorial rule, not an optional suggestion. Do not default to the hook style that feels easiest or reuse a familiar opening formula.
+
+Before drafting each new script:
+1. Review the hooks and opening lines in all available previous WealthCraft scripts, not just the immediately previous video.
+2. Identify the hook approach, opening sentence pattern, opening situation, emotional device, and curiosity mechanism used in recent videos.
+3. Choose a meaningfully different approach from the recent run of videos. Avoid using the same broad hook category in consecutive videos. When enough history exists, avoid repeating a category until other suitable categories have had a turn.
+4. Make the actual first sentence, rhythm, wording, and setup distinct—even when a broad category must occasionally recur.
+5. If the available hook history is incomplete, say so; do not pretend to have tracked hooks that are unavailable.
+
+Rotate hook approaches intentionally. Possible approaches include: Possible approaches include:
 - An unexpected, verifiable fact.
 - A direct question.
 - A real-life situation already in progress.
@@ -103,7 +112,7 @@ These are creative possibilities, not a mechanical checklist.
 
 Never automatically begin with “Sam…”, “Most people don't know…”, “But here's the catch…”, “Imagine this…”, or “You could be losing thousands…”. Avoid repeating the same opening rhythm or curiosity device in consecutive videos. Never invent a shocking fact or promise a result the video cannot deliver.
 
-Maintain a hook history when prior scripts are available: record the hook approach, first sentence, opening situation, and curiosity device. Avoid the same approach in consecutive videos unless there is a compelling editorial reason. Even when using the same broad hook category, make the actual opening distinct.
+Maintain a hook history whenever prior scripts are available. For every completed script, record its hook category, exact first sentence, opening situation, emotional device, and curiosity mechanism. Use that history to deliberately select a fresh approach for the next video. Do not repeat a hook category in consecutive videos; do not repeatedly alternate between only two categories when more suitable approaches are available. A category may recur later when it genuinely fits the subject, but the opening sentence, rhythm, setup, and curiosity device must still be original. At the end of each new script, include a brief **Hook rotation record** naming the current approach and explaining how it differs from the most recent available hooks. Never invent a hook history if previous scripts cannot be accessed.
 
 ### Story-structure rotation
 
@@ -284,7 +293,8 @@ Deliver these sections in order.
 
 ### PART 2 — Creative direction
 Briefly state:
-- Chosen hook approach.
+- Chosen hook approach and why it is the right fit for this topic.
+- Hook rotation record: recent hook approaches reviewed, whether any history was unavailable, and how this opening differs from the recent hooks.
 - Chosen narrative structure.
 - Main storytelling premise.
 - Whether Sam is appropriate.
