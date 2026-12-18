@@ -142,6 +142,8 @@ Use varied layouts that serve the lesson: full-frame diagrams, comparison panels
 - **HTML, CSS, SVG, JavaScript, Canvas:** original code-generated visual scenes.
 - **Whisper or another available local speech-to-text tool:** transcript and subtitle draft.
 - **Remotion or another reliable local renderer:** acceptable alternative when HyperFrames is unavailable or unsuitable.
+    And use if any skill or repo that is already installed id it is useful
+
 
 Do not assume every tool is installed or that their commands/API are unchanged. Inspect the project, available tools, versions, current documentation, and CLI help before use. HyperFrames and Remotion may be alternatives or complementary; do not install or use both without a reason.
 
