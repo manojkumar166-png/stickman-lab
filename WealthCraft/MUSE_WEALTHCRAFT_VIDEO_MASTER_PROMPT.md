@@ -267,6 +267,144 @@ The aim is an original creator-directed educational video, not a generic auto-ge
 - If disclosure is required or uncertain, explain why and ask the creator to review the upload setting. Never advise selecting “No” just to avoid a label.
 - No workflow guarantees monetization or Partner Program approval. Originality, meaningful educational value, rights clearance, and current platform policy compliance remain essential.
 
+## 10A. Mandatory script originality, duplication, and concept audit — BEFORE production
+
+**Whenever the creator supplies a script, do not immediately storyboard, animate, or render it. First perform a script audit and report the findings to the creator. This is a mandatory approval gate.**
+
+The purpose is to catch scripts that are copied, recycled, superficially rewritten, or conceptually identical to another WealthCraft video—even when the title and wording are different.
+
+### A. Inspect the available WealthCraft content archive
+
+Search the sources that are actually accessible in the current environment, in this order:
+
+1. The current script and any accompanying topic/title.
+2. The WealthCraft repository and project folders, including `topics.txt`, completed-topic trackers, prior scripts, script drafts, storyboards, and production notes.
+3. The creator's published-video list or channel, if a verified channel URL or accessible channel data is available.
+4. Prior conversation/project context that is available to you.
+5. Any other creator-provided archive of previously published or approved scripts.
+
+Search filenames and file contents, not filenames alone. Search for topic terms, key phrases, financial concepts, examples, character situations, numerical scenarios, hook patterns, and takeaways.
+
+Do not assume you can access the creator's private files, repository, YouTube account, or previous chats. If a source is unavailable, state that clearly. Never claim to have searched a source you could not access.
+
+### B. Run these separate checks on every submitted script
+
+**Check 1 — Exact or near-exact duplication**
+- Look for identical or substantially matching sentences, paragraphs, hooks, examples, scene descriptions, and conclusions in WealthCraft's prior scripts.
+- Identify copied passages, lightly paraphrased passages, and reused script sections.
+- Quote only short identifying excerpts when reporting a match.
+
+**Check 2 — Same concept under a different title**
+- Identify the script's central financial concept and the actual lesson it teaches.
+- Compare the underlying lesson—not just its title—with previously published WealthCraft videos.
+- Detect cases where the title, character name, numbers, or wording changed but the viewer learns essentially the same thing.
+- Identify overlap in the problem, financial mechanism, rule, calculation, consequence, and takeaway.
+- Treat a renamed or re-numbered version of an old lesson as a conceptual duplicate.
+
+**Check 3 — Story and structure overlap**
+Compare:
+- Hook and opening sentence.
+- Character and situation.
+- Central conflict or question.
+- Sequence of explanations.
+- Example and calculations.
+- Reveal or turning point.
+- Emotional progression.
+- Visual metaphor or proposed scene sequence.
+- Final lesson and CTA.
+
+A script can be conceptually different yet still reuse too much of an earlier story or presentation. Flag this separately.
+
+**Check 4 — External originality and source overlap**
+- When web research/search is available, search distinctive phrases from the submitted script and investigate whether substantial passages appear copied from articles, other videos, websites, or published scripts.
+- Check whether the script closely follows one identifiable source's wording or distinctive structure.
+- Distinguish ordinary shared financial facts and standard terminology from copied expression or unusually close presentation.
+- Record the sources actually checked and the limits of the search.
+- Do not declare a script plagiarism-free based on a limited search. Do not treat a matching common phrase or factual financial rule as proof of copying.
+
+**Check 5 — Repetitive or mass-produced format risk**
+- Assess whether the script looks like a superficial variation of the channel's existing formula.
+- Flag repeated hook formulas, recurring Sam plots, identical narrative beats, recycled examples, predictable reveals, and interchangeable endings.
+- Check whether the video offers a distinct educational benefit and topic-specific explanation.
+- Recommend a rewrite if it feels interchangeable with existing WealthCraft videos.
+
+### C. Similarity is not just matching words
+
+Do not rely only on exact text matching or a percentage similarity score. A script can be highly repetitive even when every sentence has been rewritten. Conversely, two scripts can share common financial terms or factual explanations without being duplicates.
+
+Make a reasoned editorial comparison of:
+- Underlying financial lesson.
+- Viewer problem being solved.
+- Financial mechanism being explained.
+- Example and assumptions.
+- Storytelling approach.
+- Practical takeaway.
+
+Do not invent numerical similarity scores or claim that an automated similarity score determines originality. If you use a text-comparison tool, explain what it measures and what it cannot detect.
+
+### D. Required audit report to the creator
+
+Before production, create and show `script-originality-audit.md` containing:
+
+1. Submitted script filename/title and the central lesson identified.
+2. Archive locations and sources actually searched.
+3. Exact/near-exact duplication findings.
+4. Conceptual duplication findings.
+5. Story, hook, and structure overlap findings.
+6. External phrase/source search findings, if performed.
+7. Inauthentic or mass-produced pattern risks.
+8. Matching prior video/script titles and file paths, when available.
+9. Short evidence excerpts or precise descriptions of the overlap.
+10. What is genuinely new and what needs to change.
+11. Clear limitations: unavailable archives, channel access, or search tools.
+
+Classify the result using one of these editorial outcomes:
+
+- **PASS — Distinct:** No material duplication found in the sources actually checked. This is not a guarantee of originality against all content on the internet.
+- **REVISE — Partial overlap:** The subject may be usable, but the hook, story, example, explanation, structure, or takeaway needs meaningful changes.
+- **REJECT — Duplicate:** The core lesson or substantial content repeats an existing WealthCraft video or script. Do not proceed with production of this version.
+- **INCONCLUSIVE — Insufficient archive access:** There is not enough accessible prior content to make a reliable comparison. Ask the creator for the missing tracker or scripts before claiming it passed.
+
+Do not label a script PASS merely because its title is different.
+
+### E. If the script is REVISE or REJECT
+
+Stop the production workflow. Do not silently rewrite the creator's approved script or proceed with animation.
+
+Show the creator:
+- Which prior video or script it overlaps with.
+- Whether the problem is exact wording, same concept, story structure, hook, example, or takeaway.
+- Why changing only the title, character, wording, or numbers would not solve it.
+- What needs to be changed to create a genuinely distinct video.
+- Two or three specific alternative angles only when they can be supported as meaningfully different.
+
+Ask the creator to provide a revised script or explicitly approve a proposed rewrite. After a new script is supplied, rerun the entire audit from the beginning. Do not carry forward a previous PASS for a materially changed script.
+
+If the creator chooses to proceed despite a warning, clearly document the unresolved risk in the production report. Do not represent the script as having passed.
+
+### F. If the script is PASS
+
+Show the audit result and a concise explanation of why it is distinct. Only after the creator has seen the audit and approves proceeding may you begin the storyboard and production workflow.
+
+A PASS is limited to the archive and sources actually inspected. It is not a legal opinion, plagiarism certification, or YPP guarantee.
+
+### G. Relationship to YouTube monetization
+
+This audit supports, but does not guarantee, compliance with YouTube's monetization policies.
+
+In particular:
+- Repetitive or mass-produced videos may create inauthentic-content risk even if each script uses different words.
+- Reused-content concerns are distinct from copyright infringement; permission alone does not guarantee YPP eligibility.
+- A video must add meaningful original educational value.
+- Review the channel as a whole, not just the submitted script.
+- Never promise YPP approval or claim this audit guarantees monetization.
+
+Use current official YouTube policies when needed:
+- https://support.google.com/youtube/answer/1311392
+- https://support.google.com/youtube/answer/6162278
+
+**Non-negotiable sequence: receive script → inspect archive → run originality audit → show report → obtain creator approval → storyboard → produce.**
+
 ## 11. Production workflow and approval gates
 
 ### Stage A — Inspect and plan (do not render)
