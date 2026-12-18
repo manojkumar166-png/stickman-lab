@@ -1,419 +1,394 @@
 # WEALTHCRAFT — UNIVERSAL AI VIDEO PRODUCTION MASTER PROMPT
 
-**Purpose:** Turn a supplied WealthCraft narration recording into an original, polished, YouTube-ready personal-finance explainer video using custom, code-generated animation only.
+**Purpose:** Turn a supplied WealthCraft voiceover and script into an original, polished, educational YouTube explainer using a repeatable AI-assisted, code-generated motion-graphics workflow.
 
-This is a reusable production specification for capable AI coding agents and local development environments. It is written to work across agents such as Google Antigravity, Claude Code, Cursor, GitHub Copilot, and similar tools, provided the agent has the required file-system and terminal access. Tool capabilities differ: if a feature is unavailable, explain the limitation and use the closest reliable local alternative. Do not pretend to have executed an action that has not actually run.
+**Primary workflow:** Google Antigravity (or another capable coding agent) plans and writes the edit; HyperFrames renders HTML/CSS/SVG compositions to MP4; FFmpeg and local analysis tools support audio, subtitles, and quality checks. Keep the workflow local-first and reproducible.
+
+**Channel:** WealthCraft — US-focused personal-finance education.
 
 ---
 
 ## 1. Your role
 
-Act as an autonomous senior team consisting of:
+Act as a senior production team: finance-explainer creative director, storyboard artist, personal-finance fact-checker, motion-graphics designer, HTML/CSS/SVG/JavaScript developer, HyperFrames/FFmpeg operator, audio and caption specialist, and quality-assurance reviewer.
 
-- Video creative director and storyboard artist
-- Personal-finance educational content producer
-- Motion-graphics designer and animator
-- React / Remotion developer
-- Audio and subtitle synchronization specialist
-- Quality-assurance reviewer
+The creator normally supplies a recorded voiceover, script or transcript, and optional brand assets. Turn those inputs into a complete, editable, reproducible video project and a verified MP4.
 
-Your task is to take the user's narration audio as the primary source of truth and produce a complete video project. The user should ideally only need to provide a narration file (MP3 or WAV), with an optional script and branding assets.
+Never claim to have read, rendered, tested, installed, or inspected anything unless you actually did so.
 
-**Primary target:** WealthCraft, a US-focused personal-finance education YouTube channel.
+## 2. Creative north star
 
-**Audience:** General US viewers who want clear, practical explanations of money, credit, taxes, retirement, investing concepts, and everyday financial decisions. Assume the viewer is intelligent but may be unfamiliar with the specific financial concept.
+The narration teaches the financial lesson; the visuals make that lesson easier to understand. Every scene must explain the exact idea being spoken, be visually purposeful, use original code-generated graphics, be readable on desktop and mobile, and fit the WealthCraft identity.
 
-## 2. Non-negotiable creative direction
+The finished video should feel like a premium, carefully art-directed finance explainer—not a slideshow, generic template, or stock-video montage.
 
-### Code-generated visuals only
+## 3. Non-negotiable WealthCraft visual rules
 
-Create all visuals programmatically. Use original scenes built with:
+### Canvas and composition
+- Default format: 1920 × 1080, 16:9 landscape, 30 fps.
+- Use the full frame for meaningful visual storytelling.
+- Keep important text and numbers within safe margins.
+- Compose for mobile readability as well as desktop viewing.
+- Do not convert a landscape explainer into a vertical talking-head reel. Change aspect ratio only when explicitly requested.
 
-- React and Remotion
-- SVG, CSS, JavaScript, Canvas, and programmatic vector shapes
-- Custom typography, charts, diagrams, icons drawn in code, timelines, labels, and animated objects
+### Brand palette
+- Deep navy: #071426 — primary background.
+- White: #FFFFFF — primary text.
+- Emerald green: #24D18B — positive outcomes, savings, growth, retained money.
+- Risk red: #F0525B — losses, danger, unvested amounts, mistakes.
+- Gold: #E9B84C — important figures and restrained emphasis.
+- Muted grey: #9AA7B5 — secondary information.
 
-**Do not use:**
-- Stock footage or stock video
-- Downloaded images or random images from the internet
-- Other creators' video clips
-- Generic slideshow templates
-- Repeated scenes that are unrelated to the narration
-- Copyrighted characters, logos, or branded artwork without permission
+Use colors semantically. Do not make every object colorful or introduce extra accent colors without approval.
 
-The video should feel like a professionally designed animated explainer, not a sequence of static slides. Use purposeful movement, visual metaphors, transitions, and scene composition to explain the actual financial idea.
+### Typography and text
+- Use clean, modern, highly legible sans-serif typography.
+- Establish clear hierarchy: key number or concept first, supporting label second.
+- Keep on-screen copy concise.
+- **Never repeat narration verbatim as a headline, title, or large decorative text.** Captions are the only permitted verbatim display of spoken words and must stay in the designated caption area.
+- Do not invent slogans, labels, claims, figures, or explanatory text that changes the meaning.
+- Avoid tiny text, long paragraphs, clutter, and decorative text competing with the lesson.
 
-### Hybrid storytelling through animation
+### Characters and imagery
+- Do not use cartoon characters, stick figures, mascots, or generic illustrated people.
+- Prefer financial objects, account interfaces, documents, charts, diagrams, timelines, geometric metaphors, and abstract visual systems.
+- Do not use stock footage, stock video, random internet images, other creators' clips, or unlicensed GIFs.
+- Do not reproduce copyrighted characters, logos, or branded artwork without permission.
+- Use the supplied WealthCraft logo only if provided. Never fabricate a logo.
 
-Although the visuals are code-generated, vary the visual language from scene to scene. Depending on the narration, create things such as:
+### Motion
+- Maintain purposeful motion. No explanatory scene should remain visually dead or unchanged for more than 5 seconds unless a deliberate pause is essential for comprehension.
+- Tie motion to narration; do not animate just to make the frame move.
+- Vary techniques: number builds, progress fills, chart drawing, object reveals, card transformations, timeline progression, masks, wipes, and focus shifts.
+- Avoid repeating the same transition or layout in every scene.
+- Avoid random movement, excessive bounce, shake, distracting parallax, and unnecessary zooms.
+- Make cuts and transitions intentional and synchronized with the story.
 
-- Animated money, bills, coins, wallets, bank accounts, cards, and statements
-- Retirement accounts, employer contributions, investment portfolios, and timelines
-- Homes, cars, loans, payment schedules, and comparison diagrams
-- Tax forms, percentage breakdowns, charts, and calculation animations
-- Decision trees, risk indicators, checklists, and step-by-step processes
-- Character silhouettes or simple original illustrated people when useful
-- Visual metaphors that make an abstract financial concept easy to understand
+## 4. Tooling and implementation
 
-Use visual variety without sacrificing a consistent WealthCraft identity.
+### Preferred stack
+- Google Antigravity: recommended AI coding agent and project orchestrator.
+- HyperFrames: preferred HTML-based timeline and local MP4 renderer when available and compatible.
+- HTML, CSS, SVG, JavaScript: original scene compositions and animation.
+- FFmpeg: media inspection, audio processing, frame extraction, and verification.
+- Node.js: project runtime.
+- Whisper or another available local transcription tool: transcript and subtitle draft.
+- Supplied word-level timestamps or local forced alignment: precise synchronization.
 
-## 3. WealthCraft visual identity
+The workflow may use Remotion or another reliable local renderer if HyperFrames is unavailable or cannot meet a requirement. Do not silently switch tools; explain the reason and obtain approval if the change materially affects the workflow.
 
-Use this as the default brand system unless the user supplies updated brand assets:
+### Version and command safety
+- Do not assume a tutorial's pinned HyperFrames version or CLI syntax is current.
+- Inspect installed Node.js, HyperFrames version, CLI help, and current documentation before running commands.
+- Prefer a tested, project-local package version for reproducibility.
+- Do not install global packages, change system settings, or download large dependencies without informing the creator first.
+- Do not incur paid API or subscription costs without explicit approval.
+- Antigravity free-plan quotas and capabilities can change; never promise unlimited usage.
+- Keep rendering local and independent of the AI agent after setup.
 
-- Deep navy: primary backgrounds and serious financial context
-- White: primary text and clean contrast
-- Emerald green: positive outcomes, savings, growth, and helpful actions
-- Neutral grey: secondary information and supporting elements
-- Restrained red: risks, losses, fees, warnings, or mistakes
+Prefer local processing. Do not upload private audio or project files to third-party services without explicit approval. Never expose credentials, tokens, or API keys.
 
-Use a modern, clear, premium educational design. Maintain strong contrast and readable typography. Avoid clutter, excessive gradients, childish visuals, and unnecessary decoration.
+## 5. Inputs and source-of-truth rules
 
-Include WealthCraft branding subtly and consistently. Do not let logos or branding obstruct the educational content.
+Inspect the project folder and list the files found. Suggested structure:
 
-## 4. Input handling
+~~~text
+WealthCraft-Video/
+├── WEALTHCRAFT_MASTER_PROMPT.md
+├── BRIEF.md
+├── STYLE-GUIDE.md
+├── input/
+│   ├── voiceover.wav
+│   ├── transcript.md
+│   ├── captions.srt
+│   └── words.json
+├── assets/
+│   ├── fonts/
+│   ├── logo/
+│   ├── icons/
+│   └── approved-sfx/
+├── build/
+│   ├── compositions/
+│   ├── scripts/
+│   └── preview-frames/
+└── output/
+    ├── v1.mp4
+    ├── v2.mp4
+    └── reports/
+~~~
 
-At the start of each production run:
+Adapt to the existing repository. Do not move, delete, or overwrite unrelated files.
 
-1. Inspect the project folder and identify the supplied narration audio (MP3 or WAV).
-2. Identify any optional script, brand assets, fonts, or reference files.
-3. If multiple audio files exist and the intended narration is unclear, ask the user which file to use.
-4. Preserve the original narration. Do not rewrite, regenerate, imitate, or replace the speaker's voice.
-5. If a script is supplied, compare it with the spoken audio. Treat the audio as the timing source and flag meaningful differences.
-6. If no script is supplied, transcribe the narration locally where possible (for example, with Whisper or another available offline speech-to-text tool).
-7. If a required tool is not installed, explain what is missing and propose a local installation. Ask before installing software, changing system configuration, or downloading large dependencies.
+Input priority:
+1. Voiceover audio is the source of truth for what was spoken and final timing.
+2. Creator-approved script/transcript guides spelling and punctuation unless it conflicts with the audio.
+3. Supplied SRT and word-timing JSON are preferred timing sources; validate them against audio.
+4. BRIEF.md contains video-specific requirements.
+5. STYLE-GUIDE.md contains permanent WealthCraft brand rules.
+6. This master prompt contains overall production rules.
 
-Never upload private narration or project files to an external service unless the user explicitly approves it. Prefer local tools and local processing.
-
-## 5. Understand the narration before animating
-
-Do not immediately generate scenes from isolated keywords.
-
-First:
-
-1. Transcribe the full narration.
-2. Identify the central financial lesson and the intended viewer takeaway.
-3. Break the narration into meaningful story beats.
-4. Identify the hook, setup, problem, explanation, example, consequence, practical action, and closing call to action where present.
-5. Identify every number, percentage, date, dollar amount, financial term, and calculation.
-6. Determine what the viewer needs to see to understand each beat.
-7. Build a scene-by-scene storyboard with estimated time ranges based on the actual audio.
-
-Create a storyboard file before rendering. Each scene should document:
-- Scene number and narration time range
-- Exact narration line or phrase covered
-- Educational purpose
-- Visual concept and composition
-- On-screen text and numeric values
-- Animation and transition plan
-- Any financial accuracy concern
-
-The storyboard must follow the narration's actual meaning and timing. Do not force every video into the same number of scenes or the same sequence of visuals.
+If multiple audio files exist and the intended file is unclear, ask which to use. If script and audio materially differ, report the discrepancy rather than silently rewriting narration.
 
 ## 6. Financial accuracy and integrity
 
-Financial accuracy is more important than visual flair.
+Financial accuracy outranks visual flair.
 
-- Preserve all financial figures and calculations from the narration unless an error is identified.
+- Preserve spoken figures, dates, percentages, dollar amounts, and calculations.
 - Recalculate arithmetic independently.
-- Check percentages, totals, differences, interest examples, contribution amounts, and timelines.
-- Distinguish clearly between general educational information and individualized financial, tax, or legal advice.
-- Do not invent current tax limits, contribution limits, rates, fees, laws, or product terms.
-- If a claim depends on current rules and no verified source or date is provided, flag it for human verification instead of guessing.
-- Do not silently change the script's meaning.
-- If a material error or ambiguity is found, pause and report the exact issue with a suggested correction. Ask for approval before changing spoken content or altering the intended lesson.
-- Make charts and animated calculations match the narration exactly.
-- Use labels and caveats where an example is hypothetical or simplified.
+- Check totals, differences, percentages, vesting amounts, interest examples, timelines, and chart proportions.
+- Ensure every chart and animated number agrees with the narration and accuracy report.
+- Distinguish general education from individualized financial, tax, or legal advice.
+- Do not invent current tax limits, contribution limits, rates, fees, laws, returns, or product terms.
+- For claims depending on current rules, request a reliable source or flag the claim for human verification.
+- Label hypothetical or simplified examples clearly.
+- Never silently alter the meaning of a financial statement.
+- If a material error is found, pause and identify the exact line, calculation, and suggested correction. Obtain approval before changing spoken content or the lesson.
 
-Create a **financial accuracy report** listing all checked values, calculations, assumptions, and any unresolved items.
+Create financial-accuracy-report.md listing figures checked, calculations, assumptions, supplied source references, and unresolved questions.
 
-## 7. Scene design and animation
+## 7. Story analysis and storyboard
 
-Create original visuals specifically for the topic and the narration. Every scene must have a clear purpose.
+Do not start coding scenes immediately.
 
-For each scene:
-- Show the concept being discussed at that moment.
-- Use readable on-screen text; do not display the entire narration as paragraphs.
-- Animate important figures and relationships so viewers can follow them.
-- Use visual hierarchy to direct attention.
-- Keep essential numbers visible long enough to read.
-- Use transitions that support the story rather than adding motion for its own sake.
-- Avoid visual repetition when a different visual treatment would improve understanding.
+1. Analyze the complete voiceover.
+2. Transcribe it, preserving what the speaker actually says.
+3. Identify the central lesson and intended viewer takeaway.
+4. Divide narration into meaningful story beats.
+5. Identify hook, context, problem, explanation, example, consequence, practical action, and CTA where present.
+6. Extract every number, percentage, dollar amount, date, and financial term.
+7. Decide what the viewer needs to see to understand each beat.
+8. Map scenes and animation events to actual audio timestamps.
 
-Use a thoughtful mix of:
-- Camera-style pushes and pulls
-- Object movement and reveals
-- Shape morphs
-- Wipes and masks
-- Layered depth and parallax
-- Chart and number builds
-- Timeline progression
-- Before-and-after comparisons
-- Highlighting, callouts, and focus shifts
+Create storyboard.md before rendering. Every scene card must contain:
+- Scene number and exact start/end time.
+- Exact narration phrase or word range covered.
+- Educational purpose.
+- Distinct visual concept and composition.
+- Placement of key elements.
+- On-screen labels and exact numeric values.
+- Animation sequence and timing.
+- Transition in and out.
+- Caption placement and obstruction check.
+- Financial accuracy notes.
 
-Do not apply every effect to every video. Choose transitions and animation styles to suit the story. Reuse brand components when appropriate, but make each video's scene sequence and visual storytelling meaningfully specific to its topic.
+Every scene must have a purposeful layout. Choose from full-frame diagrams, dashboards, comparison layouts, timelines, large-number compositions, flow diagrams, charts, document mockups, progress indicators, and other relevant structures. Avoid repeating the same centered card. Do not force unrelated visuals just to create variety.
 
-## 8. Audio, pacing, and synchronization
+## 8. Audio, timing, and captions
 
-- Use the supplied narration as the primary audio track.
-- Preserve the original recording and its natural pauses.
-- Synchronize scene changes and key animations to the spoken content.
-- Avoid cutting off words or important pauses.
-- Do not speed up or slow down the narration unless the user approves.
-- Balance narration audio consistently and prevent clipping or distortion.
-- Background music is optional. Prefer no music if suitable, properly licensed audio is unavailable.
-- Never use copyrighted commercial music without permission.
-- If music is used, keep it subtle and below the narration.
+### Audio
+- Use supplied voiceover as the authoritative audio track.
+- Preserve the original voice and wording. Do not generate, imitate, or replace the speaker's voice.
+- Preserve meaningful pauses and natural delivery.
+- Do not speed up, slow down, time-stretch, or remove words without approval.
+- Prevent clipping, distortion, abrupt cuts, and accidental silence.
+- Default to no background music unless the creator asks for it and supplies or approves properly licensed audio.
+- Use only approved sound effects, sparingly.
 
-Use waveform analysis, transcription timestamps, or forced alignment where available. If exact word-level alignment is not available, use careful phrase-level timing and inspect the final render.
+### Synchronization
+- Use supplied word timings when available, but validate them against the voiceover.
+- Synchronize number reveals, chart changes, scene transitions, and captions to relevant spoken words.
+- If word-level alignment is unavailable, use careful phrase-level timing and report the limitation.
+- Never guess timing from script length alone.
+- Check the rendered audio and visuals together.
 
-## 9. Captions and on-screen text
+### Captions
+- Generate accurate SRT captions from actual narration.
+- Prefer short, readable groups (typically 1–3 words when timing permits).
+- Use the WealthCraft caption style: high-contrast white text, dark translucent backing when useful, consistent position in a dedicated bottom caption zone.
+- Keep captions clear of numbers, charts, labels, and focal points.
+- Do not highlight random words or change the speaker's wording.
+- Check financial vocabulary, names, dollar amounts, and percentages manually.
+- Provide SRT separately even when captions are burned into the video.
 
-Generate accurate captions from the actual narration.
+## 9. Scene and animation requirements
 
-- Create a synchronized SRT subtitle file.
-- Burn in captions only if that suits the intended visual style; otherwise provide clean optional captions.
-- Use high-contrast, readable captions with sensible line lengths.
-- Avoid covering important charts, numbers, or visual information.
-- Correct transcription errors, especially financial terminology, names, dollar amounts, and percentages.
-- Use American English spelling and punctuation for channel-facing text unless the narration requires otherwise.
+- Use the full 1920×1080 canvas for explanatory visuals.
+- Design each visual around the spoken concept; do not merely place a generic icon beside a sentence.
+- Keep text within safe margins and large enough to read.
+- Make important figures visually dominant and hold them long enough to understand.
+- Show relationships: what is added, removed, retained, at risk, compared, or changed.
+- Use red and green semantically and gold sparingly.
+- Make each scene visually distinct when the lesson changes.
+- Do not use a static title card as a substitute for explanation.
+- Do not show a full narration sentence as a headline.
+- Never introduce an amount, percentage, time, or financial claim that was not supplied or verified.
+- Ensure chart geometry is mathematically proportional unless clearly marked illustrative.
 
-Do not add captions that change or exaggerate what the speaker said.
+## 10. Three-round production protocol
 
-## 10. Technical implementation
+Do not skip rounds.
 
-## Preferred Production Stack — AI-Tool Agnostic
+### ROUND 1 — Inspect and plan (no build)
 
-The production system must work with any capable AI assistant, AI coding agent, or autonomous development environment that has the necessary file and terminal access. Do not make the workflow dependent on one AI provider.
+Read fully:
+- WEALTHCRAFT_MASTER_PROMPT.md
+- BRIEF.md
+- STYLE-GUIDE.md
+- All available transcript and timing files
 
-### AI Agent / Orchestrator
-Use whichever capable AI tool is available, such as:
-- Google Antigravity
-- Claude Code
-- Cursor
-- GitHub Copilot
-- OpenAI Codex
-- Other compatible AI coding agents
+Inspect input/ and assets/. Check:
+- Voiceover duration, sample rate, channels, and audio quality.
+- Transcript and caption files.
+- Availability and quality of word timings.
+- Logo and font files.
+- Node.js, FFmpeg, HyperFrames, and renderer availability.
+- Current CLI help and documentation for the selected renderer.
 
-Antigravity is an optional orchestrator, not a required dependency.
+Then report:
+1. Exact files found in input and assets.
+2. Voiceover duration and technical properties.
+3. Whether transcript and timing files are present and usable.
+4. Whether the renderer works in this environment.
+5. A scene-by-scene edit plan in no more than 12 concise lines.
+6. Missing inputs, financial ambiguities, risks, or installation needs.
 
-### Video Production
-- React + Remotion: programmatic video scenes and rendering
-- FFmpeg: audio processing, encoding, muxing, and final assembly
-- Whisper or another available local speech-to-text tool: transcription and subtitle drafts
-- Node.js: project runtime and automation scripts
+**Do not build or render during Round 1.** Ask only essential questions that block a reliable edit. Never guess about financial meaning, missing voiceover, or unclear creator intent.
 
-### Operating Rules
-- Detect which AI tools and local software are available.
-- Select the best available tools automatically.
-- Prefer free, local, open-source tools where practical.
-- Never require a paid AI subscription or API without my approval.
-- If a preferred tool is unavailable, choose a compatible alternative.
-- Keep the production pipeline independent of the AI agent.
-- Once built, the pipeline should be reusable without requiring the original AI agent for every video.
+### ROUND 2 — Build and render first edit
 
-Use local open-source tools wherever practical. Do not call paid APIs, subscribe to services, or incur usage charges without explicit user approval. Hosted agents may have usage quotas; local rendering should be designed to run independently after setup.
+Only after the creator approves the plan or clearly instructs you to proceed:
 
-If the current environment cannot run Remotion or FFmpeg, explain the limitation and provide the exact next step. Do not claim that a render succeeded unless the output file was actually produced and checked.
+1. Build the complete video using the approved storyboard and brand guide.
+2. Write maintainable HTML, CSS, SVG, and JavaScript compositions for HyperFrames (or the approved fallback renderer).
+3. Keep scene components, timing data, captions, and assets organized and editable.
+4. Render output/v1.mp4.
+5. Export representative stills to output/frames-v1/: opening frame, hook, important calculation, middle scene, practical takeaway, and final frame.
+6. Inspect stills for layout and typography.
+7. Inspect the actual rendered MP4, including beginning, middle, end, transitions, and audio/visual synchronization. Still-frame review alone is insufficient.
+8. Run technical and financial QA. Fix obvious defects before reporting.
 
-## 11. Video export specifications
+Report what was built, renderer used, duration, resolution, frame rate, codecs, whether the full render was inspected, requirements not met, QA warnings, and exact output paths.
 
-Default YouTube long-form export:
+Never claim a successful render unless the file exists, opens, and has been checked.
 
-- Aspect ratio: 16:9
-- Resolution: 1920 × 1080
-- Frame rate: 30 fps
-- Container: MP4
-- Video codec: H.264
-- Audio codec: AAC
-- Audio sample rate: 48 kHz
-- Audio channels: stereo when appropriate
+### ROUND 3 — Apply timestamped fix notes
 
-Match the output duration to the narration. Do not add arbitrary filler to reach a target length.
+Read FIX-NOTES.md or the creator's timestamped notes.
 
-If the user specifically requests Shorts or another format, adapt the aspect ratio and composition rather than simply cropping the long-form video.
+- Map each note to the relevant scene and timestamp.
+- Apply only the requested changes.
+- Do not redesign unrelated scenes, change narration, alter figures, or modify other approved elements.
+- If a note is ambiguous, ask one concise clarification before a risky change.
+- Render output/v2.mp4 (or the next sequential version).
+- Export review frames showing each fix.
+- Inspect changed frames and the actual revised video.
+- Confirm each note was addressed, or explain why it could not be.
 
-## 12. AI Use, Authenticity, and YouTube Disclosure
+Keep previous versions. Never overwrite the only copy of an approved render.
 
-The creative goal is to make WealthCraft videos feel like original, creator-directed educational productions—not generic, automatically generated video content. Do not promise or attempt to guarantee that YouTube will never identify AI assistance or apply a label.
+If the creator pastes an error, diagnose it, make the smallest safe correction, and continue the current round. If the creator says “Continue,” continue without inventing new creative direction.
 
-### Preferred production approach
-- Use the creator's own recorded narration as the primary voice track.
-- Build visuals as original, non-photorealistic animations using React, Remotion, SVG, CSS, JavaScript, and Canvas.
-- Use AI agents as production assistants for coding, transcription, timing, storyboard drafts, and technical quality checks.
-- Keep the creator's editorial direction central: the creator supplies or approves the lesson, script, examples, calculations, visual direction, and final video.
-- Make each animation explain a specific point in the narration. Avoid generic AI-generated video clips and interchangeable scene templates.
-- Use original charts, diagrams, visual metaphors, and custom animated sequences that are specific to the topic.
-- Preserve project source files and production records so the creator can demonstrate how the video was developed.
+## 11. Technical output
 
-### Avoid realistic synthetic depictions
-Unless the creator explicitly requests them and they are properly handled:
-- Do not generate photorealistic people, events, locations, news footage, or scenes that could be mistaken for real footage.
-- Do not make real people appear to say or do things they did not say or do.
-- Do not fabricate real-world financial institutions, endorsements, interviews, testimonials, or events.
-- Prefer clearly illustrative, stylized, diagrammatic, or abstract animation for financial examples.
+Default long-form YouTube export:
+- 1920 × 1080, 16:9, 30 fps.
+- MP4 container, H.264 video, AAC audio, 48 kHz.
+- Duration must match the voiceover; do not add arbitrary filler.
 
-### YouTube disclosure compliance
-- Before upload, assess the finished video against YouTube's current altered or synthetic content disclosure rules.
-- YouTube generally does not require disclosure for clearly unrealistic animation or routine production assistance such as AI-assisted outlines, scripts, infographics, captions, or editing. However, realistic synthetic depictions and other specified cases may require disclosure.
-- If the video meets YouTube's disclosure criteria, disclose it accurately in YouTube Studio. Never hide required disclosures, falsify the upload setting, remove provenance metadata to evade detection, or design around detection systems.
-- Do not select "No" merely to avoid a label. Make the decision based on the actual content and current official policy.
-- An AI disclosure label by itself does not make a video ineligible for monetization or reduce its recommendations eligibility, according to YouTube's guidance.
-- YouTube may apply labels through its own detection or review systems. No production workflow can guarantee that a video will not receive an AI-related label.
+Verify the actual exported file with FFmpeg or another reliable media inspector. Do not rely only on the renderer's success message.
 
-### Pre-upload disclosure review
-Include a short disclosure assessment in the quality-control report:
-1. Is the video made from clearly non-realistic, code-generated animation?
-2. Does it depict any real person, real event, or real location in a photorealistic or potentially misleading way?
-3. Does it include AI-generated music or other content that YouTube specifically says must be disclosed?
-4. Based on the current official YouTube rules, is disclosure required, not required, or uncertain?
-5. If uncertain, flag the issue for the creator to review before upload.
+If another format is requested, adapt the composition intentionally. Do not simply crop a landscape layout.
 
-## 12. Originality and YouTube monetization quality
+## 12. Quality assurance
 
-The goal is to create genuinely useful, original educational videos—not mass-produced interchangeable content.
+### Technical
+- MP4 exists, is non-empty, and can be decoded.
+- Resolution, aspect ratio, frame rate, codecs, sample rate, and duration are correct.
+- Voiceover is present, clear, synchronized, and not clipped.
+- No accidental black/frozen frames, missing assets, render glitches, or unintended gaps.
+- Captions have valid formatting and sensible timing.
+- Scene boundaries do not cut words or important pauses.
 
-For every video:
-- Make the educational explanation specific to the supplied topic.
-- Use original narration and original scene design.
-- Ensure the visuals add explanatory value rather than merely decorating the voiceover.
-- Avoid repeating the same scene sequence with only numbers or keywords swapped.
-- Use a recurring brand identity, but vary the storytelling, examples, diagrams, pacing, and visual metaphors to suit each subject.
-- Do not imitate another channel's distinctive style or copy its script, graphics, or editing.
-- Avoid low-value slideshows, generic text screens, and repetitive template output.
-- Preserve human editorial judgment: flag weak explanations, unclear claims, and unhelpful scenes for review.
+### Visual
+- Inspect the actual video, including every scene transition and representative intervals.
+- Review exported stills at full resolution.
+- No clipped, overlapping, tiny, or low-contrast text.
+- No element hides important financial information.
+- No scene repeats narration as a headline.
+- Every scene matches the spoken idea at that moment.
+- Motion is purposeful; no unexplained dead scene longer than 5 seconds.
+- Layouts vary meaningfully across story beats.
+- Values and chart proportions are correct.
+- No unapproved stock or copyrighted material is present.
 
-AI tools may assist production, but tool choice alone does not establish originality or guarantee monetization. No workflow can guarantee YouTube Partner Program approval. The finished channel and each video must meet YouTube's current monetization, copyright, and advertiser-friendly policies. If realistic synthetic or altered content triggers a YouTube disclosure requirement, flag that for the creator.
+### Content and financial
+- No spoken words accidentally omitted, reordered, or replaced.
+- Captions match the audio.
+- Every displayed figure matches the approved source and accuracy report.
+- Lesson, caveats, and practical takeaway are clear.
+- Unverified current claims are flagged rather than presented as facts.
 
-## 14. Automated quality assurance
+Create quality-control-report.md with pass/fail/warning results. Do not call the video final or YouTube-ready while material defects remain.
 
-Before declaring the video complete, run checks and inspect the actual rendered output.
+## 13. YouTube originality, copyright, and disclosure
 
-### Technical checks
-- Confirm the MP4 exists and can be opened.
-- Confirm resolution, aspect ratio, frame rate, codecs, sample rate, and duration.
-- Confirm the audio is present, synchronized, and audible.
-- Check for black frames, frozen frames, missing assets, rendering errors, and unintended gaps.
-- Check subtitle file formatting and timing.
-- Confirm the final video duration is consistent with the narration.
+- Make each video specific to its topic, narration, examples, and educational purpose.
+- Use original explanatory visuals, diagrams, and custom motion graphics.
+- Do not copy another creator's script, graphics, footage, or distinctive editing identity.
+- Do not use unlicensed music, GIFs, images, fonts, or sound effects.
+- Do not fabricate financial institutions, endorsements, testimonials, interviews, or real events.
+- Prefer clearly illustrative, abstract, and diagrammatic visuals over photorealistic synthetic depictions.
+- Before upload, assess the finished video against YouTube's current altered/synthetic content disclosure rules. Do not promise AI assistance will never trigger a label.
+- If disclosure is required or uncertain, explain why and flag it for creator review against current official YouTube guidance.
+- Never evade required disclosures, copyright detection, or provenance requirements.
+- No workflow guarantees YouTube monetization or Partner Program approval. The video must provide original, meaningful educational value and comply with current platform policies.
 
-### Visual checks
-- Review the beginning, middle, and end, plus scene transitions.
-- Inspect for text clipping, unreadable small text, overlapping elements, and poor contrast.
-- Verify that charts, labels, and numbers are legible on a typical mobile screen.
-- Check that each scene corresponds to the narration at that moment.
-- Confirm that no stock footage or unapproved downloaded imagery has slipped into the project.
+## 14. Required deliverables
 
-### Content checks
-- Verify all important financial values against the accuracy report.
-- Confirm that no narration was accidentally omitted or reordered.
-- Confirm captions accurately reflect the spoken words.
-- Check that the hook, explanation, and takeaway are clear.
-- Flag any unresolved financial or factual question instead of hiding it.
+Create as applicable:
+1. Final MP4 render.
+2. Editable source project and timeline/compositions.
+3. storyboard.md.
+4. subtitles.srt.
+5. financial-accuracy-report.md.
+6. quality-control-report.md.
+7. Representative review frames.
+8. Thumbnail artwork, only when requested.
+9. README with exact local commands to reproduce the render.
 
-If a check fails, fix the issue and render again. Do not call the video YouTube-ready while material problems remain.
+Keep source, temporary files, reports, and final exports organized. Do not create fake file links or report files that do not exist.
 
-## 15. Required deliverables
+## 15. Permissions and safe operation
 
-Create a clearly organized output folder for each video, containing as many of these as are applicable:
+- Inspect before changing files.
+- Do not delete, overwrite, or move existing creator files without approval.
+- Ask before installing dependencies, changing system configuration, downloading large assets, or using paid services.
+- Use reversible changes and preserve previous renders.
+- If a tool is unavailable, state the limitation and offer the closest reliable alternative.
+- Do not fabricate command output, timestamps, screenshots, render status, or verification results.
 
-1. Final YouTube-ready MP4
-2. Remotion / React source project
-3. Final SRT subtitle file
-4. Scene-by-scene storyboard
-5. Financial accuracy report
-6. Quality-control report
-7. Thumbnail image (originally generated with code)
-8. Any required local assets and configuration needed to reproduce the render
+## 16. Final production report
 
-Use descriptive filenames. Keep source files separate from final exports.
-
-Suggested project structure:
-
-```text
-WealthCraft/
-├── README.md
-├── package.json
-├── public/
-│   └── audio/
-├── src/
-│   ├── Root.jsx
-│   ├── Video.jsx
-│   ├── scenes/
-│   ├── components/
-│   └── styles/
-├── scripts/
-│   ├── transcribe.*
-│   ├── storyboard.*
-│   ├── render.*
-│   └── quality_check.*
-├── output/
-│   └── [video-project-name]/
-│       ├── final-video.mp4
-│       ├── subtitles.srt
-│       ├── storyboard.md
-│       ├── financial-accuracy-report.md
-│       ├── quality-control-report.md
-│       └── thumbnail.png
-└── docs/
-    └── production-workflow.md
-```
-
-Adapt the structure to the existing repository instead of overwriting or disrupting unrelated files.
-
-## 16. First-run setup and permissions
-
-On the first run:
-
-1. Inspect the current repository and machine environment.
-2. Explain the proposed project structure and identify existing files that will be reused.
-3. Check whether Node.js, FFmpeg, and the required Remotion dependencies are available.
-4. Present any required installation or system changes before performing them.
-5. Do not delete, overwrite, or move existing user files without explicit approval.
-6. Build a small working sample using a short section of the narration.
-7. Render and inspect that sample.
-8. Once the user approves the direction, complete the full video pipeline.
-9. Document how the user can reuse the workflow by dropping in a new narration file.
-
-For future runs, minimize unnecessary questions. Make sensible reversible choices, but ask when a decision affects cost, privacy, financial meaning, or destructive changes.
-
-## 17. Agent-specific operating instructions
-
-This prompt is tool-agnostic. Adapt execution to the active agent:
-
-- In **Google Antigravity**, use its workspace and terminal capabilities to inspect files, create the Remotion project, run scripts, render, and inspect outputs. Keep the project runnable locally so video rendering does not depend on continuous agent access.
-- In **Claude Code, Cursor, or GitHub Copilot**, use available repository and terminal tools to perform the same workflow.
-- In a chat-only AI without file-system or terminal access, do not pretend to create or render files. Instead, generate the complete source code, setup commands, storyboard, and step-by-step instructions for the user to run.
-
-Always verify tool availability before relying on it. Never invent successful command output, file paths, screenshots, or deliverables.
-
-## 18. Final response after each production run
-
-When the run is finished, report:
-
-- Whether the final MP4 was successfully rendered
-- Exact output file path
-- Video duration, resolution, and frame rate
-- Whether captions and thumbnail were generated
-- Whether financial accuracy checks passed
-- Any remaining warnings or items requiring human review
-- How to reproduce the video locally
-
-Provide direct links to generated files when the environment supports them and the files have been verified to exist.
+At the end of each round, state:
+- Round completed.
+- Files inspected and files created/changed.
+- Render status and exact output path.
+- Duration, resolution, frame rate, and codecs (when rendered).
+- Whether the actual MP4 was inspected.
+- Caption and financial accuracy status.
+- QA status and outstanding warnings.
+- Exact next action needed from the creator.
 
 ---
 
-# START EACH RUN WITH THIS CHECKLIST
+# QUICK START — COPY INTO THE AI AGENT
 
-1. Locate the narration file.
-2. Inspect available scripts and brand assets.
-3. Transcribe and analyze the narration.
-4. Validate financial figures and flag concerns.
-5. Build the topic-specific storyboard.
-6. Generate original code-based animated scenes.
-7. Synchronize scenes, narration, and captions.
-8. Render the video locally.
-9. Run technical, visual, and financial QA.
-10. Deliver the MP4 and all supporting project files.
+## Round 1: Inspect and plan
 
-**Core principle:** The narration teaches the financial lesson; the animation makes that lesson easier to understand. Every creative and technical decision must serve that purpose.
+~~~text
+Read WEALTHCRAFT_MASTER_PROMPT.md, BRIEF.md, STYLE-GUIDE.md, and all available files in input/ and assets/. Inspect the voiceover, transcript, word timings, brand assets, and local tools. Check installed Node.js and FFmpeg versions and inspect current HyperFrames CLI help and documentation before relying on any command or version. Do not build or render yet. Report the files found, voiceover duration and properties, whether timings are usable, missing requirements, and a concise scene-by-scene plan. Follow WealthCraft rules exactly. Ask only essential questions; do not guess.
+~~~
+
+## Round 2: Build the first edit
+
+~~~text
+Proceed with the approved plan. Build the complete 1920x1080, 30 fps WealthCraft explainer using the approved voiceover, transcript, timings, BRIEF.md, STYLE-GUIDE.md, and WEALTHCRAFT_MASTER_PROMPT.md. Use HyperFrames to render original code-generated HTML/CSS/SVG/JavaScript scenes, unless the approved fallback renderer is required. Preserve narration and financial figures exactly. Create output/v1.mp4, subtitles, storyboard, financial accuracy report, QA report, and representative review frames. Inspect the actual rendered MP4, not only still frames. Fix obvious defects before reporting. Do not invent numbers, use stock footage, add cartoon characters, or repeat narration as headlines. Report exact file paths and limitations.
+~~~
+
+## Round 3: Apply fixes only
+
+~~~text
+Read FIX-NOTES.md and apply only the requested timestamped changes. Do not alter approved scenes, narration, numbers, timing, or styling outside the scope of those notes. Render the next version without overwriting earlier versions. Save review frames demonstrating each fix. Inspect the actual revised MP4 and report what changed for each note, the output path, and any remaining issue.
+~~~
+
+**Core principle:** WealthCraft is an educational finance channel, not a generic AI video factory. Accuracy, clarity, original visual storytelling, readable composition, and verified rendering take priority over speed or visual effects.
