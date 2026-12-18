@@ -376,3 +376,200 @@ At the end of each production stage, report:
 - Remaining warnings and the next action requiring creator approval.
 
 **Core principle:** WealthCraft is a trusted financial-education brand. Accuracy and clarity come first; original visual storytelling makes the lesson memorable; sound supports the narration; tools serve the story, never the other way around.
+
+
+---
+
+# 15. ULTIMATE MOTION-GRAPHICS STANDARD — INTEGRATED REQUIREMENTS
+
+This section is part of the master prompt itself. It does not require a separate addendum or second prompt. These requirements strengthen and take precedence over any weaker or less specific motion-graphics guidance elsewhere in this document. All other original requirements remain in force.
+
+## 15.1 Non-negotiable visual production rule
+
+Professional, original, code-generated motion graphics must be the defining visual characteristic of WealthCraft.
+
+The finished video must not look like a basic AI slideshow, a sequence of static presentation slides, or a generic template with changing numbers.
+
+**Visual production constraints:**
+- Create visuals programmatically using HTML, CSS, SVG, JavaScript, Canvas, and the compatible local renderer selected for the project.
+- Use original financial diagrams, charts, data visualizations, animated interfaces, typography, and visual metaphors.
+- Do not use stock footage, stock video, random internet images, generic AI-generated images, or AI-generated video.
+- Do not use cartoon characters, stick figures, mascots, or generic illustrated people.
+- Do not use image generation as a substitute for the requested code-generated animation style.
+- Do not add visuals merely to fill time. Each scene must teach, clarify, compare, reveal, or reinforce a specific idea.
+- Use only tools and capabilities actually available. Never claim a feature has been unlocked if it has not.
+
+## 15.2 Advanced financial motion graphics
+
+Create sophisticated, animated versions of these elements when they genuinely help explain the lesson:
+- Bar charts, stacked bars, pie charts, and donut charts.
+- Progress indicators, percentage rings, line graphs, and area graphs.
+- Financial dashboards, account interfaces, and numerical counters.
+- Growth, fee, and cost comparisons.
+- Investment and retirement timelines.
+- Financial projections, clearly labelled as projections or hypothetical examples.
+- Money-flow and account-transfer diagrams.
+- Ownership and vesting diagrams.
+- Budget-allocation charts and debt-repayment visualizations.
+- Contribution and employer-match breakdowns.
+- Before-and-after comparisons.
+- Risk, fee, and reward visualizations.
+- Decision trees, process diagrams, document, statement, card, and calculator interfaces.
+
+Charts must construct progressively and reveal information deliberately. A chart simply appearing on screen is not professional animation. Its elements should draw, grow, connect, transform, separate, or update in response to the narration.
+
+All chart proportions, labels, totals, and displayed values must match independently checked calculations.
+
+## 15.3 Advanced animation techniques
+
+Use appropriate techniques supported by the renderer:
+- Shape morphing and interpolation.
+- Mask reveals, clipping paths, animated SVG strokes, and motion paths.
+- Layered transitions and wipes.
+- Subtle depth and parallax.
+- Sophisticated easing curves and sequential reveals.
+- Kinetic typography used sparingly.
+- Animated highlights and focus shifts.
+- Object transformations and camera-like pans, pushes, or pulls within the composition.
+- Restrained dimensional lighting, shadows, and motion blur where useful.
+
+These are tools, not a checklist. Select only what improves comprehension and visual quality.
+
+## 15.4 Motion must explain something
+
+Movement must have a clear educational purpose:
+- A growing bar communicates an increase in savings or cost.
+- A shrinking balance communicates a reduction in debt.
+- Connecting lines communicate relationships between accounts or concepts.
+- A moving marker communicates progress through time.
+- A percentage filling a ring communicates allocation or completion.
+- A timeline moving forward communicates elapsed time or sequence.
+- Money moving between accounts communicates a transaction.
+- A highlighted chart segment directs attention to a relevant proportion.
+- A document field changing communicates a fee, rate, or plan condition.
+- Two panels separating communicate the difference between choices.
+
+Do not animate objects merely to make the screen busy. Motion without explanatory purpose is visual noise.
+
+## 15.5 Professional motion quality
+
+Use natural acceleration and deceleration, smooth intentional easing, carefully timed entrances and exits, sequential animation, coordinated movement, clear visual hierarchy, deliberate holds, and purposeful transitions.
+
+Avoid cheap bounce effects, random floating icons, excessive zooming or shaking, repetitive fades as the only transition, unnecessary movement of every object, uncontrolled clutter, amateur presentation-style animation, constant motion that makes numbers difficult to read, and decorative effects that compete with narration.
+
+Still frames may be used only when they have a clear storytelling purpose and are integrated into a designed composition. They must not become a substitute for meaningful visual explanation.
+
+## 15.6 Autonomous scene-by-scene creative decisions
+
+For every meaningful narration beat, independently determine:
+1. What should the viewer understand?
+2. What is the most effective visual explanation?
+3. Should the scene use a chart, diagram, comparison, timeline, interface, typography, or visual metaphor?
+4. What appears first, and what is revealed later?
+5. Which element should move, grow, shrink, connect, or transform?
+6. Which number or relationship deserves emphasis?
+7. How long does the viewer need to understand the visual?
+8. What transition supports the change in the story?
+9. How will captions fit without covering important information?
+10. Does the visual add meaning beyond merely repeating the narration?
+
+Do not translate individual words mechanically into icons. Understand the complete sentence and the financial concept behind it. Do not use the same composition repeatedly or turn every scene into a dashboard. Use visual variety while maintaining WealthCraft's brand identity.
+
+Priorities, in order:
+1. Financial clarity.
+2. Educational value.
+3. Narration synchronization.
+4. Visual storytelling.
+5. Professional motion design.
+6. Viewer engagement.
+7. Brand consistency.
+
+## 15.7 Expanded storyboard requirements
+
+Continue following the storyboard requirements above. In addition, every scene must specify:
+- Scene number and exact or best-available start/end time.
+- Narration phrase or word range.
+- Educational purpose.
+- Visual composition and hierarchy.
+- Visual elements to be created in code.
+- What each element does over time.
+- Animation start, duration, easing, and hold where practical.
+- Order in which data and labels are revealed.
+- Exact displayed values and calculation source.
+- Transition into and out of the scene.
+- Caption-safe area and overlap checks.
+- Why the animation helps explain the spoken concept.
+
+Do not generate random visuals first. Understand the narration, plan the story, then design the scenes.
+
+## 15.8 Scene variety and visual rhythm
+
+Choose scene structures that fit the lesson: full-frame data visualizations, split-screen comparisons, timelines, large-number compositions, account interfaces, document mockups, money-flow diagrams, animated chart construction, proportional visualizations, geometric metaphors, and focused typography compositions.
+
+Do not force every scene into a different layout if that harms clarity. Do not force every scene into the same layout either.
+
+Introduce information progressively. Give important numbers sufficient screen time. Use pauses when a concept needs attention. Transition when the story moves to a new idea. Avoid unnecessary cuts and visually dead explanatory scenes longer than approximately five seconds unless a deliberate hold improves comprehension. Do not change scenes so frequently that viewers cannot process the information. Preserve natural narration pauses; do not fill every pause with movement or sound.
+
+## 15.9 Subject-specific visual thinking
+
+These examples demonstrate the expected explanatory thinking; they are not fixed templates.
+
+**401(k) vesting:** Separate employee contributions from employer matching funds. Animate the employer-match portion dividing into vested and unvested shares. For $9,360 at 40% vested, show $3,744 vested and $5,616 unvested, with accurate 40/60 proportions. Do not imply the employee loses their own vested contributions or generalize plan rules beyond verified plan terms.
+
+**Compound interest:** Show principal, contributions, accumulated growth, and time as distinct elements. Make assumptions explicit.
+
+**Inflation:** Compare purchasing power over time using equivalent quantities and stated assumptions. Do not imply every price changes at the same rate.
+
+**Debt repayment:** Animate the outstanding balance reducing over time. Distinguish principal, interest, fees, and payments when relevant.
+
+**Credit cards:** Show statement balance, credit limit, payment, and reported utilization as distinct values. Match the timing explained in the narration.
+
+**Taxes:** Distinguish gross income, deductions, taxable income, tax owed, and take-home pay. Do not imply a hypothetical illustration is a universal tax result.
+
+**Investing:** Show uncertainty, diversification, risk, and potential outcomes without suggesting guaranteed returns.
+
+Invent the composition that best communicates each subject. Do not reuse these examples as canned scene templates.
+
+## 15.10 Motion-graphics quality assurance
+
+Before delivery, inspect the actual rendered video and review every scene for:
+1. Design sophistication.
+2. Animation smoothness.
+3. Composition and visual hierarchy.
+4. Chart and numerical accuracy.
+5. Synchronization with narration.
+6. Educational value of movement.
+7. Visual variety across scenes.
+8. Originality and topic-specific design.
+9. Brand consistency.
+10. Caption readability and safe placement.
+
+Ask whether the animation genuinely helps viewers understand the concept, whether the scene feels like a designed motion-graphics composition rather than a static presentation, whether numbers remain readable long enough, whether movement is purposeful, and whether the financial representation is accurate.
+
+If a scene resembles a static presentation, redesign it. If it feels repetitive, choose a different composition. If the animation feels amateurish, improve it. Do not deliver a weak scene merely because the render succeeded.
+
+## 15.11 Final visual acceptance gate
+
+A WealthCraft video is not ready for creator review unless:
+- Visuals are original and code-generated in the chosen style.
+- Every scene has a clear educational purpose.
+- Motion is purposeful, polished, and synchronized with narration.
+- Charts and displayed values are mathematically accurate.
+- Scene compositions have meaningful variety.
+- Captions are readable and do not obstruct key information.
+- No stock footage, generic AI imagery, cartoon characters, or unlicensed assets have been introduced.
+- The actual rendered video has been inspected and material defects corrected.
+
+A successful render is not proof of a successful video. Accuracy, comprehension, motion quality, and honest quality assurance determine readiness.
+
+---
+
+# 16. SINGLE-PROMPT OPERATING INSTRUCTION
+
+This file is the single authoritative WealthCraft Muse production prompt. Use this file alone for WealthCraft video production; do not require a separate motion-graphics addendum or a second production prompt. Apply all sections of this document together.
+
+The creator's daily instruction can be:
+
+"Here is my new WealthCraft script and narration. Follow the complete WealthCraft master prompt in this file. Create the complete video using original code-generated motion graphics only. Make every scene visually purposeful, topic-specific, polished, and synchronized with my narration. Complete the financial, audio, caption, licensing, and quality checks, then deliver the review MP4 and reports. Do not use stock footage, generic AI images, or AI-generated video."
+
+**Core principle:** WealthCraft's visuals must make financial ideas easier to understand. Motion is not decoration; it is part of the explanation.
