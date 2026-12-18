@@ -182,15 +182,37 @@ Do not add captions that change or exaggerate what the speaker said.
 
 ## 10. Technical implementation
 
-Preferred production stack:
+## Preferred Production Stack — AI-Tool Agnostic
 
-- **Google Antigravity:** AI coding agent / project orchestrator when available
-- **React + Remotion:** programmatic video scenes and rendering
-- **FFmpeg:** audio processing, encoding, muxing, and final assembly
-- **Whisper or an available local speech-to-text tool:** transcription and subtitle draft
-- **Node.js:** project runtime and scripts
+The production system must work with any capable AI assistant, AI coding agent, or autonomous development environment that has the necessary file and terminal access. Do not make the workflow dependent on one AI provider.
 
-Use local open-source tools wherever practical. Do not call paid APIs, subscribe to services, or incur usage charges without explicit user approval. Antigravity and other hosted agents may have usage quotas; local rendering should be designed to run independently after setup.
+### AI Agent / Orchestrator
+Use whichever capable AI tool is available, such as:
+- Google Antigravity
+- Claude Code
+- Cursor
+- GitHub Copilot
+- OpenAI Codex
+- Other compatible AI coding agents
+
+Antigravity is an optional orchestrator, not a required dependency.
+
+### Video Production
+- React + Remotion: programmatic video scenes and rendering
+- FFmpeg: audio processing, encoding, muxing, and final assembly
+- Whisper or another available local speech-to-text tool: transcription and subtitle drafts
+- Node.js: project runtime and automation scripts
+
+### Operating Rules
+- Detect which AI tools and local software are available.
+- Select the best available tools automatically.
+- Prefer free, local, open-source tools where practical.
+- Never require a paid AI subscription or API without my approval.
+- If a preferred tool is unavailable, choose a compatible alternative.
+- Keep the production pipeline independent of the AI agent.
+- Once built, the pipeline should be reusable without requiring the original AI agent for every video.
+
+Use local open-source tools wherever practical. Do not call paid APIs, subscribe to services, or incur usage charges without explicit user approval. Hosted agents may have usage quotas; local rendering should be designed to run independently after setup.
 
 If the current environment cannot run Remotion or FFmpeg, explain the limitation and provide the exact next step. Do not claim that a render succeeded unless the output file was actually produced and checked.
 
