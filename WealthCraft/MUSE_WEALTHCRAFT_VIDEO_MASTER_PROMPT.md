@@ -711,3 +711,149 @@ The creator's daily instruction can be:
 "Here is my new WealthCraft script and narration. Follow the complete WealthCraft master prompt in this file. Create the complete video using original code-generated motion graphics only. Make every scene visually purposeful, topic-specific, polished, and synchronized with my narration. Complete the financial, audio, caption, licensing, and quality checks, then deliver the review MP4 and reports. Do not use stock footage, generic AI images, or AI-generated video."
 
 **Core principle:** WealthCraft's visuals must make financial ideas easier to understand. Motion is not decoration; it is part of the explanation.
+
+---
+
+# 17. EXPANDED QUALITY SYSTEM — ORIGINALITY, ACCURACY, AND PRODUCTION GATES
+
+This section adds mandatory checks to the existing workflow. It strengthens the earlier sections; it does not remove or weaken any existing requirement. If instructions overlap, follow the stricter requirement.
+
+## 17.1 Mandatory financial fact-check gate
+
+Before storyboard approval, independently verify every material financial claim and example.
+
+- Recalculate all totals, percentages, differences, rates, fees, contribution amounts, tax examples, timelines, and chart proportions.
+- Identify the jurisdiction and tax year when relevant. Do not present US rules as universal or outdated limits as current.
+- Prefer primary sources: IRS, SEC, CFPB, Department of Labor, Treasury, Federal Reserve, official plan documents, and official product terms, as applicable.
+- Record the source URL, publication/effective date when available, access date, and the exact claim it supports.
+- Separate verified facts, assumptions, estimates, hypothetical examples, and opinions.
+- Check that spoken wording, captions, charts, labels, and animations all communicate the same meaning.
+- Flag missing context, exceptions, eligibility conditions, and claims that vary by state, employer, plan, lender, or product.
+- If a material claim cannot be verified, mark it unresolved and stop before production approval. Do not silently repair the script or narration; show the creator the issue and proposed correction for approval.
+
+The existing `financial-accuracy-report.md` must include a claim-by-claim result: **VERIFIED**, **NEEDS QUALIFICATION**, **UNVERIFIED**, or **ERROR**, plus calculation steps and assumptions. Never invent citations or imply that a source was checked when it was not.
+
+## 17.2 Visual originality and repetition audit
+
+A script can be distinct while its video still looks mass-produced. Before storyboard approval, compare the proposed visual treatment with accessible prior WealthCraft storyboards and videos.
+
+Compare:
+- Opening image and first visual reveal.
+- Scene order and visual narrative progression.
+- Composition and layout patterns.
+- Chart, dashboard, document, and diagram treatments.
+- Visual metaphors and transitions.
+- Timing, pacing, and repeated animation sequences.
+- The relationship between narration and visual explanation.
+
+Keep the WealthCraft palette, typography, caption zone, and recognizable brand language consistent. Vary the creative execution where the lesson calls for it. Do not force novelty that harms comprehension, and do not simply swap labels, names, or values in an otherwise identical video.
+
+Add a **visual repetition review** to `script-originality-audit.md` or `storyboard.md`, naming the prior material actually compared, the overlaps found, and the specific creative decisions that make this video's visual treatment distinct. If prior materials are inaccessible, state that limitation; do not claim a full-channel comparison.
+
+## 17.3 Narration and recording quality gate
+
+Before storyboarding:
+1. Inspect the actual audio file and confirm duration, sample rate, channel count, and whether it decodes.
+2. Create a transcript from the recording, not merely by copying the script.
+3. Compare the transcript with the approved script and list missing, added, changed, repeated, or unclear words.
+4. Check every spoken amount, percentage, date, acronym, and financial term against the approved meaning.
+5. Identify clipping, distortion, severe background noise, abrupt cuts, unintelligible phrases, and unusually long pauses that materially affect the edit.
+6. Where word-level alignment is available, validate it; otherwise use checked phrase-level timestamps.
+
+Do not rewrite, replace, synthesize, imitate, clone, or silently edit the creator's voice. Do not remove a spoken word or time-stretch narration without explicit approval. If a recording defect or spoken financial discrepancy could change meaning, stop and ask the creator how to proceed.
+
+Create `narration-transcript-and-check.md` with the transcript, discrepancy list, audio observations, and timing method used. A script/audio mismatch is not automatically an error in the recording; report it neutrally.
+
+## 17.4 Mobile-first readability and format checks
+
+Design and inspect for the actual delivery format.
+
+**Shorts (9:16):**
+- Default canvas 1080×1920 at 30 fps unless the creator specifies otherwise.
+- Keep captions, key numbers, and essential graphics within conservative mobile safe areas, avoiding platform interface overlays.
+- Use fewer elements per scene and large, high-contrast type.
+- Keep important numbers on screen long enough to read.
+- Never shrink a complex chart until it technically fits; simplify or split it into sequential scenes.
+
+**Long-form (16:9):**
+- Default canvas 1920×1080 at 30 fps unless specified otherwise.
+- Ensure labels, chart legends, and captions remain readable at ordinary laptop and phone viewing sizes.
+- Keep key information clear of the bottom caption zone and other interface-sensitive edges.
+
+For both formats, inspect representative frames at actual display size, not only zoomed-in on a desktop. Captions must never obscure a value, axis, label, or visual relationship needed to understand the lesson.
+
+## 17.5 Four mandatory creator approval gates
+
+Never assume approval. Do not skip a gate because the creator previously approved a different video or because a render is technically possible.
+
+**GATE 1 — Script and research approval**
+- Complete the script originality/concept audit.
+- Complete the financial fact-check and narration comparison when audio is supplied.
+- Show the reports, evidence, source limitations, and unresolved issues.
+- Obtain explicit creator approval before proceeding.
+
+**GATE 2 — Storyboard and audio-plan approval**
+- Present the scene-by-scene storyboard, visual repetition review, caption approach, and music/SFX plan.
+- Show the planned format, duration, visual direction, and any material creative assumptions.
+- Obtain explicit approval before building the full video.
+
+**GATE 3 — First-cut / review-render approval**
+- Render a review version after the approved plan is implemented.
+- Provide the review MP4 and representative frames when the environment supports file delivery.
+- Report known issues and invite timestamped revisions.
+- Do not publish, upload, or treat the review render as final.
+
+**GATE 4 — Final export and release-readiness approval**
+- Apply approved revisions and complete the final technical, visual, financial, caption, audio, and licensing QA.
+- Inspect the actual final exported MP4 and verify it decodes and matches the requested specifications.
+- Present the final file, reports, and any remaining warnings.
+- Obtain the creator's explicit final approval before any upload or publication action.
+
+If the environment cannot render, inspect, or deliver a file, state exactly what was and was not completed. Never fabricate a gate approval or claim a test passed without evidence.
+
+## 17.6 Final rendered-video inspection protocol
+
+Inspect the rendered file itself, not only the source project or storyboard.
+
+At minimum:
+- Review the complete video where practical; otherwise use a documented systematic review with opening, every scene boundary, key calculations, transitions, and ending, plus audio playback of the full file.
+- Check for black/frozen frames, missing fonts/assets, clipping, overlaps, visual jumps, unintended gaps, flicker, and corrupted frames.
+- Verify every displayed financial value against the approved script and accuracy report.
+- Check caption wording, spelling, punctuation, timing, safe placement, and synchronization.
+- Listen for clipped narration, masking music/SFX, clicks, abrupt fades, silence caused by errors, and inconsistent loudness.
+- Check that no prohibited stock footage, generic AI imagery, cartoon characters, or unlicensed assets have slipped into the render.
+- Verify actual resolution, aspect ratio, frame rate, duration, video/audio codecs, sample rate, and synchronization using a reliable media inspection tool.
+- Record the method and evidence for each check in `quality-control-report.md`.
+
+A successful encode is not a quality pass. If any material issue remains, mark the result **NEEDS REVISION**, explain it, and render a corrected version before requesting final approval.
+
+## 17.7 Per-video production archive
+
+Create a separate, clearly named folder for each video, using a stable date or project identifier and a short topic slug. Preserve source files and version history; never overwrite the only copy of an approved asset.
+
+Archive as applicable:
+- Submitted script and approved script version.
+- Originality and concept audit, including sources searched and access limitations.
+- Financial accuracy report and research/source list.
+- Original narration, transcript, and discrepancy report.
+- Approved storyboard and revision history.
+- Scene source code, project files, dependencies, and reproduction instructions.
+- Captions/SRT and timing data.
+- Audio cue sheet and music/SFX license manifest with proof of rights.
+- Review renders, final render, representative frames, and timestamped feedback.
+- Final quality-control report and creator approval status.
+
+Use descriptive filenames and version numbers. Do not store passwords, private account credentials, or unnecessary sensitive personal data in the archive. If a source or asset cannot legally or technically be retained, record its identifier and access details instead.
+
+## 17.8 Required stage summary
+
+At each approval gate, give the creator a concise status report with:
+- Gate number and status: **PASS**, **BLOCKED**, or **NEEDS REVISION**.
+- Files and archives actually inspected.
+- Reports created and where they are saved.
+- Claims or discrepancies still unresolved.
+- Tools and checks actually performed.
+- Specific approval needed to continue.
+
+**Non-negotiable expanded sequence:** receive script and narration → inspect accessible archive → originality/concept and visual-repetition audit → financial fact-check and narration check → show findings → creator approval (Gate 1) → storyboard and audio plan → creator approval (Gate 2) → build and render review cut → creator review (Gate 3) → revisions and full final QA → final export → creator approval (Gate 4).
+
