@@ -68,7 +68,8 @@
     "Why do breaking waves always curl toward the shore?",
     "Why do glass windows shatter into tiny cubes instead of dangerous shards?",
     "Why do hailstones have layers like an onion?",
-    "Why do our voices sound so weird in recordings?"
+    "Why do our voices sound so weird in recordings?",
+    "Why do rivers sometimes flow backward?"
   ],
   "topic_details": [
     {
@@ -400,6 +401,11 @@
       "title": "Why do our voices sound so weird in recordings?",
       "angle": "Explore the acoustic physics of bone conduction versus air conduction to explain why we never hear our own voices the way everyone else does.",
       "pillar": "Human body everyday mysteries"
+    },
+    {
+      "title": "Why do rivers sometimes flow backward?",
+      "angle": "Explore the surprising geological, tidal, and meteorological forces—from earthquakes and storm surges to shifting sediment—that can temporarily or permanently reverse the direction of a river's current.",
+      "pillar": "Earth, oceans and weather"
     }
   ]
 }
