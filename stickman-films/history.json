@@ -25,7 +25,8 @@
     "The Silver Letter",
     "The Silver Key",
     "The Quiet Lantern",
-    "The Kind Postcard"
+    "The Kind Postcard",
+    "The Patient Bridge"
   ],
   "used_premises": [
     "A door shows him one moment from tomorrow",
@@ -53,7 +54,8 @@
     "A stickman discovers the silver letter, changing one ordinary day.",
     "A stickman discovers the silver key, changing one ordinary day.",
     "A stickman discovers the quiet lantern, changing one ordinary day.",
-    "A stickman discovers the kind postcard, changing one ordinary day."
+    "A stickman discovers the kind postcard, changing one ordinary day.",
+    "A stickman discovers the patient bridge, changing one ordinary day."
   ],
   "films": [
     {
@@ -159,6 +161,10 @@
     {
       "date": "2026-12-18",
       "title": "The Kind Postcard"
+    },
+    {
+      "date": "2026-12-19",
+      "title": "The Patient Bridge"
     }
   ]
 }
