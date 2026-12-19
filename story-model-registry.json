@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T01:51:45Z",
+  "updated_at": "2026-12-19T10:56:25Z",
   "providers": {
     "Gemini": [
       "gemini-flash-lite-latest",
@@ -18,13 +18,13 @@
     "Kilo": [
       "kilo-auto/free",
       "upstage/solar-mini-4-5-free",
+      "prime-intellect/intellect-4:free",
       "google/lyria-4",
       "scaledown/toolcall-fast:free",
-      "meta/muse-ember-1.1:free",
+      "~recursive/flint-latest:free",
       "recursive/flint-v1.1:free",
       "scaledown/toolcall:free",
-      "nvidia/nemotron-3.5-super-vl:free",
-      "~z-ai/glm-latest:free"
+      "liquid/lfm-3-1.7b:free"
     ],
     "OpenRouter": [
       "openrouter/free"
