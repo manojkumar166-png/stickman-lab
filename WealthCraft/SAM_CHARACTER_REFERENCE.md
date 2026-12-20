@@ -2,6 +2,31 @@
 
 Added 2026-12-20. This file adds the Sam character reference only; it does not replace the master prompt.
 
+## Which files to give another AI for WealthCraft videos
+
+Give these files/folder together:
+
+1. `MUSE_WEALTHCRAFT_VIDEO_MASTER_PROMPT.md` — main WealthCraft video rules. Do not mix Sam code inside it.
+2. `SAM_CHARACTER_REFERENCE.md` — this file: Sam rules + exact prompt to paste.
+3. `sam-character-reference.js` — exact Sam character reference code. The other AI must import/use it unchanged and execute/render it; never redraw or AI-generate Sam.
+4. `sam-finance-animation/` folder — separate 200-scene Sam animation engine. Use scenes creatively per script; best motion graphics are the main preference and Sam is only the explainer from left/right or peeking left/right/top/bottom.
+5. Your approved script + your own narration audio for that video.
+6. Real WealthCraft logo file, if the other AI needs the end card/thumbnail. Never let it invent a logo.
+
+Say this first:
+
+```text
+Read MUSE_WEALTHCRAFT_VIDEO_MASTER_PROMPT.md first and follow it.
+Then read SAM_CHARACTER_REFERENCE.md.
+Import sam-character-reference.js unchanged and render Sam from that code with H12.
+Use sam-finance-animation/ scenes creatively per script.
+Best motion graphics are my main preference. Sam is just the explainer: keep him left/right or peeking left/right/top/bottom, never disturbing or covering the graphics/data.
+All Sam movement must be natural: walk, blink, peek, hands, gestures and expressions.
+Do not generate Sam with AI images and do not redraw him from a reference image.
+```
+
+Do not give only a Sam image/reference and ask the AI to generate him; that will not be the exact Sam. Exact Sam comes only from executing `sam-character-reference.js` unchanged.
+
 ## Locked files
 
 - `sam-character-reference.js` — exact Sam character reference code.
