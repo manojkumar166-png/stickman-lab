@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WealthCraft Code Sam — 200 Scene Animation Library</title>
+  <link rel="stylesheet" href="styles/sam.css">
+  <script src="vendor/gsap.min.js"></script>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>WealthCraft Code Sam</h1>
+      <p>Original SVG + GSAP animation library · locked H12 Sam · 200 finance scenes</p>
+    </div>
+    <div id="completion" class="badge">Checking scenes…</div>
+  </header>
+  <main>
+    <section class="stage-card">
+      <div id="sam-stage" aria-label="Sam animation preview stage"></div>
+      <div class="transport">
+        <button id="playBtn" type="button">▶ Play</button>
+        <button id="replayBtn" type="button">↻ Replay</button>
+        <button id="pauseBtn" type="button">❚❚ Pause</button>
+        <button id="resumeBtn" type="button">Resume</button>
+        <button id="resetBtn" type="button">Reset</button>
+        <label>Speed
+          <input id="speed" type="range" min="0.25" max="2" step="0.25" value="1">
+          <span id="speedValue">1×</span>
+        </label>
+      </div>
+      <progress id="sceneProgress" max="1" value="0"></progress>
+    </section>
+    <aside class="panel">
+      <label>Category
+        <select id="categorySelect"></select>
+      </label>
+      <label>Scene
+        <select id="sceneSelect"></select>
+      </label>
+      <dl id="sceneMeta"></dl>
+      <button id="qualityBtn" type="button">Run quality checks (all 200)</button>
+      <pre id="qualityResult" aria-live="polite">Quality report not run yet.</pre>
+      <h2>All scenes</h2>
+      <div id="sceneList" class="scene-list"></div>
+    </aside>
+  </main>
+  <footer>Detailed graph rule: Sam explains beside / peeking / in a corner, or is removed for full-frame data. He must never cover labels or numbers.</footer>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
