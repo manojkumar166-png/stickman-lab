@@ -31,3 +31,24 @@ const svg = samV15SVG('happy', 'H12');
 - Exact disclaimer: `⚠️ Disclaimer: 📚 Educational only — not financial advice. Sam is a fictional character. 🎓`
 - Real WealthCraft logo only on final CTA/end card; never invent a logo.
 - Frame-check final encoded video before delivery.
+
+
+## What to say to ChatGPT / another AI to get the exact locked Sam
+
+Attach `sam-v15-locked.js` and paste this exactly:
+
+```text
+Use the attached sam-v15-locked.js as the exact locked WealthCraft Sam character code.
+
+HARD RULES:
+1. Import/use sam-v15-locked.js unchanged. Do not rewrite, redraw, redesign, trace, simplify or replace the character code.
+2. Call samV15SVG(pose, 'H12') to render Sam. H12 slick-back hair is locked.
+3. Do not generate Sam with AI images. Do not use Sam as a reference image to create a similar character. Reference-image generation will drift the face, hair, hands and outfit and is not the locked Sam.
+4. Execute/render the SVG code directly in HTML/browser and screenshot/render that result. Same code + same pose + H12 = same Sam.
+5. Animate around the rendered Sam with GSAP/motion graphics. Sam must stay left/right or peek from left/right/top/bottom so full-frame motion graphics remain the hero; never cover chart data, numbers or text.
+6. Natural blink, wave, point, walk and peek. Hands attached, correct fingers/thumbs, no overlap/clipping/floating props. Never use confused expression/pose.
+7. If you cannot execute/render the attached code, say so clearly and return code that imports it unchanged. Do not fake the same Sam with a generated image or your own redrawn character.
+8. Before delivery, verify the character file is unchanged and frame-check the final render.
+```
+
+Exact Sam is obtained only by executing the locked code. Asking another AI to “use this as character reference and draw/generate him” gives a similar character, not the exact locked Sam.
