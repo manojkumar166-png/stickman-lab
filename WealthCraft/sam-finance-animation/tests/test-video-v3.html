@@ -1,0 +1,507 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<script src="../vendor/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'DejaVu Sans',Arial,sans-serif}
+body{width:1080px;height:1920px;overflow:hidden;background:#04101e;color:#fff;position:relative}
+#bg{position:absolute;inset:0;background:radial-gradient(1050px 820px at 82% 4%,rgba(20,184,166,.30),transparent 60%),radial-gradient(950px 950px at 8% 96%,rgba(233,184,76,.18),transparent 60%),radial-gradient(700px 700px at 50% 55%,rgba(42,74,127,.35),transparent 65%),linear-gradient(170deg,#08203a,#04101e 60%,#020a14)}
+#grid{position:absolute;inset:0;background:linear-gradient(rgba(127,178,229,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(127,178,229,.07) 2px,transparent 2px);background-size:135px 135px}
+#road{position:absolute;left:-40px;right:-40px;top:1248px;height:86px;background:linear-gradient(180deg,#1e293b,#0f172a);border-top:6px solid rgba(94,234,212,.75);border-bottom:5px solid rgba(233,184,76,.55);box-shadow:0 24px 50px rgba(0,0,0,.5);overflow:hidden;z-index:2}
+#roadDashes{position:absolute;left:0;top:36px;width:2200px;height:13px;background:repeating-linear-gradient(90deg,#ffe1a0 0 92px,transparent 92px 184px);opacity:.9}
+#floor{position:absolute;left:-120px;right:-120px;top:1180px;height:300px;background:linear-gradient(rgba(45,212,191,.16),transparent);transform:perspective(650px) rotateX(62deg);border-top:3px solid rgba(45,212,191,.35)}
+#testlab{position:absolute;top:34px;left:0;right:0;text-align:center;color:#e9b84c;font-size:34px;font-weight:900;letter-spacing:3px;z-index:30}
+.scene{position:absolute;left:0;top:100px;width:1080px;height:1320px;opacity:0;visibility:hidden;z-index:3}
+.lab{font-size:38px;letter-spacing:7px;font-weight:900;color:#9adcd2;text-align:center}
+.panel{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border:4px solid rgba(190,242,255,.35);border-radius:44px;box-shadow:0 45px 100px rgba(0,0,0,.55),inset 0 0 70px rgba(45,212,191,.10)}
+.pill{display:inline-block;padding:15px 36px;border-radius:99px;font-size:40px;font-weight:900}
+.coin{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,#e9b84c 55%,#9a6b12);border:7px solid #ffe9ad;color:#4a3200;display:flex;align-items:center;justify-content:center;font-weight:900;box-shadow:0 28px 55px rgba(0,0,0,.5)}
+#samwrap{position:absolute;inset:0;z-index:5;pointer-events:none}
+#samwrap svg{width:1080px;height:1920px;display:block}
+#capband{position:absolute;left:0;right:0;top:1420px;height:500px;z-index:6;background:linear-gradient(180deg,rgba(4,16,30,0),#04101e 18%)}
+#cap{position:absolute;left:55px;right:55px;top:1478px;height:112px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:54px;font-weight:900;line-height:1.15;z-index:20;text-shadow:0 4px 18px #000}
+#cap span{background:rgba(0,0,0,.66);padding:14px 30px;border-radius:22px}
+#disc{position:absolute;left:50px;right:50px;top:1612px;z-index:21;background:rgba(10,18,8,.92);border:4px solid #e9b84c;border-radius:28px;padding:24px 32px;text-align:center;font-size:41px;font-weight:800;line-height:1.32;opacity:0}
+/* S1 ledger */
+#ledger{position:absolute;left:355px;top:120px;width:665px;height:1130px;padding:48px 42px}
+#ledger .lab{text-align:left}
+#ledgerNum{font-size:146px;font-weight:900;line-height:1.02;text-shadow:0 18px 50px rgba(0,0,0,.6)}
+#segbar{display:flex;width:580px;height:150px;border-radius:30px;overflow:hidden;border:5px solid rgba(255,255,255,.45);margin-top:44px;box-shadow:0 28px 60px rgba(0,0,0,.5)}
+#seg500{width:0;background:linear-gradient(180deg,#5eead4,#0d9488)}
+#seg1500{width:0;background:repeating-linear-gradient(45deg,#e9b84c 0 26px,#c9972e 26px 52px)}
+.seglabs{display:flex;justify-content:space-between;width:580px;margin-top:16px;font-size:36px;font-weight:900}
+#checkCard{position:absolute;left:410px;top:760px;width:560px;padding:36px 40px;background:linear-gradient(160deg,#fff8e6,#f3e5c3);color:#13294d;border-radius:30px;box-shadow:0 35px 75px rgba(0,0,0,.55);transform:rotate(-4deg)}
+#checkCard .amt{font-size:92px;font-weight:900;color:#0d9488}
+#eq1{position:absolute;left:395px;top:1090px;font-size:74px;font-weight:900;color:#ffe1a0;text-shadow:0 10px 35px #000}
+/* S2 chart */
+#chartPanel{position:absolute;left:45px;top:90px;width:745px;height:1160px;padding:46px 42px}
+#growthNum{font-size:150px;font-weight:900;color:#5eead4;line-height:1}
+#peakRing{position:absolute;left:585px;top:300px;width:170px;height:170px;border:11px solid #e9b84c;border-radius:50%;box-shadow:0 0 65px rgba(233,184,76,.85)}
+.bars{display:flex;align-items:flex-end;gap:34px;height:330px;margin-top:26px}
+.barCol{flex:1;border-radius:24px 24px 8px 8px;box-shadow:0 24px 50px rgba(0,0,0,.5)}
+/* S3 equation */
+#eqPanel{position:absolute;left:360px;top:80px;width:665px;height:900px;padding:44px 40px}
+.eqRow{display:flex;align-items:center;gap:22px;margin-top:38px}
+.eqCard{flex:1;text-align:center;padding:34px 8px;border-radius:30px;font-size:82px;font-weight:900;box-shadow:0 26px 55px rgba(0,0,0,.5)}
+.eqOp{font-size:76px;font-weight:900;color:#ffe1a0}
+#pool{position:absolute;left:400px;top:1040px;width:600px;height:250px;border-radius:44px;border:6px solid rgba(190,242,255,.7);overflow:hidden;background:rgba(0,0,0,.3)}
+#poolFill{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(180deg,#5eead4,#0d9488 55%,#065f5b)}
+#poolLab{position:absolute;left:400px;top:1000px;width:600px;text-align:center;font-size:40px;font-weight:900;color:#9adcd2;letter-spacing:4px}
+/* S4 terminal */
+#terminal{position:absolute;left:70px;top:130px;width:540px;height:1080px;padding:44px 40px;background:linear-gradient(165deg,#1d3866,#0b1e38);border:6px solid rgba(190,242,255,.5);border-radius:52px;box-shadow:0 50px 110px rgba(0,0,0,.6)}
+#termScreen{background:linear-gradient(160deg,#ccfbf1,#5eead4);color:#042f2e;border-radius:30px;padding:38px;text-align:center}
+#termAmt{font-size:104px;font-weight:900;line-height:1}
+#slot{margin:52px auto 0;width:360px;height:34px;border-radius:99px;background:#020a14;border:5px solid #7fb2e5;box-shadow:0 0 40px rgba(127,178,229,.6)}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:52px}
+.key{height:92px;border-radius:24px;background:rgba(255,255,255,.13);border:3px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900}
+#approved{position:absolute;left:95px;top:1010px;padding:30px 52px;border:11px solid #2dd4bf;border-radius:28px;color:#5eead4;font-size:76px;font-weight:900;transform:rotate(-8deg);background:rgba(4,40,36,.6);opacity:0}
+.flowArrow{position:absolute;left:600px;font-size:92px;font-weight:900;color:#e9b84c;text-shadow:0 0 40px rgba(233,184,76,.8)}
+/* S5 full chart */
+#fullPanel{position:absolute;left:55px;top:70px;width:970px;height:1190px;padding:48px 52px}
+#fullNum{font-size:176px;font-weight:900;color:#5eead4;line-height:1}
+.cmpRow{margin-top:40px}
+.cmpLab{font-size:42px;font-weight:900;margin-bottom:14px}
+.cmpBar{height:128px;border-radius:26px;display:flex;align-items:center;padding-left:38px;font-size:72px;font-weight:900;box-shadow:0 24px 52px rgba(0,0,0,.5)}
+/* S6 end */
+#target{position:absolute;left:80px;top:170px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,#24d18b 0 18%,#fff 18% 38%,#f0525b 38% 62%,#fff 62% 82%,#f0525b 82%);border:10px solid #13294d;box-shadow:0 50px 110px rgba(0,0,0,.6)}
+#logo{position:absolute;left:95px;top:740px;width:450px;height:450px;border-radius:50%;object-fit:cover;border:9px solid #e9b84c;box-shadow:0 40px 90px rgba(0,0,0,.65)}
+#cta{position:absolute;left:60px;top:1235px;display:flex;gap:24px}
+</style></head><body>
+<div id="bg"></div><div id="grid"></div><div id="floor"></div><div id="road"><div id="roadDashes"></div></div>
+<div id="testlab">CODE SAM TEST V3 — NOT FOR UPLOAD</div>
+
+<section class="scene" id="s1">
+ <div class="panel" id="ledger"><div class="lab">LEDGER BALANCE</div>
+  <div id="ledgerNum">$0</div>
+  <div id="segbar"><div id="seg500"></div><div id="seg1500"></div></div>
+  <div class="seglabs"><span style="color:#5eead4">$500 IN</span><span style="color:#e9b84c">+$1,500 CHECK</span></div>
+ </div>
+ <div id="checkCard"><div style="font-size:38px;font-weight:900;letter-spacing:5px">CHECK DEPOSIT</div><div class="amt">$1,500</div></div>
+ <div id="eq1">$500 + $1,500 = $2,000</div>
+ <div class="coin s1coin" style="left:945px;top:300px;width:104px;height:104px;font-size:44px">$</div>
+ <div class="coin s1coin" style="left:860px;top:55px;width:84px;height:84px;font-size:38px">$</div>
+</section>
+
+<section class="scene" id="s2">
+ <div class="panel" id="chartPanel"><div class="lab" style="text-align:left">GROWTH</div>
+  <div id="growthNum">+0%</div>
+  <svg width="660" height="430" viewBox="0 0 660 430">
+   <g stroke="rgba(255,255,255,.18)" stroke-width="3"><path d="M40 60H640M40 170H640M40 280H640M40 390H640"/></g>
+   <path id="chartArea" d="M50 380 L180 300 L300 335 L440 190 L610 70 L610 400 L50 400Z" fill="rgba(36,209,139,.22)"/>
+   <path id="chartLine" d="M50 380 L180 300 L300 335 L440 190 L610 70" fill="none" stroke="#24d18b" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+   <g fill="#fff" stroke="#24d18b" stroke-width="8"><circle cx="50" cy="380" r="17"/><circle cx="180" cy="300" r="17"/><circle cx="300" cy="335" r="17"/><circle cx="440" cy="190" r="17"/><circle id="peakDot" cx="610" cy="70" r="22" fill="#e9b84c"/></g>
+  </svg>
+  <div class="bars"><div class="barCol" style="height:110px;background:#3977c9"></div><div class="barCol" style="height:180px;background:#24d18b"></div><div class="barCol" style="height:245px;background:#e9b84c"></div><div class="barCol" style="height:325px;background:#5eead4"></div></div>
+ </div><div id="peakRing"></div>
+</section>
+
+<section class="scene" id="s3">
+ <div class="panel" id="eqPanel"><div class="lab" style="text-align:left">AVAILABLE TO SPEND</div>
+  <div class="eqRow"><div class="eqCard" id="eqA" style="background:linear-gradient(160deg,#0d9488,#065f5b)">$500</div><div class="eqOp">+</div><div class="eqCard" id="eqB" style="background:linear-gradient(160deg,#e9b84c,#92600a);color:#231a00">$300</div></div>
+  <div style="text-align:center;font-size:88px;font-weight:900;color:#ffe1a0;margin-top:26px">=</div>
+  <div class="eqCard" id="eqC" style="background:linear-gradient(160deg,#134e4a,#082f2e);border:5px solid #2dd4bf;font-size:150px;margin-top:10px">$800</div>
+  <div style="text-align:center;margin-top:34px"><span class="pill" style="background:rgba(255,255,255,.13);border:3px solid #e9b84c;color:#ffe1a0">RELEASE VARIES BY BANK</span></div>
+ </div>
+ <div id="poolLab">AVAILABLE POOL</div><div id="pool"><div id="poolFill"></div></div>
+ <div class="coin s3coin" style="left:945px;top:1150px;width:104px;height:104px;font-size:44px">$</div>
+ <div class="coin s3coin" style="left:850px;top:1120px;width:84px;height:84px;font-size:36px">$</div>
+</section>
+
+<section class="scene" id="s4">
+ <div id="terminal"><div class="lab">PAYMENT</div>
+  <div id="termScreen" style="margin-top:34px"><div style="font-size:38px;font-weight:900;letter-spacing:5px">AMOUNT</div><div id="termAmt">$42</div></div>
+  <div id="slot"></div>
+  <div class="keys"><div class="key">1</div><div class="key">2</div><div class="key">3</div><div class="key">4</div><div class="key">5</div><div class="key">6</div><div class="key">7</div><div class="key">8</div><div class="key">9</div></div>
+ </div>
+ <div class="flowArrow" id="flow1" style="top:360px">➜</div>
+ <div class="flowArrow" id="flow2" style="top:540px">➜</div>
+ <div class="coin" id="payCoin" style="left:615px;top:430px;width:120px;height:120px;font-size:50px">$</div>
+ <div id="approved">APPROVED ✓</div>
+</section>
+
+<section class="scene" id="s5">
+ <div class="panel" id="fullPanel"><div class="lab" style="text-align:left">DETAILED CHART</div>
+  <div id="fullNum">+24%</div>
+  <svg width="866" height="430" viewBox="0 0 866 430">
+   <g stroke="rgba(255,255,255,.18)" stroke-width="3"><path d="M40 60H840M40 170H840M40 280H840M40 390H840"/></g>
+   <path d="M55 385 L230 300 L390 340 L580 185 L800 65 L800 405 L55 405Z" fill="rgba(36,209,139,.22)"/>
+   <path id="fullLine" d="M55 385 L230 300 L390 340 L580 185 L800 65" fill="none" stroke="#24d18b" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+   <g fill="#fff" stroke="#24d18b" stroke-width="8"><circle cx="55" cy="385" r="18"/><circle cx="230" cy="300" r="18"/><circle cx="390" cy="340" r="18"/><circle cx="580" cy="185" r="18"/><circle cx="800" cy="65" r="23" fill="#e9b84c"/></g>
+  </svg>
+  <div class="cmpRow"><div class="cmpLab" style="color:#5eead4">LEDGER</div><div class="cmpBar" id="cmpA" style="width:866px;background:linear-gradient(90deg,#0d9488,#14b8a6)">$2,000</div></div>
+  <div class="cmpRow"><div class="cmpLab" style="color:#e9b84c">AVAILABLE</div><div class="cmpBar" id="cmpB" style="width:400px;background:linear-gradient(90deg,#92600a,#e9b84c);color:#231a00">$800</div></div>
+ </div>
+</section>
+
+<section class="scene" id="s6">
+ <div id="target"></div>
+ <div class="coin" style="left:270px;top:355px;width:150px;height:150px;font-size:62px">$</div>
+ <img id="logo" src="/logo.webp" alt="WealthCraft logo">
+ <div id="cta"><span class="pill" style="background:#24d18b;color:#04240f">FOLLOW</span><span class="pill" style="background:#e9b84c;color:#231a00">SUBSCRIBE</span></div>
+</section>
+
+<div id="samwrap"></div><div id="capband"></div>
+<div id="cap"><span id="capText"></span></div>
+<div id="disc">⚠️ Disclaimer: 📚 Educational only — not financial advice. Sam is a fictional character. 🎓</div>
+
+<script type="module">
+import { characterMarkup } from '../src/sam-svg.js';
+import { createSamRig, resetSam } from '../src/sam-rig.js';
+import { makeTimeline, tweenState, fromToState, setState, initTransform, applyTransform } from '../src/sam-geometry.js';
+import { samWalk } from '../src/sam-movement.js';
+import { samWave, samPoint, samCelebrate, burst } from '../src/sam-animations.js';
+import { samCount, attachProp } from '../src/sam-interactions.js';
+import { applyPose, armTo } from '../src/sam-poses.js';
+import { setExpression, samBlink } from '../src/sam-expressions.js';
+import { createProp } from '../src/sam-props.js';
+import { setHand } from '../src/sam-hands.js';
+
+const uid='sam';
+document.getElementById('samwrap').innerHTML = `
+<svg data-part="stage" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <linearGradient id="${uid}-skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD9B0"/><stop offset=".55" stop-color="#FFC794"/><stop offset="1" stop-color="#F7AE74"/></linearGradient>
+  <linearGradient id="${uid}-blazer" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A4A7F"/><stop offset=".5" stop-color="#1D3866"/><stop offset="1" stop-color="#13294D"/></linearGradient>
+  <linearGradient id="${uid}-trousers" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4A5568"/><stop offset=".5" stop-color="#374151"/><stop offset="1" stop-color="#232B36"/></linearGradient>
+  <linearGradient id="${uid}-shoe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A97443"/><stop offset="1" stop-color="#6E4423"/></linearGradient>
+  <radialGradient id="${uid}-shadow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+ </defs>
+ <g data-part="propBack"></g>${characterMarkup(uid)}
+<g id="sideSam" opacity="0">
+ <ellipse id="sideShadow" cx="200" cy="832" rx="118" ry="17" fill="url(#sam-shadow)"/>
+ <!-- far arm + far leg (darker, behind torso) -->
+ <g id="sideFarThigh"><path d="M176,440 L224,440 L216,622 L184,622Z" fill="#232B36" stroke="#111827" stroke-width="3"/>
+  <g id="sideFarShin"><path d="M184,606 L216,606 L212,788 L188,788Z" fill="#232B36" stroke="#111827" stroke-width="3"/>
+   <g id="sideFarFoot"><path d="M184,778 L214,778 L258,800 Q282,812 268,824 L176,824 Q162,806 184,778Z" fill="#54300F" stroke="#3E2008" stroke-width="3"/></g></g></g>
+ <g id="sideFarUpperArm"><path d="M196,252 Q178,310 190,362" fill="none" stroke="#0E1E38" stroke-width="48" stroke-linecap="round"/><path d="M196,252 Q178,310 190,362" fill="none" stroke="#162E52" stroke-width="40" stroke-linecap="round"/>
+  <g id="sideFarForearm"><path d="M190,352 L198,438" stroke="#162E52" stroke-width="38" stroke-linecap="round"/>
+   <g id="sideFarHand"><path d="M186,432 Q182,462 196,474 Q212,478 216,458 L210,430Z" fill="#F7AE74" stroke="#D98E55" stroke-width="2"/><path d="M196,448 L197,466 M206,446 L207,462" stroke="#C97F45" stroke-width="2"/></g></g></g>
+ <!-- torso side profile: blazer, shirt front, pocket square, belt -->
+ <g id="sideTorso">
+  <path d="M158,214 Q196,192 238,214 Q262,250 258,340 L250,452 L150,452 Q138,330 158,214Z" fill="url(#sam-blazer)" stroke="#0E1E38" stroke-width="4"/>
+  <path d="M226,208 L258,300 L246,452 L214,452 L218,300Z" fill="#FFFFFF"/>
+  <path d="M226,208 L258,300 L228,286 L206,226Z" fill="#162E52"/>
+  <rect x="228" y="322" width="30" height="22" fill="#E9B84C" transform="rotate(4 243 333)"/>
+  <path d="M148,424 L252,424 L252,452 L148,452Z" fill="#13294D"/>
+  <path d="M148,444 L252,444 L252,464 L148,464Z" fill="#54300F"/>
+  <rect x="226" y="445" width="26" height="17" rx="3" fill="none" stroke="#E9B84C" stroke-width="4"/>
+ </g>
+ <!-- near leg -->
+ <g id="sideNearThigh"><path d="M172,440 L228,440 L220,624 L180,624Z" fill="url(#sam-trousers)" stroke="#1F2937" stroke-width="3"/>
+  <path d="M196,470 Q192,545 196,610" stroke="#9AA7B5" stroke-width="6" fill="none" opacity=".5" stroke-linecap="round"/>
+  <g id="sideNearShin"><path d="M180,608 L220,608 L216,790 L184,790Z" fill="url(#sam-trousers)" stroke="#1F2937" stroke-width="3"/>
+   <g id="sideNearFoot"><path d="M182,778 L216,778 L266,800 Q294,813 278,826 L174,826 Q158,806 182,778Z" fill="url(#sam-shoe)" stroke="#54300F" stroke-width="3"/><path d="M210,790 L232,800 M224,786 L244,796" stroke="#54300F" stroke-width="4" stroke-linecap="round"/></g></g></g>
+ <!-- near arm -->
+ <g id="sideNearUpperArm"><path d="M214,252 Q232,308 222,364" fill="none" stroke="#0E1E38" stroke-width="52" stroke-linecap="round"/><path d="M214,252 Q232,308 222,364" fill="none" stroke="url(#sam-blazer)" stroke-width="44" stroke-linecap="round"/>
+  <g id="sideNearForearm"><path d="M222,354 L214,442" stroke="url(#sam-blazer)" stroke-width="42" stroke-linecap="round"/>
+   <rect x="192" y="424" width="46" height="22" rx="9" fill="#162E52" transform="rotate(4 215 435)"/>
+   <g id="sideNearHand"><path d="M198,440 Q194,472 210,484 Q228,488 232,466 L226,438Z" fill="url(#sam-skin)" stroke="#D98E55" stroke-width="2"/><path d="M208,456 L209,476 M219,454 L220,472" stroke="#C97F45" stroke-width="2"/><path d="M228,452 Q240,458 234,470" fill="none" stroke="#D98E55" stroke-width="3"/></g></g></g>
+ <!-- head side profile facing right, H12 slick back -->
+ <g id="sideHead">
+  <path d="M188,168 L224,168 L228,222 Q206,234 186,220Z" fill="url(#sam-skin)"/>
+  <path d="M150,92 C150,52 182,30 216,36 C248,42 264,68 262,98 L276,122 Q282,134 268,138 L260,142 Q264,156 254,162 Q258,178 242,188 C218,202 182,196 164,172 C150,152 148,122 150,92Z" fill="#FFC794" stroke="#E8A06A" stroke-width="3"/>
+  <circle cx="196" cy="124" r="14" fill="#FFC794" stroke="#E8A06A" stroke-width="2"/><path d="M192,117 Q199,124 192,132" fill="none" stroke="#E8A06A" stroke-width="2.4"/>
+  <ellipse cx="238" cy="118" rx="7" ry="10" fill="#2B1A0C"/><circle cx="240" cy="114" r="2.4" fill="#fff"/>
+  <path d="M222,98 Q240,90 256,97" fill="none" stroke="#54300F" stroke-width="6" stroke-linecap="round"/>
+  <path id="sideLid" d="M228,112 Q238,106 248,112" fill="none" stroke="#2B1A0C" stroke-width="5" stroke-linecap="round" opacity="0"/>
+  <ellipse cx="228" cy="146" rx="13" ry="9" fill="#F49B7A" opacity=".55"/>
+  <circle cx="222" cy="140" r="2.2" fill="#C47B4A"/><circle cx="233" cy="144" r="2" fill="#C47B4A"/>
+  <path d="M238,166 Q250,174 260,164" fill="none" stroke="#8A3B2A" stroke-width="5" stroke-linecap="round"/>
+  <path d="M146,132 C132,58 164,18 214,16 C258,14 282,44 274,92 L262,84 C240,58 198,54 172,76 C156,90 150,110 150,134Z" fill="#6E4423" stroke="#4A2A0E" stroke-width="3"/>
+  <path d="M168,62 C188,38 222,30 252,40 M182,66 C200,46 228,40 254,48" fill="none" stroke="#A97443" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+ </g>
+</g>
+<g data-part="propFront"></g><g data-part="effects"></g>
+</svg>`;
+const sam = createSamRig(document.querySelector('#samwrap svg'));
+sam.uid = uid;
+sam.shadow.setAttribute('cx','0'); sam.shadow.setAttribute('cy','0');
+initTransform(sam.shadow,200,830,{opacity:1});
+const addSub=(child,at)=>{ tl.add(child,at); child.paused(false); };
+// Natural front/3-4 walk: short steps, leg lift via knee bend (no scissor crossing),
+// opposite arm swing, torso/head sway, bob + shadow sync, settle at end.
+function naturalWalk(fromX,toX,y,dur=2.2,steps=6){
+  const w=makeTimeline({paused:true});
+  w.call(()=>{setHand(sam,'left','relaxed');setHand(sam,'right','relaxed');},null,0);
+  fromToState(w,sam.root,{x:fromX,y,opacity:1},{x:toX,y},0,dur,'none');
+  const step=dur/steps;
+  for(let i=0;i<steps;i++){
+    const at=i*step, liftLeft=i%2===0, ph=liftLeft?1:-1;
+    // forward leg swings toward travel, back leg trails; swing knee bends, foot lifts
+    tweenState(w,sam.leftThigh,{r:liftLeft?-16:10},at,step,'sine.inOut');
+    tweenState(w,sam.rightThigh,{r:liftLeft?10:-16},at,step,'sine.inOut');
+    tweenState(w,sam.leftShin,{r:liftLeft?42:3},at,step*.55,'sine.out');
+    tweenState(w,sam.leftShin,{r:3},at+step*.55,step*.45,'sine.in');
+    tweenState(w,sam.rightShin,{r:liftLeft?-3:-42},at,step*.55,'sine.out');
+    tweenState(w,sam.rightShin,{r:-3},at+step*.55,step*.45,'sine.in');
+    tweenState(w,sam.leftFoot,{r:liftLeft?-14:6},at,step,'sine.inOut');
+    tweenState(w,sam.rightFoot,{r:liftLeft?-6:14},at,step,'sine.inOut');
+    // opposite arm swing (right arm forward when left leg forward)
+    tweenState(w,sam.leftUpperArm,{r:liftLeft?13:-19},at,step,'sine.inOut');
+    tweenState(w,sam.rightUpperArm,{r:liftLeft?19:-13},at,step,'sine.inOut');
+    tweenState(w,sam.leftForearm,{r:liftLeft?-18:-2},at,step,'sine.inOut');
+    tweenState(w,sam.rightForearm,{r:liftLeft?2:18},at,step,'sine.inOut');
+    tweenState(w,sam.leftHand.group,{r:-168},at,step);
+    tweenState(w,sam.rightHand.group,{r:168},at,step);
+    // bob: lowest at contact (step start/end), rise mid-step; shadow shrinks/fades on rise
+    tweenState(w,sam.root,{y:y-14},at,step*.5,'sine.out');
+    tweenState(w,sam.root,{y},at+step*.5,step*.5,'sine.in');
+    tweenState(w,sam.shadow,{sx:.86,sy:.86,opacity:.72},at,step*.5,'sine.out');
+    tweenState(w,sam.shadow,{sx:1,sy:1,opacity:1},at+step*.5,step*.5,'sine.in');
+    tweenState(w,sam.torso,{r:2.2*ph,x:200+5*ph},at,step,'sine.inOut');
+    tweenState(w,sam.head,{r:-1.5*ph},at,step,'sine.inOut');
+  }
+  const e=dur;
+  for(const side of ['left','right']){
+    tweenState(w,sam[side+'Thigh'],{r:0},e,.24,'sine.out');
+    tweenState(w,sam[side+'Shin'],{r:0},e,.24,'sine.out');
+    tweenState(w,sam[side+'Foot'],{r:0},e,.24,'sine.out');
+    tweenState(w,sam[side+'UpperArm'],{r:side==='left'?-4:4},e,.24,'sine.out');
+    tweenState(w,sam[side+'Forearm'],{r:side==='left'?6:-6},e,.24,'sine.out');
+  }
+  tweenState(w,sam.torso,{r:0,x:200},e,.26,'sine.out');
+  tweenState(w,sam.head,{r:0},e,.26,'sine.out');
+  tweenState(w,sam.shadow,{sx:1,sy:1,opacity:1},e,.2);
+  return w;
+}
+
+// Continuous natural activity: Sam is never frozen still while on screen.
+// Breathing bob, torso/head sway, free-arm gesture beats and blinks,
+// while the motion graphics remain the hero.
+function alive(at,baseX,baseY,freeSide='left',beats=3){
+  const s=freeSide==='left'?-1:1;
+  for(let i=0;i<beats;i++){
+    const t=at+i*.62, ph=i%2?1:-1;
+    tweenState(tl,sam.root,{x:baseX+7*ph,y:baseY-7},t,.31,'sine.inOut');
+    tweenState(tl,sam.root,{x:baseX,y:baseY},t+.31,.31,'sine.inOut');
+    tweenState(tl,sam.torso,{r:2.4*ph},t,.62,'sine.inOut');
+    tweenState(tl,sam.head,{r:-3.2*ph},t,.62,'sine.inOut');
+    tweenState(tl,sam[freeSide+'UpperArm'],{r:s*(-34-14*(i%2))},t,.31,'sine.inOut');
+    tweenState(tl,sam[freeSide+'Forearm'],{r:s*(-52+20*(i%2))},t,.31,'sine.inOut');
+    tweenState(tl,sam[freeSide+'UpperArm'],{r:s*4},t+.31,.31,'sine.inOut');
+    tweenState(tl,sam[freeSide+'Forearm'],{r:s*-6},t+.31,.31,'sine.inOut');
+  }
+  addSub(samBlink(sam),at+.45);
+  if(beats>2) addSub(samBlink(sam),at+1.55);
+}
+const G = window.gsap;
+const tl = makeTimeline({ paused:true });
+const cap = document.getElementById('capText');
+const setCap = (t,at)=>tl.call(()=>cap.textContent=t,null,at);
+function place(x,y,scale=1.02,expr='smiling',opacity=1){
+  sam.home={x,y,sx:scale,sy:scale}; resetSam(sam,{expression:expr});
+  setState(sam.root,{x,y,sx:scale,sy:scale,opacity,r:0});
+  setState(sam.shadow,{x:200,y:830,sx:1,sy:1,opacity:1});
+}
+// Sam always leaves cleanly through his peek edge BEFORE graphics change.
+// No teleport, ghost, duplicate or panel overlap at any scene transition.
+function samExit(to,at,dur=.42){
+  applyPose(tl,sam,'neutral',{at,duration:.24});
+  tweenState(tl,sam.root,to,at,dur,'power2.in');
+}
+function rootFromTo(el,from,to,at,dur,ease='power3.out'){
+  tl.fromTo(el._sam,{...from},{...to,duration:dur,ease,immediateRender:false,onUpdate:()=>applyTransform(el)},at);
+}
+const show=(id,at,from={})=>{
+  tl.set(id,{visibility:'visible'},at);
+  tl.fromTo(id,{opacity:0,...from},{opacity:1,x:0,y:0,scale:1,rotation:0,duration:.55,ease:'power3.out',immediateRender:false},at);
+};
+const hide=(id,at,to={opacity:0})=>tl.to(id,{...to,duration:.4,ease:'power2.in'},at);
+const counter=(id,from,to,at,dur,fmt)=>{
+  const o={v:from}, el=document.querySelector(id);
+  tl.to(o,{v:to,duration:dur,ease:'power2.out',onUpdate:()=>el.textContent=fmt(o.v)},at);
+};
+const money=v=>'$'+Math.round(v).toLocaleString('en-US');
+
+
+// True side-profile walk along the road: legs swing front-and-back,
+// knee bends only in swing phase, foot lift/contact/roll, opposite arm
+// swing, bob/lean/shadow sync. Stride matched to travel (no sliding).
+const sideEl=id=>document.getElementById(id);
+const sideJoints={};
+[['sideSam',0,0],['sideTorso',200,455],['sideHead',205,205],
+ ['sideNearThigh',200,455],['sideNearShin',200,620],['sideNearFoot',200,786],
+ ['sideFarThigh',200,455],['sideFarShin',200,620],['sideFarFoot',200,786],
+ ['sideNearUpperArm',214,258],['sideNearForearm',222,360],['sideNearHand',214,442],
+ ['sideFarUpperArm',196,258],['sideFarForearm',190,358],['sideFarHand',198,438]
+].forEach(([id,x,y])=>{const el=sideEl(id);el._side={x,y,r:0,sx:1,sy:1,opacity:id==='sideSam'?0:1};sideJoints[id]=el;});
+function sideApply(el){const q=el._side;
+ // Joint groups contain absolute character coordinates: rotate/scale
+ // around the exact pivot, never offset the body part.
+ const tr=el.id==='sideSam'
+  ? `translate(${q.x} ${q.y}) rotate(${q.r}) scale(${q.sx} ${q.sy})`
+  : `translate(${q.x} ${q.y}) rotate(${q.r}) scale(${q.sx} ${q.sy}) translate(${-q.x} ${-q.y})`;
+ el.setAttribute('transform',tr);el.setAttribute('opacity',q.opacity);}
+Object.values(sideJoints).forEach(sideApply);
+function sideTween(id,to,at,dur,ease='sine.inOut'){const el=sideJoints[id];
+ tl.to(el._side,{...to,duration:dur,ease,onUpdate:()=>sideApply(el)},at);}
+function sideWalk(at=0.05,dur=1.75){
+ const fromX=-540,toX=-30,y=430,steps=4,step=dur/steps;
+ tl.call(()=>{sideJoints.sideSam._side.opacity=1;sideApply(sideJoints.sideSam);},null,at);
+ sideTween('sideSam',{x:fromX,y,sx:1.02,sy:1.02,opacity:1},at,0.01,'none');
+ sideTween('sideSam',{x:toX},at,dur,'none');
+ tl.fromTo('#roadDashes',{x:0},{x:-570,duration:dur,ease:'none',immediateRender:false},at);
+ for(let i=0;i<steps;i++){
+  const t=at+i*step, nearFwd=i%2===0;
+  // thigh front-and-back swing +-23deg, opposite phases
+  sideTween('sideNearThigh',{r:nearFwd?-23:23},t,step);
+  sideTween('sideFarThigh',{r:nearFwd?23:-23},t,step);
+  // knee bends only while that leg swings forward (lift), straight at contact
+  sideTween('sideNearShin',{r:nearFwd?46:4},t,step*.55,'sine.out');
+  sideTween('sideNearShin',{r:4},t+step*.55,step*.45,'sine.in');
+  sideTween('sideFarShin',{r:nearFwd?4:-46},t,step*.55,'sine.out');
+  sideTween('sideFarShin',{r:-4},t+step*.55,step*.45,'sine.in');
+  // foot roll: toe-off / heel contact
+  sideTween('sideNearFoot',{r:nearFwd?-16:12},t,step);
+  sideTween('sideFarFoot',{r:nearFwd?12:-16},t,step);
+  // opposite arm swing
+  sideTween('sideNearUpperArm',{r:nearFwd?24:-24},t,step);
+  sideTween('sideFarUpperArm',{r:nearFwd?-24:24},t,step);
+  sideTween('sideNearForearm',{r:nearFwd?-26:-8},t,step);
+  sideTween('sideFarForearm',{r:nearFwd?-8:-26},t,step);
+  // bob + lean + head counter-sway; shadow syncs
+  sideTween('sideSam',{y:y-13},t,step*.5,'sine.out');
+  sideTween('sideSam',{y},t+step*.5,step*.5,'sine.in');
+  sideTween('sideTorso',{r:5+(nearFwd?1.6:-1.6)},t,step);
+  sideTween('sideHead',{r:-3+(nearFwd?-1.4:1.4)},t,step);
+ }
+ const e=at+dur;
+ for(const id of ['sideNearThigh','sideFarThigh','sideNearShin','sideFarShin','sideNearFoot','sideFarFoot','sideNearUpperArm','sideFarUpperArm','sideNearForearm','sideFarForearm'])
+   sideTween(id,{r:0},e,.24,'sine.out');
+ sideTween('sideTorso',{r:0},e,.26,'sine.out');
+ sideTween('sideHead',{r:0},e,.26,'sine.out');
+ sideTween('sideSam',{x:toX,y},e,.2,'sine.out');
+ tl.to('#sideLid',{opacity:1,duration:.07,yoyo:true,repeat:1},at+1.05);
+ return e;
+}
+/* ---------- S1 0-3.6 side-walk in on road, ledger hero right ---------- */
+tl.call(()=>place(-30,430,1.02,'happy',0),null,0);
+setCap('Bank shows $2,000 in the ledger',0);
+tl.to('#disc',{opacity:1,duration:.35},0.15);
+show('#s1',0.1,{x:260,scale:.94});
+sideWalk(0.05,1.75);
+// turn side -> front explainer at settle (squeeze crossfade, no teleport)
+sideTween('sideSam',{sx:.14,opacity:0},1.9,.18,'power2.in');
+rootFromTo(sam.root,{x:56,y:430,sx:.14,sy:1.02,opacity:1},{x:-30,y:430,sx:1.02,sy:1.02,opacity:1},1.98,.34,'power2.out');
+tl.to('#road',{opacity:0,duration:.5},2.15);
+counter('#ledgerNum',0,2000,0.7,1.9,money);
+tl.to('#seg500',{width:145,duration:.7,ease:'power2.out'},0.9);
+tl.to('#seg1500',{width:435,duration:1.15,ease:'power2.out'},1.35);
+tl.fromTo('#checkCard',{x:420,y:260,rotation:8,opacity:0},{x:0,y:0,rotation:-4,opacity:1,duration:.75,ease:'back.out(1.4)'},1.15);
+tl.fromTo('.s1coin',{y:-190,opacity:0},{y:0,opacity:1,duration:.7,stagger:.14,ease:'bounce.out'},1.9);
+tl.fromTo('#eq1',{y:70,opacity:0,scale:.85},{y:0,opacity:1,scale:1,duration:.55,ease:'back.out(1.8)'},2.45);
+addSub(samWave(sam,'right',{paused:true}),1.95);
+alive(1.85,-30,430,'left',2);
+tl.to('#s1',{scale:1.045,duration:1.4,ease:'sine.inOut',transformOrigin:'72% 50%'},2.2);
+tl.to('#disc',{opacity:0,duration:.35},2.0);
+
+samExit({x:-460,y:430},3.12,.46);
+hide('#s1',3.6,{opacity:0,x:-220});
+/* ---------- S2 3.6-7 Sam peeks RIGHT, chart hero left ---------- */
+tl.call(()=>{place(1120,390,1.02,'curious',0);},null,3.65);
+setCap('Sam peeks in — growth is climbing',3.7);
+show('#s2',3.75,{x:-280,scale:.94});
+rootFromTo(sam.root,{x:1120,y:390,opacity:1},{x:832,y:390,opacity:1},3.8,.75);
+addSub(samPoint(sam,'left',null,{side:'left',paused:true}),4.35);
+counter('#growthNum',0,24,4.0,1.7,v=>'+'+Math.round(v)+'%');
+const line=document.getElementById('chartLine'), L=line.getTotalLength();
+line.style.strokeDasharray=L; line.style.strokeDashoffset=L;
+tl.to(line,{strokeDashoffset:0,duration:1.8,ease:'power2.inOut'},4.0);
+tl.fromTo('#chartArea',{opacity:0},{opacity:1,duration:1.2},4.7);
+tl.fromTo('.barCol',{scaleY:0,transformOrigin:'50% 100%'},{scaleY:1,duration:.75,stagger:.16,ease:'back.out(1.6)'},4.55);
+tl.fromTo('#peakRing',{scale:.4,opacity:0},{scale:1,opacity:1,duration:.55,ease:'back.out(2)'},5.75);
+tl.to('#peakRing',{scale:1.14,duration:.4,yoyo:true,repeat:1,ease:'sine.inOut'},6.3);
+alive(4.55,832,390,'right',3);
+tl.to('#s2',{scale:1.04,duration:1.5,ease:'sine.inOut',transformOrigin:'38% 50%'},5.4);
+
+samExit({x:1140,y:390},6.52,.46);
+hide('#s2',7.0,{opacity:0,y:-200});
+/* ---------- S3 7-10.2 Sam peeks BOTTOM-left, equation hero ---------- */
+tl.call(()=>place(-95,1520,1.02,'happy',0),null,7.05);
+setCap('Count it: $500 plus $300 is $800',7.1);
+show('#s3',7.15,{y:260,scale:.94});
+rootFromTo(sam.root,{x:-95,y:1520,opacity:1},{x:-95,y:930,opacity:1},7.2,.7);
+addSub(samCount(sam,3,{side:'right',paused:true}),7.75);
+tl.fromTo('#eqA',{x:-160,opacity:0},{x:0,opacity:1,duration:.55,ease:'back.out(1.7)'},7.45);
+tl.fromTo('#eqB',{x:160,opacity:0},{x:0,opacity:1,duration:.55,ease:'back.out(1.7)'},7.95);
+tl.fromTo('#eqC',{scale:.55,opacity:0},{scale:1,opacity:1,duration:.65,ease:'back.out(1.9)'},8.55);
+tl.to('#poolFill',{height:'82%',duration:1.15,ease:'power2.out'},8.75);
+tl.fromTo('.s3coin',{y:-260,opacity:0},{y:0,opacity:1,duration:.75,stagger:.16,ease:'bounce.out'},8.9);
+alive(7.95,-95,930,'left',3);
+tl.to('#s3',{scale:1.04,duration:1.3,ease:'sine.inOut',transformOrigin:'68% 45%'},8.8);
+
+samExit({x:-95,y:1540},9.68,.48);
+hide('#s3',10.2,{opacity:0,x:220});
+/* ---------- S4 10.2-13.6 Sam peeks RIGHT edge, terminal hero left ---------- */
+tl.call(()=>{
+  place(1140,430,1.02,'confident',0);
+  const card=createProp('credit-card',{x:0,y:-40,scale:.62,rotation:38});
+  attachProp(sam,'left',card,{x:0,y:-40,scale:.62,rotation:38});
+},null,10.25);
+setCap('Swipe the card — payment approved',10.3);
+show('#s4',10.35,{x:-300,rotation:-2});
+rootFromTo(sam.root,{x:1140,y:430,opacity:1},{x:715,y:430,opacity:1},10.42,.62);
+applyPose(tl,sam,'swipe',{at:11.08,duration:.42,side:'left'});
+tweenState(tl,sam.leftUpperArm,{r:88},11.52,.36,'power2.out');
+tweenState(tl,sam.leftForearm,{r:16},11.52,.36,'power2.out');
+tweenState(tl,sam.leftUpperArm,{r:50},11.9,.48,'power2.inOut');
+tweenState(tl,sam.leftForearm,{r:-92},11.9,.48,'power2.inOut');
+tl.fromTo('#flow1,#flow2',{x:-70,opacity:0},{x:0,opacity:1,duration:.5,stagger:.18,ease:'power2.out'},11.65);
+tl.fromTo('#payCoin',{x:-120,opacity:0},{x:55,opacity:1,duration:.75,ease:'power2.out'},11.8);
+tl.to('#slot',{boxShadow:'0 0 70px rgba(45,212,191,.95)',duration:.3},12.25);
+tl.fromTo('#approved',{opacity:0,scale:1.7,rotation:-18},{opacity:1,scale:1,rotation:-8,duration:.45,ease:'back.out(1.8)'},12.45);
+applyPose(tl,sam,'hold-up',{at:12.75,duration:.42,side:'left'});
+alive(11.15,715,430,'right',3);
+tl.to('#s4',{scale:1.04,duration:1.3,ease:'sine.inOut',transformOrigin:'32% 50%'},12.1);
+
+samExit({x:1140,y:430},13.12,.46);
+hide('#s4',13.6,{opacity:0,scale:.92});
+/* ---------- S5 13.6-16.8 Sam removed, full-frame detail ---------- */
+tl.call(()=>{place(340,430,1.02,'smiling',0);},null,13.65);
+setCap('Detailed chart — full frame, no Sam',13.7);
+show('#s5',13.75,{scale:.9,y:120});
+const fl=document.getElementById('fullLine'), FL=fl.getTotalLength();
+fl.style.strokeDasharray=FL; fl.style.strokeDashoffset=FL;
+tl.to(fl,{strokeDashoffset:0,duration:1.7,ease:'power2.inOut'},14.0);
+counter('#fullNum',0,24,14.0,1.6,v=>'+'+Math.round(v)+'%');
+tl.fromTo('#cmpA',{scaleX:0,transformOrigin:'0% 50%'},{scaleX:1,duration:.85,ease:'power3.out'},14.75);
+tl.fromTo('#cmpB',{scaleX:0,transformOrigin:'0% 50%'},{scaleX:1,duration:.85,ease:'power3.out'},15.15);
+tl.to('#s5',{scale:1.05,duration:1.6,ease:'sine.inOut',transformOrigin:'50% 45%'},15.0);
+
+/* ---------- S6 16.8-20 Sam jumps from ABOVE, lands on ground ---------- */
+hide('#s5',16.8,{opacity:0,y:-220});
+tl.call(()=>place(700,-700,1.0,'excited',0),null,16.85);
+setCap('Follow WealthCraft for smart money',16.9);
+show('#s6',16.95,{x:-260,scale:.94});
+tl.fromTo('#target',{scale:.45,rotation:-35,opacity:0},{scale:1,rotation:0,opacity:1,duration:.8,ease:'back.out(1.6)'},17.05);
+tl.fromTo('#logo',{y:260,opacity:0,scale:.8},{y:0,opacity:1,scale:1,duration:.7,ease:'back.out(1.6)'},17.55);
+// Drop with arms up and legs trailing; ground shadow stays at y=1260 and
+// grows/darkens as Sam falls (shadow counter-moves inside the root).
+applyPose(tl,sam,'celebrate',{at:16.98,duration:.25});
+tweenState(tl,sam.leftThigh,{r:14},16.98,.25); tweenState(tl,sam.rightThigh,{r:-14},16.98,.25);
+tweenState(tl,sam.leftShin,{r:-24},16.98,.25); tweenState(tl,sam.rightShin,{r:24},16.98,.25);
+rootFromTo(sam.root,{x:700,y:-700,sx:1,sy:1,opacity:1},{x:700,y:430,sx:1,sy:1,opacity:1},17.0,.82,'power2.in');
+rootFromTo(sam.shadow,{x:200,y:1960,sx:.35,sy:.35,opacity:.12},{x:200,y:830,sx:1,sy:1,opacity:1},17.0,.82,'power2.in');
+// Land: knee bend + squash settle, feet planted on ground (root y=430).
+tweenState(tl,sam.root,{x:694,y:452,sx:1.03,sy:.965},17.82,.16,'power2.out');
+tweenState(tl,sam.leftThigh,{r:18},17.82,.16); tweenState(tl,sam.rightThigh,{r:-18},17.82,.16);
+tweenState(tl,sam.leftShin,{r:-30},17.82,.16); tweenState(tl,sam.rightShin,{r:30},17.82,.16);
+tweenState(tl,sam.leftFoot,{r:10},17.82,.16); tweenState(tl,sam.rightFoot,{r:-10},17.82,.16);
+tweenState(tl,sam.torso,{r:5},17.82,.16); tweenState(tl,sam.head,{r:-4},17.82,.16);
+tweenState(tl,sam.root,{x:700,y:424,sx:.995,sy:1.012},17.98,.2,'sine.out');
+tweenState(tl,sam.root,{x:700,y:430,sx:1,sy:1},18.18,.22,'sine.inOut');
+tweenState(tl,sam.leftThigh,{r:0},17.98,.3); tweenState(tl,sam.rightThigh,{r:0},17.98,.3);
+tweenState(tl,sam.leftShin,{r:0},17.98,.3); tweenState(tl,sam.rightShin,{r:0},17.98,.3);
+tweenState(tl,sam.leftFoot,{r:0},17.98,.3); tweenState(tl,sam.rightFoot,{r:0},17.98,.3);
+tweenState(tl,sam.torso,{r:0},17.98,.3); tweenState(tl,sam.head,{r:0},17.98,.3);
+addSub(samCelebrate(sam,{paused:true,y:430,burstX:900,burstY:360}),18.32);
+tl.fromTo('#cta span',{y:90,opacity:0},{y:0,opacity:1,duration:.55,stagger:.16,ease:'back.out(1.9)'},18.35);
+tl.to('#disc',{opacity:1,duration:.4},18.0);
+for(let i=0;i<3;i++){const t=18.35+i*.5,ph=i%2?1:-1;
+ tweenState(tl,sam.head,{r:4*ph},t,.5,'sine.inOut');
+ tweenState(tl,sam.torso,{r:2.5*ph},t,.5,'sine.inOut');
+ tweenState(tl,sam.rightHand.group,{r:150+28*ph},t,.25,'sine.inOut');
+ tweenState(tl,sam.rightForearm,{r:-20-16*ph},t,.25,'sine.inOut');}
+addSub(samBlink(sam),19.35);
+tl.to({},{duration:.05},19.95);
+
+window.__tl=tl; window.__sam=sam; window.__ready=true;
+</script></body></html>

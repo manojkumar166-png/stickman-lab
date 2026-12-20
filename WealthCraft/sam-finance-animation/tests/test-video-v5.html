@@ -1,0 +1,257 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<script src="../vendor/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'DejaVu Sans',Arial,sans-serif}
+body{width:1080px;height:1920px;overflow:hidden;background:#071a14;color:#fff;position:relative}
+#bg{position:absolute;inset:0;background:radial-gradient(900px 760px at 92% 0%,rgba(233,184,76,.28),transparent 58%),radial-gradient(900px 900px at 0% 88%,rgba(38,190,145,.24),transparent 60%),linear-gradient(155deg,#0d2f24,#071a14 58%,#04100c)}
+#diag{position:absolute;inset:-300px;background:repeating-linear-gradient(115deg,transparent 0 118px,rgba(255,244,214,.045) 118px 122px,transparent 122px 240px)}
+#ribbon{position:absolute;left:-180px;top:1180px;width:1500px;height:210px;background:linear-gradient(90deg,#e9b84c,#f7dc8f,#e9b84c);transform:rotate(-7deg);opacity:.16}
+#testlab{position:absolute;top:34px;left:0;right:0;text-align:center;color:#f7dc8f;font-size:34px;font-weight:900;letter-spacing:3px;z-index:30}
+.scene{position:absolute;left:0;top:100px;width:1080px;height:1320px;opacity:0;visibility:hidden;z-index:3}
+.lab{font-size:38px;letter-spacing:7px;font-weight:900;color:#8ff0c8}
+.pill{display:inline-block;padding:15px 36px;border-radius:99px;font-size:40px;font-weight:900}
+#samwrap{position:absolute;inset:0;z-index:5;pointer-events:none}
+#samwrap svg{width:1080px;height:1920px;display:block}
+#capband{position:absolute;left:0;right:0;top:1420px;height:500px;z-index:6;background:linear-gradient(180deg,rgba(7,26,20,0),#071a14 18%)}
+#cap{position:absolute;left:55px;right:55px;top:1478px;height:112px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:54px;font-weight:900;line-height:1.15;z-index:20;text-shadow:0 4px 18px #000}
+#cap span{background:rgba(0,0,0,.66);padding:14px 30px;border-radius:22px}
+#disc{position:absolute;left:50px;right:50px;top:1612px;z-index:21;background:rgba(16,12,2,.94);border:4px solid #e9b84c;border-radius:28px;padding:24px 32px;text-align:center;font-size:41px;font-weight:800;line-height:1.32;opacity:0}
+/* S1 gauge */
+#gaugeWrap{position:absolute;left:390px;top:40px;width:650px;height:1080px;text-align:center}
+#gaugeNum{font-size:190px;font-weight:900;line-height:.95;color:#fff4d6}
+#gaugeSub{font-size:48px;font-weight:900;color:#8ff0c8;margin-top:8px}
+#card{display:none;position:absolute;left:210px;top:650px;width:285px;height:180px;border-radius:34px;background:linear-gradient(145deg,#f7dc8f,#d99a25);color:#2a1c00;padding:30px;transform:rotate(-8deg);box-shadow:0 42px 90px rgba(0,0,0,.55);z-index:4}
+#card .chip{width:74px;height:54px;border-radius:12px;background:#8a5f10;margin-bottom:42px}
+#card .amt{font-size:58px;font-weight:900}
+.orbit{position:absolute;border:5px dashed rgba(143,240,200,.45);border-radius:50%}
+/* S2 donut full */
+#donutWrap{position:absolute;left:90px;top:50px;width:900px;text-align:center}
+#donutNum{font-size:220px;font-weight:900;color:#fff4d6;line-height:1}
+#eq{margin:44px auto 0;width:880px;background:#fff4d6;color:#0d2f24;border-radius:44px;padding:42px 30px;font-size:76px;font-weight:900;box-shadow:0 42px 90px rgba(0,0,0,.5)}
+/* S3 payment track */
+#trackWrap{position:absolute;left:45px;top:90px;width:700px;height:1120px}
+#balNum{font-size:168px;font-weight:900;color:#fff4d6;line-height:1}
+#track{position:absolute;left:20px;top:650px;width:660px;height:34px;border-radius:99px;background:rgba(255,244,214,.22)}
+#token{position:absolute;left:20px;top:560px;width:210px;height:210px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,#e9b84c 58%,#9a6b12);border:8px solid #ffe9ad;color:#3a2800;display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:900;box-shadow:0 36px 80px rgba(0,0,0,.55);z-index:4}
+#targetCard{position:absolute;left:430px;top:470px;width:300px;height:390px;border-radius:42px;background:linear-gradient(165deg,#14532d,#0d2f24);border:6px solid #8ff0c8;padding:34px;text-align:center;box-shadow:0 42px 90px rgba(0,0,0,.55)}
+/* S4 segmented meter full */
+#meterWrap{position:absolute;left:60px;top:70px;width:960px}
+#meterNum{font-size:200px;font-weight:900;color:#fff4d6;line-height:1}
+.seg{height:190px;border-radius:38px;margin-top:38px;display:flex;align-items:center;justify-content:space-between;padding:0 48px;font-size:74px;font-weight:900;box-shadow:0 34px 80px rgba(0,0,0,.5);transform-origin:0 50%}
+/* S5 statement phone */
+#phone{position:absolute;left:230px;top:60px;width:620px;height:1160px;border-radius:72px;background:#0b0f0e;border:10px solid #334155;padding:34px;box-shadow:0 50px 110px rgba(0,0,0,.65);transform:rotate(2deg)}
+#screen{height:100%;border-radius:48px;background:linear-gradient(170deg,#fff4d6,#e7f6ec);color:#0d2f24;padding:48px 42px}
+.row{display:flex;justify-content:space-between;white-space:nowrap;font-size:40px;font-weight:900;padding:34px 0;border-bottom:4px dashed rgba(13,47,36,.25)}
+#check{width:190px;height:190px;margin:54px auto 0;border-radius:50%;background:#16a34a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:130px;font-weight:900;box-shadow:0 34px 75px rgba(0,0,0,.4)}
+/* S6 */
+#logo{position:absolute;left:80px;top:210px;width:470px;height:470px;border-radius:50%;object-fit:cover;border:9px solid #e9b84c;box-shadow:0 40px 90px rgba(0,0,0,.65)}
+#cta{position:absolute;left:70px;top:850px;display:flex;gap:24px}
+#ground{position:absolute;left:560px;top:1265px;width:470px;height:26px;border-radius:99px;background:linear-gradient(90deg,transparent,#e9b84c,transparent)}
+</style></head><body>
+<div id="bg"></div><div id="diag"></div><div id="ribbon"></div>
+<div id="testlab">CODE SAM TEST V5 — NOT FOR UPLOAD</div>
+
+<section class="scene" id="s1">
+ <div id="gaugeWrap"><div class="lab">CARD LIMIT USED</div>
+  <svg width="650" height="560" viewBox="0 0 650 560">
+   <path d="M70 500 A260 260 0 0 1 580 500" fill="none" stroke="rgba(255,244,214,.18)" stroke-width="72" stroke-linecap="round"/>
+   <path id="gaugeArc" d="M70 500 A260 260 0 0 1 580 500" fill="none" stroke="#f0525b" stroke-width="72" stroke-linecap="round" stroke-dasharray="817" stroke-dashoffset="817"/>
+  </svg>
+  <div id="gaugeNum">0%</div><div id="gaugeSub">$900 of $1,000</div>
+ </div>
+ <div class="orbit" style="left:420px;top:90px;width:590px;height:590px"></div>
+ <div id="card"><div class="chip"></div><div class="amt">$900</div></div><div style="position:absolute;left:430px;top:1120px;width:600px;display:flex;justify-content:space-between;font-size:42px;font-weight:900;color:#8ff0c8"><span>0%</span><span>50%</span><span>100%</span></div>
+</section>
+
+<section class="scene" id="s2">
+ <div id="donutWrap"><div class="lab">UTILIZATION</div>
+  <svg width="760" height="760" viewBox="0 0 760 760">
+   <circle cx="380" cy="380" r="300" fill="none" stroke="rgba(255,244,214,.16)" stroke-width="105"/>
+   <circle id="donutArc" cx="380" cy="380" r="300" fill="none" stroke="#f0525b" stroke-width="105" stroke-linecap="round" stroke-dasharray="1885" stroke-dashoffset="1885" transform="rotate(-90 380 380)"/>
+  </svg>
+  <div id="donutNum">90%</div>
+  <div id="eq">$900 ÷ $1,000 = 90%</div>
+ </div>
+</section>
+
+<section class="scene" id="s3">
+ <div id="trackWrap"><div class="lab">SAM PAYS $600</div><div id="balNum">$900</div>
+  <div style="font-size:50px;font-weight:900;color:#8ff0c8;margin-top:16px">Balance after payment</div>
+  <div id="track"></div><div id="token">$600</div>
+  <div id="targetCard"><div style="font-size:42px;font-weight:900;color:#8ff0c8">CARD</div>
+   <div id="targetBal" style="font-size:88px;font-weight:900;margin-top:70px">$900</div>
+   <div style="font-size:40px;font-weight:800;margin-top:24px">limit $1,000</div></div>
+ <div style="position:absolute;left:45px;top:1080px"><span class="pill" style="background:#fff4d6;color:#0d2f24">$900 − $600 = $300</span></div></div>
+</section>
+
+<section class="scene" id="s4">
+ <div id="meterWrap"><div class="lab">LOWER IS LIGHTER</div><div id="meterNum">30%</div>
+  <div class="seg" id="seg90" style="width:960px;background:linear-gradient(90deg,#a81f2c,#f0525b)"><span>Before</span><span>90%</span></div>
+  <div class="seg" id="seg30" style="width:540px;background:linear-gradient(90deg,#0d9488,#34d399)"><span>After</span><span>30%</span></div>
+  <div style="margin-top:52px;text-align:center"><span class="pill" style="background:#fff4d6;color:#0d2f24">$300 ÷ $1,000 = 30%</span></div>
+ </div>
+</section>
+
+<section class="scene" id="s5">
+ <div id="phone"><div id="screen">
+  <div style="font-size:44px;letter-spacing:5px;font-weight:900;color:#0d9488">STATEMENT CHECK</div>
+  <div style="font-size:104px;font-weight:900;margin-top:28px">$300</div>
+  <div class="row"><span>Limit</span><span>$1,000</span></div>
+  <div class="row"><span>Used</span><span>30%</span></div>
+  <div class="row"><span>Due date</span><span>Jun 27</span></div>
+  <div id="check">✓</div>
+ </div></div>
+</section>
+
+<section class="scene" id="s6">
+ <img id="logo" src="/logo.webp" alt="WealthCraft logo">
+ <div style="position:absolute;left:70px;top:740px;font-size:72px;font-weight:900;color:#fff4d6">SMART MONEY</div><div id="cta"><span class="pill" style="background:#24d18b;color:#04240f">FOLLOW</span><span class="pill" style="background:#e9b84c;color:#231a00">SUBSCRIBE</span></div>
+ <div id="ground"></div>
+</section>
+
+<div id="samwrap"></div><div id="capband"></div>
+<div id="cap"><span id="capText"></span></div>
+<div id="disc">⚠️ Disclaimer: 📚 Educational only — not financial advice. Sam is a fictional character. 🎓</div>
+
+<script type="module">
+import { characterMarkup } from '../src/sam-svg.js';
+import { createSamRig, resetSam } from '../src/sam-rig.js';
+import { makeTimeline, tweenState, setState, initTransform, applyTransform } from '../src/sam-geometry.js';
+import { samBlink } from '../src/sam-expressions.js';
+import { applyPose } from '../src/sam-poses.js';
+const uid='sam';
+// New professional dress: forest-green blazer, cream shirt. H12 identity kept.
+const samMarkup = characterMarkup(uid)
+  .replaceAll('#162E52','#0B2E22').replaceAll('#13294D','#071F17')
+  .replace('fill="#E8EEF5"','fill="#E7D8AE"');
+document.getElementById('samwrap').innerHTML=`
+<svg data-part="stage" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <linearGradient id="${uid}-skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD9B0"/><stop offset=".55" stop-color="#FFC794"/><stop offset="1" stop-color="#F7AE74"/></linearGradient>
+  <linearGradient id="${uid}-blazer" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1F7A55"/><stop offset=".5" stop-color="#14532D"/><stop offset="1" stop-color="#0B2E22"/></linearGradient>
+  <linearGradient id="${uid}-trousers" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5B4636"/><stop offset=".5" stop-color="#433126"/><stop offset="1" stop-color="#2C2018"/></linearGradient>
+  <linearGradient id="${uid}-shoe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A97443"/><stop offset="1" stop-color="#6E4423"/></linearGradient>
+  <radialGradient id="${uid}-shadow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+ </defs>
+ <g data-part="propBack"></g>${samMarkup}<g data-part="propFront"></g><g data-part="effects"></g>
+</svg>`;
+const sam=createSamRig(document.querySelector('#samwrap svg')); sam.uid=uid;
+sam.shadow.setAttribute('cx','0'); sam.shadow.setAttribute('cy','0');
+initTransform(sam.shadow,200,830,{opacity:1});
+const tl=makeTimeline({paused:true});
+const addSub=(c,at)=>{tl.add(c,at);c.paused(false);};
+const cap=document.getElementById('capText');
+const setCap=(t,at)=>tl.call(()=>cap.textContent=t,null,at);
+function place(x,y,scale=1.0,expr='smiling',opacity=1){
+  sam.home={x,y,sx:scale,sy:scale}; resetSam(sam,{expression:expr});
+  setState(sam.root,{x,y,sx:scale,sy:scale,opacity,r:0});
+  setState(sam.shadow,{x:200,y:830,sx:1,sy:1,opacity:1});
+}
+function rootFromTo(from,to,at,dur,ease='power3.out'){
+  tl.fromTo(sam.root._sam,{...from},{...to,duration:dur,ease,immediateRender:false,onUpdate:()=>applyTransform(sam.root)},at);
+}
+function samExit(to,at,dur=.42){applyPose(tl,sam,'neutral',{at,duration:.2});tweenState(tl,sam.root,to,at,dur,'power2.in');}
+const show=(id,at,from={})=>{tl.set(id,{visibility:'visible'},at);
+  tl.fromTo(id,{opacity:0,...from},{opacity:1,x:0,y:0,scale:1,rotation:0,duration:.55,ease:'power3.out',immediateRender:false},at);};
+const hide=(id,at,to={opacity:0})=>tl.to(id,{...to,duration:.4,ease:'power2.in'},at);
+const counter=(id,from,to,at,dur,fmt)=>{const o={v:from},el=document.querySelector(id);
+  tl.to(o,{v:to,duration:dur,ease:'power2.out',onUpdate:()=>el.textContent=fmt(o.v)},at);};
+const money=v=>'$'+Math.round(v).toLocaleString('en-US');
+const pct=v=>Math.round(v)+'%';
+// Small natural breathing/blink only while Sam is required on screen.
+function breathe(at,x,y,beats=2){
+  for(let i=0;i<beats;i++){const t=at+i*.7;
+    tweenState(tl,sam.root,{x,y:y-6},t,.35,'sine.inOut');
+    tweenState(tl,sam.root,{x,y},t+.35,.35,'sine.inOut');
+    tweenState(tl,sam.head,{r:i%2?2:-2},t,.7,'sine.inOut');
+  }
+  addSub(samBlink(sam),at+.45);
+}
+
+/* S1 Sam holds his card toward gauge — script requires it */
+tl.call(()=>place(-30,430,1.0,'worried',0),null,0);
+setCap('Sam used $900 of his $1,000 limit',0);
+tl.to('#disc',{opacity:1,duration:.35},.15);
+show('#s1',.1,{x:260,rotation:2});
+rootFromTo({x:-190,y:430,opacity:1},{x:-30,y:430,opacity:1},.25,.7,'power3.out');
+applyPose(tl,sam,'point',{at:.55,duration:.45,side:'right'});
+tl.fromTo('#card',{x:-260,y:80,rotation:-20,opacity:0},{x:0,y:0,rotation:-8,opacity:1,duration:.7,ease:'back.out(1.5)'},.55);
+tl.to('#gaugeArc',{strokeDashoffset:817*.1,duration:1.5,ease:'power2.out'},.9);
+counter('#gaugeNum',0,90,.9,1.5,pct);
+tl.fromTo('.orbit',{scale:.7,opacity:0},{scale:1,opacity:1,duration:1.1,ease:'power2.out'},.8);
+breathe(1.6,-30,430,2);
+tl.to('#disc',{opacity:0,duration:.35},2.0);
+tl.to('#s1',{scale:1.035,duration:1.1,ease:'sine.inOut',transformOrigin:'72% 45%'},2.3);
+samExit({x:-470,y:430},3.0,.42);
+hide('#s1',3.42,{opacity:0,x:240});
+
+/* S2 Sam removed — donut explanation full frame */
+tl.call(()=>place(340,430,1.0,'smiling',0),null,3.45);
+setCap('That is 90% utilization',3.5);
+show('#s2',3.5,{scale:.82,rotation:-3});
+tl.to('#donutArc',{strokeDashoffset:1885*.1,duration:1.25,ease:'power2.out'},3.75);
+counter('#donutNum',0,90,3.75,1.25,pct);
+tl.fromTo('#eq',{y:180,opacity:0},{y:0,opacity:1,duration:.65,ease:'back.out(1.6)'},4.9);
+tl.to('#donutArc',{stroke:'#f0525b',duration:.01},5.6);
+tl.to('#s2',{scale:1.04,duration:1.2,ease:'sine.inOut',transformOrigin:'50% 42%'},5.4);
+hide('#s2',6.68,{opacity:0,scale:.88,rotation:3});
+
+/* S3 Sam pushes payment token — script requires it */
+tl.call(()=>place(690,430,1.0,'confident',0),null,6.75);
+setCap('Sam pays $600 before the statement',6.8);
+show('#s3',6.8,{y:-260});
+rootFromTo({x:980,y:430,opacity:1},{x:690,y:430,opacity:1},6.95,.65,'power3.out');
+applyPose(tl,sam,'point',{at:7.35,duration:.4,side:'left'});
+// token travels left-to-card while Sam gestures toward it; balance counts down
+tl.fromTo('#token',{x:-40,scale:.7,opacity:0},{x:0,scale:1,opacity:1,duration:.5,ease:'back.out(1.7)'},7.5);
+tl.to('#token',{x:255,duration:1.15,ease:'power2.inOut'},8.05);
+counter('#balNum',900,300,8.05,1.15,money);
+counter('#targetBal',900,300,8.05,1.15,money);
+tl.to('#token',{scale:.35,opacity:0,duration:.45,ease:'power2.in'},9.2);
+applyPose(tl,sam,'thumbs-up',{at:9.3,duration:.4,side:'left'});
+breathe(7.7,690,430,3);
+tl.to('#s3',{scale:1.035,duration:1.1,ease:'sine.inOut',transformOrigin:'36% 45%'},9.2);
+samExit({x:690,y:1530},9.9,.42);
+hide('#s3',10.32,{opacity:0,y:240});
+
+/* S4 Sam removed — segmented meter detailed */
+tl.call(()=>place(340,430,1.0,'smiling',0),null,10.4);
+setCap('Now only 30% is used',10.45);
+show('#s4',10.45,{x:-320});
+tl.fromTo('#seg90',{scaleX:0,opacity:0},{scaleX:1,opacity:1,duration:.7,ease:'power3.out'},10.7);
+tl.fromTo('#seg30',{scaleX:0,opacity:0},{scaleX:1,opacity:1,duration:.7,ease:'back.out(1.5)'},11.45);
+counter('#meterNum',90,30,11.45,.9,pct);
+tl.to('#seg90',{opacity:.45,duration:.5},12.2);
+tl.to('#s4',{scale:1.04,duration:1.2,ease:'sine.inOut',transformOrigin:'50% 42%'},12.3);
+hide('#s4',13.55,{opacity:0,x:300});
+
+/* S5 Sam checks statement on phone — script requires it */
+tl.call(()=>place(340,430,1.0,'curious',0),null,13.62);
+setCap('Sam checks the statement and due date',13.68);
+show('#s5',13.68,{y:300,rotation:-3});
+// Sam removed: statement detail is full-frame hero
+tl.fromTo('.row',{x:180,opacity:0},{x:0,opacity:1,duration:.55,stagger:.28,ease:'power3.out'},14.25);
+tl.fromTo('#check',{scale:.3,opacity:0,rotation:-30},{scale:1,opacity:1,rotation:0,duration:.6,ease:'back.out(1.9)'},15.35);
+
+tl.to('#s5',{scale:1.035,duration:1.1,ease:'sine.inOut',transformOrigin:'50% 45%'},15.5);
+
+hide('#s5',16.87,{opacity:0,y:-240});
+
+/* S6 CTA wave only */
+tl.call(()=>place(660,430,1.0,'excited',0),null,16.95);
+setCap('Follow WealthCraft for smart money',17.0);
+show('#s6',17.0,{x:-300});
+tl.fromTo('#logo',{scale:.55,rotation:-20,opacity:0},{scale:1,rotation:0,opacity:1,duration:.75,ease:'back.out(1.6)'},17.1);
+rootFromTo({x:980,y:430,opacity:1},{x:660,y:430,opacity:1},17.15,.65,'power3.out');
+applyPose(tl,sam,'wave',{at:17.85,duration:.42,side:'right'});
+for(let i=0;i<4;i++){
+  tweenState(tl,sam.rightHand.group,{r:158+(i%2)*34},18.3+i*.22,.22,'sine.inOut');
+  tweenState(tl,sam.rightForearm,{r:-16-(i%2)*14},18.3+i*.22,.22,'sine.inOut');
+}
+tl.fromTo('#cta span',{y:90,opacity:0},{y:0,opacity:1,duration:.55,stagger:.16,ease:'back.out(1.9)'},18.35);
+tl.to('#disc',{opacity:1,duration:.4},18.05);
+breathe(18.2,660,430,2);
+addSub(samBlink(sam),19.45);
+tl.to({},{duration:.05},19.95);
+window.__tl=tl;window.__sam=sam;window.__ready=true;
+</script></body></html>

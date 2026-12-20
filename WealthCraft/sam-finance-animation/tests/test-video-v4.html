@@ -1,0 +1,375 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<script src="../vendor/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'DejaVu Sans',Arial,sans-serif}
+body{width:1080px;height:1920px;overflow:hidden;background:#0a0614;color:#fff;position:relative}
+#bg{position:absolute;inset:0;background:radial-gradient(1000px 800px at 85% 2%,rgba(190,60,90,.34),transparent 60%),radial-gradient(950px 950px at 5% 95%,rgba(45,212,191,.22),transparent 60%),radial-gradient(720px 720px at 50% 52%,rgba(90,50,140,.35),transparent 65%),linear-gradient(165deg,#1c0f2e,#0a0614 62%,#050310)}
+#grid{position:absolute;inset:0;background:linear-gradient(rgba(200,170,255,.06) 2px,transparent 2px),linear-gradient(90deg,rgba(200,170,255,.06) 2px,transparent 2px);background-size:120px 120px}
+#testlab{position:absolute;top:34px;left:0;right:0;text-align:center;color:#f0c75e;font-size:34px;font-weight:900;letter-spacing:3px;z-index:30}
+.scene{position:absolute;left:0;top:100px;width:1080px;height:1320px;opacity:0;visibility:hidden;z-index:3}
+.lab{font-size:38px;letter-spacing:7px;font-weight:900;color:#7ef0dd;text-align:center}
+.panel{background:linear-gradient(160deg,rgba(255,255,255,.15),rgba(255,255,255,.04));border:4px solid rgba(255,210,225,.38);border-radius:46px;box-shadow:0 45px 100px rgba(0,0,0,.55),inset 0 0 70px rgba(190,60,90,.14)}
+.pill{display:inline-block;padding:15px 36px;border-radius:99px;font-size:40px;font-weight:900}
+.coin{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,#f0c75e 55%,#9a6b12);border:7px solid #ffe9ad;color:#4a3200;display:flex;align-items:center;justify-content:center;font-weight:900;box-shadow:0 28px 55px rgba(0,0,0,.5)}
+#samwrap{position:absolute;inset:0;z-index:5;pointer-events:none}
+#samwrap svg{width:1080px;height:1920px;display:block}
+#capband{position:absolute;left:0;right:0;top:1420px;height:500px;z-index:6;background:linear-gradient(180deg,rgba(10,6,20,0),#0a0614 18%)}
+#cap{position:absolute;left:55px;right:55px;top:1478px;height:112px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:54px;font-weight:900;line-height:1.15;z-index:20;text-shadow:0 4px 18px #000}
+#cap span{background:rgba(0,0,0,.66);padding:14px 30px;border-radius:22px}
+#disc{position:absolute;left:50px;right:50px;top:1612px;z-index:21;background:rgba(16,10,4,.94);border:4px solid #f0c75e;border-radius:28px;padding:24px 32px;text-align:center;font-size:41px;font-weight:800;line-height:1.32;opacity:0}
+/* S1 jar + hatch */
+#jarPanel{position:absolute;left:400px;top:70px;width:630px;height:1180px;padding:44px 40px}
+#jarNum{font-size:150px;font-weight:900;line-height:1;color:#ffe1a0}
+#jar{position:relative;margin:36px auto 0;width:430px;height:620px;border:10px solid rgba(190,242,255,.75);border-top:none;border-radius:36px 36px 70px 70px;overflow:hidden;background:rgba(0,0,0,.28)}
+#jarFill{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(180deg,#5eead4,#0d9488 55%,#065f5b)}
+#jarLid{margin:0 auto;width:480px;height:66px;border-radius:26px;background:linear-gradient(90deg,#7a1f35,#c2435f,#7a1f35);box-shadow:0 20px 45px rgba(0,0,0,.5)}
+#hatch{position:absolute;left:-30px;top:1215px;width:430px;height:120px;z-index:7;opacity:0}
+#hatchRing{width:430px;height:120px;border-radius:50%;background:radial-gradient(ellipse at 50% 45%,#02040a 55%,#3b2a55 72%,#f0c75e 82%,#241640 92%);box-shadow:0 30px 60px rgba(0,0,0,.65)}
+#hatchDoor{position:absolute;left:18px;top:-26px;width:394px;height:104px;border-radius:50%;background:linear-gradient(160deg,#5b437f,#2c1c48);border:6px solid #f0c75e;transform-origin:8% 50%}
+/* S2 months + ladder */
+#monthPanel{position:absolute;left:45px;top:80px;width:700px;height:1170px;padding:46px 44px}
+#monthNum{font-size:148px;font-weight:900;color:#7ef0dd;line-height:1}
+.mrow{margin-top:44px}
+.mlab{font-size:40px;font-weight:900;margin-bottom:12px;color:#ffd9e2}
+.mbar{height:118px;border-radius:26px;display:flex;align-items:center;padding-left:36px;font-size:66px;font-weight:900;box-shadow:0 24px 52px rgba(0,0,0,.5)}
+#ladder{position:absolute;left:838px;top:-60px;width:170px;height:1420px;z-index:4}
+.rail{position:absolute;top:0;width:26px;height:1420px;border-radius:13px;background:linear-gradient(90deg,#8a5a2b,#d9a05b,#8a5a2b);box-shadow:0 24px 50px rgba(0,0,0,.5)}
+.rung{position:absolute;left:8px;width:154px;height:24px;border-radius:12px;background:linear-gradient(90deg,#a97443,#e9b84c,#a97443)}
+/* S3 wallet + fees */
+#wallet{position:absolute;left:430px;top:330px;width:600px;height:520px}
+#walletBody{position:absolute;left:0;top:150px;width:600px;height:370px;border-radius:56px;background:linear-gradient(160deg,#8c2b47,#57182c);border:7px solid rgba(255,210,225,.5);box-shadow:0 50px 110px rgba(0,0,0,.6)}
+#walletFlap{position:absolute;left:0;top:40px;width:600px;height:210px;border-radius:56px;background:linear-gradient(160deg,#c2435f,#7a1f35);border:7px solid rgba(255,210,225,.55);transform-origin:50% 100%;box-shadow:0 35px 80px rgba(0,0,0,.55)}
+#walletPocket{position:absolute;right:52px;top:285px;width:210px;height:150px;border-radius:34px;background:rgba(0,0,0,.32);border:5px solid rgba(255,225,160,.65);display:flex;align-items:center;justify-content:center}
+.bill{position:absolute;width:300px;height:150px;border-radius:22px;background:linear-gradient(160deg,#b7f4d8,#4ecb8f);color:#06402a;font-size:64px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 30px 65px rgba(0,0,0,.5)}
+.fee{position:absolute;padding:20px 34px;border-radius:26px;background:linear-gradient(160deg,#f0525b,#a81f2c);font-size:56px;font-weight:900;box-shadow:0 30px 65px rgba(0,0,0,.55)}
+#shield{position:absolute;left:238px;top:700px;width:200px;height:240px;background:linear-gradient(165deg,#5eead4,#0d9488 60%,#065f5b);clip-path:polygon(50% 0,100% 14%,100% 55%,50% 100%,0 55%,0 14%);display:flex;align-items:center;justify-content:center;font-size:150px;font-weight:900;color:#e6fff8;filter:drop-shadow(0 30px 50px rgba(0,0,0,.6));opacity:0}
+/* S4 lever + steps */
+#stepPanel{position:absolute;left:395px;top:80px;width:640px;height:1170px;padding:44px 40px}
+#stepNum{font-size:142px;font-weight:900;color:#ffe1a0;line-height:1}
+#steps{display:flex;align-items:flex-end;gap:16px;height:560px;margin-top:44px}
+.stepCol{flex:1;opacity:.22;border-radius:20px 20px 8px 8px;background:linear-gradient(180deg,#5eead4,#0d9488);box-shadow:0 24px 50px rgba(0,0,0,.5);position:relative}
+.stepCol span{position:absolute;top:-58px;left:50%;transform:translateX(-50%);font-size:34px;font-weight:900;color:#ffd9e2}
+#leverBase{position:absolute;left:60px;top:1010px;width:300px;height:150px;border-radius:36px;background:linear-gradient(160deg,#3b2a55,#1d1233);border:6px solid rgba(240,199,94,.7);box-shadow:0 40px 90px rgba(0,0,0,.6);z-index:4}
+#leverArm{position:absolute;left:196px;top:640px;width:28px;height:410px;border-radius:14px;background:linear-gradient(90deg,#9aa7b5,#e8eef5,#9aa7b5);transform-origin:50% 100%;z-index:4;box-shadow:0 24px 50px rgba(0,0,0,.5)}
+#leverKnob{position:absolute;left:158px;top:548px;width:104px;height:104px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffb3c2,#c2435f 60%,#7a1f35);border:7px solid #ffd9e2;z-index:5;box-shadow:0 28px 60px rgba(0,0,0,.55)}
+/* S5 compare full */
+#cmpPanel{position:absolute;left:50px;top:60px;width:980px;height:1200px;padding:46px 50px}
+#cmpNum{font-size:150px;font-weight:900;line-height:1;color:#7ef0dd}
+.cmpCard{margin-top:42px;padding:38px 42px;border-radius:38px;box-shadow:0 32px 75px rgba(0,0,0,.55)}
+.cmpCard .big{font-size:92px;font-weight:900;line-height:1.05}
+.cmpCard .sub{font-size:44px;font-weight:800;margin-top:12px;opacity:.92}
+/* S6 end platform */
+#logo{position:absolute;left:80px;top:200px;width:470px;height:470px;border-radius:50%;object-fit:cover;border:9px solid #f0c75e;box-shadow:0 40px 90px rgba(0,0,0,.65)}
+#platform{position:absolute;left:560px;top:1120px;width:480px;height:64px;border-radius:32px;background:linear-gradient(90deg,#7a1f35,#c2435f,#f0c75e);box-shadow:0 35px 80px rgba(0,0,0,.6);z-index:4}
+#cta{position:absolute;left:70px;top:830px;display:flex;gap:24px}
+#endJar{position:absolute;left:110px;top:1020px;width:300px;height:300px;border:9px solid rgba(190,242,255,.75);border-top:none;border-radius:30px 30px 56px 56px;overflow:hidden;background:rgba(0,0,0,.3)}
+#endJarFill{position:absolute;left:0;right:0;bottom:0;height:78%;background:linear-gradient(180deg,#5eead4,#0d9488)}
+</style></head><body>
+<div id="bg"></div><div id="grid"></div>
+<div id="testlab">CODE SAM TEST V4 — NOT FOR UPLOAD</div>
+
+<section class="scene" id="s1">
+ <div class="panel" id="jarPanel"><div class="lab" style="text-align:left">EMERGENCY FUND</div>
+  <div id="jarNum">$0</div>
+  <div id="jarLid"></div><div id="jar"><div id="jarFill"></div></div>
+  <div style="text-align:center;margin-top:34px"><span class="pill" style="background:rgba(255,255,255,.13);border:3px solid #f0c75e;color:#ffe1a0">$100 × 10 MONTHS</span></div>
+ </div>
+ <div class="coin s1coin" style="left:930px;top:250px;width:104px;height:104px;font-size:44px">$</div>
+ <div class="coin s1coin" style="left:855px;top:60px;width:84px;height:84px;font-size:38px">$</div>
+</section>
+<div id="hatch"><div id="hatchRing"></div><div id="hatchDoor"></div></div>
+
+<section class="scene" id="s2">
+ <div class="panel" id="monthPanel"><div class="lab" style="text-align:left">3 MONTHS OF BILLS</div>
+  <div id="monthNum">$0</div>
+  <div class="mrow"><div class="mlab">MONTH 1</div><div class="mbar" id="mb1" style="width:612px;background:linear-gradient(90deg,#0d9488,#14b8a6)">$1,200</div></div>
+  <div class="mrow"><div class="mlab">MONTH 2</div><div class="mbar" id="mb2" style="width:612px;background:linear-gradient(90deg,#92600a,#f0c75e);color:#231a00">$1,200</div></div>
+  <div class="mrow"><div class="mlab">MONTH 3</div><div class="mbar" id="mb3" style="width:612px;background:linear-gradient(90deg,#7a1f35,#c2435f)">$1,200</div></div>
+ </div>
+ <div id="ladder"><div class="rail" style="left:0"></div><div class="rail" style="right:0"></div></div>
+</section>
+
+<section class="scene" id="s3">
+ <div class="lab" style="position:absolute;left:400px;top:60px;width:640px">SURPRISE EXPENSES</div>
+ <div id="wallet">
+  <div class="bill" id="bill1" style="left:40px;top:60px;transform:rotate(-9deg)">$100</div>
+  <div class="bill" id="bill2" style="left:250px;top:30px;transform:rotate(7deg)">$100</div>
+  <div id="walletBody"></div><div id="walletFlap"></div>
+  <div id="walletPocket"><div class="coin" style="position:relative;width:104px;height:104px;font-size:44px">$</div></div>
+ </div>
+ <div class="fee" id="fee1" style="left:520px;top:120px">CAR −$650</div>
+ <div class="fee" id="fee2" style="left:800px;top:1015px">FEE −$35</div>
+ <div id="shield">✓</div>
+ <div class="coin s3coin" style="left:950px;top:1080px;width:96px;height:96px;font-size:42px">$</div>
+</section>
+
+<section class="scene" id="s4">
+ <div class="panel" id="stepPanel"><div class="lab" style="text-align:left">SAVE EVERY MONTH</div>
+  <div id="stepNum">$0</div>
+  <div id="steps"></div>
+  <div style="text-align:center;margin-top:30px"><span class="pill" style="background:#0d9488;color:#e6fff8">AUTOMATIC $100</span></div>
+ </div>
+ <div id="leverBase"></div><div id="leverArm"></div><div id="leverKnob"></div>
+</section>
+
+<section class="scene" id="s5">
+ <div class="panel" id="cmpPanel"><div class="lab" style="text-align:left">CAR REPAIR $650</div>
+  <div id="cmpNum">Who pays?</div>
+  <div class="cmpCard" id="cmpBad" style="background:linear-gradient(160deg,#a81f2c,#5c0f18)">
+   <div class="big">No fund → card</div><div class="sub">$650 debt + interest risk</div></div>
+  <div class="cmpCard" id="cmpGood" style="background:linear-gradient(160deg,#0d9488,#065f5b)">
+   <div class="big">Fund → cash</div><div class="sub">$1,000 − $650 = $350 left</div></div>
+  <div style="text-align:center;margin-top:44px"><span class="pill" style="background:rgba(255,255,255,.13);border:3px solid #7ef0dd;color:#c8fff4">START SMALL, STAY READY</span></div>
+ </div>
+</section>
+
+<section class="scene" id="s6">
+ <img id="logo" src="/logo.webp" alt="WealthCraft logo">
+ <div id="cta"><span class="pill" style="background:#24d18b;color:#04240f">FOLLOW</span><span class="pill" style="background:#f0c75e;color:#231a00">SUBSCRIBE</span></div>
+ <div id="endJar"><div id="endJarFill"></div></div>
+ <div id="platform"></div>
+ <div class="coin" id="endCoin" style="left:905px;top:300px;width:120px;height:120px;font-size:50px">$</div>
+</section>
+
+<div id="samwrap"></div><div id="capband"></div>
+<div id="cap"><span id="capText"></span></div>
+<div id="disc">⚠️ Disclaimer: 📚 Educational only — not financial advice. Sam is a fictional character. 🎓</div>
+
+<script type="module">
+import { characterMarkup } from '../src/sam-svg.js';
+import { createSamRig, resetSam } from '../src/sam-rig.js';
+import { makeTimeline, tweenState, setState, initTransform, applyTransform } from '../src/sam-geometry.js';
+import { samWave, samCelebrate, samExplain } from '../src/sam-animations.js';
+import { applyPose } from '../src/sam-poses.js';
+import { samBlink } from '../src/sam-expressions.js';
+import { setHand } from '../src/sam-hands.js';
+
+// ladder rungs + savings steps
+const ladder=document.getElementById('ladder');
+for(let i=0;i<10;i++){const r=document.createElement('div');r.className='rung';r.style.top=(90+i*140)+'px';ladder.appendChild(r);}
+const steps=document.getElementById('steps');
+[70,120,175,235,300,370,445,525].forEach((h,i)=>{const d=document.createElement('div');d.className='stepCol';d.style.height=h+'px';d.innerHTML=`<span>${(i+1)*100}</span>`;steps.appendChild(d);});
+
+const uid='sam';
+// New professional dress: burgundy blazer, teal shirt, gold pocket square.
+// H12 face/hair identity unchanged; only garment colors change.
+const samMarkup = characterMarkup(uid)
+  .replaceAll('#162E52','#4A1220')
+  .replaceAll('#13294D','#2A0A14')
+  .replace('Q18,-233 0,-231 Q-18,-233 -32,-253Z" fill="#fff"','Q18,-233 0,-231 Q-18,-233 -32,-253Z" fill="#0E7C86"')
+  .replace('fill="#E8EEF5"','fill="#0A5A63"');
+document.getElementById('samwrap').innerHTML = `
+<svg data-part="stage" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <linearGradient id="${uid}-skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD9B0"/><stop offset=".55" stop-color="#FFC794"/><stop offset="1" stop-color="#F7AE74"/></linearGradient>
+  <linearGradient id="${uid}-blazer" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A83A55"/><stop offset=".5" stop-color="#7A1F35"/><stop offset="1" stop-color="#4A1220"/></linearGradient>
+  <linearGradient id="${uid}-trousers" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4A5568"/><stop offset=".5" stop-color="#374151"/><stop offset="1" stop-color="#232B36"/></linearGradient>
+  <linearGradient id="${uid}-shoe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A97443"/><stop offset="1" stop-color="#6E4423"/></linearGradient>
+  <radialGradient id="${uid}-shadow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+ </defs>
+ <g data-part="propBack"></g>${samMarkup}<g data-part="propFront"></g><g data-part="effects"></g>
+</svg>`;
+const sam = createSamRig(document.querySelector('#samwrap svg'));
+sam.uid = uid;
+sam.shadow.setAttribute('cx','0'); sam.shadow.setAttribute('cy','0');
+initTransform(sam.shadow,200,830,{opacity:1});
+const tl = makeTimeline({ paused:true });
+const addSub=(child,at)=>{ tl.add(child,at); child.paused(false); };
+const cap=document.getElementById('capText');
+const setCap=(t,at)=>tl.call(()=>cap.textContent=t,null,at);
+function place(x,y,scale=1.02,expr='smiling',opacity=1){
+  sam.home={x,y,sx:scale,sy:scale}; resetSam(sam,{expression:expr});
+  setState(sam.root,{x,y,sx:scale,sy:scale,opacity,r:0});
+  setState(sam.shadow,{x:200,y:830,sx:1,sy:1,opacity:1});
+}
+function rootFromTo(el,from,to,at,dur,ease='power3.out'){
+  tl.fromTo(el._sam,{...from},{...to,duration:dur,ease,immediateRender:false,onUpdate:()=>applyTransform(el)},at);
+}
+function samExit(to,at,dur=.44){ applyPose(tl,sam,'neutral',{at,duration:.22}); tweenState(tl,sam.root,to,at,dur,'power2.in'); }
+const show=(id,at,from={})=>{ tl.set(id,{visibility:'visible'},at);
+  tl.fromTo(id,{opacity:0,...from},{opacity:1,x:0,y:0,scale:1,rotation:0,duration:.55,ease:'power3.out',immediateRender:false},at); };
+const hide=(id,at,to={opacity:0})=>tl.to(id,{...to,duration:.4,ease:'power2.in'},at);
+const counter=(id,from,to,at,dur,fmt)=>{ const o={v:from},el=document.querySelector(id);
+  tl.to(o,{v:to,duration:dur,ease:'power2.out',onUpdate:()=>el.textContent=fmt(o.v)},at); };
+const money=v=>'$'+Math.round(v).toLocaleString('en-US');
+// Continuous activity: breathing, sway, free-arm beats, blinks. Never still.
+function alive(at,baseX,baseY,freeSide='left',beats=3){
+  const s=freeSide==='left'?-1:1;
+  for(let i=0;i<beats;i++){
+    const t=at+i*.6, ph=i%2?1:-1;
+    tweenState(tl,sam.root,{x:baseX+7*ph,y:baseY-7},t,.3,'sine.inOut');
+    tweenState(tl,sam.root,{x:baseX,y:baseY},t+.3,.3,'sine.inOut');
+    tweenState(tl,sam.torso,{r:2.4*ph},t,.6,'sine.inOut');
+    tweenState(tl,sam.head,{r:-3.2*ph},t,.6,'sine.inOut');
+    tweenState(tl,sam[freeSide+'UpperArm'],{r:s*(-36-14*(i%2))},t,.3,'sine.inOut');
+    tweenState(tl,sam[freeSide+'Forearm'],{r:s*(-54+20*(i%2))},t,.3,'sine.inOut');
+    tweenState(tl,sam[freeSide+'UpperArm'],{r:s*4},t+.3,.3,'sine.inOut');
+    tweenState(tl,sam[freeSide+'Forearm'],{r:s*-6},t+.3,.3,'sine.inOut');
+  }
+  addSub(samBlink(sam),at+.4);
+  if(beats>2) addSub(samBlink(sam),at+1.45);
+}
+function legCycle(at,beats,stepDur,amp=26){
+  for(let i=0;i<beats;i++){
+    const t=at+i*stepDur, l=i%2===0;
+    tweenState(tl,sam.leftThigh,{r:l?-amp:amp*.7},t,stepDur,'sine.inOut');
+    tweenState(tl,sam.rightThigh,{r:l?amp*.7:-amp},t,stepDur,'sine.inOut');
+    tweenState(tl,sam.leftShin,{r:l?-38:-4},t,stepDur*.55,'sine.out');
+    tweenState(tl,sam.leftShin,{r:-4},t+stepDur*.55,stepDur*.45,'sine.in');
+    tweenState(tl,sam.rightShin,{r:l?4:38},t,stepDur*.55,'sine.out');
+    tweenState(tl,sam.rightShin,{r:4},t+stepDur*.55,stepDur*.45,'sine.in');
+  }
+}
+function legsNeutral(at,dur=.25){
+  for(const side of ['left','right']){
+    tweenState(tl,sam[side+'Thigh'],{r:0},at,dur,'sine.out');
+    tweenState(tl,sam[side+'Shin'],{r:0},at,dur,'sine.out');
+    tweenState(tl,sam[side+'Foot'],{r:0},at,dur,'sine.out');
+  }
+}
+
+/* S1 0-3.5 Sam rises from ground hatch (new), jar hero right */
+tl.call(()=>place(-25,980,1.02,'worried',0),null,0);
+setCap('Sam has no emergency fund',0);
+tl.to('#disc',{opacity:1,duration:.35},0.15);
+show('#s1',0.1,{scale:.72,transformOrigin:'72% 45%'});
+tl.to('#hatch',{opacity:1,duration:.3},0.25);
+tl.fromTo('#hatchDoor',{rotation:0,opacity:1},{rotation:-34,opacity:0,duration:.6,ease:'power2.out'},0.45);
+// rises from hatch, arms pushing up then explaining
+applyPose(tl,sam,'celebrate',{at:0.55,duration:.3});
+rootFromTo(sam.root,{x:-25,y:980,opacity:1},{x:-25,y:430,opacity:1},0.6,1.15,'power2.out');
+rootFromTo(sam.shadow,{x:200,y:380,sx:.4,sy:.4,opacity:.15},{x:200,y:830,sx:1,sy:1,opacity:1},0.6,1.15,'power2.out');
+legCycle(0.65,4,.26,18); legsNeutral(1.75);
+counter('#jarNum',0,1000,1.0,1.9,money);
+tl.to('#jarFill',{height:'72%',duration:1.9,ease:'power2.out'},1.0);
+tl.fromTo('.s1coin',{y:-220,opacity:0},{y:0,opacity:1,duration:.7,stagger:.15,ease:'bounce.out'},1.7);
+addSub(samExplain(sam,{paused:true}),1.85);
+alive(1.95,-25,430,'left',2);
+tl.to('#hatch',{x:-480,opacity:0,duration:.5,ease:'power2.in'},2.5);
+tl.to('#disc',{opacity:0,duration:.35},2.0);
+tl.to('#s1',{scale:1.04,duration:1.2,ease:'sine.inOut',transformOrigin:'72% 50%'},2.3);
+samExit({x:-470,y:430},3.05,.45);
+hide('#s1',3.5,{opacity:0,scale:.8});
+
+/* S2 3.5-6.9 Sam climbs DOWN ladder right (new), months hero left */
+tl.call(()=>place(720,-430,1.0,'curious',0),null,3.55);
+setCap('Three months of bills: $3,600',3.6);
+show('#s2',3.6,{y:-300,scale:.94});
+tl.fromTo('#ladder',{y:-500,opacity:0},{y:0,opacity:1,duration:.6,ease:'power3.out'},3.65);
+// grip rungs: arms up alternating, legs step down rung to rung
+applyPose(tl,sam,'celebrate',{at:3.7,duration:.25});
+rootFromTo(sam.root,{x:720,y:-430,opacity:1},{x:720,y:430,opacity:1},3.85,1.9,'none');
+for(let i=0;i<6;i++){
+  const t=3.85+i*.32, l=i%2===0;
+  tweenState(tl,sam.leftUpperArm,{r:l?-158:-118},t,.32,'sine.inOut');
+  tweenState(tl,sam.rightUpperArm,{r:l?-118:-158},t,.32,'sine.inOut');
+  tweenState(tl,sam.leftForearm,{r:l?-14:-44},t,.32,'sine.inOut');
+  tweenState(tl,sam.rightForearm,{r:l?-44:-14},t,.32,'sine.inOut');
+  tweenState(tl,sam.torso,{r:l?3:-3},t,.32,'sine.inOut');
+  tweenState(tl,sam.head,{r:l?-3:3},t,.32,'sine.inOut');
+}
+legCycle(3.85,6,.32,30); legsNeutral(5.78);
+counter('#monthNum',0,3600,4.1,1.9,money);
+['#mb1','#mb2','#mb3'].forEach((id,i)=>
+  tl.fromTo(id,{scaleX:0,transformOrigin:'0% 50%'},{scaleX:1,duration:.7,ease:'power3.out'},4.35+i*.5));
+applyPose(tl,sam,'point',{at:5.85,duration:.35,side:'left'});
+alive(5.95,720,430,'right',2);
+tl.to('#s2',{scale:1.04,duration:1.2,ease:'sine.inOut',transformOrigin:'36% 50%'},5.6);
+samExit({x:720,y:1540},6.45,.45);
+hide('#s2',6.9,{opacity:0,y:240});
+
+/* S3 6.9-10.3 Sam dodges/catches falling fees left (new), wallet hero right */
+tl.call(()=>place(-40,430,1.02,'worried',0),null,6.95);
+setCap('Surprises hit — the fund protects Sam',7.0);
+show('#s3',7.0,{x:340,rotation:3});
+rootFromTo(sam.root,{x:-40,y:430,opacity:1},{x:-40,y:430,opacity:1},7.05,.3);
+// wallet opens, bills rise
+tl.fromTo('#walletFlap',{rotationX:0},{rotationX:-58,duration:.8,ease:'back.out(1.5)',transformPerspective:900},7.5);
+tl.fromTo('#bill1',{y:150,opacity:0},{y:-40,opacity:1,duration:.8,ease:'back.out(1.4)'},7.7);
+tl.fromTo('#bill2',{y:170,opacity:0},{y:-70,opacity:1,duration:.8,ease:'back.out(1.4)'},7.9);
+// fees fall; Sam sidesteps, ducks, shield blocks
+tl.fromTo('#fee1',{y:-360,rotation:-8,opacity:0},{y:0,rotation:3,opacity:1,duration:.75,ease:'bounce.out'},7.6);
+tweenState(tl,sam.root,{x:-120,y:452,sx:1.03,sy:.96},7.85,.28,'power2.out');
+tweenState(tl,sam.torso,{r:-7},7.85,.28); tweenState(tl,sam.head,{r:6},7.85,.28);
+tweenState(tl,sam.root,{x:-30,y:430,sx:1.02,sy:1.02},8.2,.35,'sine.out');
+tweenState(tl,sam.torso,{r:0},8.2,.35); tweenState(tl,sam.head,{r:0},8.2,.35);
+tl.fromTo('#fee2',{y:-210,rotation:10,opacity:0},{y:0,rotation:-4,opacity:1,duration:.8,ease:'bounce.out'},8.55);
+tweenState(tl,sam.root,{x:45,y:448,sx:1.03,sy:.97},8.8,.26,'power2.out');
+tweenState(tl,sam.torso,{r:7},8.8,.26); tweenState(tl,sam.head,{r:-6},8.8,.26);
+tweenState(tl,sam.root,{x:-40,y:430,sx:1.02,sy:1.02},9.12,.35,'sine.out');
+tweenState(tl,sam.torso,{r:0},9.12,.35); tweenState(tl,sam.head,{r:0},9.12,.35);
+tl.fromTo('#shield',{scale:.4,opacity:0,rotation:-18},{scale:1,opacity:1,rotation:0,duration:.55,ease:'back.out(1.9)'},9.05);
+tl.to('#fee2',{x:190,rotation:24,opacity:.25,duration:.55,ease:'power2.out'},9.25);
+tl.fromTo('.s3coin',{y:-300,opacity:0},{y:0,opacity:1,duration:.75,ease:'bounce.out'},9.2);
+applyPose(tl,sam,'hold-up',{at:9.3,duration:.35,side:'right'});
+alive(8.25,-40,430,'left',3);
+tl.to('#s3',{scale:1.04,duration:1.2,ease:'sine.inOut',transformOrigin:'70% 45%'},9.1);
+samExit({x:-480,y:430},9.85,.45);
+hide('#s3',10.3,{opacity:0,x:-280});
+
+/* S4 10.3-13.7 Sam pulls giant lever left (new), steps hero right */
+tl.call(()=>place(-55,430,1.02,'confident',0),null,10.35);
+setCap('Pull the lever: save $100 monthly',10.4);
+show('#s4',10.4,{y:300,scale:.94});
+rootFromTo(sam.root,{x:-55,y:430,opacity:1},{x:-55,y:430,opacity:1},10.45,.3);
+tl.fromTo('#leverArm',{rotation:-26},{rotation:-26,duration:.01},10.45);
+tl.fromTo('#leverKnob',{x:-168,y:38},{x:-168,y:38,duration:.01},10.45);
+// reach, grip, pull down with body lean
+applyPose(tl,sam,'hold-up',{at:10.75,duration:.4,side:'right'});
+tweenState(tl,sam.torso,{r:6},11.2,.5,'power2.inOut');
+tweenState(tl,sam.root,{x:-75,y:452,sx:1.03,sy:.97},11.2,.5,'power2.inOut');
+tl.to('#leverArm',{rotation:34,duration:.65,ease:'power2.inOut'},11.25);
+tl.to('#leverKnob',{x:225,y:96,duration:.65,ease:'power2.inOut'},11.25);
+applyPose(tl,sam,'hold',{at:11.3,duration:.55,side:'right'});
+tweenState(tl,sam.torso,{r:-4},11.85,.45,'sine.out');
+tweenState(tl,sam.root,{x:-55,y:430,sx:1.02,sy:1.02},11.85,.45,'sine.out');
+counter('#stepNum',0,1000,11.55,1.7,money);
+tl.fromTo('.stepCol',{scaleY:.18,opacity:.22,transformOrigin:'50% 100%'},{scaleY:1,opacity:1,duration:.65,stagger:.13,ease:'back.out(1.7)'},11.6);
+alive(12.0,-55,430,'left',3);
+tl.to('#s4',{scale:1.04,duration:1.2,ease:'sine.inOut',transformOrigin:'70% 50%'},12.4);
+samExit({x:-55,y:1540},13.25,.45);
+hide('#s4',13.7,{opacity:0,scale:.9});
+
+/* S5 13.7-16.9 Sam removed, full-frame compare */
+tl.call(()=>place(340,430,1.02,'smiling',0),null,13.75);
+setCap('Fund pays cash — no card debt',13.8);
+show('#s5',13.8,{scale:.88,y:140});
+tl.fromTo('#cmpBad',{x:-420,opacity:0},{x:0,opacity:1,duration:.65,ease:'power3.out'},14.15);
+tl.fromTo('#cmpGood',{x:420,opacity:0},{x:0,opacity:1,duration:.65,ease:'power3.out'},14.75);
+tl.fromTo('#cmpNum',{scale:.6,opacity:0},{scale:1,opacity:1,duration:.55,ease:'back.out(1.8)'},14.3);
+tl.to('#cmpGood',{scale:1.035,duration:.5,yoyo:true,repeat:1,ease:'sine.inOut'},15.6);
+tl.to('#s5',{scale:1.045,duration:1.4,ease:'sine.inOut',transformOrigin:'50% 45%'},15.2);
+
+/* S6 16.9-20 Sam rides moving platform in from right (new), steps off */
+hide('#s5',16.9,{opacity:0,y:-240});
+tl.call(()=>place(980,390,1.0,'excited',0),null,16.95);
+setCap('Follow WealthCraft for smart money',17.0);
+show('#s6',17.0,{x:-300,scale:.94});
+tl.fromTo('#logo',{scale:.55,rotation:-24,opacity:0},{scale:1,rotation:0,opacity:1,duration:.75,ease:'back.out(1.6)'},17.1);
+tl.fromTo('#endJar',{y:260,opacity:0},{y:0,opacity:1,duration:.65,ease:'back.out(1.5)'},17.5);
+// platform + Sam ride in together, Sam balancing with arm beats
+tl.fromTo('#platform',{x:560,opacity:0},{x:0,opacity:1,duration:1.05,ease:'power2.out'},17.15);
+rootFromTo(sam.root,{x:980,y:390,opacity:1},{x:680,y:390,opacity:1},17.15,1.05,'power2.out');
+for(let i=0;i<3;i++){const t=17.2+i*.34,ph=i%2?1:-1;
+  tweenState(tl,sam.torso,{r:4*ph},t,.34,'sine.inOut');
+  tweenState(tl,sam.head,{r:-4*ph},t,.34,'sine.inOut');
+  tweenState(tl,sam.leftUpperArm,{r:-72-22*ph},t,.34,'sine.inOut');
+  tweenState(tl,sam.rightUpperArm,{r:-72+22*ph},t,.34,'sine.inOut');
+  tweenState(tl,sam.leftForearm,{r:-24},t,.34); tweenState(tl,sam.rightForearm,{r:-24},t,.34);
+}
+legCycle(17.2,3,.34,14); legsNeutral(18.22);
+// step off platform to ground, celebrate
+tweenState(tl,sam.root,{x:640,y:408,sx:1.0,sy:1.0},18.25,.3,'sine.out');
+tweenState(tl,sam.root,{x:665,y:430,sx:1.0,sy:1.0},18.55,.32,'power2.in');
+tweenState(tl,sam.root,{x:665,y:448,sx:1.03,sy:.97},18.87,.14,'power2.out');
+tweenState(tl,sam.root,{x:665,y:430,sx:1.0,sy:1.0},19.01,.24,'sine.out');
+addSub(samCelebrate(sam,{paused:true,y:430,burstX:865,burstY:340}),18.95);
+tl.fromTo('#cta span',{y:90,opacity:0},{y:0,opacity:1,duration:.55,stagger:.16,ease:'back.out(1.9)'},18.6);
+tl.fromTo('#endCoin',{y:-260,opacity:0},{y:0,opacity:1,duration:.7,ease:'bounce.out'},18.7);
+tl.to('#disc',{opacity:1,duration:.4},18.05);
+alive(19.05,665,430,'left',2);
+addSub(samBlink(sam),19.5);
+tl.to({},{duration:.05},19.95);
+
+window.__tl=tl; window.__sam=sam; window.__ready=true;
+</script></body></html>
