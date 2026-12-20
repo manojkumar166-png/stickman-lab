@@ -77,3 +77,16 @@ HARD RULES:
 ```
 
 Exact Sam is obtained only by executing the character reference code. Asking another AI to “use this as character reference and draw/generate him” gives a similar character, not the exact Sam character reference.
+
+
+## Latest hard-gate rules — 2026-12-20
+
+Priority order: 1) best motion graphics, 2) natural professional Sam. Keep every video professional.
+
+- Change motion graphics every video: fresh layout, diagram, background, style, transitions and effects. Never same motion-graphics template, same Sam template/poses, only-numbers-changed, copied script, misleading title/thumbnail, or low-value repeated video. Zero-risk target: originality/YPP/fact/thumbnail check before production and final; remove/redo any risky element and stop production if risk remains. Never guarantee a YouTube decision.
+- Sam is just a learner facing problems, never a financial advisor/expert and never claiming qualifications. Clearly mention exact disclaimer first/last ~2s and in description: `⚠️ Disclaimer: 📚 Educational only — not financial advice. Sam is a fictional character. 🎓` Disclaimer alone is not safety; combine with original script/own voice, fresh graphics/activity, accurate facts, matching thumbnail and YPP rules.
+- Invent a new Sam activity every video per script; do not repeat used activities. Examples only: jump from above and land, climb down, come from ground, run, peek, pull, catch, dodge. Activities must sync the script: use activity only if the script line requires it; otherwise do not force activity. Reduce/remove Sam for full detailed explanation so graphics/data stay clear and undisturbed.
+- Sam stays left/right or peeks left/right/down/above, direction different every time. Never centre/disturbing/covering graphics, numbers, text or chart data. Sam always active naturally when present, never still/floating/weird/glitch/teleport/overlap.
+- Change Sam professional dress every video; keep H12 face/hair identity. Correct anatomy, attached hands/fingers/thumbs, feet/ground contact, shadow. Never confused expression/pose, expert look, misleading thumbnail, weird/glitch movement, or covering explanation.
+- Walking means true human side-profile: head/torso slight lean, chest/back profile, arms and legs front-and-back, knee bend, foot lift/contact/roll, opposite arm swing, bob/shadow, no sliding. Road under feet was an example only; ground/path changes creatively per scene.
+- Think creatively every video to engage audience while motion graphics remain hero. Frame-check final encoded video, including every transition and Sam appearance, before delivery.
