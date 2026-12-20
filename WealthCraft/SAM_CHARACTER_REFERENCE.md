@@ -90,3 +90,12 @@ Priority order: 1) best motion graphics, 2) natural professional Sam. Keep every
 - Change Sam professional dress every video; keep H12 face/hair identity. Correct anatomy, attached hands/fingers/thumbs, feet/ground contact, shadow. Never confused expression/pose, expert look, misleading thumbnail, weird/glitch movement, or covering explanation.
 - Walking means true human side-profile: head/torso slight lean, chest/back profile, arms and legs front-and-back, knee bend, foot lift/contact/roll, opposite arm swing, bob/shadow, no sliding. Road under feet was an example only; ground/path changes creatively per scene.
 - Think creatively every video to engage audience while motion graphics remain hero. Frame-check final encoded video, including every transition and Sam appearance, before delivery.
+
+
+## New rules — charts, repos, Sam presence (2026-12-20)
+
+- Sam presence 50–60% in every video, including long videos. Motion graphics are main priority; Sam is supporting learner/explainer. Detailed/numbers scenes: reduce/remove Sam, graphics full frame.
+- Use proper graphs/charts whenever script has trend, comparison, growth, split, timeline or mechanism. Different chart/graph every time, clear only, never confusing for style. Available types include line, bar, area, donut, gauge, waterfall, Sankey/flow, slope, stacked/race bars, treemap, waffle, candlestick, histogram, bubble/scatter, radar, funnel, heatmap, timeline/Gantt, decision tree, nested circles, diverging bars, amortization/payoff/break-even curves, tornado sensitivity, pictogram/icon array, morph charts and many more.
+- Before making every video, check repos useful for the script and use best repo per scene/chart/effect/Sam activity. Repos include GSAP, HyperFrames, Astra, Anime.js, Motion, PixiJS, mo.js, Ola, Lottie, Motion Canvas, Manim, Revideo, Remotion mix-in and Three.js. Commercial licences only; report repos used honestly. Never take easy paths or same template because many chart/effect/repo options exist.
+- ChatGPT/other-AI scene/activity lists and code snippets are reference only. Invent new original activity, composition, chart choreography, transition and effect every time; do not copy peek-template lists/code. Reset Sam cleanly before new scene (kill tweens/restore pose) in our own code. Expressions use brows + eyes + mouth + head together, natural, never confused.
+- No 3D Sam unless Manoj approves a separate natural/professional test; approved 2D Sam is main.
