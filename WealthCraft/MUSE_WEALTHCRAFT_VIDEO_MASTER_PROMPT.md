@@ -1051,3 +1051,30 @@ At the end of a build or delivery stage, report:
 
 **Reliability rule:** Preserve working assets, make reversible changes, verify every recovery, document rights, and adapt formats without weakening the financial lesson. A successful command is not proof of a valid deliverable; inspect the resulting files.
 
+
+
+---
+
+## Appendix — Locked Code Sam reference (added 2026-12-20; existing text above unchanged)
+
+### Locked character code
+
+- Locked Sam code file in this folder: `sam-v15-locked.js`
+- Reference instructions: `LOCKED_SAM_REFERENCE.md`
+- Locked identity: Sam H12 slick-back brown hair, soft friendly face, freckles, professional navy blazer, white shirt, gold pocket square, dark trousers, brown belt and shoes.
+- Import/use `sam-v15-locked.js` unchanged and call `samV15SVG(pose, 'H12')` for the locked character reference. Do not redraw Sam, do not replace him with an AI-generated image, and do not use a reference image to generate a similar character. AI image generation from a reference can change the face, hair, hands and outfit; executing the locked SVG code keeps the same Sam.
+- Rejected versions must not replace the locked Sam: final-v2, ChatGPT Sam and preview Sam.
+- Never use a confused expression/pose.
+
+### Sam animation hard gates
+
+- Sam is a fictional learner/story character, never a finance expert/advisor.
+- Draw/rig Sam correctly for each script scene with varied natural poses/gestures; never repeat the same pose/template every scene.
+- Natural blink, smile, wave, point, walk, peek, sit/type, swipe card, count cash, climb chart, drive and other script actions. Walk needs leg swing, knee bend, opposite arm swing, body bob and foot contact without sliding. Peek needs correct layering/proportions, not floating or weird clipping.
+- Hands must be attached to wrists/arms with correct fingers/thumb orientation. No detached hands, covering Sam/text/numbers/charts, overlap, clipping or floating props.
+- Detailed explanation has priority: Sam explains in most frames where he helps, but remove him or use a small peek/corner position for full-frame graphs, charts, equations and important data. Never cover labels or data.
+- Use clean premium motion graphics properly with Sam; Sam scenes must not become static panels.
+- Manoj's own narration is the master clock. Captions/subtitles and number reveals sync to his spoken words.
+- Exact disclaimer, big inside its box under subtitles for approximately the first and last 2 seconds only: `⚠️ Disclaimer: 📚 Educational only — not financial advice. Sam is a fictional character. 🎓`
+- Use the real WealthCraft logo only, never an invented logo, including on the final CTA/end card, clear of captions/disclaimer.
+- Fresh code/style/motion/transitions every scene and video; frame-check the final encoded video before delivery.
