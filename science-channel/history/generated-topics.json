@@ -69,7 +69,8 @@
     "Why do glass windows shatter into tiny cubes instead of dangerous shards?",
     "Why do hailstones have layers like an onion?",
     "Why do our voices sound so weird in recordings?",
-    "Why do rivers sometimes flow backward?"
+    "Why do rivers sometimes flow backward?",
+    "Why do we lose our train of thought when we walk through a doorway?"
   ],
   "topic_details": [
     {
@@ -406,6 +407,11 @@
       "title": "Why do rivers sometimes flow backward?",
       "angle": "Explore the surprising geological, tidal, and meteorological forces—from earthquakes and storm surges to shifting sediment—that can temporarily or permanently reverse the direction of a river's current.",
       "pillar": "Earth, oceans and weather"
+    },
+    {
+      "title": "Why do we lose our train of thought when we walk through a doorway?",
+      "angle": "Explores the cognitive phenomenon known as the doorway effect, explaining how spatial boundaries reset our working memory.",
+      "pillar": "Human body and mind"
     }
   ]
 }
