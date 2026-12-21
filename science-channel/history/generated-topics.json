@@ -70,7 +70,8 @@
     "Why do hailstones have layers like an onion?",
     "Why do our voices sound so weird in recordings?",
     "Why do rivers sometimes flow backward?",
-    "Why do we lose our train of thought when we walk through a doorway?"
+    "Why do we lose our train of thought when we walk through a doorway?",
+    "Why do we lose track of time when we are deeply focused?"
   ],
   "topic_details": [
     {
@@ -411,6 +412,11 @@
     {
       "title": "Why do we lose our train of thought when we walk through a doorway?",
       "angle": "Explores the cognitive phenomenon known as the doorway effect, explaining how spatial boundaries reset our working memory.",
+      "pillar": "Human body and mind"
+    },
+    {
+      "title": "Why do we lose track of time when we are deeply focused?",
+      "angle": "Explore how the brain's internal clock relies on memory formation and attention to measure the passage of time.",
       "pillar": "Human body and mind"
     }
   ]
