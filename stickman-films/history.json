@@ -28,7 +28,8 @@
     "The Kind Postcard",
     "The Patient Bridge",
     "The Golden Promise",
-    "The Lost Bridge"
+    "The Lost Bridge",
+    "The Kind Bridge"
   ],
   "used_premises": [
     "A door shows him one moment from tomorrow",
@@ -59,7 +60,8 @@
     "A stickman discovers the kind postcard, changing one ordinary day.",
     "A stickman discovers the patient bridge, changing one ordinary day.",
     "A stickman discovers the golden promise, changing one ordinary day.",
-    "A stickman discovers the lost bridge, changing one ordinary day."
+    "A stickman discovers the lost bridge, changing one ordinary day.",
+    "A stickman discovers the kind bridge, changing one ordinary day."
   ],
   "films": [
     {
@@ -177,6 +179,10 @@
     {
       "date": "2026-12-21",
       "title": "The Lost Bridge"
+    },
+    {
+      "date": "2026-12-22",
+      "title": "The Kind Bridge"
     }
   ]
 }
