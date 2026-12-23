@@ -71,7 +71,8 @@
     "Why do our voices sound so weird in recordings?",
     "Why do rivers sometimes flow backward?",
     "Why do we lose our train of thought when we walk through a doorway?",
-    "Why do we lose track of time when we are deeply focused?"
+    "Why do we lose track of time when we are deeply focused?",
+    "Why do laser pointers look like solid beams in fog?"
   ],
   "topic_details": [
     {
@@ -418,6 +419,11 @@
       "title": "Why do we lose track of time when we are deeply focused?",
       "angle": "Explore how the brain's internal clock relies on memory formation and attention to measure the passage of time.",
       "pillar": "Human body and mind"
+    },
+    {
+      "title": "Why do laser pointers look like solid beams in fog?",
+      "angle": "An exploration of Rayleigh and Mie scattering, showing how suspended microscopic droplets catch and redirect photons to create the optical illusion of a solid line of light.",
+      "pillar": "Light, sound and vision"
     }
   ]
 }
