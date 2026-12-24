@@ -30,7 +30,8 @@
     "The Golden Promise",
     "The Lost Bridge",
     "The Kind Bridge",
-    "The Distant 時計"
+    "The Distant 時計",
+    "The Pocket Bridge"
   ],
   "used_premises": [
     "A door shows him one moment from tomorrow",
@@ -63,7 +64,8 @@
     "A stickman discovers the golden promise, changing one ordinary day.",
     "A stickman discovers the lost bridge, changing one ordinary day.",
     "A stickman discovers the kind bridge, changing one ordinary day.",
-    "A stickman discovers the distant 時計, changing one ordinary day."
+    "A stickman discovers the distant 時計, changing one ordinary day.",
+    "A stickman discovers the pocket bridge, changing one ordinary day."
   ],
   "films": [
     {
@@ -189,6 +191,10 @@
     {
       "date": "2026-12-23",
       "title": "The Distant 時計"
+    },
+    {
+      "date": "2026-12-24",
+      "title": "The Pocket Bridge"
     }
   ]
 }
