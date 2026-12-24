@@ -72,7 +72,8 @@
     "Why do rivers sometimes flow backward?",
     "Why do we lose our train of thought when we walk through a doorway?",
     "Why do we lose track of time when we are deeply focused?",
-    "Why do laser pointers look like solid beams in fog?"
+    "Why do laser pointers look like solid beams in fog?",
+    "How do chameleon skin cells change color?"
   ],
   "topic_details": [
     {
@@ -424,6 +425,11 @@
       "title": "Why do laser pointers look like solid beams in fog?",
       "angle": "An exploration of Rayleigh and Mie scattering, showing how suspended microscopic droplets catch and redirect photons to create the optical illusion of a solid line of light.",
       "pillar": "Light, sound and vision"
+    },
+    {
+      "title": "How do chameleon skin cells change color?",
+      "angle": "Explore the nanoscale physics of photonic crystals and nanocrystals that allow chameleons to actively tune light reflection rather than simply mixing pigments.",
+      "pillar": "Animals and animal behaviour"
     }
   ]
 }
