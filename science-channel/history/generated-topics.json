@@ -73,7 +73,8 @@
     "Why do we lose our train of thought when we walk through a doorway?",
     "Why do we lose track of time when we are deeply focused?",
     "Why do laser pointers look like solid beams in fog?",
-    "How do chameleon skin cells change color?"
+    "How do chameleon skin cells change color?",
+    "Why do planets orbit in the same flat plane?"
   ],
   "topic_details": [
     {
@@ -430,6 +431,11 @@
       "title": "How do chameleon skin cells change color?",
       "angle": "Explore the nanoscale physics of photonic crystals and nanocrystals that allow chameleons to actively tune light reflection rather than simply mixing pigments.",
       "pillar": "Animals and animal behaviour"
+    },
+    {
+      "title": "Why do planets orbit in the same flat plane?",
+      "angle": "Explore how the conservation of angular momentum shaped swirling cosmic dust clouds into the flat planetary disks we see today.",
+      "pillar": "Science of time and space"
     }
   ]
 }
