@@ -74,7 +74,8 @@
     "Why do we lose track of time when we are deeply focused?",
     "Why do laser pointers look like solid beams in fog?",
     "How do chameleon skin cells change color?",
-    "Why do planets orbit in the same flat plane?"
+    "Why do planets orbit in the same flat plane?",
+    "How do bats map the world using sound?"
   ],
   "topic_details": [
     {
@@ -436,6 +437,11 @@
       "title": "Why do planets orbit in the same flat plane?",
       "angle": "Explore how the conservation of angular momentum shaped swirling cosmic dust clouds into the flat planetary disks we see today.",
       "pillar": "Science of time and space"
+    },
+    {
+      "title": "How do bats map the world using sound?",
+      "angle": "We explore how echolocation works by translating invisible sound waves into a detailed mental map of obstacles, prey, and moving objects in total darkness.",
+      "pillar": "Animal senses and abilities"
     }
   ]
 }
