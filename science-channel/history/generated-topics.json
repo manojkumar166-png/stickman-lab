@@ -75,7 +75,8 @@
     "Why do laser pointers look like solid beams in fog?",
     "How do chameleon skin cells change color?",
     "Why do planets orbit in the same flat plane?",
-    "How do bats map the world using sound?"
+    "How do bats map the world using sound?",
+    "How do fossil footprints reveal how dinosaurs walked?"
   ],
   "topic_details": [
     {
@@ -442,6 +443,11 @@
       "title": "How do bats map the world using sound?",
       "angle": "We explore how echolocation works by translating invisible sound waves into a detailed mental map of obstacles, prey, and moving objects in total darkness.",
       "pillar": "Animal senses and abilities"
+    },
+    {
+      "title": "How do fossil footprints reveal how dinosaurs walked?",
+      "angle": "Exploring how microscopic pressure patterns and rock indentations left in ancient mud allow paleontologists to reconstruct the speed, posture, and social behavior of extinct giants.",
+      "pillar": "Dinosaurs, fossils and ancient Earth"
     }
   ]
 }
