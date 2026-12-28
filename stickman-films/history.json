@@ -34,7 +34,8 @@
     "The Pocket Bridge",
     "The Midnight Letter",
     "The Little Postcard",
-    "The Golden Star"
+    "The Golden Star",
+    "The Silver Promise"
   ],
   "used_premises": [
     "A door shows him one moment from tomorrow",
@@ -71,7 +72,8 @@
     "A stickman discovers the pocket bridge, changing one ordinary day.",
     "A stickman discovers the midnight letter, changing one ordinary day.",
     "A stickman discovers the little postcard, changing one ordinary day.",
-    "A stickman discovers the golden star, changing one ordinary day."
+    "A stickman discovers the golden star, changing one ordinary day.",
+    "A stickman discovers the silver promise, changing one ordinary day."
   ],
   "films": [
     {
@@ -213,6 +215,10 @@
     {
       "date": "2026-12-27",
       "title": "The Golden Star"
+    },
+    {
+      "date": "2026-12-28",
+      "title": "The Silver Promise"
     }
   ]
 }
