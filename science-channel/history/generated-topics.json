@@ -77,7 +77,8 @@
     "Why do planets orbit in the same flat plane?",
     "How do bats map the world using sound?",
     "How do fossil footprints reveal how dinosaurs walked?",
-    "Why do ice cubes crack when you pour a drink over them?"
+    "Why do ice cubes crack when you pour a drink over them?",
+    "How do mechanical watches keep time without batteries?"
   ],
   "topic_details": [
     {
@@ -454,6 +455,11 @@
       "title": "Why do ice cubes crack when you pour a drink over them?",
       "angle": "We explore the rapid thermal shock and extreme internal stresses that cause freshly frozen ice to fracture audibly the moment warm liquid touches it.",
       "pillar": "Everyday physics"
+    },
+    {
+      "title": "How do mechanical watches keep time without batteries?",
+      "angle": "Explore the clever physics and micro-engineering of gears, springs, and the tiny escapement mechanism that allow a pocket watch to track seconds accurately for days using only the potential energy of a wound spring.",
+      "pillar": "Technology and engineering"
     }
   ]
 }
