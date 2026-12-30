@@ -36,7 +36,8 @@
     "The Little Postcard",
     "The Golden Star",
     "The Silver Promise",
-    "The Brave Lantern"
+    "The Brave Lantern",
+    "The Golden Train"
   ],
   "used_premises": [
     "A door shows him one moment from tomorrow",
@@ -75,7 +76,8 @@
     "A stickman discovers the little postcard, changing one ordinary day.",
     "A stickman discovers the golden star, changing one ordinary day.",
     "A stickman discovers the silver promise, changing one ordinary day.",
-    "A stickman discovers the brave lantern, changing one ordinary day."
+    "A stickman discovers the brave lantern, changing one ordinary day.",
+    "A stickman discovers the golden train, changing one ordinary day."
   ],
   "films": [
     {
@@ -225,6 +227,10 @@
     {
       "date": "2026-12-29",
       "title": "The Brave Lantern"
+    },
+    {
+      "date": "2026-12-30",
+      "title": "The Golden Train"
     }
   ]
 }
