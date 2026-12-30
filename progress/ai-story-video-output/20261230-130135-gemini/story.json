@@ -1,0 +1,349 @@
+{
+  "mode": "science",
+  "title": "Why Sand Sings: The Acoustic Physics of Booming Dunes",
+  "topic": "The precise mechanical shear-stress and resonant acoustic feedback mechanisms of avalanching quartz grains that produce a continuous musical booming sound in desert dunes.",
+  "description": "An in-depth scientific documentary exploring the fascinating acoustic properties of musical desert sand. We investigate how wind-sheared quartz grains generate synchronized acoustic shear waves, turning entire sand dunes into giant low-frequency loudspeakers.",
+  "visual_style": "Polished cinematic 3D CGI with high dynamic range, hyper-detailed particle simulations, rich subsurface scattering on quartz crystals, and atmospheric desert lighting.",
+  "continuity_bible": "Consistent color palette featuring warm ochre sands, deep cobalt desert skies, and high-contrast amber sunlight. Microscopic views maintain consistent crystalline quartz geometry with smooth, rounded edges polished by wind erosion.",
+  "scenes": [
+    {
+      "scene_number": 1,
+      "heading": "The Silent Desert",
+      "narration": "Across the vast, sun-baked expanses of the global deserts, an eerie quiet usually prevails. Yet under rare, specific conditions, these towering mountains of sand awaken with a deep, resonant voice.",
+      "visual_description": "Wide cinematic 3D CGI shot of massive sweeping sand dunes under a blazing afternoon sun, with heat haze shimmering above the ridges.",
+      "image_prompt": "Cinematic wide-angle 3D render of a majestic desert landscape, towering sand dunes curving across the frame under a deep blue sky, shimmering heat haze, warm golden hour lighting, hyper-detailed sand texture, 16:9, no text."
+    },
+    {
+      "scene_number": 2,
+      "heading": "A Mysterious Hum",
+      "narration": "For centuries, travelers have reported hearing strange, low-frequency drones echoing across the dunes, sounding like distant aircraft engines or pipe organs.",
+      "visual_description": "Close-up of wind blowing fine sand grains along a ridge line, creating small miniature avalanches down the slipface.",
+      "image_prompt": "Macro 3D render of wind-swept golden sand grains sliding down a steep slipface, individual translucent quartz crystals catching bright sunlight, shallow depth of field, cinematic lighting, 16:9, no text."
+    },
+    {
+      "scene_number": 3,
+      "heading": "The Anatomy of Singing Sand",
+      "narration": "Not just any sand can sing. The phenomenon requires a very specific geological recipe found in only a few dozen places on Earth.",
+      "visual_description": "Cross-section 3D CGI view of the dune's surface layers, highlighting the uniform size distribution of the sand particles.",
+      "image_prompt": "Scientific cutaway 3D render of desert sand layers showing uniform quartz particle size distribution, glowing subsurface volumetric lighting, clean minimalist educational style, 16:9, no text."
+    },
+    {
+      "scene_number": 4,
+      "heading": "The Golden Rule of Size",
+      "narration": "First, the individual grains must be remarkably well-sorted, typically ranging between one-hundred-fifty and three-hundred micrometers in diameter.",
+      "visual_description": "Extreme close-up of spherical quartz grains resting side by side, showing remarkably uniform dimensions.",
+      "image_prompt": "Extreme macro 3D render of perfectly sorted, smooth rounded quartz sand grains, highly detailed mineral textures, soft studio lighting revealing translucent glassy properties, 16:9, no text."
+    },
+    {
+      "scene_number": 5,
+      "heading": "Polished by Time",
+      "narration": "Countless millennia of wind-driven collisions have worn away jagged edges, leaving the grains polished, smooth, and nearly spherical.",
+      "visual_description": "Microscopic view of a single quartz grain rotating slowly, reflecting light off its smooth, weather-beaten surface.",
+      "image_prompt": "High-detail 3D macro render of a single spherical quartz sand grain spinning against a dark background, smooth frosted glass texture, dramatic rim lighting, 16:9, no text."
+    },
+    {
+      "scene_number": 6,
+      "heading": "The Vital Ingredient: Moisture",
+      "narration": "Equally important is dryness. The sand must retain a minuscule amount of moisture trapped within microscopic surface cavities.",
+      "visual_description": "Scientific visualization showing tiny water molecules trapped in microscopic fissures on the quartz surface.",
+      "image_prompt": "Scientific 3D CGI render of a quartz grain surface magnified to show microscopic pits containing glowing water molecules, crisp focus, dark background with blue accent lighting, 16:9, no text."
+    },
+    {
+      "scene_number": 7,
+      "heading": "A Glassy Coating",
+      "narration": "This trace moisture, combined with heat, bakes a fragile, microscopic silicate skin onto each grain, acting like a tiny lubricant.",
+      "visual_description": "Close-up simulation of quartz grains touching, sliding smoothly past one another without generating abrasive friction jams.",
+      "image_prompt": "Macro 3D render of quartz grains gliding past each other in slow motion, thin fluid film visible between contact points, cinematic lighting, 16:9, no text."
+    },
+    {
+      "scene_number": 8,
+      "heading": "Triggering the Avalanche",
+      "narration": "When a disturbance—like a human footstep or a gust of wind—triggers an avalanche on the slipface, the physics engine kicks into gear.",
+      "visual_description": "A cascade of loose surface sand tumbling down a steep incline in slow motion.",
+      "image_prompt": "Cinematic slow-motion 3D render of a mini sand avalanche cascading down a sharp dune edge, dust particles suspended in golden sunlight, dramatic shadows, 16:9, no text."
+    },
+    {
+      "scene_number": 9,
+      "heading": "Colliding Worlds",
+      "narration": "As thousands of grains slide downward, they collide in a highly organized, continuous stream rather than a chaotic jumble.",
+      "visual_description": "Transparent visualization of moving sand grains showing collision vectors and force distribution.",
+      "image_prompt": "Stylized 3D physics simulation render of sliding sand grains with glowing vector collision lines, amber and cyan energy highlights, dark scientific background, 16:9, no text."
+    },
+    {
+      "scene_number": 10,
+      "heading": "Elastic Collisions",
+      "narration": "Because the grains are spherical and smooth, their impacts are remarkably elastic, bouncing off each other while preserving kinetic energy.",
+      "visual_description": "Detailed close-up of two quartz grains bouncing apart upon impact, illustrating elastic deformation.",
+      "image_prompt": "High-speed macro 3D render of two quartz spheres rebounding upon collision, subtle shockwave ripple spreading across their surfaces, studio lighting, 16:9, no text."
+    },
+    {
+      "scene_number": 11,
+      "heading": "Frequency Synchronization",
+      "narration": "Soon, individual impacts begin to synchronize. Millions of grains vibrate at the exact same dominant frequency, creating a coherent acoustic wave.",
+      "visual_description": "Sound wave ripples emanating from the moving layer of sand, propagating outward into the surrounding air.",
+      "image_prompt": "Scientific 3D visualization of golden sound wave ripples radiating outward from a sliding layer of sand grains, dark atmospheric desert background, cinematic lighting, 16:9, no text."
+    },
+    {
+      "scene_number": 12,
+      "heading": "The Role of Grain Size",
+      "narration": "The pitch of the booming sound is dictated strictly by the size of the grains. Smaller grains vibrate faster, producing a higher musical tone.",
+      "visual_description": "Split-screen 3D comparison showing smaller grains generating rapid high-frequency waves versus larger grains generating slower waves.",
+      "image_prompt": "Educational 3D render comparing two grain sizes with superimposed frequency wave diagrams, clean modern aesthetic, professional color grading, 16:9, no text."
+    },
+    {
+      "scene_number": 13,
+      "heading": "Deep Bass Tones",
+      "narration": "Conversely, larger grains produce deeper, resonant bass notes that can vibrate completely through the chest of a nearby listener.",
+      "visual_description": "Low-frequency vibration waves moving through the dense interior of a sand dune, visualized as shimmering energy lines.",
+      "image_prompt": "Cross-section 3D render of a massive sand dune pulsing with low-frequency acoustic energy waves, glowing gold and orange tones, cinematic depth, 16:9, no text."
+    },
+    {
+      "scene_number": 14,
+      "heading": "A Natural Loudspeaker",
+      "narration": "The dune itself acts as an acoustic resonator, amplifying these microscopic vibrations into a booming sound audible for miles.",
+      "visual_description": "Wide shot of a desert dune with acoustic resonance pressure waves expanding across the landscape from the crest.",
+      "image_prompt": "Cinematic 3D render of a desert dune acting as an acoustic amplifier, translucent sound pressure waves rippling through the surrounding desert air, epic scale, 16:9, no text."
+    },
+    {
+      "scene_number": 15,
+      "heading": "Shear Stress Dynamics",
+      "narration": "This self-sustaining feedback loop relies on continuous shear stress, balancing gravity pulling the sand down against internal elastic resistance.",
+      "visual_description": "Vector force arrows showing gravitational pull and frictional shear stress within the sliding sand sheet.",
+      "image_prompt": "Scientific 3D physics render of shear stress vectors inside a flowing layer of sand, clean vector overlays on hyper-realistic quartz particles, 16:9, no text."
+    },
+    {
+      "scene_number": 16,
+      "heading": "The Boundary Layer",
+      "narration": "A thin shear boundary layer forms at the surface, where momentum is transferred efficiently between the cascading avalanche and the stationary sand bed below.",
+      "visual_description": "Close-up of the interface between the moving avalanche and the solid underlying dune crust.",
+      "image_prompt": "Macro 3D render of the boundary layer in flowing sand, showing clear velocity gradients from fast-moving top grains to stationary base grains, dramatic side lighting, 16:9, no text."
+    },
+    {
+      "scene_number": 17,
+      "heading": "Acoustic Impedance Matching",
+      "narration": "For the sound to escape into the atmosphere, the acoustic impedance of the sand must match the impedance of the surrounding air.",
+      "visual_description": "Visualization of acoustic energy seamlessly transitioning from the solid granular medium into airborne sound waves.",
+      "image_prompt": "Abstract scientific 3D render of acoustic impedance matching, golden sound waves bridging the gap between a textured quartz surface and invisible air molecules, 16:9, no text."
+    },
+    {
+      "scene_number": 18,
+      "heading": "Phase Locking",
+      "narration": "As the grains roll, they experience phase locking, instantly falling into step with the collective acoustic rhythm of the avalanche.",
+      "visual_description": "Close-up animation of chaotic bouncing grains instantly snapping into synchronized rhythmic oscillation.",
+      "image_prompt": "Macro 3D render of quartz grains transitioning from random movement to synchronized harmonic oscillation, glowing particle trails, cinematic lighting, 16:9, no text."
+    },
+    {
+      "scene_number": 19,
+      "heading": "Harmonic Overtones",
+      "narration": "This synchronization does not produce a simple pure tone. Complex harmonic overtones enrich the sound, giving it a haunting, metallic timbre.",
+      "visual_description": "Spectral frequency analyzer graphic overlaid on a cinematic view of a booming dune.",
+      "image_prompt": "Cinematic 3D render of a desert landscape with glowing real-time audio frequency spectrum bars floating in the air above the dunes, elegant futuristic UI style, 16:9, no text."
+    },
+    {
+      "scene_number": 20,
+      "heading": "The Role of Humidity",
+      "narration": "If relative humidity rises too high, water condensation forms thick capillary bridges between the grains, dampening the vibration.",
+      "visual_description": "Close-up of excessive water droplets fusing quartz grains together and stopping movement.",
+      "image_prompt": "Macro 3D render of wet quartz grains stuck together by heavy water bridges, matte damp surfaces, overcast desert lighting, 16:9, no text."
+    },
+    {
+      "scene_number": 21,
+      "heading": "Silenced by the Rain",
+      "narration": "A single rainstorm can temporarily silence a booming dune for weeks until the relentless sun bakes the sand dry once more.",
+      "visual_description": "Raindrops falling onto a dry sand surface, soaking into the top layer and halting surface mobility.",
+      "image_prompt": "Cinematic macro 3D render of heavy raindrops striking dry golden sand, dark stormy sky reflection, dramatic moody lighting, shallow depth of field, 16:9, no text."
+    },
+    {
+      "scene_number": 22,
+      "heading": "Solar Evaporation",
+      "narration": "As solar radiation bakes the upper millimeters, moisture levels drop to the precise threshold required to unlock the acoustic properties.",
+      "visual_description": "Time-lapse style lighting shift showing intense desert sunlight drying out the damp surface layer.",
+      "image_prompt": "Cinematic 3D render of intense midday sun beating down on a damp sand dune, visible steam and heat ripples rising from the drying surface, golden hour warmth, 16:9, no text."
+    },
+    {
+      "scene_number": 23,
+      "heading": "Global Distribution",
+      "narration": "Though rare, singing dunes can be found across the globe, from the Sahara and the Namib to the deserts of Chile and the southwestern United States.",
+      "visual_description": "Stylized 3D globe animation highlighting key desert locations renowned for booming sand phenomena.",
+      "image_prompt": "Stunning cinematic 3D render of planet Earth from space, major desert regions glowing with warm amber light, photorealistic atmosphere and clouds, 16:9, no text."
+    },
+    {
+      "scene_number": 24,
+      "heading": "Historical Accounts",
+      "narration": "Ancient travelers crossing these forbidding wastes often attributed the haunting sounds to desert spirits, demons, or phantom bells.",
+      "visual_description": "Atmospheric 3D scene of an ancient caravan silhouetted against towering dunes under a starlit desert sky.",
+      "image_prompt": "Cinematic 3D render of an ancient camel caravan walking past towering dunes at dusk, dramatic twilight sky, glowing campfires in the distance, mysterious mood, 16:9, no text."
+    },
+    {
+      "scene_number": 25,
+      "heading": "Marco Polo's Journal",
+      "narration": "Even Marco Polo wrote of spirits that filled the night air with the sounds of musical instruments to lure travelers away from their paths.",
+      "visual_description": "Close-up of ancient parchment map texture dissolving into modern scientific data streams.",
+      "image_prompt": "Cinematic 3D transition effect, weathered parchment texture transforming into glowing golden quartz particles and digital wave lines, dark background, 16:9, no text."
+    },
+    {
+      "scene_number": 26,
+      "heading": "Scientific Inquiry Begins",
+      "narration": "Today, modern geophysicists use laser vibrometers and sensitive microphones to decode the exact mechanics behind this geological orchestra.",
+      "visual_description": "A robotic tripod with laser sensors deployed on a sand dune slope, measuring surface movement.",
+      "image_prompt": "Cinematic 3D render of advanced scientific equipment deployed on a pristine desert dune, laser beams scanning the sand surface, sunset lighting, high-tech aesthetic, 16:9, no text."
+    },
+    {
+      "scene_number": 27,
+      "heading": "Recording the Boom",
+      "narration": "By artificially triggering small avalanches in controlled field experiments, scientists can capture the precise acoustic signature of the sand.",
+      "visual_description": "Close-up of a mechanical arm gently sliding sand down a slipface while acoustic sensors record the output.",
+      "image_prompt": "Detailed 3D render of automated robotic probes sliding sand grains down a dune slope, glowing sensor indicators, professional scientific equipment, 16:9, no text."
+    },
+    {
+      "scene_number": 28,
+      "heading": "Laboratory Analysis",
+      "narration": "Back in the laboratory, samples undergo scanning electron microscopy to reveal the microscopic perfection of the singing grains.",
+      "visual_description": "Stylized laboratory interior with holographic displays showing high-magnification quartz grain models.",
+      "image_prompt": "Modern high-tech 3D laboratory interior, floating holographic projections of quartz crystal lattices, clean white and blue lighting, cinematic composition, 16:9, no text."
+    },
+    {
+      "scene_number": 29,
+      "heading": "Crystal Lattice Perfection",
+      "narration": "Composed primarily of silicon dioxide, these quartz crystals exhibit remarkable structural durability under continuous mechanical wear.",
+      "visual_description": "Molecular 3D model of a quartz crystal lattice rotating, showing repeating silicon and oxygen atoms.",
+      "image_prompt": "Scientific 3D render of a silicon dioxide crystal lattice structure, glowing atomic bonds, clean dark background, professional educational visualization, 16:9, no text."
+    },
+    {
+      "scene_number": 30,
+      "heading": "Energy Dissipation",
+      "narration": "The booming sound represents a delicate equilibrium of energy dissipation, where friction is converted directly into acoustic waves.",
+      "visual_description": "Energy flow diagram visualized over a 3D cross-section of an active sand avalanche.",
+      "image_prompt": "Scientific 3D animation render showing kinetic energy converting into sound waves within a moving sand layer, glowing energy gradients, 16:9, no text."
+    },
+    {
+      "scene_number": 31,
+      "heading": "Resonant Cavities",
+      "narration": "The internal dry core of the dune acts as a giant acoustic cavity, trapping and reflecting sound waves like the body of a cello.",
+      "visual_description": "Cutaway view of a dune showing standing sound waves bouncing between internal layers of sand.",
+      "image_prompt": "Cross-section 3D render of a sand dune interior displaying concentric standing sound wave rings, glowing golden hues, acoustic resonance visualization, 16:9, no text."
+    },
+    {
+      "scene_number": 32,
+      "heading": "Wave Interference Patterns",
+      "narration": "Constructive and destructive interference shape the sound into powerful pulses that swell and fade across the desert basin.",
+      "visual_description": "Interlocking wave patterns shimmering across the surface of a sweeping dune ridge.",
+      "image_prompt": "Cinematic 3D render of complex acoustic wave interference patterns visualized as shimmering gold light overlaying realistic sand textures, 16:9, no text."
+    },
+    {
+      "scene_number": 33,
+      "heading": "The Barking Sands",
+      "narration": "Some dunes produce shorter, sharper sounds known as 'barking sands,' triggered by footsteps rather than continuous avalanches.",
+      "visual_description": "Close-up of a human boot stepping onto dry sand, emitting a sharp, localized pop sound wave.",
+      "image_prompt": "Macro 3D render of a hiking boot pressing into golden sand, a sharp acoustic shockwave rippling outward from the footprint, dramatic lighting, 16:9, no text."
+    },
+    {
+      "scene_number": 34,
+      "heading": "A Different Acoustic Profile",
+      "narration": "Barking sands lack the sustained feedback loop of booming dunes, resulting in brief, explosive acoustic bursts instead of long musical tones.",
+      "visual_description": "Waveform graph comparing the short burst of barking sand to the long sine wave of booming sand.",
+      "image_prompt": "Clean educational 3D render comparing two contrasting audio waveforms floating above a textured sand surface, professional presentation style, 16:9, no text."
+    },
+    {
+      "scene_number": 35,
+      "heading": "Wind as the Conductor",
+      "narration": "Wind serves as the master conductor, constantly rebuilding the steep slipfaces necessary to prime the dunes for their next performance.",
+      "visual_description": "Wind streaming across the crest of a massive dune, carrying fine plumes of sand through the air.",
+      "image_prompt": "Cinematic 3D render of strong desert wind sculpting sweeping sand plumes off a razor-sharp dune crest, glowing dust particles in golden sunlight, 16:9, no text."
+    },
+    {
+      "scene_number": 36,
+      "heading": "The Slipface Steepness",
+      "narration": "When the slipface reaches its critical angle of repose—typically around thirty-four degrees—the slope becomes inherently unstable.",
+      "visual_description": "Geometrical diagram overlaid on a dune slope highlighting the thirty-four-degree angle of repose.",
+      "image_prompt": "Scientific 3D render of a sand dune slipface with precise angle measurement lines and gravitational vectors overlaid, clean minimalist design, 16:9, no text."
+    },
+    {
+      "scene_number": 37,
+      "heading": "Gravity Takes Over",
+      "narration": "At this tipping point, gravity overcomes internal friction, initiating the cascading movement that awakens the sound.",
+      "visual_description": "Initial grains breaking away at the crest of the slope and starting a chain reaction down the face.",
+      "image_prompt": "High-speed macro 3D render of the exact moment a mini avalanche begins, individual quartz grains tipping over the edge, cinematic lighting, 16:9, no text."
+    },
+    {
+      "scene_number": 38,
+      "heading": "Synchronization Speed",
+      "narration": "Remarkably, the entire transition from chaotic slide to synchronized musical booming takes less than a fraction of a second.",
+      "visual_description": "Rapid sequence animation of sliding sand grains snapping into uniform alignment.",
+      "image_prompt": "Dynamic 3D action render of quartz grains locking into a synchronized wave front during an avalanche, motion blur, dramatic amber lighting, 16:9, no text."
+    },
+    {
+      "scene_number": 39,
+      "heading": "A Symphony of Millions",
+      "narration": "During a full booming event, up to ten million grains per second participate in the acoustic feedback loop.",
+      "visual_description": "Wide cinematic view of an entire dune face vibrating and emitting a powerful, low-frequency acoustic aura.",
+      "image_prompt": "Epic cinematic 3D render of a massive desert dune glowing with vibrant acoustic energy lines during a full booming event, dramatic sunset lighting, 16:9, no text."
+    },
+    {
+      "scene_number": 40,
+      "heading": "The Limits of Human Hearing",
+      "narration": "The fundamental frequency often sits near one hundred hertz, right at the boundary of what humans perceive as deep, rattling bass.",
+      "visual_description": "Audio frequency spectrum display showing a strong peak centered around one hundred hertz.",
+      "image_prompt": "Scientific HUD interface rendered in 3D, displaying a prominent 100 Hz frequency spike over a background of desert dunes, futuristic aesthetic, 16:9, no text."
+    },
+    {
+      "scene_number": 41,
+      "heading": "Planetary Parallels",
+      "narration": "Astrophysicists studying these acoustic mechanics have even found similar granular acoustic phenomena on the surface of Mars.",
+      "visual_description": "Martian landscape featuring red dunes under a dusty pink sky, with simulated sound wave overlays.",
+      "image_prompt": "Cinematic 3D render of red Martian sand dunes under a dusty sunset sky, subtle scientific sound wave overlays, realistic rocky terrain, 16:9, no text."
+    },
+    {
+      "scene_number": 42,
+      "heading": "Martian Sand Dynamics",
+      "narration": "While the atmosphere of Mars is thin, saltating dust and sand grains interact under distinct gravitational and electrostatic forces.",
+      "visual_description": "Close-up of reddish Martian sand grains interacting with electrostatic discharge sparks.",
+      "image_prompt": "Detailed 3D macro render of red Martian dust and sand grains with subtle electric discharge sparks between particles, sci-fi realism, cinematic lighting, 16:9, no text."
+    },
+    {
+      "scene_number": 43,
+      "heading": "Unanswered Questions",
+      "narration": "Despite decades of research, exact details of how microscopic surface chemistry influences macro-scale acoustic coupling remain an active frontier.",
+      "visual_description": "Researchers analyzing complex computer simulations of fluid-solid interactions on a holographic terminal.",
+      "image_prompt": "High-tech 3D laboratory setting, scientist silhouettes looking at complex holographic simulations of particle sound waves, dramatic blue and gold lighting, 16:9, no text."
+    },
+    {
+      "scene_number": 44,
+      "heading": "Nature's Instruments",
+      "narration": "The singing dunes remind us that geology is not merely static stone, but a dynamic, vibrating medium capable of unexpected music.",
+      "visual_description": "Close-up of a smooth quartz grain reflecting the golden light of a setting desert sun.",
+      "image_prompt": "Macro 3D render of a single polished quartz sand grain acting as a lens, refracting the vibrant colors of a desert sunset, hyper-detailed texture, 16:9, no text."
+    },
+    {
+      "scene_number": 45,
+      "heading": "The Ephemeral Song",
+      "narration": "As the sun dips below the horizon and cooling evening air changes the humidity, the music slowly fades back into silence.",
+      "visual_description": "Twilight settling over the desert dunes as the last glowing acoustic waves dissipate into the night air.",
+      "image_prompt": "Cinematic 3D render of a serene desert landscape at twilight, cooling purple and blue shadows contrasting with lingering golden warmth on the dune crests, 16:9, no text."
+    },
+    {
+      "scene_number": 46,
+      "heading": "Resting Dunes",
+      "narration": "Until the next wind stirs the crest and gravity beckons the grains once more, the great desert rests in profound quiet.",
+      "visual_description": "Wide shot of tranquil, motionless dunes under a brilliant blanket of stars and the Milky Way.",
+      "image_prompt": "Breathtaking 3D astrophotography render of the Milky Way arching over silent, rolling desert dunes, glowing starlight reflecting off the sand ridges, 16:9, no text."
+    },
+    {
+      "scene_number": 47,
+      "heading": "The Physics of Wonder",
+      "narration": "What once seemed like ancient magic is now revealed as an exquisite symphony of physics, geometry, and mineralogy.",
+      "visual_description": "A montage of microscopic quartz structures dissolving into majestic wide shots of desert landscapes.",
+      "image_prompt": "Cinematic 3D composition blending macro quartz crystal structures seamlessly into a vast sweeping desert horizon, warm golden lighting, elegant transitions, 16:9, no text."
+    },
+    {
+      "scene_number": 48,
+      "heading": "Voices of the Earth",
+      "narration": "In the booming sands, the Earth itself finds a voice, singing a timeless song born of friction, shape, and wind.",
+      "visual_description": "Final sweeping cinematic drone-style shot rising above the majestic dunes into the starry night sky.",
+      "image_prompt": "Epic cinematic 3D aerial render rising above towering golden sand dunes into a starry night sky, dramatic composition, rich textures, flawless lighting, 16:9, no text."
+    }
+  ],
+  "scene_count": 48,
+  "voice": "en-US-AndrewMultilingualNeural",
+  "completed": false
+}
