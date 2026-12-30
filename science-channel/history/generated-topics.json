@@ -78,7 +78,8 @@
     "How do bats map the world using sound?",
     "How do fossil footprints reveal how dinosaurs walked?",
     "Why do ice cubes crack when you pour a drink over them?",
-    "How do mechanical watches keep time without batteries?"
+    "How do mechanical watches keep time without batteries?",
+    "Why do fluorescent tubes flicker when they die?"
   ],
   "topic_details": [
     {
@@ -460,6 +461,11 @@
       "title": "How do mechanical watches keep time without batteries?",
       "angle": "Explore the clever physics and micro-engineering of gears, springs, and the tiny escapement mechanism that allow a pocket watch to track seconds accurately for days using only the potential energy of a wound spring.",
       "pillar": "Technology and engineering"
+    },
+    {
+      "title": "Why do fluorescent tubes flicker when they die?",
+      "angle": "An exploration of gas discharge physics and human visual persistence explaining why dying lights strobe and how our eyes perceive rapid flashes.",
+      "pillar": "Light, sound and vision"
     }
   ]
 }
