@@ -79,7 +79,8 @@
     "How do fossil footprints reveal how dinosaurs walked?",
     "Why do ice cubes crack when you pour a drink over them?",
     "How do mechanical watches keep time without batteries?",
-    "Why do fluorescent tubes flicker when they die?"
+    "Why do fluorescent tubes flicker when they die?",
+    "Why do fog and mist hug the ground?"
   ],
   "topic_details": [
     {
@@ -466,6 +467,11 @@
       "title": "Why do fluorescent tubes flicker when they die?",
       "angle": "An exploration of gas discharge physics and human visual persistence explaining why dying lights strobe and how our eyes perceive rapid flashes.",
       "pillar": "Light, sound and vision"
+    },
+    {
+      "title": "Why do fog and mist hug the ground?",
+      "angle": "An exploration of how temperature inversions, humidity thresholds, and micro-terrain trap moisture near the Earth's surface to create low-lying clouds.",
+      "pillar": "Weather, clouds and the water cycle"
     }
   ]
 }
