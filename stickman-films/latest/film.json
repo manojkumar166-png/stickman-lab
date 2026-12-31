@@ -1,7 +1,7 @@
 {
-  "title": "The Golden Train",
-  "premise": "A stickman discovers the golden train, changing one ordinary day.",
-  "date": "2026-12-30",
+  "title": "The Midnight Star",
+  "premise": "A stickman discovers the midnight star, changing one ordinary day.",
+  "date": "2026-12-31",
   "style": "2D cinematic",
   "length": "30 seconds",
   "total_seconds": 30,
@@ -95,10 +95,10 @@
   ],
   "youtube": {
     "titles": [
-      "The Golden Train | A Stickman Short Film",
-      "He Found The Golden Train... And Everything Changed",
+      "The Midnight Star | A Stickman Short Film",
+      "He Found The Midnight Star... And Everything Changed",
       "This 30-Second Stickman Film Will Make You Smile"
     ],
-    "thumbnail_text": "THE GOLDEN TRAIN"
+    "thumbnail_text": "THE MIDNIGHT STAR"
   }
 }
