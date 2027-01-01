@@ -1,7 +1,7 @@
 {
-  "title": "The Midnight Star",
-  "premise": "A stickman discovers the midnight star, changing one ordinary day.",
-  "date": "2026-12-31",
+  "title": "The Hidden Train",
+  "premise": "A stickman discovers the hidden train, changing one ordinary day.",
+  "date": "2027-01-01",
   "style": "2D cinematic",
   "length": "30 seconds",
   "total_seconds": 30,
@@ -95,10 +95,10 @@
   ],
   "youtube": {
     "titles": [
-      "The Midnight Star | A Stickman Short Film",
-      "He Found The Midnight Star... And Everything Changed",
+      "The Hidden Train | A Stickman Short Film",
+      "He Found The Hidden Train... And Everything Changed",
       "This 30-Second Stickman Film Will Make You Smile"
     ],
-    "thumbnail_text": "THE MIDNIGHT STAR"
+    "thumbnail_text": "THE HIDDEN TRAIN"
   }
 }

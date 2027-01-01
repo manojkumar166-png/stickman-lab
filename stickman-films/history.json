@@ -38,7 +38,8 @@
     "The Silver Promise",
     "The Brave Lantern",
     "The Golden Train",
-    "The Midnight Star"
+    "The Midnight Star",
+    "The Hidden Train"
   ],
   "used_premises": [
     "A door shows him one moment from tomorrow",
@@ -79,7 +80,8 @@
     "A stickman discovers the silver promise, changing one ordinary day.",
     "A stickman discovers the brave lantern, changing one ordinary day.",
     "A stickman discovers the golden train, changing one ordinary day.",
-    "A stickman discovers the midnight star, changing one ordinary day."
+    "A stickman discovers the midnight star, changing one ordinary day.",
+    "A stickman discovers the hidden train, changing one ordinary day."
   ],
   "films": [
     {
@@ -237,6 +239,10 @@
     {
       "date": "2026-12-31",
       "title": "The Midnight Star"
+    },
+    {
+      "date": "2027-01-01",
+      "title": "The Hidden Train"
     }
   ]
 }
