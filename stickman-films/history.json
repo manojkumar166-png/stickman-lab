@@ -39,7 +39,8 @@
     "The Brave Lantern",
     "The Golden Train",
     "The Midnight Star",
-    "The Hidden Train"
+    "The Hidden Train",
+    "The Paper Pebble"
   ],
   "used_premises": [
     "A door shows him one moment from tomorrow",
@@ -81,7 +82,8 @@
     "A stickman discovers the brave lantern, changing one ordinary day.",
     "A stickman discovers the golden train, changing one ordinary day.",
     "A stickman discovers the midnight star, changing one ordinary day.",
-    "A stickman discovers the hidden train, changing one ordinary day."
+    "A stickman discovers the hidden train, changing one ordinary day.",
+    "A stickman discovers the paper pebble, changing one ordinary day."
   ],
   "films": [
     {
@@ -243,6 +245,10 @@
     {
       "date": "2027-01-01",
       "title": "The Hidden Train"
+    },
+    {
+      "date": "2027-01-02",
+      "title": "The Paper Pebble"
     }
   ]
 }
