@@ -81,7 +81,8 @@
     "How do mechanical watches keep time without batteries?",
     "Why do fluorescent tubes flicker when they die?",
     "Why do fog and mist hug the ground?",
-    "Why do climbing vines choose the right direction to twist?"
+    "Why do climbing vines choose the right direction to twist?",
+    "Why does music give us chills?"
   ],
   "topic_details": [
     {
@@ -478,6 +479,11 @@
       "title": "Why do climbing vines choose the right direction to twist?",
       "angle": "Explore the subtle mechanosensing and continuous spiraling movements that allow certain plants to seek out and tightly wrap around vertical supports.",
       "pillar": "Plants and the natural world"
+    },
+    {
+      "title": "Why does music give us chills?",
+      "angle": "Explore the neural pathways linking auditory processing in the brain with the release of dopamine, explaining why a sudden chord progression can trigger a physical reaction of goosebumps.",
+      "pillar": "Brain, memory and senses"
     }
   ]
 }
